@@ -114,7 +114,7 @@ if api_key:
     try:
         games = requests.get(url).json()
         st.success(f"Loaded {len(games)} games")
-        for game in games:
+     for game in games:
             home = game["home_team"]
             away = game["away_team"]
             st.subheader(f"{away} @ {home}")
@@ -125,9 +125,8 @@ if api_key:
                 feat = np.array([feat_values])
             else:
                 feat = np.array([[0]])
-                model_home = model.predict_proba(feat)[0][1]
-                model_away = 1 - model_home
-
+            model_home = model.predict_proba(feat)[0][1]
+            model_away = 1 - model_home
             
             markets = game.get("bookmakers", [{}])[0].get("markets", [])
             
@@ -183,6 +182,7 @@ if api_key:
                     st.write(f"{name} {point}: Odds {odds:+d} | Imp {imp_p:.1%} | Model {model_p:.1%} | No-vig {nv_p:.1%} (Fair {fair:+d}) | Edge {e:.1%} | EV {ev_calc(e, odds):.1%} | Grade {grade(e)} | {play_skip(e)}")
             
             st.divider()
+
     except Exception as e:
         st.error(f"Error: {e}")
 else:
