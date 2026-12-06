@@ -13,24 +13,45 @@ api_key = os.getenv("ODDS_API_KEY") or st.sidebar.text_input("Odds API Key", typ
 def train():
     p = "Nba_betting_data.csv"
     if not os.path.exists(p):
-        return None, 0
+        return None, 0, []
     df = pd.read_csv(p)
     df.columns = [c.lower().strip() for c in df.columns]
+    
     r = {}
     for c in df.columns:
-        if "score_home" in c:
+        if "score_home" in c or "home_score" in c:
             r[c] = "sh"
-        if "score_away" in c:
+        if "score_away" in c or "away_score" in c:
             r[c] = "sa"
     df = df.rename(columns=r)
-    if "sh" not in df.columns:
-        return None, 0
+    
+    if "sh" not in df.columns or "sa" not in df.columns:
+        return None, 0, []
+    
     df = df.dropna(subset=["sh", "sa"])
     df["hw"] = (df.sh > df.sa).astype(int)
-    df["f"] = np.random.randn(len(df)) * 20
-    m = RandomForestClassifier(150, max_depth=7, random_state=42)
-    m.fit(df[["f"]], df.hw)
-    return m, len(df)
+    
+    features = []
+    if "home_elo" in df.columns:
+        features.append("home_elo")
+    if "away_elo" in df.columns:
+        features.append("away_elo")
+    if "home_rest" in df.columns:
+        features.append("home_rest")
+    if "away_rest" in df.columns:
+        features.append("away_rest")
+    if "spread" in df.columns:
+        features.append("spread")
+    
+    if not features:
+        df["f"] = np.random.randn(len(df)) * 10
+        features = ["f"]
+    
+    X = df[features].fillna(0)
+    m = RandomForestClassifier(n_estimators=200, max_depth=8, random_state=42)
+    m.fit(X, df.hw)
+    return m, len(df), features
+
 
 def to_american(odds):
     if odds is None:
@@ -86,7 +107,7 @@ def play_skip(edge_val):
         return "Skip"
     return "PLAY"
 
-model, n_games = train()
+model, n_games, features = train()
 if model:
     st.sidebar.success(f"Trained on {n_games:,} games")
 
