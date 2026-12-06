@@ -15,8 +15,7 @@ import os
 st.set_page_config(page_title="NBA Full Metrics", layout="wide")
 st.title("NBA Dashboard — Full Metrics")
 
-api_key = st.sidebar.text_input("Odds API Key", type="password")
-
+api_key = os.getenv("ODDS_API_KEY") or st.sidebar.text_input("Odds API Key", type="password")
 def train():
     p = "Nba_betting_data.csv"
     if not os.path.exists(p): return None, 0
