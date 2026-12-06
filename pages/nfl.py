@@ -37,7 +37,7 @@ def train():
     if "over_under_line" in df.columns:
         features.append("over_under_line")
     
-        if not features:
+     if not features:
         df["f"] = np.random.randn(len(df)) * 10
         features = ["f"]
     
