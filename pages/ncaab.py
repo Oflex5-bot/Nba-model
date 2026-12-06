@@ -28,12 +28,13 @@ def train():
     df = df.dropna(subset=["sh", "sa"])
     df["hw"] = (df.sh > df.sa).astype(int)
     features = []
-    for col in ["spread", "total", "over_under", "moneyline", "home_moneyline", "away_moneyline"]:
-        if col in df.columns:
+    for col in df.columns:
+        if any(x in col for x in ["spread", "point_spread", "over_under", "total", "moneyline", "home_moneyline", "away_moneyline"]):
             features.append(col)
     if not features:
         df["f"] = np.random.randn(len(df)) * 10
         features = ["f"]
+
     for f in features:
         df[f] = pd.to_numeric(df[f], errors="coerce")
     X = df[features].fillna(0)
