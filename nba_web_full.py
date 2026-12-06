@@ -32,16 +32,14 @@ def train():
     df["hw"] = (df.sh > df.sa).astype(int)
     
     features = []
-    if "home_elo" in df.columns:
-        features.append("home_elo")
-    if "away_elo" in df.columns:
-        features.append("away_elo")
-    if "home_rest" in df.columns:
-        features.append("home_rest")
-    if "away_rest" in df.columns:
-        features.append("away_rest")
     if "spread" in df.columns:
         features.append("spread")
+    if "total" in df.columns:
+        features.append("total")
+    if "moneyline_home" in df.columns:
+        features.append("moneyline_home")
+    if "moneyline_away" in df.columns:
+        features.append("moneyline_away")
     
     if not features:
         df["f"] = np.random.randn(len(df)) * 10
