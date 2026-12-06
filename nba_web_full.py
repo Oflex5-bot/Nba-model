@@ -120,13 +120,13 @@ if api_key:
             st.subheader(f"{away} @ {home}")
             
             # Create a feature row that matches what the model was trained on
-if features:
-    feat_values = [0] * len(features)
-    feat = np.array([feat_values])
-else:
-    feat = np.array([[0]])
-model_home = model.predict_proba(feat)[0][1]
-model_away = 1 - model_home
+            if features:
+                feat_values = [0] * len(features)
+                feat = np.array([feat_values])
+            else:
+                feat = np.array([[0]])
+                model_home = model.predict_proba(feat)[0][1]
+                model_away = 1 - model_home
 
             
             markets = game.get("bookmakers", [{}])[0].get("markets", [])
