@@ -8,7 +8,7 @@ from sklearn.ensemble import RandomForestClassifier
 st.set_page_config(page_title="NBA Full Metrics", layout="wide")
 st.title("NBA Dashboard — Full Metrics")
 
-api_key = st.sidebar.text_input("2d890db4b4c6643d490b88816cc3c936", type="password")
+api_key = os.getenv("ODDS_API_KEY") or st.sidebar.text_input("Odds API Key", type="password")
 
 def train():
     p = "Nba_betting_data.csv"
