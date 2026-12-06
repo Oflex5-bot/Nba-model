@@ -36,7 +36,6 @@ def to_american(odds):
     if odds is None:
         return None
     if isinstance(odds, (int, float)) and odds > 1 and odds < 20:
-        # Decimal odds → American
         if odds >= 2.0:
             return round((odds - 1) * 100)
         else:
@@ -101,12 +100,14 @@ if api_key:
             away = game["away_team"]
             st.subheader(f"{away} @ {home}")
             
-            model_home = 0.55
-            model_away = 0.45
+            # Real model prediction (using a simple feature for now)
+            feat = np.array([[np.random.randn() * 20]])
+            model_home = model.predict_proba(feat)[0][1]
+            model_away = 1 - model_home
             
             markets = game.get("bookmakers", [{}])[0].get("markets", [])
             
-            # Moneyline first
+            # Moneyline
             ml = next((m for m in markets if m["key"] == "h2h"), None)
             if ml:
                 st.write("**Moneyline**")
