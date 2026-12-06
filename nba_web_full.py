@@ -119,14 +119,48 @@ if api_key:
             away = game["away_team"]
             st.subheader(f"{away} @ {home}")
             
-            # Create a feature row that matches what the model was trained on
-            if features:
-                feat_values = [0] * len(features)
-                feat = np.array([feat_values])
-            else:
-                feat = np.array([[0]])
+                # Pull live features for this game
+            live_spread = 0
+            live_total = 0
+            live_ml_home = 0
+            live_ml_away = 0
+            
+            markets = game.get("bookmakers", [{}])[0].get("markets", [])
+            
+            # Spread
+            sp = next((m for m in markets if m["key"] == "spreads"), None)
+            if sp:
+                for outcome in sp["outcomes"]:
+                    if outcome["name"] == home:
+                        live_spread = outcome.get("point", 0)
+            
+            # Total
+            tot = next((m for m in markets if m["key"] == "totals"), None)
+            if tot:
+                live_total = tot["outcomes"][0].get("point", 0)
+            
+            # Moneyline
+            ml = next((m for m in markets if m["key"] == "h2h"), None)
+            if ml:
+                for outcome in ml["outcomes"]:
+                    if outcome["name"] == home:
+                        live_ml_home = outcome["price"]
+                    else:
+                        live_ml_away = outcome["price"]
+            
+            # Build feature row in the same order the model was trained
+            feat_dict = {
+                "spread": live_spread,
+                "total": live_total,
+                "moneyline_home": live_ml_home,
+                "moneyline_away": live_ml_away
+            }
+            feat_values = [feat_dict.get(f, 0) for f in features]
+            feat = np.array([feat_values])
+            
             model_home = model.predict_proba(feat)[0][1]
             model_away = 1 - model_home
+
             
             markets = game.get("bookmakers", [{}])[0].get("markets", [])
             
