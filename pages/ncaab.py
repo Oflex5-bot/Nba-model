@@ -48,6 +48,8 @@ def to_american(prob):
         return int(100 * (1 - prob) / prob)
 
 def imp(odds):
+    if odds is None or odds == 0:
+        return 0.5
     if odds > 0:
         return 100 / (odds + 100)
     else:
@@ -55,12 +57,16 @@ def imp(odds):
 
 def nv(p1, p2):
     total = p1 + p2
+    if total == 0:
+        return 0.5, 0.5
     return p1 / total, p2 / total
 
 def edge(model_p, nv_p):
     return (model_p - nv_p) * 100
 
 def ev_calc(model_p, odds):
+    if odds is None or odds == 0:
+        return 0
     if odds > 0:
         return (model_p * (odds / 100) - (1 - model_p)) * 100
     else:
@@ -107,4 +113,64 @@ for g in games_data:
     home = g["home_team"]
     away = g["away_team"]
     st.subheader(f"{away} @ {home}")
-    st.write("Live odds loaded. Full metrics coming next.")
+
+    # Placeholder model probabilities (replace with real model predictions later)
+    model_home = 0.55
+    model_away = 0.45
+
+    for bookmaker in g.get("bookmakers", [])[:1]:  # first bookmaker
+        for market in bookmaker.get("markets", []):
+            key = market["key"]
+            outcomes = market["outcomes"]
+
+            if key == "h2h":
+                st.write("**Moneyline**")
+                for o in outcomes:
+                    team = o["name"]
+                    odds = o["price"]
+                    is_home = team == home
+                    model_p = model_home if is_home else model_away
+                    other_p = 1 - model_p
+                    imp_p = imp(odds)
+                    nv_home, nv_away = nv(imp(outcomes[0]["price"]), imp(outcomes[1]["price"]))
+                    nv_p = nv_home if is_home else nv_away
+                    e = edge(model_p, nv_p)
+                    ev = ev_calc(model_p, odds)
+                    gr = grade(e)
+                    ps = play_skip(e)
+                    st.write(f"{team}: Odds {odds} | Model {model_p:.1%} | No-Vig {nv_p:.1%} | Imp {imp_p:.1%} | Edge {e:.1f}% | EV {ev:.1f}% | Grade {gr} | {ps}")
+
+            elif key == "spreads":
+                st.write("**Spread**")
+                for o in outcomes:
+                    team = o["name"]
+                    odds = o["price"]
+                    point = o.get("point", 0)
+                    is_home = team == home
+                    model_p = model_home if is_home else model_away
+                    imp_p = imp(odds)
+                    nv_home, nv_away = nv(imp(outcomes[0]["price"]), imp(outcomes[1]["price"]))
+                    nv_p = nv_home if is_home else nv_away
+                    e = edge(model_p, nv_p)
+                    ev = ev_calc(model_p, odds)
+                    gr = grade(e)
+                    ps = play_skip(e)
+                    st.write(f"{team} {point}: Odds {odds} | Model {model_p:.1%} | No-Vig {nv_p:.1%} | Imp {imp_p:.1%} | Edge {e:.1f}% | EV {ev:.1f}% | Grade {gr} | {ps}")
+
+            elif key == "totals":
+                st.write("**Total**")
+                for o in outcomes:
+                    name = o["name"]
+                    odds = o["price"]
+                    point = o.get("point", 0)
+                    model_p = 0.5  # placeholder
+                    imp_p = imp(odds)
+                    nv_over, nv_under = nv(imp(outcomes[0]["price"]), imp(outcomes[1]["price"]))
+                    nv_p = nv_over if name == "Over" else nv_under
+                    e = edge(model_p, nv_p)
+                    ev = ev_calc(model_p, odds)
+                    gr = grade(e)
+                    ps = play_skip(e)
+                    st.write(f"{name} {point}: Odds {odds} | Model {model_p:.1%} | No-Vig {nv_p:.1%} | Imp {imp_p:.1%} | Edge {e:.1f}% | EV {ev:.1f}% | Grade {gr} | {ps}")
+
+    st.divider()
