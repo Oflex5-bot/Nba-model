@@ -8,7 +8,7 @@ from sklearn.ensemble import RandomForestClassifier
 st.set_page_config(page_title="NBA Full Metrics", layout="wide")
 st.title("NBA Dashboard — Full Metrics")
 
-api_key = st.sidebar.text_input("Odds API Key", type="password")
+api_key = st.sidebar.text_input("2d890db4b4c6643d490b88816cc3c936 ", type="password")
 
 def train():
     p = "Nba_betting_data.csv"
@@ -32,7 +32,19 @@ def train():
     m.fit(df[["f"]], df.hw)
     return m, len(df)
 
+def to_american(odds):
+    if odds is None:
+        return None
+    if isinstance(odds, (int, float)) and odds > 1 and odds < 20:
+        # Decimal odds → American
+        if odds >= 2.0:
+            return round((odds - 1) * 100)
+        else:
+            return round(-100 / (odds - 1))
+    return int(odds)
+
 def imp(odds):
+    odds = to_american(odds)
     if not odds:
         return None
     return abs(odds) / (abs(odds) + 100) if odds < 0 else 100 / (odds + 100)
@@ -54,6 +66,7 @@ def edge(model_p, nv_p):
     return model_p - nv_p
 
 def ev_calc(edge_val, odds):
+    odds = to_american(odds)
     if edge_val is None or not odds:
         return None
     return edge_val * abs(odds) / 100 if odds < 0 else edge_val * odds / 100
@@ -69,12 +82,17 @@ def grade(edge_val):
         return "C"
     return "D"
 
+def play_skip(edge_val):
+    if edge_val is None or edge_val < 0.02:
+        return "Skip"
+    return "PLAY"
+
 model, n_games = train()
 if model:
     st.sidebar.success(f"Trained on {n_games:,} games")
 
 if api_key:
-    url = f"https://api.the-odds-api.com/v4/sports/basketball_nba/odds/?apiKey={api_key}&regions=us&markets=h2h,spreads,totals"
+    url = f"https://api.the-odds-api.com/v4/sports/basketball_nba/odds/?apiKey={api_key}&regions=us&markets=h2h,spreads,totals&oddsFormat=american"
     try:
         games = requests.get(url).json()
         st.success(f"Loaded {len(games)} games")
@@ -83,56 +101,61 @@ if api_key:
             away = game["away_team"]
             st.subheader(f"{away} @ {home}")
             
-            # Placeholder model probabilities (replace with real model later)
             model_home = 0.55
             model_away = 0.45
             
-            for market in game.get("bookmakers", [{}])[0].get("markets", []):
-                key = market["key"]
-                if key == "h2h":
-                    st.write("**Moneyline**")
-                    outcomes = market["outcomes"]
-                    for outcome in outcomes:
-                        team = outcome["name"]
-                        odds = outcome["price"]
-                        imp_p = imp(odds)
-                        model_p = model_home if team == home else model_away
-                        prices = [o["price"] for o in outcomes]
-                        nv_h, nv_a = nv(imp(prices[0]), imp(prices[1]))
-                        nv_p = nv_h if team == home else nv_a
-                        e = edge(model_p, nv_p)
-                        fair = to_am(nv_p)
-                        st.write(f"{team}: Odds {odds} | Imp {imp_p:.1%} | Model {model_p:.1%} | No-vig {nv_p:.1%} (Fair {fair}) | Edge {e:.1%} | EV {ev_calc(e, odds):.1%} | Grade {grade(e)}")
-                
-                elif key == "spreads":
-                    st.write("**Spread**")
-                    for outcome in market["outcomes"]:
-                        team = outcome["name"]
-                        point = outcome.get("point", 0)
-                        odds = outcome["price"]
-                        imp_p = imp(odds)
-                        model_p = model_home if team == home else model_away
-                        prices = [o["price"] for o in market["outcomes"]]
-                        nv_h, nv_a = nv(imp(prices[0]), imp(prices[1]))
-                        nv_p = nv_h if team == home else nv_a
-                        e = edge(model_p, nv_p)
-                        fair = to_am(nv_p)
-                        st.write(f"{team} {point}: Odds {odds} | Imp {imp_p:.1%} | Model {model_p:.1%} | No-vig {nv_p:.1%} (Fair {fair}) | Edge {e:.1%} | EV {ev_calc(e, odds):.1%} | Grade {grade(e)}")
-                
-                elif key == "totals":
-                    st.write("**Total**")
-                    for outcome in market["outcomes"]:
-                        name = outcome["name"]
-                        point = outcome.get("point", 0)
-                        odds = outcome["price"]
-                        imp_p = imp(odds)
-                        model_p = 0.52 if "Over" in name else 0.48
-                        prices = [o["price"] for o in market["outcomes"]]
-                        nv1, nv2 = nv(imp(prices[0]), imp(prices[1]))
-                        nv_p = nv1 if "Over" in name else nv2
-                        e = edge(model_p, nv_p)
-                        fair = to_am(nv_p)
-                        st.write(f"{name} {point}: Odds {odds} | Imp {imp_p:.1%} | Model {model_p:.1%} | No-vig {nv_p:.1%} (Fair {fair}) | Edge {e:.1%} | EV {ev_calc(e, odds):.1%} | Grade {grade(e)}")
+            markets = game.get("bookmakers", [{}])[0].get("markets", [])
+            
+            # Moneyline first
+            ml = next((m for m in markets if m["key"] == "h2h"), None)
+            if ml:
+                st.write("**Moneyline**")
+                outcomes = ml["outcomes"]
+                for outcome in outcomes:
+                    team = outcome["name"]
+                    odds = to_american(outcome["price"])
+                    imp_p = imp(odds)
+                    model_p = model_home if team == home else model_away
+                    prices = [to_american(o["price"]) for o in outcomes]
+                    nv_h, nv_a = nv(imp(prices[0]), imp(prices[1]))
+                    nv_p = nv_h if team == home else nv_a
+                    e = edge(model_p, nv_p)
+                    fair = to_am(nv_p)
+                    st.write(f"{team}: Odds {odds:+d} | Imp {imp_p:.1%} | Model {model_p:.1%} | No-vig {nv_p:.1%} (Fair {fair:+d}) | Edge {e:.1%} | EV {ev_calc(e, odds):.1%} | Grade {grade(e)} | {play_skip(e)}")
+            
+            # Spread
+            sp = next((m for m in markets if m["key"] == "spreads"), None)
+            if sp:
+                st.write("**Spread**")
+                for outcome in sp["outcomes"]:
+                    team = outcome["name"]
+                    point = outcome.get("point", 0)
+                    odds = to_american(outcome["price"])
+                    imp_p = imp(odds)
+                    model_p = model_home if team == home else model_away
+                    prices = [to_american(o["price"]) for o in sp["outcomes"]]
+                    nv_h, nv_a = nv(imp(prices[0]), imp(prices[1]))
+                    nv_p = nv_h if team == home else nv_a
+                    e = edge(model_p, nv_p)
+                    fair = to_am(nv_p)
+                    st.write(f"{team} {point:+g}: Odds {odds:+d} | Imp {imp_p:.1%} | Model {model_p:.1%} | No-vig {nv_p:.1%} (Fair {fair:+d}) | Edge {e:.1%} | EV {ev_calc(e, odds):.1%} | Grade {grade(e)} | {play_skip(e)}")
+            
+            # Total
+            tot = next((m for m in markets if m["key"] == "totals"), None)
+            if tot:
+                st.write("**Total**")
+                for outcome in tot["outcomes"]:
+                    name = outcome["name"]
+                    point = outcome.get("point", 0)
+                    odds = to_american(outcome["price"])
+                    imp_p = imp(odds)
+                    model_p = 0.52 if "Over" in name else 0.48
+                    prices = [to_american(o["price"]) for o in tot["outcomes"]]
+                    nv1, nv2 = nv(imp(prices[0]), imp(prices[1]))
+                    nv_p = nv1 if "Over" in name else nv2
+                    e = edge(model_p, nv_p)
+                    fair = to_am(nv_p)
+                    st.write(f"{name} {point}: Odds {odds:+d} | Imp {imp_p:.1%} | Model {model_p:.1%} | No-vig {nv_p:.1%} (Fair {fair:+d}) | Edge {e:.1%} | EV {ev_calc(e, odds):.1%} | Grade {grade(e)} | {play_skip(e)}")
             
             st.divider()
     except Exception as e:
