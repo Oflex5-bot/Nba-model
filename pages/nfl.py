@@ -37,7 +37,7 @@ def train():
     if "over_under_line" in df.columns:
         features.append("over_under_line")
     
-     if not features:
+    if not features:
         df["f"] = np.random.randn(len(df)) * 10
         features = ["f"]
     
@@ -46,8 +46,8 @@ def train():
     X = df[features].fillna(0)
     m = RandomForestClassifier(n_estimators=200, max_depth=8, random_state=42)
     m.fit(X, df.hw)
-
     return m, len(df), features
+
 
 def to_american(odds):
     if odds is None:
