@@ -13,6 +13,6 @@ r = requests.get(url)
 games = r.json()
 st.write(f"Found {len(games)} games")
 for g in games:
-st.write(g["away_team"] + " @ " + g["home_team"])
+  st.write(g["away_team"] + " @ " + g["home_team"])
 else:
-st.write("Enter your Odds API key on the left.")
+  st.write("Enter your Odds API key on the left.")
