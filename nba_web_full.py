@@ -1,3 +1,5 @@
+import subprocess
+subprocess.run(["pip", "install", "scikit-learn", "pandas", "numpy", "requests"], check=False)
 #!/usr/bin/env python3
 """
 NBA Web App - Full Metrics
