@@ -121,12 +121,10 @@ if api_key:
             
             # Create a feature row that matches what the model was trained on
 if features:
-    # For now use placeholder values (you can improve these later)
     feat_values = [0] * len(features)
     feat = np.array([feat_values])
 else:
     feat = np.array([[0]])
-
 model_home = model.predict_proba(feat)[0][1]
 model_away = 1 - model_home
 
