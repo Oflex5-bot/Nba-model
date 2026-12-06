@@ -114,7 +114,7 @@ if api_key:
     try:
         games = requests.get(url).json()
         st.success(f"Loaded {len(games)} games")
-     for game in games:
+        for game in games:
             home = game["home_team"]
             away = game["away_team"]
             st.subheader(f"{away} @ {home}")
