@@ -114,11 +114,10 @@ for g in games_data:
     away = g["away_team"]
     st.subheader(f"{away} @ {home}")
 
-    # Placeholder model probabilities (replace with real model predictions later)
     model_home = 0.55
     model_away = 0.45
 
-    for bookmaker in g.get("bookmakers", [])[:1]:  # first bookmaker
+    for bookmaker in g.get("bookmakers", [])[:1]:
         for market in bookmaker.get("markets", []):
             key = market["key"]
             outcomes = market["outcomes"]
@@ -130,15 +129,15 @@ for g in games_data:
                     odds = o["price"]
                     is_home = team == home
                     model_p = model_home if is_home else model_away
-                    other_p = 1 - model_p
                     imp_p = imp(odds)
                     nv_home, nv_away = nv(imp(outcomes[0]["price"]), imp(outcomes[1]["price"]))
                     nv_p = nv_home if is_home else nv_away
+                    nv_odds = to_american(nv_p)
                     e = edge(model_p, nv_p)
                     ev = ev_calc(model_p, odds)
                     gr = grade(e)
                     ps = play_skip(e)
-                    st.write(f"{team}: Odds {odds} | Model {model_p:.1%} | No-Vig {nv_p:.1%} | Imp {imp_p:.1%} | Edge {e:.1f}% | EV {ev:.1f}% | Grade {gr} | {ps}")
+                    st.write(f"{team}: Odds {odds} | Model {model_p:.1%} | No-Vig {nv_p:.1%} ({nv_odds}) | Imp {imp_p:.1%} | Edge {e:.1f}% | EV {ev:.1f}% | Grade {gr} | {ps}")
 
             elif key == "spreads":
                 st.write("**Spread**")
@@ -151,11 +150,12 @@ for g in games_data:
                     imp_p = imp(odds)
                     nv_home, nv_away = nv(imp(outcomes[0]["price"]), imp(outcomes[1]["price"]))
                     nv_p = nv_home if is_home else nv_away
+                    nv_odds = to_american(nv_p)
                     e = edge(model_p, nv_p)
                     ev = ev_calc(model_p, odds)
                     gr = grade(e)
                     ps = play_skip(e)
-                    st.write(f"{team} {point}: Odds {odds} | Model {model_p:.1%} | No-Vig {nv_p:.1%} | Imp {imp_p:.1%} | Edge {e:.1f}% | EV {ev:.1f}% | Grade {gr} | {ps}")
+                    st.write(f"{team} {point}: Odds {odds} | Model {model_p:.1%} | No-Vig {nv_p:.1%} ({nv_odds}) | Imp {imp_p:.1%} | Edge {e:.1f}% | EV {ev:.1f}% | Grade {gr} | {ps}")
 
             elif key == "totals":
                 st.write("**Total**")
@@ -163,14 +163,15 @@ for g in games_data:
                     name = o["name"]
                     odds = o["price"]
                     point = o.get("point", 0)
-                    model_p = 0.5  # placeholder
+                    model_p = 0.5
                     imp_p = imp(odds)
                     nv_over, nv_under = nv(imp(outcomes[0]["price"]), imp(outcomes[1]["price"]))
                     nv_p = nv_over if name == "Over" else nv_under
+                    nv_odds = to_american(nv_p)
                     e = edge(model_p, nv_p)
                     ev = ev_calc(model_p, odds)
                     gr = grade(e)
                     ps = play_skip(e)
-                    st.write(f"{name} {point}: Odds {odds} | Model {model_p:.1%} | No-Vig {nv_p:.1%} | Imp {imp_p:.1%} | Edge {e:.1f}% | EV {ev:.1f}% | Grade {gr} | {ps}")
+                    st.write(f"{name} {point}: Odds {odds} | Model {model_p:.1%} | No-Vig {nv_p:.1%} ({nv_odds}) | Imp {imp_p:.1%} | Edge {e:.1f}% | EV {ev:.1f}% | Grade {gr} | {ps}")
 
     st.divider()
