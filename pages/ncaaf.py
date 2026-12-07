@@ -91,7 +91,7 @@ else:
     st.sidebar.error("Could not train model")
 
 if api_key and model:
-    url = f"https://api.the-odds-api.com/v4/sports/americanfootball_ncaaf/odds/?apiKey={api_key}&regions=us&markets=h2h,spreads,totals"
+    url = f"https://api.the-odds-api.com/v4/sports/americanfootball_ncaaf/odds/?apiKey={api_key}&regions=us&markets=h2h,spreads,totals&oddsFormat=american"
     try:
         r = requests.get(url)
         games_data = r.json()
@@ -118,9 +118,10 @@ if api_key and model:
                             other = [x for x in outcomes if x["name"] != team][0]
                             p_nv, _ = nv(p_imp, imp(other["price"]))
                             nv_odds = to_american(p_nv)
-                            e = edge(model_p if team == home else 1 - model_p, p_nv)
-                            ev = ev_calc(model_p if team == home else 1 - model_p, odds)
-                            st.write(f"{team}: Odds {odds} | Model {model_p:.1%} | No-Vig {p_nv:.1%} ({nv_odds}) | Edge {e:.1%} | EV {ev:.1%} | Grade {grade(e)} | {play_skip(e)}")
+                            team_model = model_p if team == home else 1 - model_p
+                            e = edge(team_model, p_nv)
+                            ev = ev_calc(team_model, odds)
+                            st.write(f"{team}: Odds {odds} | Implied {p_imp:.1%} | Model {team_model:.1%} | No-Vig {p_nv:.1%} ({nv_odds}) | Edge {e:.1%} | EV {ev:.1%} | Grade {grade(e)} | {play_skip(e)}")
                     elif key == "spreads":
                         st.write("**Spread**")
                         for o in outcomes:
@@ -131,8 +132,10 @@ if api_key and model:
                             other = [x for x in outcomes if x["name"] != team][0]
                             p_nv, _ = nv(p_imp, imp(other["price"]))
                             nv_odds = to_american(p_nv)
-                            e = edge(model_p if team == home else 1 - model_p, p_nv)
-                            st.write(f"{team} {point}: Odds {odds} | Model {model_p:.1%} | No-Vig {p_nv:.1%} ({nv_odds}) | Edge {e:.1%} | Grade {grade(e)} | {play_skip(e)}")
+                            team_model = model_p if team == home else 1 - model_p
+                            e = edge(team_model, p_nv)
+                            ev = ev_calc(team_model, odds)
+                            st.write(f"{team} {point}: Odds {odds} | Implied {p_imp:.1%} | Model {team_model:.1%} | No-Vig {p_nv:.1%} ({nv_odds}) | Edge {e:.1%} | EV {ev:.1%} | Grade {grade(e)} | {play_skip(e)}")
                     elif key == "totals":
                         st.write("**Total**")
                         for o in outcomes:
@@ -144,7 +147,8 @@ if api_key and model:
                             p_nv, _ = nv(p_imp, imp(other["price"]))
                             nv_odds = to_american(p_nv)
                             e = edge(0.5, p_nv)
-                            st.write(f"{name} {point}: Odds {odds} | Model 50.0% | No-Vig {p_nv:.1%} ({nv_odds}) | Edge {e:.1%} | Grade {grade(e)} | {play_skip(e)}")
+                            ev = ev_calc(0.5, odds)
+                            st.write(f"{name} {point}: Odds {odds} | Implied {p_imp:.1%} | Model 50.0% | No-Vig {p_nv:.1%} ({nv_odds}) | Edge {e:.1%} | EV {ev:.1%} | Grade {grade(e)} | {play_skip(e)}")
     except Exception as e:
         st.error(f"Could not load live odds: {e}")
 else:
