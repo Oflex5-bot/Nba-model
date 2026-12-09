@@ -34,8 +34,9 @@ def edge_ev_grade(model_p, nv_p):
 
 @st.cache_data
 def load_and_train():
-    path = "nfl_betting_data.csv"
+    path = "Nfl_betting_data.csv"
     if not os.path.exists(path):
+        st.error(f"Missing CSV: {path}")
         return None, {}, []
     df = pd.read_csv(path)
     df.columns = [c.lower().strip() for c in df.columns]
@@ -43,13 +44,14 @@ def load_and_train():
     feature_keywords = ["days_since", "rest", "streak", "margin", "cover", "point_margin", "over_under", "delta"]
     feature_cols = [c for c in df.columns if any(k in c for k in feature_keywords)]
     
-    if "home_score" in df.columns and "away_score" in df.columns:
-        df["home_win"] = (df["home_score"] > df["away_score"]).astype(int)
-    else:
+    if "home_score" not in df.columns or "away_score" not in df.columns:
+        st.error("CSV missing home_score or away_score")
         return None, {}, []
     
-    usable = df.dropna(subset=feature_cols + ["home_win"])
+    df["home_win"] = (df["home_score"] > df["away_score"]).astype(int)
+    usable = df.dropna(subset=feature_cols + ["home_win"]) if feature_cols else pd.DataFrame()
     if len(usable) < 50:
+        st.error(f"Not enough clean rows ({len(usable)})")
         return None, {}, []
     
     X = usable[feature_cols]
@@ -109,7 +111,8 @@ else:
             model_p += np.random.uniform(-0.015, 0.015)
             model_p = max(0.05, min(0.95, model_p))
         else:
-            model_p = 0.5
+            st.warning("Model not trained — check CSV")
+            model_p = None
         
         for market in game.get("bookmakers", [{}])[0].get("markets", []):
             key = market.get("key")
@@ -122,8 +125,10 @@ else:
             for o in outcomes:
                 name = o.get("name")
                 price = o.get("price")
+                point = o.get("point")
                 imp = american_to_implied(price)
-                sides.append({"name": name, "odds": price, "imp_p": imp})
+                display_name = f"{name} {point}" if point is not None else name
+                sides.append({"name": display_name, "odds": price, "imp_p": imp, "point": point})
             
             if len(sides) == 2:
                 nv1, nv2 = no_vig(sides[0]["imp_p"], sides[1]["imp_p"])
@@ -136,7 +141,7 @@ else:
                 if "home" in s["name"].lower() or home.lower() in s["name"].lower():
                     s["model_p"] = model_p
                 else:
-                    s["model_p"] = 1 - model_p
+                    s["model_p"] = 1 - model_p if model_p is not None else None
             
             best_edge = -999
             best_idx = None
@@ -154,7 +159,7 @@ else:
                 st.write(
                     f"{s['name']}: Odds {s['odds']} | Imp {round(s['imp_p']*100,1) if s['imp_p'] else 'N/A'}% | "
                     f"NoVig {round(s.get('nv_p',0)*100,1) if s.get('nv_p') else 'N/A'}% ({s.get('nv_odds','N/A')}) | "
-                    f"Model {round(s.get('model_p',0)*100,1)}% | Edge {s.get('edge','N/A')}% | EV {s.get('ev','N/A')}% | "
+                    f"Model {round(s.get('model_p',0)*100,1) if s.get('model_p') else 'N/A'}% | Edge {s.get('edge','N/A')}% | EV {s.get('ev','N/A')}% | "
                     f"Grade {s.get('grade')} | **{play}**"
                 )
         st.divider()
