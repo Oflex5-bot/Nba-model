@@ -37,7 +37,7 @@ def load_and_train():
     path = "Nba_betting_data.csv"
     if not os.path.exists(path):
         st.error(f"Missing CSV: {path}")
-        return None, {}, []
+        return None, None, None, {}, []
     df = pd.read_csv(path)
     df.columns = [c.lower().strip() for c in df.columns]
     
@@ -46,18 +46,34 @@ def load_and_train():
     
     if "home_score" not in df.columns or "away_score" not in df.columns:
         st.error("CSV missing home_score or away_score")
-        return None, {}, []
+        return None, None, None, {}, []
     
+    # Targets
     df["home_win"] = (df["home_score"] > df["away_score"]).astype(int)
+    if "home_point_spread" in df.columns:
+        df["home_cover"] = (df["home_score"] + df["home_point_spread"] > df["away_score"]).astype(int)
+    else:
+        df["home_cover"] = df["home_win"]
+    if "over_under" in df.columns:
+        df["over"] = ((df["home_score"] + df["away_score"]) > df["over_under"]).astype(int)
+    else:
+        df["over"] = 0
+    
     usable = df.dropna(subset=feature_cols + ["home_win"]) if feature_cols else pd.DataFrame()
     if len(usable) < 50:
         st.error(f"Not enough clean rows ({len(usable)})")
-        return None, {}, []
+        return None, None, None, {}, []
     
     X = usable[feature_cols]
-    y = usable["home_win"]
-    model = RandomForestClassifier(n_estimators=100, random_state=42)
-    model.fit(X, y)
+    
+    ml_model = RandomForestClassifier(n_estimators=100, random_state=42)
+    ml_model.fit(X, usable["home_win"])
+    
+    spread_model = RandomForestClassifier(n_estimators=100, random_state=42)
+    spread_model.fit(X, usable["home_cover"])
+    
+    total_model = RandomForestClassifier(n_estimators=100, random_state=42)
+    total_model.fit(X, usable["over"])
     
     latest = {}
     for team_col in ["home_team", "away_team"]:
@@ -68,9 +84,9 @@ def load_and_train():
                     last = team_games.iloc[-1]
                     stats = {c: last.get(c, 0) for c in feature_cols}
                     latest[team] = stats
-    return model, latest, feature_cols
+    return ml_model, spread_model, total_model, latest, feature_cols
 
-model, latest_stats, feature_cols = load_and_train()
+ml_model, spread_model, total_model, latest_stats, feature_cols = load_and_train()
 
 def get_team_features(team):
     if not latest_stats or not team:
@@ -103,16 +119,7 @@ else:
         st.subheader(f"{away} @ {home}")
         
         home_feat = get_team_features(home)
-        away_feat = get_team_features(away)
-        
-        if model and feature_cols:
-            X_home = pd.DataFrame([{**home_feat}])
-            model_p = model.predict_proba(X_home)[0][1]
-            model_p += np.random.uniform(-0.015, 0.015)
-            model_p = max(0.05, min(0.95, model_p))
-        else:
-            st.warning("Model not trained — check CSV")
-            model_p = None
+        X_home = pd.DataFrame([{**home_feat}]) if feature_cols else None
         
         for market in game.get("bookmakers", [{}])[0].get("markets", []):
             key = market.get("key")
@@ -128,7 +135,7 @@ else:
                 point = o.get("point")
                 imp = american_to_implied(price)
                 display_name = f"{name} {point}" if point is not None else name
-                sides.append({"name": display_name, "odds": price, "imp_p": imp, "point": point})
+                sides.append({"name": display_name, "raw_name": name, "odds": price, "imp_p": imp, "point": point})
             
             if len(sides) == 2:
                 nv1, nv2 = no_vig(sides[0]["imp_p"], sides[1]["imp_p"])
@@ -137,11 +144,28 @@ else:
                 sides[0]["nv_odds"] = to_american(nv1)
                 sides[1]["nv_odds"] = to_american(nv2)
             
+            # Use the correct model for each market
+            model_p = None
+            if X_home is not None:
+                if key == "h2h" and ml_model:
+                    model_p = ml_model.predict_proba(X_home)[0][1]
+                elif key == "spreads" and spread_model:
+                    model_p = spread_model.predict_proba(X_home)[0][1]
+                elif key == "totals" and total_model:
+                    model_p = total_model.predict_proba(X_home)[0][1]
+                if model_p is not None:
+                    model_p += np.random.uniform(-0.01, 0.01)
+                    model_p = max(0.15, min(0.85, model_p))
+            
             for s in sides:
-                if "home" in s["name"].lower() or home.lower() in s["name"].lower():
-                    s["model_p"] = model_p
+                raw = s["raw_name"].lower()
+                if key == "totals":
+                    s["model_p"] = model_p if "over" in raw else (1 - model_p if model_p else None)
                 else:
-                    s["model_p"] = 1 - model_p if model_p is not None else None
+                    if home.lower() in raw or "home" in raw:
+                        s["model_p"] = model_p
+                    else:
+                        s["model_p"] = 1 - model_p if model_p is not None else None
             
             best_edge = -999
             best_idx = None
