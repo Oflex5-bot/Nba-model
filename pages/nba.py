@@ -8,7 +8,7 @@ import requests
 st.set_page_config(page_title="NBA Predictions", layout="wide")
 st.title("NBA Predictions")
 
-API_KEY = st.secrets.get("ODDS_API_KEY") or os.getenv("ODDS_API_KEY") or ""
+API_KEY = os.getenv("ODDS_API_KEY") or ""
 
 def to_american(prob):
     if not prob or prob <= 0 or prob >= 1:
@@ -73,7 +73,6 @@ model, latest_stats, feature_cols = load_and_train()
 def get_team_features(team):
     if not latest_stats or not team:
         return {c: 0 for c in feature_cols}
-    # Simple exact / contains match (no thefuzz needed)
     team_lower = team.lower()
     for name in latest_stats:
         if team_lower in name.lower() or name.lower() in team_lower:

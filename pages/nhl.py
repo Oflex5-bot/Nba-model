@@ -8,7 +8,7 @@ import requests
 st.set_page_config(page_title="NHL Predictions", layout="wide")
 st.title("NHL Predictions")
 
-API_KEY = st.secrets.get("ODDS_API_KEY") or os.getenv("ODDS_API_KEY") or ""
+API_KEY = os.getenv("ODDS_API_KEY") or ""
 
 def to_american(prob):
     if not prob or prob <= 0 or prob >= 1:
