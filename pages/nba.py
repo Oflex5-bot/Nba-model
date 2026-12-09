@@ -29,7 +29,14 @@ def edge_ev_grade(model_p, nv_p):
         return None, None, "N/A"
     edge = model_p - nv_p
     ev = edge * 100
-    grade = "A" if edge >= 0.05 else "B" if edge >= 0.03 else "C" if edge >= 0.01 else "SKIP"
+    if edge >= 0.05:
+        grade = "A"
+    elif edge >= 0.03:
+        grade = "B"
+    elif edge >= 0.01:
+        grade = "C"
+    else:
+        grade = "D"
     return round(edge * 100, 1), round(ev, 1), grade
 
 @st.cache_data
@@ -81,7 +88,6 @@ ml_model, spread_model, total_model, latest_stats, feature_cols = load_and_train
 def get_team_features(team):
     if not latest_stats or not team:
         return {c: 0 for c in feature_cols}
-    # Better matching
     for name in latest_stats:
         if team.lower() in name.lower() or name.lower() in team.lower():
             return latest_stats[name]

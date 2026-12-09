@@ -29,7 +29,14 @@ def edge_ev_grade(model_p, nv_p):
         return None, None, "N/A"
     edge = model_p - nv_p
     ev = edge * 100
-    grade = "A" if edge >= 0.05 else "B" if edge >= 0.03 else "C" if edge >= 0.01 else "SKIP"
+    if edge >= 0.05:
+        grade = "A"
+    elif edge >= 0.03:
+        grade = "B"
+    elif edge >= 0.01:
+        grade = "C"
+    else:
+        grade = "D"
     return round(edge * 100, 1), round(ev, 1), grade
 
 @st.cache_data
