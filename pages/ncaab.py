@@ -108,6 +108,8 @@ if api_key and model:
                     if key in ["h2h", "spreads", "totals"]:
                         label = {"h2h": "**Moneyline**", "spreads": "**Spread**", "totals": "**Total**"}[key]
                         st.write(label)
+                        
+                        sides = []
                         for o in outcomes:
                             odds = o["price"]
                             team = o.get("name", "")
@@ -124,7 +126,22 @@ if api_key and model:
                             e = edge(team_model, p_nv)
                             ev = ev_calc(team_model, odds)
                             display_name = f"{team} {point}" if point != "" else team
-                            st.write(f"{display_name}: Odds {odds} | Implied {p_imp:.1%} | Model {team_model:.1%} | No-Vig {p_nv:.1%} ({nv_odds}) | Edge {e:.1%} | EV {ev:.1%} | Grade {grade(e)} | {play_skip(e)}")
+                            sides.append({
+                                "name": display_name,
+                                "odds": odds,
+                                "p_imp": p_imp,
+                                "team_model": team_model,
+                                "p_nv": p_nv,
+                                "nv_odds": nv_odds,
+                                "e": e,
+                                "ev": ev
+                            })
+                        
+                        if sides:
+                            best_edge = max(s["e"] for s in sides)
+                            for s in sides:
+                                play = "PLAY" if s["e"] == best_edge and s["e"] >= 0.03 else "SKIP"
+                                st.write(f"{s['name']}: Odds {s['odds']} | Implied {s['p_imp']:.1%} | Model {s['team_model']:.1%} | No-Vig {s['p_nv']:.1%} ({s['nv_odds']}) | Edge {s['e']:.1%} | EV {s['ev']:.1%} | Grade {grade(s['e'])} | {play}")
     except Exception as e:
         st.error(f"Could not load live odds: {e}")
 else:
