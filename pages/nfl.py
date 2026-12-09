@@ -3,7 +3,6 @@ import pandas as pd
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 import os
-from thefuzz import process
 import requests
 
 st.set_page_config(page_title="NFL Predictions", layout="wide")
@@ -74,8 +73,11 @@ model, latest_stats, feature_cols = load_and_train()
 def get_team_features(team):
     if not latest_stats or not team:
         return {c: 0 for c in feature_cols}
-    match = process.extractOne(team, latest_stats.keys(), score_cutoff=80)
-    return latest_stats[match[0]] if match else {c: 0 for c in feature_cols}
+    team_lower = team.lower()
+    for name in latest_stats:
+        if team_lower in name.lower() or name.lower() in team_lower:
+            return latest_stats[name]
+    return {c: 0 for c in feature_cols}
 
 @st.cache_data(ttl=300)
 def get_odds():
