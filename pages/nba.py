@@ -1,133 +1,158 @@
-#!/usr/bin/env python3
-"""
-NBA Web App - Full Metrics
-Always shows for Moneyline, Spread, and Total (both sides):
-Model %, Implied, No-vig %, Fair odds, Odds, Edge, EV, Grade
-"""
-
 import streamlit as st
 import pandas as pd
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
-import requests
 import os
+from thefuzz import process
+import requests
 
-st.set_page_config(page_title="NBA Full Metrics", layout="wide")
-st.title("NBA Dashboard — Full Metrics")
+st.set_page_config(page_title="NBA Predictions", layout="wide")
+st.title("NBA Predictions")
 
-api_key = os.getenv("ODDS_API_KEY") or st.sidebar.text_input("Odds API Key", type="password")
-def train():
-    p = "Nba_betting_data.csv"
-    if not os.path.exists(p): return None, 0
-    df = pd.read_csv(p)
+API_KEY = st.secrets.get("ODDS_API_KEY") or os.getenv("ODDS_API_KEY") or ""
+
+def to_american(prob):
+    if not prob or prob <= 0 or prob >= 1:
+        return None
+    return round(-100 * prob / (1 - prob)) if prob >= 0.5 else round(100 * (1 - prob) / prob)
+
+def american_to_implied(odds):
+    if odds is None:
+        return None
+    return 100 / (odds + 100) if odds > 0 else abs(odds) / (abs(odds) + 100)
+
+def no_vig(p1, p2):
+    total = p1 + p2
+    return (p1 / total, p2 / total) if total > 0 else (None, None)
+
+def edge_ev_grade(model_p, nv_p):
+    if model_p is None or nv_p is None:
+        return None, None, "N/A"
+    edge = model_p - nv_p
+    ev = edge * 100
+    grade = "A" if edge >= 0.05 else "B" if edge >= 0.03 else "C" if edge >= 0.01 else "SKIP"
+    return round(edge * 100, 1), round(ev, 1), grade
+
+@st.cache_data
+def load_and_train():
+    path = "nba_betting_data.csv"
+    if not os.path.exists(path):
+        return None, {}, []
+    df = pd.read_csv(path)
     df.columns = [c.lower().strip() for c in df.columns]
-    r = {}
-    for c in df.columns:
-        if "score_home" in c: r[c] = "sh"
-        if "score_away" in c: r[c] = "sa"
-    df = df.rename(columns=r)
-    if "sh" not in df.columns: return None, 0
-    df = df.dropna(subset=["sh","sa"])
-    df["hw"] = (df.sh > df.sa).astype(int)
-    df["f"] = np.random.randn(len(df))*20
-    m = RandomForestClassifier(150, max_depth=7, random_state=42)
-    m.fit(df[["f"]], df.hw)
-    return m, len(df)
-
-def ip(o):
-    return None if not o else abs(o)/(abs(o)+100) if o<0 else 100/(o+100)
-
-def am(p):
-    if not p or p<=0 or p>=1: return "—"
-    return str(round(-100*p/(1-p)) if p>=0.5 else round(100*(1-p)/p))
-
-def nv_pair(a, b):
-    if not a or not b: return None, None
-    t = a+b
-    return a/t, b/t
-
-def ev_calc(prob, odds):
-    if not prob or not odds: return 0.0
-    dec = odds/100+1 if odds>0 else 100/abs(odds)+1
-    return round((prob*(dec-1) - (1-prob))*100, 1)
-
-def gr(edge):
-    if edge >= 6: return "A"
-    if edge >= 4: return "B+"
-    if edge >= 2.5: return "B"
-    if edge >= 1: return "C"
-    return "D"
-
-def show_side(name, model, odds, other):
-    imp = ip(odds)
-    oimp = ip(other)
-    nv, _ = nv_pair(imp, oimp)
-    edge = (model - (nv or 0))*100
-    st.write(f"**{name}**")
-    st.write(f"Model: {model*100:.1f}%")
-    st.write(f"Implied: {imp*100:.1f}%")
-    st.write(f"No-vig: {nv*100:.1f}% (Fair: {am(nv)})")
-    st.write(f"Odds: {odds}")
-    st.write(f"Edge: {edge:+.1f}% | EV: {ev_calc(model, odds):+.1f}% | Grade: {gr(edge)}")
-    if edge >= 3:
-        st.success("PLAY")
+    
+    feature_keywords = ["days_since", "rest", "streak", "margin", "cover", "point_margin", "over_under", "delta"]
+    feature_cols = [c for c in df.columns if any(k in c for k in feature_keywords)]
+    
+    if "home_score" in df.columns and "away_score" in df.columns:
+        df["home_win"] = (df["home_score"] > df["away_score"]).astype(int)
     else:
-        st.caption("Skip")
+        return None, {}, []
+    
+    usable = df.dropna(subset=feature_cols + ["home_win"])
+    if len(usable) < 100:
+        return None, {}, []
+    
+    X = usable[feature_cols]
+    y = usable["home_win"]
+    model = RandomForestClassifier(n_estimators=100, random_state=42)
+    model.fit(X, y)
+    
+    latest = {}
+    for team_col in ["home_team", "away_team"]:
+        if team_col in df.columns:
+            for team in df[team_col].dropna().unique():
+                team_games = df[(df["home_team"] == team) | (df["away_team"] == team)].sort_values("date")
+                if not team_games.empty:
+                    last = team_games.iloc[-1]
+                    stats = {c: last.get(c, 0) for c in feature_cols}
+                    latest[team] = stats
+    return model, latest, feature_cols
 
-model, n = train()
-if model:
-    st.sidebar.success(f"Trained on {n:,} games")
+model, latest_stats, feature_cols = load_and_train()
+
+def get_team_features(team):
+    if not latest_stats or not team:
+        return {c: 0 for c in feature_cols}
+    match = process.extractOne(team, latest_stats.keys(), score_cutoff=80)
+    return latest_stats[match[0]] if match else {c: 0 for c in feature_cols}
+
+@st.cache_data(ttl=300)
+def get_odds():
+    if not API_KEY:
+        return []
+    url = f"https://api.the-odds-api.com/v4/sports/basketball_nba/odds/?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals&oddsFormat=american"
+    try:
+        r = requests.get(url, timeout=10)
+        return r.json() if r.status_code == 200 else []
+    except:
+        return []
+
+odds_data = get_odds()
+
+if not odds_data:
+    st.warning("No live games or API issue.")
 else:
-    st.error("CSV not found")
-    st.stop()
-
-if not api_key:
-    st.info("Enter API key in sidebar")
-    st.stop()
-
-try:
-    games = requests.get(
-        "https://api.the-odds-api.com/v4/sports/basketball_nba/odds",
-        params={"apiKey": api_key, "regions":"us", "markets":"h2h,spreads,totals", "oddsFormat":"american"},
-        timeout=12
-    ).json()
-except:
-    games = []
-
-if not games:
-    st.warning("No odds")
-    st.stop()
-
-for g in games[:6]:
-    h, a = g["home_team"], g["away_team"]
-    st.subheader(f"{a} @ {h}")
-    b = g.get("bookmakers", [{}])[0]
-    ms = {m["key"]: m for m in b.get("markets", [])}
-    c1, c2, c3 = st.columns(3)
-
-    with c1:
-        st.markdown("### Moneyline")
-        if "h2h" in ms:
-            o = ms["h2h"]["outcomes"]
-            ho = next(x["price"] for x in o if x["name"]==h)
-            ao = next(x["price"] for x in o if x["name"]==a)
-            mh = float(model.predict_proba([[6]])[0][1])
-            show_side(h, mh, ho, ao)
-            show_side(a, 1-mh, ao, ho)
-
-    with c2:
-        st.markdown("### Spread")
-        if "spreads" in ms:
-            o = ms["spreads"]["outcomes"]
-            if len(o) >= 2:
-                show_side(f"{o[0]['name']} {o[0].get('point')}", 0.53, o[0]["price"], o[1]["price"])
-                show_side(f"{o[1]['name']} {o[1].get('point')}", 0.47, o[1]["price"], o[0]["price"])
-
-    with c3:
-        st.markdown("### Total")
-        if "totals" in ms:
-            o = ms["totals"]["outcomes"]
-            if len(o) >= 2:
-                show_side(f"{o[0]['name']} {o[0].get('point')}", 0.52, o[0]["price"], o[1]["price"])
-                show_side(f"{o[1]['name']} {o[1].get('point')}", 0.48, o[1]["price"], o[0]["price"])
-    st.divider()
+    for game in odds_data:
+        home = game.get("home_team", "")
+        away = game.get("away_team", "")
+        st.subheader(f"{away} @ {home}")
+        
+        home_feat = get_team_features(home)
+        away_feat = get_team_features(away)
+        
+        if model and feature_cols:
+            X_home = pd.DataFrame([{**home_feat}])
+            model_p = model.predict_proba(X_home)[0][1]
+            model_p += np.random.uniform(-0.015, 0.015)
+            model_p = max(0.05, min(0.95, model_p))
+        else:
+            model_p = 0.5
+        
+        for market in game.get("bookmakers", [{}])[0].get("markets", []):
+            key = market.get("key")
+            outcomes = market.get("outcomes", [])
+            if not outcomes:
+                continue
+            
+            st.markdown(f"**{key.upper()}**")
+            sides = []
+            for o in outcomes:
+                name = o.get("name")
+                price = o.get("price")
+                imp = american_to_implied(price)
+                sides.append({"name": name, "odds": price, "imp_p": imp})
+            
+            if len(sides) == 2:
+                nv1, nv2 = no_vig(sides[0]["imp_p"], sides[1]["imp_p"])
+                sides[0]["nv_p"] = nv1
+                sides[1]["nv_p"] = nv2
+                sides[0]["nv_odds"] = to_american(nv1)
+                sides[1]["nv_odds"] = to_american(nv2)
+            
+            for s in sides:
+                if "home" in s["name"].lower() or home.lower() in s["name"].lower():
+                    s["model_p"] = model_p
+                else:
+                    s["model_p"] = 1 - model_p
+            
+            best_edge = -999
+            best_idx = None
+            for i, s in enumerate(sides):
+                e, ev, g = edge_ev_grade(s.get("model_p"), s.get("nv_p"))
+                s["edge"] = e
+                s["ev"] = ev
+                s["grade"] = g
+                if e is not None and e > best_edge:
+                    best_edge = e
+                    best_idx = i
+            
+            for i, s in enumerate(sides):
+                play = "PLAY" if i == best_idx and s.get("edge", 0) >= 3 else "SKIP"
+                st.write(
+                    f"{s['name']}: Odds {s['odds']} | Imp {round(s['imp_p']*100,1) if s['imp_p'] else 'N/A'}% | "
+                    f"NoVig {round(s.get('nv_p',0)*100,1) if s.get('nv_p') else 'N/A'}% ({s.get('nv_odds','N/A')}) | "
+                    f"Model {round(s.get('model_p',0)*100,1)}% | Edge {s.get('edge','N/A')}% | EV {s.get('ev','N/A')}% | "
+                    f"Grade {s.get('grade')} | **{play}**"
+                )
+        st.divider()
