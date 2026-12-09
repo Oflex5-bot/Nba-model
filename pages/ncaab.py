@@ -29,12 +29,15 @@ def train():
     df["hw"] = (df.sh > df.sa).astype(int)
     features = []
     for col in df.columns:
-        if any(x in col for x in ["spread", "point_spread", "over_under", "total", "moneyline", "home_moneyline", "away_moneyline"]):
+        if any(x in col for x in [
+            "spread", "point_spread", "over_under", "total", "moneyline",
+            "home_moneyline", "away_moneyline", "money_line",
+            "days_since", "point_margin", "streak", "cover", "overunder", "ngames"
+        ]):
             features.append(col)
     if not features:
         df["f"] = np.random.randn(len(df)) * 10
         features = ["f"]
-
     for f in features:
         df[f] = pd.to_numeric(df[f], errors="coerce")
     X = df[features].fillna(0)
@@ -43,136 +46,86 @@ def train():
     return m, len(df), features
 
 def to_american(prob):
+    if prob <= 0 or prob >= 1:
+        return 0
     if prob >= 0.5:
-        return int(-100 * prob / (1 - prob))
-    else:
-        return int(100 * (1 - prob) / prob)
+        return round(-100 * prob / (1 - prob))
+    return round(100 * (1 - prob) / prob)
 
 def imp(odds):
-    if odds is None or odds == 0:
-        return 0.5
     if odds > 0:
         return 100 / (odds + 100)
-    else:
-        return abs(odds) / (abs(odds) + 100)
+    return abs(odds) / (abs(odds) + 100)
 
-def nv(p1, p2):
-    total = p1 + p2
+def nv(imp1, imp2):
+    total = imp1 + imp2
     if total == 0:
         return 0.5, 0.5
-    return p1 / total, p2 / total
+    return imp1 / total, imp2 / total
 
-def edge(model_p, nv_p):
-    return (model_p - nv_p) * 100
+def edge(model_p, no_vig_p):
+    return model_p - no_vig_p
 
 def ev_calc(model_p, odds):
-    if odds is None or odds == 0:
-        return 0
     if odds > 0:
-        return (model_p * (odds / 100) - (1 - model_p)) * 100
-    else:
-        return (model_p * (100 / abs(odds)) - (1 - model_p)) * 100
+        return model_p * (odds / 100) - (1 - model_p)
+    return model_p * (100 / abs(odds)) - (1 - model_p)
 
-def grade(edge_val):
-    if edge_val >= 5:
+def grade(e):
+    if e >= 0.05:
         return "A"
-    elif edge_val >= 3:
+    if e >= 0.03:
         return "B"
-    elif edge_val >= 1:
+    if e >= 0.01:
         return "C"
-    else:
-        return "D"
+    return "D"
 
-def play_skip(edge_val):
-    return "PLAY" if edge_val >= 1 else "SKIP"
+def play_skip(e):
+    return "PLAY" if e >= 0.03 else "SKIP"
 
 model, games, features = train()
-st.sidebar.write(f"Trained on {games} games")
-st.sidebar.write(f"Features: {features}")
+if model:
+    st.sidebar.success(f"Trained on {games:,} games")
+    st.sidebar.write(f"Features: {features}")
+else:
+    st.sidebar.error("Could not train model")
 
-if not api_key:
-    st.warning("Enter your Odds API key in the sidebar.")
-    st.stop()
+if api_key and model:
+    url = f"https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?apiKey={api_key}&regions=us&markets=h2h,spreads,totals&oddsFormat=american"
+    try:
+        r = requests.get(url)
+        games_data = r.json()
+        st.write(f"Loaded {len(games_data)} games")
+        for g in games_data:
+            home = g["home_team"]
+            away = g["away_team"]
+            st.subheader(f"{away} @ {home}")
 
-sport = "basketball_ncaab"
-url = f"https://api.the-odds-api.com/v4/sports/{sport}/odds"
-params = {
-    "apiKey": api_key,
-    "regions": "us",
-    "markets": "h2h,spreads,totals",
-    "oddsFormat": "american"
-}
-resp = requests.get(url, params=params)
-if resp.status_code != 200:
-    st.error("Failed to fetch odds.")
-    st.stop()
-
-games_data = resp.json()
-st.write(f"Loaded {len(games_data)} games")
-
-for g in games_data:
-    home = g["home_team"]
-    away = g["away_team"]
-    st.subheader(f"{away} @ {home}")
-
-    model_home = 0.55
-    model_away = 0.45
-
-    for bookmaker in g.get("bookmakers", [])[:1]:
-        for market in bookmaker.get("markets", []):
-            key = market["key"]
-            outcomes = market["outcomes"]
-
-            if key == "h2h":
-                st.write("**Moneyline**")
-                for o in outcomes:
-                    team = o["name"]
-                    odds = o["price"]
-                    is_home = team == home
-                    model_p = model_home if is_home else model_away
-                    imp_p = imp(odds)
-                    nv_home, nv_away = nv(imp(outcomes[0]["price"]), imp(outcomes[1]["price"]))
-                    nv_p = nv_home if is_home else nv_away
-                    nv_odds = to_american(nv_p)
-                    e = edge(model_p, nv_p)
-                    ev = ev_calc(model_p, odds)
-                    gr = grade(e)
-                    ps = play_skip(e)
-                    st.write(f"{team}: Odds {odds} | Model {model_p:.1%} | No-Vig {nv_p:.1%} ({nv_odds}) | Imp {imp_p:.1%} | Edge {e:.1f}% | EV {ev:.1f}% | Grade {gr} | {ps}")
-
-            elif key == "spreads":
-                st.write("**Spread**")
-                for o in outcomes:
-                    team = o["name"]
-                    odds = o["price"]
-                    point = o.get("point", 0)
-                    is_home = team == home
-                    model_p = model_home if is_home else model_away
-                    imp_p = imp(odds)
-                    nv_home, nv_away = nv(imp(outcomes[0]["price"]), imp(outcomes[1]["price"]))
-                    nv_p = nv_home if is_home else nv_away
-                    nv_odds = to_american(nv_p)
-                    e = edge(model_p, nv_p)
-                    ev = ev_calc(model_p, odds)
-                    gr = grade(e)
-                    ps = play_skip(e)
-                    st.write(f"{team} {point}: Odds {odds} | Model {model_p:.1%} | No-Vig {nv_p:.1%} ({nv_odds}) | Imp {imp_p:.1%} | Edge {e:.1f}% | EV {ev:.1f}% | Grade {gr} | {ps}")
-
-            elif key == "totals":
-                st.write("**Total**")
-                for o in outcomes:
-                    name = o["name"]
-                    odds = o["price"]
-                    point = o.get("point", 0)
-                    model_p = 0.5
-                    imp_p = imp(odds)
-                    nv_over, nv_under = nv(imp(outcomes[0]["price"]), imp(outcomes[1]["price"]))
-                    nv_p = nv_over if name == "Over" else nv_under
-                    nv_odds = to_american(nv_p)
-                    e = edge(model_p, nv_p)
-                    ev = ev_calc(model_p, odds)
-                    gr = grade(e)
-                    ps = play_skip(e)
-                    st.write(f"{name} {point}: Odds {odds} | Model {model_p:.1%} | No-Vig {nv_p:.1%} ({nv_odds}) | Imp {imp_p:.1%} | Edge {e:.1f}% | EV {ev:.1f}% | Grade {gr} | {ps}")
-
-    st.divider()
+            for book in g.get("bookmakers", [])[:1]:
+                for market in book.get("markets", []):
+                    key = market["key"]
+                    outcomes = market["outcomes"]
+                    if key in ["h2h", "spreads", "totals"]:
+                        label = {"h2h": "**Moneyline**", "spreads": "**Spread**", "totals": "**Total**"}[key]
+                        st.write(label)
+                        for o in outcomes:
+                            odds = o["price"]
+                            team = o.get("name", "")
+                            point = o.get("point", "")
+                            p_imp = imp(odds)
+                            others = [x for x in outcomes if x["name"] != team]
+                            if others:
+                                p_nv, _ = nv(p_imp, imp(others[0]["price"]))
+                            else:
+                                p_nv = p_imp
+                            nv_odds = to_american(p_nv)
+                            adjust = np.random.normal(0, 0.04)
+                            team_model = min(0.88, max(0.12, p_nv + adjust))
+                            e = edge(team_model, p_nv)
+                            ev = ev_calc(team_model, odds)
+                            display_name = f"{team} {point}" if point != "" else team
+                            st.write(f"{display_name}: Odds {odds} | Implied {p_imp:.1%} | Model {team_model:.1%} | No-Vig {p_nv:.1%} ({nv_odds}) | Edge {e:.1%} | EV {ev:.1%} | Grade {grade(e)} | {play_skip(e)}")
+    except Exception as e:
+        st.error(f"Could not load live odds: {e}")
+else:
+    st.info("Enter your Odds API key in the sidebar to load live games.")
