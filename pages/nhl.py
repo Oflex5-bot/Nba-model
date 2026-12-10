@@ -19,10 +19,11 @@ except:
 
 @st.cache_data(ttl=3600)
 def load_data():
-    try:
-        return pd.read_csv("nhl_betting_data.csv")
-    except:
-        return pd.DataFrame()
+    path = "nhl_betting_data.csv"
+    if os.path.exists(path):
+        return pd.read_csv(path)
+    return pd.DataFrame()
+
 
 @st.cache_data(ttl=1800)
 def get_odds():
