@@ -103,7 +103,6 @@ def get_current_odds():
 def get_opening_odds(event_id):
     if not API_KEY or not event_id:
         return {}
-    # Try multiple lookback times to improve chance of getting opening data
     for hours in [24, 36, 48, 12]:
         past = (datetime.utcnow() - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
         url = f"https://api.the-odds-api.com/v4/historical/sports/{SPORT}/events/{event_id}/odds?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals&oddsFormat=american&date={past}"
