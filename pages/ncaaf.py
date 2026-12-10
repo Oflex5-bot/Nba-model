@@ -24,11 +24,19 @@ def no_vig(p1, p2):
     total = p1 + p2
     return (p1 / total, p2 / total) if total > 0 else (None, None)
 
-def edge_ev_grade(model_p, nv_p):
+def edge_ev_grade(model_p, nv_p, odds=None):
     if model_p is None or nv_p is None:
         return None, None, "N/A"
+    
     edge = model_p - nv_p
-    ev = edge * 100
+    
+    # Correct Expected Value using actual odds
+    if odds is not None:
+        decimal_odds = (odds / 100) + 1 if odds > 0 else (100 / abs(odds)) + 1
+        ev = (model_p * (decimal_odds - 1) - (1 - model_p)) * 100
+    else:
+        ev = edge * 100
+    
     if edge >= 0.05:
         grade = "A"
     elif edge >= 0.03:
@@ -37,6 +45,7 @@ def edge_ev_grade(model_p, nv_p):
         grade = "C"
     else:
         grade = "D"
+    
     return round(edge * 100, 1), round(ev, 1), grade
 
 @st.cache_data
@@ -180,7 +189,7 @@ else:
             best_edge = -999
             best_idx = None
             for i, s in enumerate(sides):
-                e, ev, g = edge_ev_grade(s.get("model_p"), s.get("nv_p"))
+                e, ev, g = edge_ev_grade(s.get("model_p"), s.get("nv_p"), s.get("odds"))
                 s["edge"] = e
                 s["ev"] = ev
                 s["grade"] = g
