@@ -90,9 +90,9 @@ def get_movement(open_odds, current_odds):
         return "N/A"
 
 @st.cache_data(ttl=300)
-def get_current_odds():
+def get_current_odds(sport):
     if not API_KEY: return []
-    url = f"https://api.the-odds-api.com/v4/sports/{SPORT}/odds/?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals&oddsFormat=american"
+    url = f"https://api.the-odds-api.com/v4/sports/{sport}/odds/?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals&oddsFormat=american"
     try:
         r = requests.get(url, timeout=15)
         return r.json() if r.status_code == 200 else []
@@ -100,12 +100,12 @@ def get_current_odds():
         return []
 
 @st.cache_data(ttl=1800)
-def get_opening_odds(event_id):
+def get_opening_odds(sport, event_id):
     if not API_KEY or not event_id:
         return {}
     for hours in [24, 36, 48, 12]:
         past = (datetime.utcnow() - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        url = f"https://api.the-odds-api.com/v4/historical/sports/{SPORT}/events/{event_id}/odds?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals&oddsFormat=american&date={past}"
+        url = f"https://api.the-odds-api.com/v4/historical/sports/{sport}/events/{event_id}/odds?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals&oddsFormat=american&date={past}"
         try:
             r = requests.get(url, timeout=12)
             if r.status_code == 200:
@@ -116,7 +116,7 @@ def get_opening_odds(event_id):
             continue
     return {}
 
-games = get_current_odds()
+games = get_current_odds(SPORT)
 if not games:
     st.warning("No live games or API issue. Check your Odds API key.")
 else:
@@ -125,7 +125,7 @@ else:
         away = game.get("away_team", "")
         event_id = game.get("id", "")
         st.subheader(f"{away} @ {home}")
-        opening_data = get_opening_odds(event_id)
+        opening_data = get_opening_odds(SPORT, event_id)
         def get_stats(team):
             if not latest_stats: return None
             match = process.extractOne(team.lower(), list(latest_stats.keys()))
