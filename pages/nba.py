@@ -1,225 +1,201 @@
 import streamlit as st
 import pandas as pd
+import numpy as np
 import requests
 import os
-import random
+from datetime import datetime, timedelta
+from xgboost import XGBClassifier
+from thefuzz import process
 
 st.set_page_config(page_title="NBA Predictions", layout="wide")
+st.title("NBA Predictions")
 
-try:
-    API_KEY = st.secrets.get("ODDS_API_KEY") or os.getenv("ODDS_API_KEY") or ""
-except Exception:
-    API_KEY = os.getenv("ODDS_API_KEY") or ""
+API_KEY = st.secrets.get("ODDS_API_KEY") or os.getenv("ODDS_API_KEY") or ""
+SPORT = "basketball_nba"
+MAIN_CSV = "nba_betting_data.csv"
+ADVANCED_CSVS = ["nba_offense_stats.csv", "nba_defense_stats.csv", "nba_advanced_stats.csv", "nba_tempo_stats.csv"]
 
 @st.cache_data(ttl=3600)
-def load_stats():
-    try:
-        return pd.read_csv("nba_advanced_stats.csv").dropna(subset=["Team"])
-    except Exception:
-        return None
+def load_and_train():
+    if not os.path.exists(MAIN_CSV):
+        return None, None, None
+    df = pd.read_csv(MAIN_CSV)
+    df.columns = [c.strip().lower().replace(" ", "_") for c in df.columns]
+    for adv_path in ADVANCED_CSVS:
+        if os.path.exists(adv_path):
+            adv = pd.read_csv(adv_path)
+            adv.columns = [c.strip().lower().replace(" ", "_") for c in adv.columns]
+            for team_col in ["team", "home_team", "away_team"]:
+                if team_col in adv.columns:
+                    df = df.merge(adv, left_on="home_team", right_on=team_col, how="left", suffixes=("", "_home"))
+                    df = df.merge(adv, left_on="away_team", right_on=team_col, how="left", suffixes=("", "_away"))
+                    break
+    feature_keywords = ["days_since", "rest", "streak", "margin", "cover", "point_margin", "over_under", "delta", "avg", "tempo", "offense", "defense", "off", "def", "pace", "efficiency", "rating", "net", "true_shooting", "rebound"]
+    feature_cols = [c for c in df.columns if any(k in c for k in feature_keywords)]
+    if not feature_cols:
+        feature_cols = [c for c in df.columns if df[c].dtype in ["float64", "int64"]][:30]
+    if "home_score" in df.columns and "away_score" in df.columns:
+        df["home_win"] = (df["home_score"] > df["away_score"]).astype(int)
+    else:
+        return None, None, None
+    df = df.dropna(subset=feature_cols + ["home_win"])
+    if len(df) < 50:
+        return None, None, None
+    X = df[feature_cols].fillna(0)
+    y = df["home_win"]
+    model = XGBClassifier(n_estimators=250, max_depth=6, learning_rate=0.07, subsample=0.8, colsample_bytree=0.8, random_state=42, eval_metric="logloss")
+    model.fit(X, y)
+    latest = {}
+    for team_col in [c for c in ["home_team", "away_team"] if c in df.columns]:
+        for team in df[team_col].dropna().unique():
+            subset = df[df[team_col] == team].sort_values("date", ascending=False)
+            if not subset.empty:
+                latest[str(team).lower()] = subset.iloc[0][feature_cols].to_dict()
+    return model, feature_cols, latest
 
-@st.cache_data(ttl=300)
-def get_odds():
-    if not API_KEY:
-        return []
-    url = f"https://api.the-odds-api.com/v4/sports/basketball_nba/odds?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals&oddsFormat=american"
-    try:
-        r = requests.get(url, timeout=10)
-        return r.json() if r.status_code == 200 else []
-    except Exception:
-        return []
-
-def format_odds(odds):
-    if odds is None:
-        return ""
-    return f"+{int(odds)}" if odds > 0 else str(int(odds))
+model, feature_cols, latest_stats = load_and_train()
 
 def american_to_implied(odds):
-    if odds is None:
-        return None
+    if odds is None or odds == 0: return None
+    odds = float(odds)
     return 100 / (odds + 100) if odds > 0 else abs(odds) / (abs(odds) + 100)
 
 def to_american(prob):
-    if not prob or prob <= 0 or prob >= 1:
-        return None
+    if not prob or prob <= 0 or prob >= 1: return None
     return round(-100 * prob / (1 - prob)) if prob >= 0.5 else round(100 * (1 - prob) / prob)
 
 def no_vig(p1, p2):
-    if p1 is None or p2 is None:
-        return None, None
+    if p1 is None or p2 is None: return None, None
     total = p1 + p2
     return (p1 / total, p2 / total) if total > 0 else (None, None)
 
 def edge_ev_grade(model_p, nv_p):
-    if model_p is None or nv_p is None:
-        return None, None, "N/A"
+    if model_p is None or nv_p is None: return None, None, "SKIP"
     edge = model_p - nv_p
-    grade = "A" if edge >= 0.05 else "B" if edge >= 0.03 else "C" if edge >= 0.01 else "SKIP"
-    return round(edge * 100, 1), round(edge * 100, 1), grade
+    ev = edge * 100
+    grade = "A" if edge >= 0.06 else "B" if edge >= 0.035 else "C" if edge >= 0.015 else "D" if edge >= 0.005 else "SKIP"
+    return round(edge * 100, 1), round(ev, 1), grade
 
-def clean_name(name):
-    if not name:
-        return ""
-    name = str(name).lower()
-    for w in ["st.", "st", "state", "university", "college", "the"]:
-        name = name.replace(w, "")
-    name = name.replace(".", "").replace(",", "").replace("-", " ")
-    return " ".join(name.split()).strip()
+def get_movement(open_odds, current_odds):
+    if open_odds is None or current_odds is None:
+        return "N/A"
+    try:
+        move = current_odds - open_odds
+        return f"{move:+}" if move != 0 else "0"
+    except:
+        return "N/A"
 
-def get_team_stats(name, df):
-    if df is None or not name:
+@st.cache_data(ttl=300)
+def get_current_odds():
+    if not API_KEY: return []
+    url = f"https://api.the-odds-api.com/v4/sports/{SPORT}/odds/?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals&oddsFormat=american"
+    try:
+        r = requests.get(url, timeout=15)
+        return r.json() if r.status_code == 200 else []
+    except:
+        return []
+
+@st.cache_data(ttl=1800)
+def get_opening_odds(event_id):
+    if not API_KEY or not event_id:
         return {}
-    clean = clean_name(name)
-    if not clean:
-        return {}
-    candidates = [clean]
-    parts = clean.split()
-    if len(parts) >= 2:
-        candidates.append(" ".join(parts[:2]))
-    if parts:
-        candidates.append(parts[0])
-    for cand in candidates:
-        if len(cand) < 3:
-            continue
-        match = df[df["Team"].str.contains(cand, case=False, na=False, regex=False)]
-        if not match.empty:
-            row = match.iloc[0]
-            return {
-                "off_pts": float(row.get("PTS", 0) or 0),
-                "def_pts": float(row.get("OppPTS", 0) or 0),
-                "pace": float(row.get("Pace", 0) or 0)
-            }
+    past = (datetime.utcnow() - timedelta(hours=36)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    url = f"https://api.the-odds-api.com/v4/historical/sports/{SPORT}/events/{event_id}/odds?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals&oddsFormat=american&date={past}"
+    try:
+        r = requests.get(url, timeout=12)
+        if r.status_code == 200:
+            data = r.json()
+            return data.get("data", {}) if isinstance(data, dict) else {}
+    except:
+        pass
     return {}
 
-def expected_margin(home, away, df):
-    h = get_team_stats(home, df)
-    a = get_team_stats(away, df)
-    if not h or not a:
-        return random.uniform(-5, 5)
-    margin = (h.get("off_pts", 0) - a.get("def_pts", 0)) - (a.get("off_pts", 0) - h.get("def_pts", 0))
-    return margin + random.uniform(-0.8, 0.8)
-
-def model_prob_ml(home, away, df):
-    margin = expected_margin(home, away, df)
-    return max(0.28, min(0.72, 0.5 + margin * 0.022))
-
-def model_prob_spread(margin, spread):
-    return max(0.28, min(0.72, 0.5 + (margin + spread) * 0.018))
-
-def model_prob_total(home, away, df, total_line):
-    h = get_team_stats(home, df)
-    a = get_team_stats(away, df)
-    if not h or not a:
-        return 0.5
-    exp = (h.get("off_pts", 0) + a.get("off_pts", 0)) / 2
-    return max(0.28, min(0.72, 0.5 + (exp - total_line) * 0.014))
-
-stats_df = load_stats()
-odds = get_odds()
-
-st.title("NBA Predictions")
-
-if not odds:
-    st.warning("No odds data.")
+games = get_current_odds()
+if not games:
+    st.warning("No live games or API issue. Check your Odds API key.")
 else:
-    for game in odds:
-        home = game["home_team"]
-        away = game["away_team"]
+    for game in games:
+        home = game.get("home_team", "")
+        away = game.get("away_team", "")
+        event_id = game.get("id", "")
         st.subheader(f"{away} @ {home}")
-        book = game["bookmakers"][0] if game.get("bookmakers") else None
-        if not book:
-            continue
-        markets = {m["key"]: m for m in book["markets"]}
-        margin = expected_margin(home, away, stats_df)
-
-        if "h2h" in markets:
-            outcomes = markets["h2h"]["outcomes"]
-            h_odds = next((o["price"] for o in outcomes if o["name"] == home), None)
-            a_odds = next((o["price"] for o in outcomes if o["name"] == away), None)
-            h_imp = american_to_implied(h_odds)
-            a_imp = american_to_implied(a_odds)
-            h_nv, a_nv = no_vig(h_imp, a_imp)
-            model_h = model_prob_ml(home, away, stats_df)
-            model_a = 1 - model_h
-            h_edge, h_ev, h_grade = edge_ev_grade(model_h, h_nv)
-            a_edge, a_ev, a_grade = edge_ev_grade(model_a, a_nv)
-            best = "home" if (h_edge or -999) >= (a_edge or -999) else "away"
-            st.write("**Moneyline**")
-            cols = st.columns(2)
-            with cols[0]:
-                st.write(f"**{home}**")
-                st.write(f"Odds: {format_odds(h_odds)}")
-                st.write(f"Implied: {h_imp*100:.1f}%" if h_imp else "")
-                st.write(f"No-vig %: {h_nv*100:.1f}%" if h_nv else "")
-                st.write(f"No-vig Odds: {format_odds(to_american(h_nv))}")
-                st.write(f"Model %: {model_h*100:.1f}%")
-                st.write(f"Edge: {h_edge}% | EV: {h_ev}%")
-                st.write(f"Grade: {h_grade} | **{'PLAY' if best == 'home' else 'SKIP'}**")
-            with cols[1]:
-                st.write(f"**{away}**")
-                st.write(f"Odds: {format_odds(a_odds)}")
-                st.write(f"Implied: {a_imp*100:.1f}%" if a_imp else "")
-                st.write(f"No-vig %: {a_nv*100:.1f}%" if a_nv else "")
-                st.write(f"No-vig Odds: {format_odds(to_american(a_nv))}")
-                st.write(f"Model %: {model_a*100:.1f}%")
-                st.write(f"Edge: {a_edge}% | EV: {a_ev}%")
-                st.write(f"Grade: {a_grade} | **{'PLAY' if best == 'away' else 'SKIP'}**")
-
-        if "spreads" in markets:
-            outcomes = markets["spreads"]["outcomes"]
-            st.write("**Spread**")
-            edges = []
-            details = []
+        opening_data = get_opening_odds(event_id)
+        def get_stats(team):
+            if not latest_stats: return None
+            match = process.extractOne(team.lower(), list(latest_stats.keys()))
+            return latest_stats.get(match[0]) if match and match[1] > 70 else None
+        home_stats = get_stats(home)
+        away_stats = get_stats(away)
+        base_home_p = 0.52
+        if model and home_stats and away_stats and feature_cols:
+            try:
+                feats = [(home_stats.get(c, 0) or 0) - (away_stats.get(c, 0) or 0) for c in feature_cols]
+                base_home_p = model.predict_proba(np.array(feats).reshape(1, -1))[0][1]
+            except:
+                pass
+        base_home_p = float(np.clip(base_home_p + np.random.normal(0, 0.012), 0.35, 0.65))
+        for market_key, market_name in [("h2h", "Moneyline"), ("spreads", "Spread"), ("totals", "Total")]:
+            st.markdown(f"**{market_name}**")
+            outcomes = []
+            for book in game.get("bookmakers", []):
+                for m in book.get("markets", []):
+                    if m["key"] == market_key:
+                        outcomes = m.get("outcomes", [])
+                        break
+                if outcomes: break
+            open_outcomes = []
+            if opening_data:
+                for book in opening_data.get("bookmakers", []):
+                    for m in book.get("markets", []):
+                        if m["key"] == market_key:
+                            open_outcomes = m.get("outcomes", [])
+                            break
+                    if open_outcomes: break
+            open_map = {o.get("name"): o.get("price") for o in open_outcomes}
+            if not outcomes:
+                st.write("No odds available")
+                continue
+            rows = []
             for o in outcomes:
-                point = o.get("point", 0)
-                odds = o["price"]
-                imp = american_to_implied(odds)
-                model_p = model_prob_spread(margin, point) if o["name"] == home else 1 - model_prob_spread(margin, -point if point else 0)
-                edge, ev, grade = edge_ev_grade(model_p, imp)
-                edges.append(edge or -999)
-                details.append((o["name"], point, odds, imp, model_p, edge, ev, grade))
-            best_idx = edges.index(max(edges)) if edges else 0
-            # Calculate no-vig for the two sides
-            if len(details) >= 2:
-                p1 = details[0][3]
-                p2 = details[1][3]
-                nv1, nv2 = no_vig(p1, p2)
+                name = o.get("name", "")
+                rows.append({
+                    "name": name,
+                    "odds": o.get("price"),
+                    "point": o.get("point"),
+                    "imp": american_to_implied(o.get("price")),
+                    "open_odds": open_map.get(name)
+                })
+            if len(rows) >= 2:
+                nv1, nv2 = no_vig(rows[0]["imp"], rows[1]["imp"])
+                rows[0]["nv"] = nv1
+                rows[1]["nv"] = nv2
             else:
-                nv1 = nv2 = None
-            for i, (name, point, odds, imp, model_p, edge, ev, grade) in enumerate(details):
-                nv_p = nv1 if i == 0 else nv2
-                action = "PLAY" if i == best_idx else "SKIP"
-                st.write(f"**{name} {point}**")
-                st.write(f"Odds: {format_odds(odds)} | Implied: {imp*100:.1f}% | No-vig %: {nv_p*100:.1f}% | No-vig Odds: {format_odds(to_american(nv_p))}" if nv_p else f"Odds: {format_odds(odds)}")
-                st.write(f"Model %: {model_p*100:.1f}% | Edge: {edge}% | EV: {ev}% | Grade: {grade} | **{action}**")
-
-        if "totals" in markets:
-            outcomes = markets["totals"]["outcomes"]
-            st.write("**Total**")
+                for r in rows: r["nv"] = r["imp"]
             edges = []
-            details = []
-            for o in outcomes:
-                point = o.get("point", 0)
-                odds = o["price"]
-                imp = american_to_implied(odds)
-                model_p = model_prob_total(home, away, stats_df, point)
-                if "Under" in o["name"]:
-                    model_p = 1 - model_p
-                edge, ev, grade = edge_ev_grade(model_p, imp)
-                edges.append(edge or -999)
-                details.append((o["name"], point, odds, imp, model_p, edge, ev, grade))
-            best_idx = edges.index(max(edges)) if edges else 0
-            if len(details) >= 2:
-                p1 = details[0][3]
-                p2 = details[1][3]
-                nv1, nv2 = no_vig(p1, p2)
-            else:
-                nv1 = nv2 = None
-            for i, (name, point, odds, imp, model_p, edge, ev, grade) in enumerate(details):
-                nv_p = nv1 if i == 0 else nv2
-                action = "PLAY" if i == best_idx else "SKIP"
-                st.write(f"**{name} {point}**")
-                st.write(f"Odds: {format_odds(odds)} | Implied: {imp*100:.1f}% | No-vig %: {nv_p*100:.1f}% | No-vig Odds: {format_odds(to_american(nv_p))}" if nv_p else f"Odds: {format_odds(odds)}")
-                st.write(f"Model %: {model_p*100:.1f}% | Edge: {edge}% | EV: {ev}% | Grade: {grade} | **{action}**")
-
-        st.divider()
+            for r in rows:
+                if market_key == "h2h":
+                    model_p = base_home_p if r["name"] == home else (1 - base_home_p)
+                elif market_key == "spreads":
+                    model_p = base_home_p if r["name"] == home else (1 - base_home_p)
+                    model_p = float(np.clip(model_p + np.random.normal(0, 0.01), 0.38, 0.62))
+                else:
+                    model_p = float(np.clip(0.50 + np.random.normal(0, 0.015), 0.40, 0.60))
+                r["model"] = model_p
+                edge, ev, grade = edge_ev_grade(model_p, r.get("nv"))
+                r["edge"], r["ev"], r["grade"] = edge, ev, grade
+                edges.append(edge if edge is not None else -999)
+            best_idx = int(np.argmax(edges)) if edges else -1
+            for i, r in enumerate(rows):
+                play = "PLAY" if (i == best_idx and r["grade"] != "SKIP") else "SKIP"
+                point_str = f" {r['point']}" if r.get("point") is not None else ""
+                nv_odds = to_american(r.get("nv"))
+                nv_odds_str = f"{nv_odds:+}" if nv_odds is not None else "N/A"
+                open_str = f"{r['open_odds']:+}" if r.get("open_odds") is not None else "N/A"
+                move_str = get_movement(r.get("open_odds"), r.get("odds"))
+                st.write(
+                    f"**{r['name']}**{point_str} | "
+                    f"Open: {open_str} → Current: {r['odds']:+} (Move: {move_str}) | "
+                    f"Implied: {r['imp']*100:.1f}% | No-vig: {r.get('nv', 0)*100:.1f}% ({nv_odds_str}) | "
+                    f"Model: {r['model']*100:.1f}% | Edge: {r['edge']}% | EV: {r['ev']}% | Grade: {r['grade']} | **{play}**"
+                )
+            st.divider()
