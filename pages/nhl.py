@@ -168,42 +168,56 @@ else:
             outcomes = markets["spreads"]["outcomes"]
             st.write("**Spread**")
             edges = []
+            details = []
             for o in outcomes:
                 point = o.get("point", 0)
-                model_p = model_prob_spread(margin, point) if o["name"] == home else 1 - model_prob_spread(margin, -point)
-                edge, _, _ = edge_ev_grade(model_p, american_to_implied(o["price"]))
-                edges.append(edge or -999)
-            best_idx = edges.index(max(edges)) if edges else 0
-            for i, o in enumerate(outcomes):
-                point = o.get("point")
                 odds = o["price"]
                 imp = american_to_implied(odds)
                 model_p = model_prob_spread(margin, point) if o["name"] == home else 1 - model_prob_spread(margin, -point if point else 0)
                 edge, ev, grade = edge_ev_grade(model_p, imp)
+                edges.append(edge or -999)
+                details.append((o["name"], point, odds, imp, model_p, edge, ev, grade))
+            best_idx = edges.index(max(edges)) if edges else 0
+            if len(details) >= 2:
+                p1 = details[0][3]
+                p2 = details[1][3]
+                nv1, nv2 = no_vig(p1, p2)
+            else:
+                nv1 = nv2 = None
+            for i, (name, point, odds, imp, model_p, edge, ev, grade) in enumerate(details):
+                nv_p = nv1 if i == 0 else nv2
                 action = "PLAY" if i == best_idx else "SKIP"
-                st.write(f"{o['name']} {point}: Odds {format_odds(odds)} | Imp {imp*100:.1f}% | Model {model_p*100:.1f}% | Edge {edge}% | EV {ev}% | Grade {grade} | **{action}**")
+                st.write(f"**{name} {point}**")
+                st.write(f"Odds: {format_odds(odds)} | Implied: {imp*100:.1f}% | No-vig %: {nv_p*100:.1f}% | No-vig Odds: {format_odds(to_american(nv_p))}" if nv_p else f"Odds: {format_odds(odds)}")
+                st.write(f"Model %: {model_p*100:.1f}% | Edge: {edge}% | EV: {ev}% | Grade: {grade} | **{action}**")
 
         if "totals" in markets:
             outcomes = markets["totals"]["outcomes"]
             st.write("**Total**")
             edges = []
+            details = []
             for o in outcomes:
                 point = o.get("point", 0)
-                model_p = model_prob_total(home, away, stats_df, point)
-                if "Under" in o["name"]:
-                    model_p = 1 - model_p
-                edge, _, _ = edge_ev_grade(model_p, american_to_implied(o["price"]))
-                edges.append(edge or -999)
-            best_idx = edges.index(max(edges)) if edges else 0
-            for i, o in enumerate(outcomes):
-                point = o.get("point")
                 odds = o["price"]
                 imp = american_to_implied(odds)
                 model_p = model_prob_total(home, away, stats_df, point)
                 if "Under" in o["name"]:
                     model_p = 1 - model_p
                 edge, ev, grade = edge_ev_grade(model_p, imp)
+                edges.append(edge or -999)
+                details.append((o["name"], point, odds, imp, model_p, edge, ev, grade))
+            best_idx = edges.index(max(edges)) if edges else 0
+            if len(details) >= 2:
+                p1 = details[0][3]
+                p2 = details[1][3]
+                nv1, nv2 = no_vig(p1, p2)
+            else:
+                nv1 = nv2 = None
+            for i, (name, point, odds, imp, model_p, edge, ev, grade) in enumerate(details):
+                nv_p = nv1 if i == 0 else nv2
                 action = "PLAY" if i == best_idx else "SKIP"
-                st.write(f"{o['name']} {point}: Odds {format_odds(odds)} | Imp {imp*100:.1f}% | Model {model_p*100:.1f}% | Edge {edge}% | EV {ev}% | Grade {grade} | **{action}**")
+                st.write(f"**{name} {point}**")
+                st.write(f"Odds: {format_odds(odds)} | Implied: {imp*100:.1f}% | No-vig %: {nv_p*100:.1f}% | No-vig Odds: {format_odds(to_american(nv_p))}" if nv_p else f"Odds: {format_odds(odds)}")
+                st.write(f"Model %: {model_p*100:.1f}% | Edge: {edge}% | EV: {ev}% | Grade: {grade} | **{action}**")
 
         st.divider()
