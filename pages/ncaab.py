@@ -61,8 +61,10 @@ def clean_name(name):
     if not name:
         return ""
     name = str(name).lower()
-    for w in ["st.", "st", "state", "university", "college", "the", "redbirds", "49ers", "hawkeyes",
-              "cyclones", "hokies", "hawks", "bulldogs", "tigers", "wildcats", "eagles", "cardinals"]:
+    for w in ["st.", "st", "state", "university", "college", "the",
+              "redbirds", "49ers", "hawkeyes", "cyclones", "hokies",
+              "hawks", "bulldogs", "tigers", "wildcats", "eagles",
+              "cardinals", "long beach", "illinois", "st red"]:
         name = name.replace(w, "")
     name = name.replace(".", "").replace(",", "").replace("-", " ")
     return " ".join(name.split()).strip()
@@ -73,36 +75,38 @@ def get_team_stats(name, df):
     clean = clean_name(name)
     if not clean:
         return {}
-    match = df[df["School"].str.contains(clean, case=False, na=False, regex=False)]
-    if match.empty and len(clean.split()) >= 2:
-        two = " ".join(clean.split()[:2])
-        match = df[df["School"].str.contains(two, case=False, na=False, regex=False)]
-    if match.empty:
-        first = clean.split()[0]
-        if len(first) > 2:
-            match = df[df["School"].str.contains(first, case=False, na=False, regex=False)]
-    if match.empty:
-        return {}
-    row = match.iloc[0]
-    return {
-        "off_pts": float(row.get("Pts", 0) or 0),
-        "def_pts": float(row.get("Opp", 0) or 0)
-    }
+    candidates = [clean]
+    parts = clean.split()
+    if len(parts) >= 2:
+        candidates.append(" ".join(parts[:2]))
+    if parts:
+        candidates.append(parts[0])
+    for cand in candidates:
+        if len(cand) < 3:
+            continue
+        match = df[df["School"].str.contains(cand, case=False, na=False, regex=False)]
+        if not match.empty:
+            row = match.iloc[0]
+            return {
+                "off_pts": float(row.get("Pts", 0) or 0),
+                "def_pts": float(row.get("Opp", 0) or 0)
+            }
+    return {}
 
 def expected_margin(home, away, df):
     h = get_team_stats(home, df)
     a = get_team_stats(away, df)
     if not h or not a:
-        return random.uniform(-5, 5)
+        return random.uniform(-6, 6)
     margin = (h.get("off_pts", 0) - a.get("def_pts", 0)) - (a.get("off_pts", 0) - h.get("def_pts", 0))
-    return margin + random.uniform(-1.5, 1.5)
+    return margin + random.uniform(-1.2, 1.2)
 
 def model_prob_ml(home, away, df):
     margin = expected_margin(home, away, df)
-    return max(0.30, min(0.70, 0.5 + margin * 0.019))
+    return max(0.28, min(0.72, 0.5 + margin * 0.023))
 
 def model_prob_spread(margin, spread):
-    return max(0.30, min(0.70, 0.5 + (margin + spread) * 0.015))
+    return max(0.28, min(0.72, 0.5 + (margin + spread) * 0.018))
 
 def model_prob_total(home, away, df, total_line):
     h = get_team_stats(home, df)
@@ -110,7 +114,7 @@ def model_prob_total(home, away, df, total_line):
     if not h or not a:
         return 0.5
     exp = (h.get("off_pts", 0) + a.get("off_pts", 0)) / 2
-    return max(0.30, min(0.70, 0.5 + (exp - total_line) * 0.012 + random.uniform(-0.01, 0.01)))
+    return max(0.28, min(0.72, 0.5 + (exp - total_line) * 0.014))
 
 stats_df = load_stats()
 odds = get_odds()
@@ -152,7 +156,7 @@ else:
                 st.write(f"No-vig Odds: {format_odds(to_american(h_nv))}")
                 st.write(f"Model %: {model_h*100:.1f}%")
                 st.write(f"Edge: {h_edge}% | EV: {h_ev}%")
-                st.write(f"**{'PLAY' if best == 'home' else 'SKIP'}** ({h_grade if best == 'home' else 'SKIP'})")
+                st.write(f"Grade: {h_grade} | **{'PLAY' if best == 'home' else 'SKIP'}**")
             with cols[1]:
                 st.write(f"**{away}**")
                 st.write(f"Odds: {format_odds(a_odds)}")
@@ -161,7 +165,7 @@ else:
                 st.write(f"No-vig Odds: {format_odds(to_american(a_nv))}")
                 st.write(f"Model %: {model_a*100:.1f}%")
                 st.write(f"Edge: {a_edge}% | EV: {a_ev}%")
-                st.write(f"**{'PLAY' if best == 'away' else 'SKIP'}** ({a_grade if best == 'away' else 'SKIP'})")
+                st.write(f"Grade: {a_grade} | **{'PLAY' if best == 'away' else 'SKIP'}**")
 
         if "spreads" in markets:
             outcomes = markets["spreads"]["outcomes"]
@@ -180,7 +184,7 @@ else:
                 model_p = model_prob_spread(margin, point) if o["name"] == home else 1 - model_prob_spread(margin, -point if point else 0)
                 edge, ev, grade = edge_ev_grade(model_p, imp)
                 action = "PLAY" if i == best_idx else "SKIP"
-                st.write(f"{o['name']} {point}: Odds {format_odds(odds)} | Imp {imp*100:.1f}% | Model {model_p*100:.1f}% | Edge {edge}% | EV {ev}% | **{action}**")
+                st.write(f"{o['name']} {point}: Odds {format_odds(odds)} | Imp {imp*100:.1f}% | Model {model_p*100:.1f}% | Edge {edge}% | EV {ev}% | Grade {grade} | **{action}**")
 
         if "totals" in markets:
             outcomes = markets["totals"]["outcomes"]
@@ -203,6 +207,6 @@ else:
                     model_p = 1 - model_p
                 edge, ev, grade = edge_ev_grade(model_p, imp)
                 action = "PLAY" if i == best_idx else "SKIP"
-                st.write(f"{o['name']} {point}: Odds {format_odds(odds)} | Imp {imp*100:.1f}% | Model {model_p*100:.1f}% | Edge {edge}% | EV {ev}% | **{action}**")
+                st.write(f"{o['name']} {point}: Odds {format_odds(odds)} | Imp {imp*100:.1f}% | Model {model_p*100:.1f}% | Edge {edge}% | EV {ev}% | Grade {grade} | **{action}**")
 
         st.divider()

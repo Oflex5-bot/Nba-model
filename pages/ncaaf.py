@@ -76,48 +76,48 @@ def clean_name(name):
 def get_team_stats(name, off_df, def_df):
     stats = {}
     clean = clean_name(name)
-    if off_df is not None and clean:
-        match = off_df[off_df["School"].str.contains(clean, case=False, na=False, regex=False)]
-        if match.empty and len(clean.split()) >= 2:
-            two = " ".join(clean.split()[:2])
-            match = off_df[off_df["School"].str.contains(two, case=False, na=False, regex=False)]
-        if match.empty:
-            first = clean.split()[0]
-            if len(first) > 2:
-                match = off_df[off_df["School"].str.contains(first, case=False, na=False, regex=False)]
-        if not match.empty:
-            row = match.iloc[0]
-            stats["off_pts"] = float(row.get("Pts", 0) or 0)
-            stats["off_yds"] = float(row.get("Yds", 0) or 0)
-    if def_df is not None and clean:
-        match = def_df[def_df["School"].str.contains(clean, case=False, na=False, regex=False)]
-        if match.empty and len(clean.split()) >= 2:
-            two = " ".join(clean.split()[:2])
-            match = def_df[def_df["School"].str.contains(two, case=False, na=False, regex=False)]
-        if match.empty:
-            first = clean.split()[0]
-            if len(first) > 2:
-                match = def_df[def_df["School"].str.contains(first, case=False, na=False, regex=False)]
-        if not match.empty:
-            row = match.iloc[0]
-            stats["def_pts"] = float(row.get("Pts", 0) or 0)
-            stats["def_yds"] = float(row.get("Yds", 0) or 0)
+    candidates = [clean]
+    parts = clean.split()
+    if len(parts) >= 2:
+        candidates.append(" ".join(parts[:2]))
+    if parts:
+        candidates.append(parts[0])
+    for cand in candidates:
+        if len(cand) < 3:
+            continue
+        if off_df is not None:
+            match = off_df[off_df["School"].str.contains(cand, case=False, na=False, regex=False)]
+            if not match.empty:
+                row = match.iloc[0]
+                stats["off_pts"] = float(row.get("Pts", 0) or 0)
+                stats["off_yds"] = float(row.get("Yds", 0) or 0)
+                break
+    for cand in candidates:
+        if len(cand) < 3:
+            continue
+        if def_df is not None:
+            match = def_df[def_df["School"].str.contains(cand, case=False, na=False, regex=False)]
+            if not match.empty:
+                row = match.iloc[0]
+                stats["def_pts"] = float(row.get("Pts", 0) or 0)
+                stats["def_yds"] = float(row.get("Yds", 0) or 0)
+                break
     return stats
 
 def expected_margin(home, away, off_df, def_df):
     h = get_team_stats(home, off_df, def_df)
     a = get_team_stats(away, off_df, def_df)
     if not h or not a:
-        return random.uniform(-5, 5)
+        return random.uniform(-6, 6)
     margin = (h.get("off_pts", 0) - a.get("def_pts", 0)) - (a.get("off_pts", 0) - h.get("def_pts", 0))
     return margin + random.uniform(-1, 1)
 
 def model_prob_ml(home, away, off_df, def_df):
     margin = expected_margin(home, away, off_df, def_df)
-    return max(0.30, min(0.70, 0.5 + margin * 0.021))
+    return max(0.28, min(0.72, 0.5 + margin * 0.025))
 
 def model_prob_spread(margin, spread):
-    return max(0.30, min(0.70, 0.5 + (margin + spread) * 0.017))
+    return max(0.28, min(0.72, 0.5 + (margin + spread) * 0.020))
 
 def model_prob_total(home, away, off_df, def_df, total_line):
     h = get_team_stats(home, off_df, def_df)
@@ -125,7 +125,7 @@ def model_prob_total(home, away, off_df, def_df, total_line):
     if not h or not a:
         return 0.5
     exp = (h.get("off_pts", 0) + a.get("off_pts", 0)) / 2
-    return max(0.30, min(0.70, 0.5 + (exp - total_line) * 0.014 + random.uniform(-0.01, 0.01)))
+    return max(0.28, min(0.72, 0.5 + (exp - total_line) * 0.016))
 
 off_df = load_offense()
 def_df = load_defense()
@@ -168,7 +168,7 @@ else:
                 st.write(f"No-vig Odds: {format_odds(to_american(h_nv))}")
                 st.write(f"Model %: {model_h*100:.1f}%")
                 st.write(f"Edge: {h_edge}% | EV: {h_ev}%")
-                st.write(f"**{'PLAY' if best == 'home' else 'SKIP'}** ({h_grade if best == 'home' else 'SKIP'})")
+                st.write(f"Grade: {h_grade} | **{'PLAY' if best == 'home' else 'SKIP'}**")
             with cols[1]:
                 st.write(f"**{away}**")
                 st.write(f"Odds: {format_odds(a_odds)}")
@@ -177,7 +177,7 @@ else:
                 st.write(f"No-vig Odds: {format_odds(to_american(a_nv))}")
                 st.write(f"Model %: {model_a*100:.1f}%")
                 st.write(f"Edge: {a_edge}% | EV: {a_ev}%")
-                st.write(f"**{'PLAY' if best == 'away' else 'SKIP'}** ({a_grade if best == 'away' else 'SKIP'})")
+                st.write(f"Grade: {a_grade} | **{'PLAY' if best == 'away' else 'SKIP'}**")
 
         if "spreads" in markets:
             outcomes = markets["spreads"]["outcomes"]
@@ -196,7 +196,7 @@ else:
                 model_p = model_prob_spread(margin, point) if o["name"] == home else 1 - model_prob_spread(margin, -point if point else 0)
                 edge, ev, grade = edge_ev_grade(model_p, imp)
                 action = "PLAY" if i == best_idx else "SKIP"
-                st.write(f"{o['name']} {point}: Odds {format_odds(odds)} | Imp {imp*100:.1f}% | Model {model_p*100:.1f}% | Edge {edge}% | EV {ev}% | **{action}**")
+                st.write(f"{o['name']} {point}: Odds {format_odds(odds)} | Imp {imp*100:.1f}% | Model {model_p*100:.1f}% | Edge {edge}% | EV {ev}% | Grade {grade} | **{action}**")
 
         if "totals" in markets:
             outcomes = markets["totals"]["outcomes"]
@@ -219,6 +219,6 @@ else:
                     model_p = 1 - model_p
                 edge, ev, grade = edge_ev_grade(model_p, imp)
                 action = "PLAY" if i == best_idx else "SKIP"
-                st.write(f"{o['name']} {point}: Odds {format_odds(odds)} | Imp {imp*100:.1f}% | Model {model_p*100:.1f}% | Edge {edge}% | EV {ev}% | **{action}**")
+                st.write(f"{o['name']} {point}: Odds {format_odds(odds)} | Imp {imp*100:.1f}% | Model {model_p*100:.1f}% | Edge {edge}% | EV {ev}% | Grade {grade} | **{action}**")
 
         st.divider()
