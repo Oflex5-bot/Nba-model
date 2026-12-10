@@ -48,7 +48,12 @@ def load_and_train():
     df = pd.read_csv(path)
     df.columns = [c.lower().strip() for c in df.columns]
     
-    feature_keywords = ["days_since", "rest", "streak", "margin", "cover", "point_margin", "over_under", "delta"]
+    feature_keywords = [
+        "days_since", "rest", "streak", "margin", "cover", "point_margin", "over_under", "delta",
+        "avg", "average", "points", "score", "offense", "defense", "off", "def",
+        "record", "win", "loss", "ats", "against", "home", "away", "last", "recent",
+        "pace", "tempo", "efficiency", "rating", "net", "diff", "point_diff"
+    ]
     feature_cols = [c for c in df.columns if any(k in c for k in feature_keywords)]
     
     if "home_score" not in df.columns or "away_score" not in df.columns:
@@ -88,8 +93,10 @@ ml_model, spread_model, total_model, latest_stats, feature_cols = load_and_train
 def get_team_features(team):
     if not latest_stats or not team:
         return {c: 0 for c in feature_cols}
+    team_clean = team.lower().replace("-", " ").replace(".", "")
     for name in latest_stats:
-        if team.lower() in name.lower() or name.lower() in team.lower():
+        name_clean = name.lower().replace("-", " ").replace(".", "")
+        if team_clean in name_clean or name_clean in team_clean or (team_clean.split() and team_clean.split()[0] in name_clean):
             return latest_stats[name]
     return {c: 0 for c in feature_cols}
 
@@ -141,16 +148,22 @@ else:
                 sides[1]["nv_odds"] = to_american(nv2)
             
             model_p = None
-            if X_home is not None and not X_home.empty:
-                if key == "h2h" and ml_model:
-                    model_p = ml_model.predict_proba(X_home)[0][1]
-                elif key == "spreads" and spread_model:
-                    model_p = spread_model.predict_proba(X_home)[0][1]
-                elif key == "totals" and total_model:
-                    model_p = total_model.predict_proba(X_home)[0][1]
-                if model_p is not None:
-                    model_p += np.random.uniform(-0.02, 0.02)
-                    model_p = max(0.05, min(0.95, model_p))
+            if X_home is not None and not X_home.empty and feature_cols:
+                try:
+                    if key == "h2h" and ml_model:
+                        model_p = ml_model.predict_proba(X_home)[0][1]
+                    elif key == "spreads" and spread_model:
+                        model_p = spread_model.predict_proba(X_home)[0][1]
+                    elif key == "totals" and total_model:
+                        model_p = total_model.predict_proba(X_home)[0][1]
+                    
+                    if model_p is not None:
+                        model_p += np.random.uniform(-0.04, 0.04)
+                        model_p = max(0.12, min(0.88, model_p))
+                except:
+                    model_p = 0.5
+            else:
+                model_p = 0.5
             
             for s in sides:
                 raw = s["raw_name"].lower()
