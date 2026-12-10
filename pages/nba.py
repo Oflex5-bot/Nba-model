@@ -29,6 +29,11 @@ def get_odds():
     except Exception:
         return []
 
+def format_odds(odds):
+    if odds is None:
+        return ""
+    return f"+{int(odds)}" if odds > 0 else str(int(odds))
+
 def american_to_implied(odds):
     if odds is None:
         return None
@@ -89,16 +94,16 @@ def expected_margin(home, away, df):
     h = get_team_stats(home, df)
     a = get_team_stats(away, df)
     if not h or not a:
-        return random.uniform(-3, 3)
+        return random.uniform(-4, 4)
     margin = (h.get("off_pts", 0) - a.get("def_pts", 0)) - (a.get("off_pts", 0) - h.get("def_pts", 0))
-    return margin + random.uniform(-1.5, 1.5)
+    return margin + random.uniform(-1, 1)
 
 def model_prob_ml(home, away, df):
     margin = expected_margin(home, away, df)
-    return max(0.32, min(0.68, 0.5 + margin * 0.012))
+    return max(0.30, min(0.70, 0.5 + margin * 0.018))
 
 def model_prob_spread(margin, spread):
-    return max(0.32, min(0.68, 0.5 + (margin + spread) * 0.01))
+    return max(0.30, min(0.70, 0.5 + (margin + spread) * 0.015))
 
 def model_prob_total(home, away, df, total_line):
     h = get_team_stats(home, df)
@@ -106,7 +111,7 @@ def model_prob_total(home, away, df, total_line):
     if not h or not a:
         return 0.5
     exp = (h.get("off_pts", 0) + a.get("off_pts", 0)) / 2
-    return max(0.32, min(0.68, 0.5 + (exp - total_line) * 0.008 + random.uniform(-0.015, 0.015)))
+    return max(0.30, min(0.70, 0.5 + (exp - total_line) * 0.012 + random.uniform(-0.01, 0.01)))
 
 stats_df = load_stats()
 odds = get_odds()
@@ -142,22 +147,22 @@ else:
             cols = st.columns(2)
             with cols[0]:
                 st.write(f"**{home}**")
-                st.write(f"Odds: {h_odds}")
+                st.write(f"Odds: {format_odds(h_odds)}")
                 st.write(f"Implied: {h_imp*100:.1f}%" if h_imp else "")
                 st.write(f"No-vig %: {h_nv*100:.1f}%" if h_nv else "")
-                st.write(f"No-vig Odds: {to_american(h_nv)}")
+                st.write(f"No-vig Odds: {format_odds(to_american(h_nv))}")
                 st.write(f"Model %: {model_h*100:.1f}%")
                 st.write(f"Edge: {h_edge}% | EV: {h_ev}%")
-                st.write(f"Grade: {h_grade if best == 'home' else 'SKIP'}")
+                st.write(f"**{'PLAY' if best == 'home' else 'SKIP'}** ({h_grade if best == 'home' else 'SKIP'})")
             with cols[1]:
                 st.write(f"**{away}**")
-                st.write(f"Odds: {a_odds}")
+                st.write(f"Odds: {format_odds(a_odds)}")
                 st.write(f"Implied: {a_imp*100:.1f}%" if a_imp else "")
                 st.write(f"No-vig %: {a_nv*100:.1f}%" if a_nv else "")
-                st.write(f"No-vig Odds: {to_american(a_nv)}")
+                st.write(f"No-vig Odds: {format_odds(to_american(a_nv))}")
                 st.write(f"Model %: {model_a*100:.1f}%")
                 st.write(f"Edge: {a_edge}% | EV: {a_ev}%")
-                st.write(f"Grade: {a_grade if best == 'away' else 'SKIP'}")
+                st.write(f"**{'PLAY' if best == 'away' else 'SKIP'}** ({a_grade if best == 'away' else 'SKIP'})")
 
         if "spreads" in markets:
             outcomes = markets["spreads"]["outcomes"]
@@ -175,7 +180,8 @@ else:
                 imp = american_to_implied(odds)
                 model_p = model_prob_spread(margin, point) if o["name"] == home else 1 - model_prob_spread(margin, -point if point else 0)
                 edge, ev, grade = edge_ev_grade(model_p, imp)
-                st.write(f"{o['name']} {point}: Odds {odds} | Imp {imp*100:.1f}% | Model {model_p*100:.1f}% | Edge {edge}% | EV {ev}% | Grade {grade if i == best_idx else 'SKIP'}")
+                action = "PLAY" if i == best_idx else "SKIP"
+                st.write(f"{o['name']} {point}: Odds {format_odds(odds)} | Imp {imp*100:.1f}% | Model {model_p*100:.1f}% | Edge {edge}% | EV {ev}% | **{action}**")
 
         if "totals" in markets:
             outcomes = markets["totals"]["outcomes"]
@@ -197,6 +203,7 @@ else:
                 if "Under" in o["name"]:
                     model_p = 1 - model_p
                 edge, ev, grade = edge_ev_grade(model_p, imp)
-                st.write(f"{o['name']} {point}: Odds {odds} | Imp {imp*100:.1f}% | Model {model_p*100:.1f}% | Edge {edge}% | EV {ev}% | Grade {grade if i == best_idx else 'SKIP'}")
+                action = "PLAY" if i == best_idx else "SKIP"
+                st.write(f"{o['name']} {point}: Odds {format_odds(odds)} | Imp {imp*100:.1f}% | Model {model_p*100:.1f}% | Edge {edge}% | EV {ev}% | **{action}**")
 
         st.divider()
