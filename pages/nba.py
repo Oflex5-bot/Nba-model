@@ -9,7 +9,13 @@ from thefuzz import process
 st.set_page_config(page_title="NBA Predictions", layout="wide")
 st.title("NBA Predictions")
 
-API_KEY = st.secrets.get("ODDS_API_KEY") or os.getenv("ODDS_API_KEY") or ""
+API_KEY = os.getenv("ODDS_API_KEY") or ""
+try:
+    if hasattr(st, "secrets") and "ODDS_API_KEY" in st.secrets:
+        API_KEY = st.secrets["ODDS_API_KEY"]
+except:
+    pass
+
 
 @st.cache_data(ttl=3600)
 def load_data():
