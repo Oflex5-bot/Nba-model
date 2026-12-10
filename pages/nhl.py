@@ -17,7 +17,7 @@ except Exception:
 
 SPORT = "icehockey_nhl"
 MAIN_CSV = "nhl_betting_data.csv"
-ADVANCED_CSVS = ["nhl_advanced_stats.csv", "nhl_offense_stats.csv", "nhl_defense_stats.csv"]
+ADVANCED_CSVS = ["nhl_advanced_stats.csv"]
 
 @st.cache_data(ttl=3600)
 def load_and_train():
