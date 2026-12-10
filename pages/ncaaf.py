@@ -55,6 +55,8 @@ def load_and_train():
         "pace", "tempo", "efficiency", "rating", "net", "diff", "point_diff"
     ]
     feature_cols = [c for c in df.columns if any(k in c for k in feature_keywords)]
+    numeric_cols = df.select_dtypes(include=["number"]).columns.tolist()
+    feature_cols = [c for c in feature_cols if c in numeric_cols]
     
     if "home_score" not in df.columns or "away_score" not in df.columns:
         st.error("CSV missing home_score or away_score")
