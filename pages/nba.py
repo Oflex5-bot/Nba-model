@@ -103,15 +103,18 @@ def get_current_odds():
 def get_opening_odds(event_id):
     if not API_KEY or not event_id:
         return {}
-    past = (datetime.utcnow() - timedelta(hours=36)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    url = f"https://api.the-odds-api.com/v4/historical/sports/{SPORT}/events/{event_id}/odds?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals&oddsFormat=american&date={past}"
-    try:
-        r = requests.get(url, timeout=12)
-        if r.status_code == 200:
-            data = r.json()
-            return data.get("data", {}) if isinstance(data, dict) else {}
-    except:
-        pass
+    # Try multiple lookback times to improve chance of getting opening data
+    for hours in [24, 36, 48, 12]:
+        past = (datetime.utcnow() - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        url = f"https://api.the-odds-api.com/v4/historical/sports/{SPORT}/events/{event_id}/odds?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals&oddsFormat=american&date={past}"
+        try:
+            r = requests.get(url, timeout=12)
+            if r.status_code == 200:
+                data = r.json()
+                if isinstance(data, dict) and data.get("data"):
+                    return data.get("data", {})
+        except:
+            continue
     return {}
 
 games = get_current_odds()
