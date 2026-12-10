@@ -10,7 +10,11 @@ from thefuzz import process
 st.set_page_config(page_title="NHL Predictions", layout="wide")
 st.title("NHL Predictions")
 
-API_KEY = st.secrets.get("ODDS_API_KEY") or os.getenv("ODDS_API_KEY") or ""
+try:
+    API_KEY = st.secrets.get("ODDS_API_KEY", "") or os.getenv("ODDS_API_KEY", "")
+except Exception:
+    API_KEY = os.getenv("ODDS_API_KEY", "")
+
 SPORT = "icehockey_nhl"
 MAIN_CSV = "nhl_betting_data.csv"
 ADVANCED_CSVS = ["nhl_advanced_stats.csv", "nhl_offense_stats.csv", "nhl_defense_stats.csv"]
@@ -192,9 +196,11 @@ else:
                 nv_odds_str = f"{nv_odds:+}" if nv_odds is not None else "N/A"
                 open_str = f"{r['open_odds']:+}" if r.get("open_odds") is not None else "N/A"
                 move_str = get_movement(r.get("open_odds"), r.get("odds"))
+                current_odds = r['odds']
+                current_str = f"{current_odds:+}" if current_odds is not None else "N/A"
                 st.write(
                     f"**{r['name']}**{point_str} | "
-                    f"Open: {open_str} → Current: {r['odds']:+} (Move: {move_str}) | "
+                    f"Open: {open_str} → Current: {current_str} (Move: {move_str}) | "
                     f"Implied: {r['imp']*100:.1f}% | No-vig: {r.get('nv', 0)*100:.1f}% ({nv_odds_str}) | "
                     f"Model: {r['model']*100:.1f}% | Edge: {r['edge']}% | EV: {r['ev']}% | Grade: {r['grade']} | **{play}**"
                 )
