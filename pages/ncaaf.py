@@ -6,7 +6,10 @@ import random
 
 st.set_page_config(page_title="NCAAF Predictions", layout="wide")
 
-API_KEY = st.secrets.get("ODDS_API_KEY") or os.getenv("ODDS_API_KEY") or ""
+try:
+    API_KEY = st.secrets.get("ODDS_API_KEY") or os.getenv("ODDS_API_KEY") or ""
+except Exception:
+    API_KEY = os.getenv("ODDS_API_KEY") or ""
 
 @st.cache_data(ttl=3600)
 def load_offense():
@@ -97,11 +100,9 @@ def expected_margin(home, away, off_df, def_df):
     a = get_team_stats(away, off_df, def_df)
     if not h or not a:
         return 0
-    # Home expected points - Away expected points
     home_exp = (h.get("off_pts", 0) + a.get("def_pts", 0)) / 2
     away_exp = (a.get("off_pts", 0) + h.get("def_pts", 0)) / 2
     margin = home_exp - away_exp
-    # Yardage adjustment
     yds_diff = (h.get("off_yds", 0) - a.get("def_yds", 0)) - (a.get("off_yds", 0) - h.get("def_yds", 0))
     margin += yds_diff * 0.01
     return margin + random.uniform(-1.5, 1.5)
@@ -112,8 +113,7 @@ def model_prob_ml(home, away, off_df, def_df):
     return max(0.35, min(0.65, prob))
 
 def model_prob_spread(margin, spread):
-    # Probability home covers the spread
-    diff = margin + spread   # positive = home covers
+    diff = margin + spread
     prob = 0.5 + (diff * 0.012)
     return max(0.35, min(0.65, prob))
 
@@ -148,7 +148,6 @@ else:
         markets = {m["key"]: m for m in book["markets"]}
         margin = expected_margin(home, away, off_df, def_df)
 
-        # ---------- MONEYLINE ----------
         if "h2h" in markets:
             outcomes = markets["h2h"]["outcomes"]
             h_odds = next((o["price"] for o in outcomes if o["name"] == home), None)
@@ -184,25 +183,21 @@ else:
                 st.write(f"EV: {a_ev}%")
                 st.write(f"Grade: {a_grade if best == 'away' else 'SKIP'}")
 
-        # ---------- SPREAD ----------
         if "spreads" in markets:
             outcomes = markets["spreads"]["outcomes"]
             st.write("**Spread**")
             best_edge = -999
             best_idx = 0
-            edges = []
             for i, o in enumerate(outcomes):
                 name = o["name"]
                 point = o.get("point", 0)
                 odds = o["price"]
                 imp = american_to_implied(odds)
-                # Home is usually the first or match by name
                 if name == home:
                     model_p = model_prob_spread(margin, point)
                 else:
                     model_p = 1 - model_prob_spread(margin, -point)
                 edge, ev, grade = edge_ev_grade(model_p, imp)
-                edges.append((edge or 0, i))
                 if (edge or 0) > best_edge:
                     best_edge = edge or 0
                     best_idx = i
@@ -219,7 +214,6 @@ else:
                 grade_display = grade if i == best_idx else "SKIP"
                 st.write(f"{name} {point}: Odds {odds} | Imp {imp*100:.1f}% | No-vig Odds {to_american(imp)} | Model {model_p*100:.1f}% | Edge {edge}% | EV {ev}% | Grade {grade_display}")
 
-        # ---------- TOTAL ----------
         if "totals" in markets:
             outcomes = markets["totals"]["outcomes"]
             st.write("**Total**")

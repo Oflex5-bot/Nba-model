@@ -6,7 +6,10 @@ import random
 
 st.set_page_config(page_title="NBA Predictions", layout="wide")
 
-API_KEY = st.secrets.get("ODDS_API_KEY") or os.getenv("ODDS_API_KEY") or ""
+try:
+    API_KEY = st.secrets.get("ODDS_API_KEY") or os.getenv("ODDS_API_KEY") or ""
+except Exception:
+    API_KEY = os.getenv("ODDS_API_KEY") or ""
 
 @st.cache_data(ttl=3600)
 def load_stats():
@@ -98,7 +101,6 @@ else:
         markets = {m["key"]: m for m in book["markets"]}
         margin = expected_margin(home, away, stats_df)
 
-        # MONEYLINE
         if "h2h" in markets:
             outcomes = markets["h2h"]["outcomes"]
             h_odds = next((o["price"] for o in outcomes if o["name"] == home), None)
@@ -132,7 +134,6 @@ else:
                 st.write(f"Edge: {a_edge}% | EV: {a_ev}%")
                 st.write(f"Grade: {a_grade if best=='away' else 'SKIP'}")
 
-        # SPREAD
         if "spreads" in markets:
             outcomes = markets["spreads"]["outcomes"]
             st.write("**Spread**")
@@ -151,7 +152,6 @@ else:
                 edge, ev, grade = edge_ev_grade(model_p, imp)
                 st.write(f"{o['name']} {point}: Odds {odds} | Imp {imp*100:.1f}% | Model {model_p*100:.1f}% | Edge {edge}% | EV {ev}% | Grade {grade if i==best_idx else 'SKIP'}")
 
-        # TOTAL
         if "totals" in markets:
             outcomes = markets["totals"]["outcomes"]
             st.write("**Total**")
