@@ -268,35 +268,31 @@ def train(path, sport=None, snapshot_date=None):
     models,residual,calibrators=engines['Independent']; metrics=report['Independent']
     return (models,residual,dict(hist),metrics,d.date.max(),tables),engines,report
 
+TEAM_ALIASES = {'la kings': ('los_angeles_kings',), 'saint louis blues': ('st._louis_blues',), 'las vegas golden knights': ('vegas_golden_knights',), 'utah hockey club': ('utah_mammoth',), 'st louis blues': ('st._louis_blues',), 'utah mammoth': ('utah_mammoth',)}
+TEAM_MASCOTS = ('fighting leathernecks', 'fighting blue hens', 'fighting cardinals', 'fighting kangaroos', 'fighting squirrels', 'fighting bulldogs', 'fighting dutchmen', 'fighting panthers', 'fighting penguins', 'golden hurricanes', 'bison basketball', 'bison university', 'fighting falcons', 'fighting hornets', 'fighting knights', 'fighting muskies', 'fighting quakers', 'golden grizzlies', 'golden hurricane', 'golden tornadoes', 'princeton tigers', 'rainbow warriors', 'running bulldogs', 'bison athletics', 'fighting camels', 'fighting eagles', 'fighting illini', 'fighting koalas', 'fighting saints', 'fighting tigers', 'golden griffins', 'golden panthers', 'revolutionaries', 'runnin bulldogs', 'scarlet knights', 'thundering herd', 'bison football', 'fighting bears', 'fighting hawks', 'fighting irish', 'fighting lions', 'fighting scots', 'golden flashes', 'golden gophers', 'golden knights', 'mountain hawks', 'mountain lions', 'rainbow wahine', 'running rebels', 'yellow jackets', 'bison college', 'bison players', 'black knights', 'demon deacons', 'fighting bees', 'fighting owls', 'golden eagles', 'nittany lions', 'purple eagles', 'raging cajuns', 'runnin rebels', 'trail blazers', 'bison school', 'bison sports', 'blue raiders', 'boilermakers', 'chanticleers', 'crimson tide', 'golden bears', 'golden bulls', 'golden lions', 'horned frogs', 'leathernecks', 'mountaineers', 'ragin cajuns', 'thunderbirds', 'trailblazers', 'bison squad', 'bison state', 'bison women', 'black bears', 'blue demons', 'blue devils', 'great danes', 'highlanders', 'hilltoppers', 'jackrabbits', 'lumberjacks', 'purple aces', 'red raiders', 'river hawks', 'roadrunners', 'bison club', 'bison herd', 'bison team', 'bisonettes', 'blackbirds', 'buccaneers', 'catamounts', 'commodores', 'green wave', 'hurricanes', 'mean green', 'midshipmen', 'musketeers', 'privateers', 'razorbacks', 'red wolves', 'retrievers', 'sea wolves', 'sun devils', 'volunteers', 'wolverines', 'anteaters', 'bear cats', 'bear kats', 'big green', 'billikens', 'bison men', 'blue gold', 'blue hens', 'blue hose', 'blue jays', 'buffaloes', 'cardinals', 'cavaliers', 'chippewas', 'crusaders', 'explorers', 'governors', 'grizzlies', 'hurricane', 'islanders', 'kangaroos', 'mastodons', 'mavericks', 'minutemen', 'moccasins', 'red flash', 'red foxes', 'red hawks', 'red storm', 'sea hawks', 'seawolves', 'seminoles', 'sky hawks', 'sycamores', 'tar heels', 'terrapins', 'wolf pack', 'bearcats', 'bearkats', 'big blue', 'bluejays', 'buckeyes', 'bulldogs', 'colonels', 'cyclones', 'dolphins', 'dutchmen', 'hawkeyes', 'hoosiers', 'jayhawks', 'leopards', 'matadors', 'monarchs', 'mustangs', 'paladins', 'panthers', 'patriots', 'peacocks', 'penguins', 'pioneers', 'ramblers', 'redbirds', 'redhawks', 'seahawks', 'shockers', 'skyhawks', 'spartans', 'terriers', 'vaqueros', 'warhawks', 'warriors', 'wildcats', 'wolfpack', 'badgers', 'beavers', 'bengals', 'big red', 'blazers', 'bobcats', 'bonnies', 'broncos', 'cougars', 'cowboys', 'crimson', 'dragons', 'falcons', 'gauchos', 'hatters', 'hornets', 'huskies', 'jaguars', 'jaspers', 'keydets', 'knights', 'ospreys', 'phoenix', 'pirates', 'quakers', 'rockets', 'salukis', 'sooners', 'spiders', 'thunder', 'tommies', 'toreros', 'trojans', 'aggies', 'aztecs', 'bisons', 'broncs', 'bruins', 'camels', 'demons', 'eagles', 'flames', 'flyers', 'friars', 'gators', 'hokies', 'lakers', 'miners', 'orange', 'pilots', 'racers', 'rebels', 'saints', 'sharks', 'tigers', 'titans', '49ers', 'beach', 'bears', 'bison', 'bulls', 'ducks', 'gaels', 'hawks', 'hoyas', 'lions', 'lobos', 'lopes', 'norse', 'pride', 'stags', 'tribe', 'waves', 'aces', 'dons', 'mocs', 'owls', 'rams', 'utes', 'zags', 'zips')
 def resolve(name,hist):
     if name in hist: return name
     n=norm(name)
-    keys=defaultdict(list)
-    for k in hist: keys[norm(k)].append(k)
-    aliases={'uconn':'connecticut','uconn huskies':'connecticut','connecticut huskies':'connecticut','fau':'florida atlantic','fau owls':'florida atlantic','la clippers':'los angeles clippers','la lakers':'los angeles lakers','la kings':'los angeles kings','la rams':'los angeles rams','la chargers':'los angeles chargers','utah mammoth':'utah hockey club','utah hockey club':'utah mammoth','washington commanders':'washington football team','appalachian state':'appalachian st','app state':'appalachian st','nc state':'north carolina state','ole miss':'mississippi','umass':'massachusetts','ucf':'central florida','utsa':'texas san antonio','byu cougars':'byu'}
-    # Verified school-name variants; never select a fuzzy or ambiguous match.
-    variants = {'tulsa golden hurricane':'tulsa','uconn huskies':'connecticut','florida atlantic owls':'florida atlantic','kennesaw state owls':'kennesaw state','app state':'appalachian st','appalachian state':'appalachian st','nc state':'north carolina state','ole miss':'mississippi','ucf':'central florida','utsa':'texas san antonio','umass':'massachusetts','miami fl':'miami florida','miami oh':'miami ohio','san jose state':'san jose st','sam houston':'sam houston state','fiu':'florida international','uab':'alabama birmingham','utep':'texas el paso','unlv':'nevada las vegas','lsu':'louisiana state','smu':'southern methodist','tcu':'texas christian','usc':'southern california'}
-    aliases.update(variants)
-    def forms(base):
-        result={base, aliases.get(base,base)}
-        result.update(k for k,v in aliases.items() if v==base)
-        for x in list(result):
-            if x.endswith(' state'): result.add(x[:-6]+' st')
-            if x.endswith(' st'): result.add(x[:-3]+' state')
-        return result
-    def unique(k):
-        return keys[k][0] if len(keys.get(k,[]))==1 else None
-    if n in keys: return unique(n)
-    direct={k for form in forms(n) for k in keys.get(form,[])}
+    keys=defaultdict(set)
+    for k in hist: keys[norm(k)].add(k)
+    def candidates(base):
+        if base in keys: return keys[base]
+        explicit=set()
+        for k in TEAM_ALIASES.get(base,()):
+            if k in hist: explicit.add(k)
+            else: explicit.update(keys.get(norm(k),set()))
+        if explicit: return explicit
+        alt=base[:-6]+' st' if base.endswith(' state') else base[:-3]+' state' if base.endswith(' st') else base
+        return keys.get(alt,set())
+    direct=candidates(n)
     if direct: return next(iter(direct)) if len(direct)==1 else None
-    # Strip only recognized mascot suffixes, never arbitrary words or fuzzy guesses.
-    mascots=('golden hurricane','hurricane','fighting blue hens','fighting leathernecks','leathernecks','fighting saints','fighting knights','fighting bees','fighting scots','fighting owls','fighting bulldogs','fighting eagles','fighting tigers','fighting bears','fighting lions','fighting panthers','fighting cardinals','fighting falcons','fighting hornets','hornets','mountain hawks','mountain lions','red foxes','purple aces','blue raiders','golden lions','golden hurricanes','golden tornadoes','dutchmen','fighting dutchmen','red wolves','blue demons','bearcats','huskies','owls','bulldogs','jaguars','crimson tide','buckeyes','wolverines','spartans','wildcats','tigers','bears','eagles','cougars','panthers','lions','knights','golden knights','golden bears','golden gophers','fighting irish','nittany lions','sun devils','red raiders','horned frogs','yellow jackets','blue devils','tar heels','wolfpack','mountaineers','rebels','minutemen','roadrunners','aggies','broncos','cardinals','falcons','rockets','bobcats','rams','buffaloes','utes','ducks','beavers','trojans','bruins','seminoles','gators','hurricanes','volunteers','commodores','razorbacks','sooners','cowboys','jayhawks','cyclones','boilermakers','hoosiers','hawkeyes','badgers','terrapins','scarlet knights','demon deacons','cavaliers','hokies','orange','golden flashes','zips','thundering herd','hilltoppers','mean green','raging cajuns','ragin cajuns','chanticleers','monarchs','pirates','mustangs','green wave','bearcats','bulls','blazers','rainbow warriors','aztecs','lobos','wolf pack','spartans','fighting illini','redhawks','chippewas','golden eagles','black knights','midshipmen','paladins','catamounts','blue hens','penguins','salukis','jackrabbits','bison','grizzlies','redbirds','sycamores','colonels','governors','mocs','keydets','spiders','tribe','crusaders','terriers','big red','quakers','princeton tigers','dolphins','seawolves','great danes','phoenix','titans','matadors','anteaters','gauchos','highlanders','49ers','explorers','friars','musketeers','bluejays','shockers','gaels','dons','pilots','toreros','waves','zags','billikens','bonnies','ramblers','flyers','patriots','revolutionaries','hoyas','red storm','peacocks','jaspers','broncs','stags','saints','purple eagles','golden griffins','bearkats','lumberjacks','thunderbirds','trailblazers','lopes','vaqueros','islanders','privateers','demons','warhawks','trojans','aces','racers','bruins','bisons','hatters','ospreys','dolphins','flames','camels','fighting camels','buccaneers','blue hose','running bulldogs','retrievers','river hawks','black bears','seahawks','dragons','pride','fighting hawks')
-    candidates=set()
-    for mascot in mascots:
+    if 'nhl' not in ('ncaab','ncaaf'): return None
+    # Prefer the longest recognized mascot; never use fuzzy school-name guesses.
+    for mascot in sorted(TEAM_MASCOTS,key=len,reverse=True):
         if n.endswith(' '+mascot):
-            base=n[:-len(mascot)-1]
-            for form in forms(base): candidates.update(keys.get(form,[]))
-    return next(iter(candidates)) if len(candidates)==1 else None
+            found=candidates(n[:-len(mascot)-1])
+            if found: return next(iter(found)) if len(found)==1 else None
+    return None
 
 def audit_team_names(names, hist):
     return [{'API team': name, 'Historical team': resolve(name,hist) or 'UNMATCHED / AMBIGUOUS'} for name in sorted(set(names))]
@@ -370,21 +366,23 @@ def fetch_scores(sport,key):
 
 def consensus(game, excluded, market, names, point):
     refs=[]
+    diag={"examined":0,"excluded/duplicate":0,"missing paired market":0,"different line":0,"stale/missing timestamp":0,"invalid odds":0}
     seen=set(); now=pd.Timestamp.now(tz='UTC')
     started=pd.Timestamp(game['commence_time'])<=now if game.get('commence_time') else False
     for b in game.get('bookmakers',[]):
-        if b['key']==excluded or b['key'] in seen: continue
+        diag['examined']+=1
+        if b['key']==excluded or b['key'] in seen: diag['excluded/duplicate']+=1; continue
         seen.add(b['key'])
         m=next((m for m in b.get('markets',[]) if m['key']==market),{})
         outcomes=[next((o for o in m.get('outcomes',[]) if o['name']==n),None) for n in names]
-        if any(o is None for o in outcomes) or len(m.get('outcomes',[]))!=2: continue
-        if market!='h2h' and (outcomes[0].get('point')!=point or outcomes[1].get('point')!=(-point if market=='spreads' else point)): continue
+        if any(o is None for o in outcomes) or len(m.get('outcomes',[]))!=2: diag['missing paired market']+=1; continue
+        if market!='h2h' and (outcomes[0].get('point')!=point or outcomes[1].get('point')!=(-point if market=='spreads' else point)): diag['different line']+=1; continue
         try:
             stamp=pd.to_datetime(m.get('last_update') or b.get('last_update'),utc=True,errors='coerce')
-            if pd.isna(stamp) or not 0 <= (now-stamp).total_seconds() <= (180 if started else 900):continue
+            if pd.isna(stamp) or not 0 <= (now-stamp).total_seconds() <= (180 if started else 900):diag["stale/missing timestamp"]+=1;continue
             raw=np.array([implied(o['price']) for o in outcomes]); refs.append(raw/raw.sum())
-        except (ValueError,TypeError,KeyError): continue
-    return refs
+        except (ValueError,TypeError,KeyError): diag["invalid odds"]+=1; continue
+    return refs,diag
 
 def movement(game, book, market, outcome, stamp):
     # Session history is observed quotes, not verified opening odds.
@@ -419,15 +417,45 @@ def agreement_fields(row):
     ev_status = ('⚪ Insufficient EV estimates' if len(evs)<2 else '🟢 All positive' if all(v>0 for v in evs) else '🔴 All negative' if all(v<0 for v in evs) else '⚪ All break-even' if all(v==0 for v in evs) else '🟡 Mixed / break-even')
     return {'Model agreement':status,'All-model gap (pp)':gap if gap is not None else 'N/A','EV agreement':ev_status+f' ({len(evs)}/4 available)'}
 
-def display_market(frame, label):
-    cols=['Side','Book','Odds','Current line','Implied %','Vig %','Hold %','No-vig %','No-vig odds','Model % (no push)','Model odds','EV %','Grade','Independent %','Market %','Hybrid %','Consensus %','Independent EV %','Market EV %','Hybrid EV %','Consensus EV %','Consensus grade','Model agreement','All-model gap (pp)','EV agreement','Extreme model EV flag']
-    st.caption("Agreement is descriptive, not validated confidence. Missing models are counted explicitly; shared inputs mean estimates are not independent.")
-    st.dataframe(frame[[c for c in cols if c in frame]].round(2),hide_index=True,use_container_width=True)
-    with st.expander(label+' — live line movement',expanded=True):
-        cols=['Side','Book','First seen odds','Previous odds','Odds','First seen line','Previous line','Current line','Live point change','Live price change (pp)','Quote time','First seen time','Prior odds','Prior line','Line movement','Price movement (pp)','Snapshot']
-        st.dataframe(frame[[c for c in cols if c in frame]].round(2),hide_index=True,use_container_width=True)
-    with st.expander(label+' — all model details'):
-        st.dataframe(frame.round(2),hide_index=True,use_container_width=True)
+def finite_number(v):
+    return isinstance(v, (int,float,np.number)) and np.isfinite(v)
+
+def market_summary(frame, active):
+    rows=frame.to_dict('records')
+    if len(rows)!=2: return {}
+    a,b=rows; votes={}; counts=[0,0]
+    for name in ('Independent','Market','Hybrid','Consensus'):
+        x,y=a.get(name+' %'),b.get(name+' %')
+        if not (finite_number(x) and finite_number(y)): votes[name]='Unavailable'; continue
+        i=0 if x>y+1e-8 else 1 if y>x+1e-8 else None
+        votes[name]=rows[i]['Side'] if i is not None else 'Even'
+        if i is not None: counts[i]+=1
+    x,y=a.get('Model % (no push)'),b.get('Model % (no push)')
+    favorite='Unavailable'; advantage='N/A'
+    if finite_number(x) and finite_number(y):
+        favorite=a['Side'] if x>y+1e-8 else b['Side'] if y>x+1e-8 else 'Even'
+        advantage=round(abs(x-y),2)
+    evs=[r.get('EV %') for r in rows]
+    positive=[r['Side'] for r in rows if finite_number(r.get('EV %')) and r['EV %']>0]
+    value=', '.join(positive) if positive else 'No positive EV' if all(finite_number(v) for v in evs) else 'Incomplete EV data'
+    return {'Probability agreement':a.get('Model agreement'),'Gap (pp)':a.get('All-model gap (pp)'), 'Primary model':active,'Higher conditional probability':favorite,'Probability advantage (pp)':advantage,'Directional votes':f"{a['Side']}: {counts[0]} | {b['Side']}: {counts[1]}",'Positive primary EV':value,'Consensus diagnostics':a.get('Consensus diagnostics','N/A'),'Votes by model':votes}
+
+def display_market(frame, label, active):
+    for book, pair in frame.groupby('Book',sort=False):
+        st.markdown('**'+str(book)+' — '+label+'**')
+        summary=market_summary(pair,active)
+        votes=summary.pop('Votes by model',{})
+        st.table(pd.DataFrame(list(summary.items()),columns=['Market summary','Result']))
+        st.caption('Directional votes: '+ ' | '.join(f'{k}: {v}' for k,v in votes.items())+'. Models share inputs; agreement is not validated confidence.')
+        cols=['Side','Odds','Current line','Implied %','Vig %','Hold %','No-vig %','No-vig odds','Model % (no push)','Model odds','Edge (pp)','Break-even edge (pp)','EV %','Grade','EV agreement']
+        st.dataframe(pair.reindex(columns=cols).round(2),hide_index=True,use_container_width=True)
+        cols=['Side','Independent %','Market %','Hybrid %','Consensus %','Independent EV %','Market EV %','Hybrid EV %','Consensus EV %','Consensus grade','Extreme model EV flag']
+        st.dataframe(pair.reindex(columns=cols).round(2),hide_index=True,use_container_width=True)
+        with st.expander(label+' — live line movement'):
+            cols=['Side','Book','First seen odds','Previous odds','Odds','First seen line','Previous line','Current line','Live point change','Live price change (pp)','Quote time','First seen time','Prior odds','Prior line','Line movement','Price movement (pp)','Snapshot']
+            st.dataframe(pair.reindex(columns=cols).round(2),hide_index=True,use_container_width=True)
+        with st.expander(label+' — all model details'):
+            st.dataframe(pair.round(2),hide_index=True,use_container_width=True)
 
 def render(sport):
     st.set_page_config(page_title=sport.upper()+' Predictions',layout='wide')
@@ -465,9 +493,25 @@ def _render_body(sport):
         audit=audit_team_names([g[k] for g in games for k in ('home_team','away_team')],bundle[2])
         st.write(f"Matched {sum(x['Historical team'] != 'UNMATCHED / AMBIGUOUS' for x in audit)} of {len(audit)} API teams")
         st.dataframe(pd.DataFrame(audit),hide_index=True)
-        if any(x['Historical team']=='UNMATCHED / AMBIGUOUS' for x in audit):st.error('Team audit failed: unresolved names must be reviewed; no guessed match.')
+        if any(x['Historical team']=='UNMATCHED / AMBIGUOUS' for x in audit):
+            unresolved=[x for x in audit if x['Historical team']=='UNMATCHED / AMBIGUOUS']
+            st.error(f'{len(unresolved)} unresolved API team names — predictions withheld for affected games only.')
+            st.dataframe(pd.DataFrame(unresolved),hide_index=True)
         elif audit:st.success('All team names in this API response resolved. Identity still requires alias review.')
         else:st.warning('No API teams returned; audit not verified.')
+    if st.button('Audit all scheduled API teams (no odds credits)'):
+        try:
+            response=requests.get(f'https://api.the-odds-api.com/v4/sports/{SPORTS[sport]}/events',headers={'x-api-key':key},timeout=20)
+            response.raise_for_status()
+            events=response.json()
+            if not isinstance(events,list): raise ValueError('Unexpected events response')
+            rows=audit_team_names([g[k] for g in events for k in ('home_team','away_team')],bundle[2])
+            failures=[r for r in rows if r['Historical team']=='UNMATCHED / AMBIGUOUS']
+            st.write(f'Scheduled team audit: {len(rows)-len(failures)}/{len(rows)} resolved; {len(failures)} unresolved. Empty results do not verify coverage.')
+            st.dataframe(pd.DataFrame(failures or rows),hide_index=True)
+            st.download_button('Download scheduled team audit CSV',pd.DataFrame(rows).to_csv(index=False),file_name=f'{sport}_team_audit.csv',mime='text/csv')
+        except (requests.RequestException,ValueError,KeyError,TypeError):
+            st.warning('Scheduled team audit unavailable; check API access. No coverage claim made.')
     historical,stamp,err=fetch(SPORTS[sport],key,True) if st.checkbox('Show 24-hour historical snapshot',value=False) else ([],None,None)
     if err:st.warning(err)
     old={g['id']:g for g in historical}; books=sorted({b['key'] for g in games for b in g.get('bookmakers',[])})
@@ -499,7 +543,7 @@ def _render_body(sport):
             st.info('Live market-consensus EV is shown when at least three other books quote the same line. Independent in-game XGBoost remains unavailable.')
         pred=None if started else predict(bundle,h,a,date,sport)
         if pred is None and not started:st.warning('Model N/A: '+prediction_issue(bundle,h,a,date))
-        elif pred is not None:st.write(f'Projected margin (home): {pred[2][0]:.2f} | Projected total: {pred[2][1]:.2f}')
+        elif pred is not None:st.caption('Independent score projection available; see model-specific projections below.')
         game_rows=[]
         for b in g.get('bookmakers',[]):
             selected=b['key']
@@ -507,6 +551,19 @@ def _render_body(sport):
             if pred is not None and 'Independent' not in predictions: predictions['Independent']=(*pred,engines['Independent'][2])
             primary=predictions.get(active)
             if book!='All sportsbooks' and selected!=book: continue
+            if predictions:
+                projection_rows=[]
+                for name, prediction in predictions.items():
+                    margins, totals = prediction[:2]
+                    margin,total=float(np.mean(margins)),float(np.mean(totals))
+                    probs=probabilities(prediction,'h2h')
+                    q=probs[0][0]/(probs[0][0]+probs[0][1]) if probs[0][0]+probs[0][1]>0 else np.nan
+                    score_fav=h if margin>0 else a if margin<0 else 'Even'
+                    prob_fav=h if q>0.5 else a if q<0.5 else 'Even' if np.isfinite(q) else 'Unavailable'
+                    projection_rows.append({'Model':name,'Home score':(total+margin)/2,'Away score':(total-margin)/2,'Home margin':margin,'Total':total,'Score favorite':score_fav,'ML probability favorite':prob_fav,'Home ML % (no push)':100*q,'Consistency':'Different favorites — review' if score_fav!=prob_fav else 'Same favorite'})
+                st.caption(f'{selected}: score means from simulated outcomes; calibrated ML probabilities may differ. Home: {h}; Away: {a}.')
+                st.dataframe(pd.DataFrame(projection_rows).round(2),hide_index=True,use_container_width=True)
+
             if not started and primary is None: st.caption(f'{selected}: {active} unavailable — '+('complete paired ML/spread/total required' if active in ('Market','Hybrid') and book_quote(b,h,a) is None else 'historical team/date coverage or model training unavailable'))
             
             ob=next((b for b in old.get(g['id'],{}).get('bookmakers',[]) if b['key']==selected),{})
@@ -518,7 +575,7 @@ def _render_body(sport):
                 try:rows=market_math([o['price'] for o in outcomes],probabilities(primary,key,p))
                 except ValueError:st.caption('Invalid odds');continue
                 rows=select_play(rows, validated=False)
-                refs=consensus(g,selected,key,names,p)
+                refs,diag=consensus(g,selected,key,names,p)
                 for i,r in enumerate(rows):
                     r['Book']=selected
                     for model_name in ['Independent','Market','Hybrid']:
@@ -537,6 +594,8 @@ def _render_body(sport):
                         if len(vals)<2 or max(vals)-min(vals)>5 or r['EV %']>=30:r['Grade']='C-'
                     r['Grade basis']='Provisional; positive grades capped for unvalidated models' if not started else 'No live XGBoost'
                     r['Consensus books']=len(refs)
+                    r['Consensus diagnostics']=f'{len(refs)}/3 minimum eligible; '+', '.join(f'{k}: {v}' for k,v in diag.items())
+                    r['Break-even edge (pp)']=r['Model % (no push)']-r['Implied %'] if finite_number(r['Model % (no push)']) else 'N/A'
                     r['Consensus %']=100*float(np.median([v[i] for v in refs])) if len(refs)>=3 else 'N/A'
                     conditional=100*(r['Consensus %']/100/implied(outcomes[i]['price'])-1) if len(refs)>=3 else 'N/A'
                     r['Consensus EV (conditional) %']=conditional
@@ -569,7 +628,7 @@ def _render_body(sport):
                 with tab:
                     subset=frame[frame['Market']==label]
                     if subset.empty: st.info('No paired market available.')
-                    else: display_market(subset,label)
+                    else: display_market(subset,label,active if not started else "Unavailable (live)")
         st.divider()
     if not shown: st.info('No matching events with available odds.')
     st.header('Experimental pregame EV rankings — '+active)
