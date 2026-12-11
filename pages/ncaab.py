@@ -277,6 +277,8 @@ TEAM_MASCOTS = TEAM_MASCOTS + ('braves', 'lancers', 'vikings', 'rattlers', 'roos
 
 TEAM_ALIASES.update({'cal st bakersfield': ('csu_bakersfield',), 'cal st fullerton': ('cs_fullerton',), 'cal st northridge': ('cs_northridge',), 'miami fl hurricanes': ('miami_florida',), 'texas a m commerce lions': ('east_texas_a&m',), 'saint francis pa red flash': ('st_francis_pa',)})
 
+TEAM_ALIASES.update({"csu northridge": ("cs_northridge",), "csun": ("cs_northridge",), "csu bakersfield": ("csu_bakersfield",), "csu fullerton": ("cs_fullerton",)})
+
 def resolve(name,hist):
     if name in hist: return name
     n=norm(name)
