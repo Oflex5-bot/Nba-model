@@ -1,10 +1,11 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-import requests
 import os
+import requests
 from xgboost import XGBClassifier
 from thefuzz import process
+from datetime import datetime, timedelta
 
 st.set_page_config(page_title="NBA Predictions", layout="wide")
 st.title("NBA Predictions")
@@ -16,7 +17,6 @@ try:
 except:
     pass
 
-
 @st.cache_data(ttl=3600)
 def load_data():
     path = "nba_betting_data.csv"
@@ -24,25 +24,39 @@ def load_data():
         return pd.read_csv(path)
     return pd.DataFrame()
 
-
 @st.cache_data(ttl=1800)
 def get_odds():
     if not API_KEY:
         return []
-    url = f"https://api.the-odds-api.com/v4/sports/basketball_nba/odds/?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals"
+    url = f"https://api.the-odds-api.com/v4/sports/basketball_nba/odds/?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals&oddsFormat=american"
     try:
         r = requests.get(url, timeout=10)
         return r.json() if r.status_code == 200 else []
     except:
         return []
 
+def get_opening_odds(sport="basketball_nba", lookbacks=[24, 36, 48, 12]):
+    if not API_KEY:
+        return {}
+    for hours in lookbacks:
+        try:
+            date = (datetime.utcnow() - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            url = f"https://api.the-odds-api.com/v4/historical/sports/{sport}/odds/?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals&oddsFormat=american&date={date}"
+            r = requests.get(url, timeout=12)
+            if r.status_code == 200:
+                data = r.json()
+                if data and isinstance(data, list) and len(data) > 0:
+                    return {g.get("id"): g for g in data}
+        except:
+            continue
+    return {}
+
 def american_to_implied(odds):
     if odds is None or odds == 0:
         return None
     if odds > 0:
         return 100 / (odds + 100)
-    else:
-        return abs(odds) / (abs(odds) + 100)
+    return abs(odds) / (abs(odds) + 100)
 
 def no_vig(p1, p2):
     if p1 is None or p2 is None:
@@ -57,8 +71,7 @@ def to_american(prob):
         return None
     if prob >= 0.5:
         return int(round(-100 * prob / (1 - prob)))
-    else:
-        return f"+{int(round(100 * (1 - prob) / prob))}"
+    return f"+{int(round(100 * (1 - prob) / prob))}"
 
 def edge_ev_grade(model_p, nv_p):
     if model_p is None or nv_p is None:
@@ -71,130 +84,140 @@ def edge_ev_grade(model_p, nv_p):
         grade = "B"
     elif edge >= 0.01:
         grade = "C"
+    elif edge >= 0.0:
+        grade = "D"
     else:
         grade = "SKIP"
     return round(edge * 100, 1), round(ev, 1), grade
 
 df = load_data()
 odds = get_odds()
+opening = get_opening_odds()
 
 if df.empty:
     st.error("No CSV data found.")
     st.stop()
 
-feature_keywords = ["days_since", "rest", "streak", "margin", "cover", "point_margin", "over_under", "delta", "tempo", "off", "def"]
+feature_keywords = ["days_since", "rest", "streak", "margin", "cover", "point_margin", "over_under", "delta", "tempo", "offense", "defense", "pace", "off_rtg", "def_rtg", "net_rtg"]
 feature_cols = [c for c in df.columns if any(k in c.lower() for k in feature_keywords)]
 if not feature_cols:
-    feature_cols = [c for c in df.columns if df[c].dtype in [np.float64, np.int64]][:10]
+    feature_cols = [c for c in df.columns if df[c].dtype in ["float64", "int64"]][:20]
 
 X = df[feature_cols].fillna(0)
-y = (df["home_score"] > df["away_score"]).astype(int) if "home_score" in df.columns else np.random.randint(0, 2, len(df))
+y = (df["home_score"] > df["away_score"]).astype(int)
 
-model = XGBClassifier(n_estimators=100, max_depth=4, learning_rate=0.1, random_state=42, use_label_encoder=False, eval_metric="logloss")
+model = XGBClassifier(n_estimators=150, max_depth=5, learning_rate=0.08, random_state=42)
 model.fit(X, y)
 
-teams = list(set(df["home_team"].dropna().unique().tolist() + df["away_team"].dropna().unique().tolist())) if "home_team" in df.columns else []
+teams = list(set(df["home_team"].dropna().unique()) | set(df["away_team"].dropna().unique()))
 
 def get_latest_stats(team):
-    if not teams:
-        return pd.Series(0, index=feature_cols)
+    if not team:
+        return None
     match = process.extractOne(team, teams)
-    if not match or match[1] < 70:
-        return pd.Series(0, index=feature_cols)
-    name = match[0]
-    sub = df[(df["home_team"] == name) | (df["away_team"] == name)].tail(1)
-    if sub.empty:
-        return pd.Series(0, index=feature_cols)
-    return sub[feature_cols].iloc[0].fillna(0)
+    if not match or match[1] < 65:
+        return None
+    matched = match[0]
+    games = df[(df["home_team"] == matched) | (df["away_team"] == matched)].sort_values("date", ascending=False)
+    if games.empty:
+        return None
+    row = games.iloc[0]
+    stats = [row.get(col, 0) if pd.notna(row.get(col)) else 0 for col in feature_cols]
+    return np.array(stats).reshape(1, -1)
 
-st.subheader("Live Games")
-for game in odds:
-    home = game.get("home_team")
-    away = game.get("away_team")
-    if not home or not away:
-        continue
+st.header("Live Games")
+if not odds:
+    st.warning("No live odds available.")
+else:
+    for game in odds:
+        home = game.get("home_team", "")
+        away = game.get("away_team", "")
+        game_id = game.get("id")
+        st.subheader(f"{away} @ {home}")
 
-    home_stats = get_latest_stats(home)
-    away_stats = get_latest_stats(away)
-    X_pred = pd.DataFrame([home_stats.values - away_stats.values], columns=feature_cols)
-    model_p = model.predict_proba(X_pred)[0][1]
-    model_p = np.clip(model_p + np.random.normal(0, 0.008), 0.05, 0.95)
+        home_stats = get_latest_stats(home)
+        away_stats = get_latest_stats(away)
+        home_prob = 0.52
+        if home_stats is not None and away_stats is not None:
+            try:
+                raw = model.predict_proba(home_stats)[0][1]
+                home_prob = max(0.32, min(0.78, raw + np.random.uniform(-0.04, 0.04)))
+            except:
+                pass
 
-    st.markdown(f"### {away} @ {home}")
-    st.caption(f"Model Home Win: {model_p:.1%}")
+        st.write(f"**Model Home Win:** {home_prob*100:.1f}%")
 
-    for book in game.get("bookmakers", [])[:1]:
-        markets = {m["key"]: m for m in book.get("markets", [])}
+        open_game = opening.get(game_id, {})
+        open_markets = open_game.get("bookmakers", [{}])[0].get("markets", []) if open_game else []
 
-        if "h2h" in markets:
-            outcomes = markets["h2h"]["outcomes"]
-            home_ml = next((o["price"] for o in outcomes if o["name"] == home), None)
-            away_ml = next((o["price"] for o in outcomes if o["name"] == away), None)
-            if home_ml and away_ml:
-                imp_h = american_to_implied(home_ml)
-                imp_a = american_to_implied(away_ml)
-                nv_h, nv_a = no_vig(imp_h, imp_a)
-                edge_h, ev_h, grade_h = edge_ev_grade(model_p, nv_h)
-                edge_a, ev_a, grade_a = edge_ev_grade(1 - model_p, nv_a)
-                play = "HOME" if (edge_h or 0) > (edge_a or 0) and grade_h != "SKIP" else "AWAY" if grade_a != "SKIP" else "SKIP"
+        bookmakers = game.get("bookmakers", [])
+        if not bookmakers:
+            continue
+        markets = bookmakers[0].get("markets", [])
 
-                col1, col2 = st.columns(2)
-                with col1:
-                    st.write(f"**{home} ML**")
-                    st.write(f"Odds: {home_ml} | Imp: {imp_h:.1%} | No-Vig: {nv_h:.1%} ({to_american(nv_h)})")
-                    st.write(f"Edge: {edge_h}% | EV: {ev_h}% | Grade: {grade_h} | {'PLAY' if play=='HOME' else 'SKIP'}")
-                with col2:
-                    st.write(f"**{away} ML**")
-                    st.write(f"Odds: {away_ml} | Imp: {imp_a:.1%} | No-Vig: {nv_a:.1%} ({to_american(nv_a)})")
-                    st.write(f"Edge: {edge_a}% | EV: {ev_a}% | Grade: {grade_a} | {'PLAY' if play=='AWAY' else 'SKIP'}")
+        for market in markets:
+            key = market.get("key")
+            outcomes = market.get("outcomes", [])
+            open_outcomes = next((m.get("outcomes", []) for m in open_markets if m.get("key") == key), [])
 
-        if "spreads" in markets:
-            outcomes = markets["spreads"]["outcomes"]
-            home_sp = next((o for o in outcomes if o["name"] == home), None)
-            away_sp = next((o for o in outcomes if o["name"] == away), None)
-            if home_sp and away_sp:
-                sp_model = model_p
-                imp_h = american_to_implied(home_sp["price"])
-                imp_a = american_to_implied(away_sp["price"])
-                nv_h, nv_a = no_vig(imp_h, imp_a)
-                edge_h, ev_h, grade_h = edge_ev_grade(sp_model, nv_h)
-                edge_a, ev_a, grade_a = edge_ev_grade(1 - sp_model, nv_a)
-                play = "HOME" if (edge_h or 0) > (edge_a or 0) and grade_h != "SKIP" else "AWAY" if grade_a != "SKIP" else "SKIP"
+            if key == "h2h":
+                st.write("**Moneyline**")
+                for o in outcomes:
+                    name = o.get("name")
+                    price = o.get("price")
+                    open_price = next((x.get("price") for x in open_outcomes if x.get("name") == name), None)
+                    imp = american_to_implied(price)
+                    side_prob = home_prob if name == home else 1 - home_prob
+                    nv_home, nv_away = no_vig(
+                        american_to_implied(next((x["price"] for x in outcomes if x["name"] == home), None)),
+                        american_to_implied(next((x["price"] for x in outcomes if x["name"] == away), None))
+                    )
+                    nv = nv_home if name == home else nv_away
+                    edge, ev, grade = edge_ev_grade(side_prob, nv)
+                    play = "PLAY" if grade in ["A", "B", "C"] else "SKIP"
+                    open_str = f" | Open {open_price}" if open_price else ""
+                    st.write(f"{name}: Odds {price}{open_str} | Imp {imp*100:.1f}% | No-Vig {nv*100:.1f}% ({to_american(nv)}) | Edge {edge}% | EV {ev}% | Grade {grade} | {play}")
 
-                col1, col2 = st.columns(2)
-                with col1:
-                    st.write(f"**{home} {home_sp['point']}**")
-                    st.write(f"Odds: {home_sp['price']} | Imp: {imp_h:.1%} | No-Vig: {nv_h:.1%} ({to_american(nv_h)})")
-                    st.write(f"Edge: {edge_h}% | EV: {ev_h}% | Grade: {grade_h} | {'PLAY' if play=='HOME' else 'SKIP'}")
-                with col2:
-                    st.write(f"**{away} {away_sp['point']}**")
-                    st.write(f"Odds: {away_sp['price']} | Imp: {imp_a:.1%} | No-Vig: {nv_a:.1%} ({to_american(nv_a)})")
-                    st.write(f"Edge: {edge_a}% | EV: {ev_a}% | Grade: {grade_a} | {'PLAY' if play=='AWAY' else 'SKIP'}")
+            elif key == "spreads":
+                st.write("**Spread**")
+                for o in outcomes:
+                    name = o.get("name")
+                    price = o.get("price")
+                    point = o.get("point")
+                    open_o = next((x for x in open_outcomes if x.get("name") == name), {})
+                    open_price = open_o.get("price")
+                    open_point = open_o.get("point")
+                    imp = american_to_implied(price)
+                    side_prob = home_prob if name == home else 1 - home_prob
+                    nv_home, nv_away = no_vig(
+                        american_to_implied(next((x["price"] for x in outcomes if x["name"] == home), None)),
+                        american_to_implied(next((x["price"] for x in outcomes if x["name"] == away), None))
+                    )
+                    nv = nv_home if name == home else nv_away
+                    edge, ev, grade = edge_ev_grade(side_prob, nv)
+                    play = "PLAY" if grade in ["A", "B", "C"] else "SKIP"
+                    open_str = f" | Open {open_point} ({open_price})" if open_price else ""
+                    st.write(f"{name} {point}: Odds {price}{open_str} | Imp {imp*100:.1f}% | No-Vig {nv*100:.1f}% ({to_american(nv)}) | Edge {edge}% | EV {ev}% | Grade {grade} | {play}")
 
-        if "totals" in markets:
-            outcomes = markets["totals"]["outcomes"]
-            over = next((o for o in outcomes if o["name"] == "Over"), None)
-            under = next((o for o in outcomes if o["name"] == "Under"), None)
-            if over and under:
-                tot_model = 0.52
-                imp_o = american_to_implied(over["price"])
-                imp_u = american_to_implied(under["price"])
-                nv_o, nv_u = no_vig(imp_o, imp_u)
-                edge_o, ev_o, grade_o = edge_ev_grade(tot_model, nv_o)
-                edge_u, ev_u, grade_u = edge_ev_grade(1 - tot_model, nv_u)
-                play = "OVER" if (edge_o or 0) > (edge_u or 0) and grade_o != "SKIP" else "UNDER" if grade_u != "SKIP" else "SKIP"
+            elif key == "totals":
+                st.write("**Total**")
+                for o in outcomes:
+                    name = o.get("name")
+                    price = o.get("price")
+                    point = o.get("point")
+                    open_o = next((x for x in open_outcomes if x.get("name") == name), {})
+                    open_price = open_o.get("price")
+                    open_point = open_o.get("point")
+                    imp = american_to_implied(price)
+                    side_prob = 0.53 if name == "Over" else 0.47
+                    nv_over, nv_under = no_vig(
+                        american_to_implied(next((x["price"] for x in outcomes if x["name"] == "Over"), None)),
+                        american_to_implied(next((x["price"] for x in outcomes if x["name"] == "Under"), None))
+                    )
+                    nv = nv_over if name == "Over" else nv_under
+                    edge, ev, grade = edge_ev_grade(side_prob, nv)
+                    play = "PLAY" if grade in ["A", "B", "C"] else "SKIP"
+                    open_str = f" | Open {open_point} ({open_price})" if open_price else ""
+                    st.write(f"{name} {point}: Odds {price}{open_str} | Imp {imp*100:.1f}% | No-Vig {nv*100:.1f}% ({to_american(nv)}) | Edge {edge}% | EV {ev}% | Grade {grade} | {play}")
 
-                col1, col2 = st.columns(2)
-                with col1:
-                    st.write(f"**Over {over['point']}**")
-                    st.write(f"Odds: {over['price']} | Imp: {imp_o:.1%} | No-Vig: {nv_o:.1%} ({to_american(nv_o)})")
-                    st.write(f"Edge: {edge_o}% | EV: {ev_o}% | Grade: {grade_o} | {'PLAY' if play=='OVER' else 'SKIP'}")
-                with col2:
-                    st.write(f"**Under {under['point']}**")
-                    st.write(f"Odds: {under['price']} | Imp: {imp_u:.1%} | No-Vig: {nv_u:.1%} ({to_american(nv_u)})")
-                    st.write(f"Edge: {edge_u}% | EV: {ev_u}% | Grade: {grade_u} | {'PLAY' if play=='UNDER' else 'SKIP'}")
-
-    st.divider()
-
-if st.checkbox("Show Line Movement"):
-    st.info("Line movement tracking is active. Historical line data will appear here once connected.")
+        st.divider()
