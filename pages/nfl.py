@@ -274,16 +274,16 @@ def resolve(name,hist):
     if name in hist: return name
     n=norm(name)
     keys=defaultdict(set)
-    for k in hist: keys[norm(k)].add(k)
+    for k in sorted(hist):
+        if not keys[norm(k)]: keys[norm(k)].add(k)
     def candidates(base):
         if base in keys: return keys[base]
         explicit=set()
         for k in TEAM_ALIASES.get(base,()):
-            if k in hist: explicit.add(k)
-            else: explicit.update(keys.get(norm(k),set()))
+            explicit.update(keys.get(norm(k),set()))
         if explicit: return explicit
         alt=base[:-6]+' st' if base.endswith(' state') else base[:-3]+' state' if base.endswith(' st') else base
-        return keys.get(alt,set())
+        return keys.get(alt,set()) or {v for k in TEAM_ALIASES.get(alt,()) for v in keys.get(norm(k),set())}
     direct=candidates(n)
     if direct: return next(iter(direct)) if len(direct)==1 else None
     if 'nfl' not in ('ncaab','ncaaf'): return None
@@ -438,7 +438,7 @@ def market_summary(frame, active):
     evs=[r.get('EV %') for r in rows]
     positive=[r['Side'] for r in rows if finite_number(r.get('EV %')) and r['EV %']>0]
     value=', '.join(positive) if positive else 'No positive EV' if all(finite_number(v) for v in evs) else 'Incomplete EV data'
-    return {'Probability agreement':a.get('Model agreement'),'Gap (pp)':a.get('All-model gap (pp)'), 'Primary model':active,'Higher conditional probability':favorite,'Probability advantage (pp)':advantage,'Directional votes':f"{a['Side']}: {counts[0]} | {b['Side']}: {counts[1]}",'Positive primary EV':value,'Consensus diagnostics':a.get('Consensus diagnostics','N/A'),'Votes by model':votes}
+    return {'Probability agreement':a.get('Model agreement'),'Gap (pp)':round(a['All-model gap (pp)'],2) if finite_number(a.get('All-model gap (pp)')) else 'N/A', 'Primary model':active,'Higher conditional probability':favorite,'Probability advantage (pp)':advantage,'Directional votes':f"{a['Side']}: {counts[0]} | {b['Side']}: {counts[1]}",'Positive primary EV':value,'Consensus diagnostics':a.get('Consensus diagnostics','N/A'),'Votes by model':votes}
 
 def display_market(frame, label, active):
     for book, pair in frame.groupby('Book',sort=False):
@@ -501,7 +501,7 @@ def _render_body(sport):
         else:st.warning('No API teams returned; audit not verified.')
     if st.button('Audit all scheduled API teams (no odds credits)'):
         try:
-            response=requests.get(f'https://api.the-odds-api.com/v4/sports/{SPORTS[sport]}/events',headers={'x-api-key':key},timeout=20)
+            response=requests.get(f'https://api.the-odds-api.com/v4/sports/{SPORTS[sport]}/events',params={'apiKey':key},timeout=20)
             response.raise_for_status()
             events=response.json()
             if not isinstance(events,list): raise ValueError('Unexpected events response')

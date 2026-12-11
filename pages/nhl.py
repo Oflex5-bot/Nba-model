@@ -42,7 +42,11 @@ def select_play(rows, validated=False):
     if validated and eligible: max(eligible,key=lambda r:r["EV %"])["Status"]="PLAY"
     return rows
 
-def norm(s): return re.sub(r'[^a-z0-9]+',' ',str(s).lower()).strip()
+def norm(s):
+    import unicodedata
+    s = unicodedata.normalize('NFKD', str(s))
+    s = ''.join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r'[^a-z0-9]+', ' ', s.lower()).strip()
 def features(hist,h,a,date):
     out=[]
     for t in (h,a):
@@ -80,6 +84,55 @@ def advanced_features(tables,h,a):
             result.extend(table.loc[key].tolist() if key is not None else [np.nan]*len(cols))
     return result
 
+
+
+# MoneyPuck season aggregates: use only the preceding completed season.
+MP_CODES = dict(zip("ANA ARI BOS BUF CGY CAR CHI COL CBJ DAL DET EDM FLA LAK MIN MTL NSH NJD NYI NYR OTT PHI PIT SJS SEA STL TBL TOR UTA VAN VGK WSH WPG ATL".split(), "anaheim_ducks arizona_coyotes boston_bruins buffalo_sabres calgary_flames carolina_hurricanes chicago_blackhawks colorado_avalanche columbus_blue_jackets dallas_stars detroit_red_wings edmonton_oilers florida_panthers los_angeles_kings minnesota_wild montreal_canadiens nashville_predators new_jersey_devils new_york_islanders new_york_rangers ottawa_senators philadelphia_flyers pittsburgh_penguins san_jose_sharks seattle_kraken st._louis_blues tampa_bay_lightning toronto_maple_leafs utah_mammoth vancouver_canucks vegas_golden_knights washington_capitals winnipeg_jets atlanta_thrashers".split()))
+MP_CODES.update({'L.A':'los_angeles_kings','N.J':'new_jersey_devils','S.J':'san_jose_sharks','T.B':'tampa_bay_lightning'})
+MP_WIDTH=13
+
+def mp_read(path, cols):
+    import zipfile
+    if zipfile.is_zipfile(path):
+        with zipfile.ZipFile(path) as z:
+            names=[n for n in z.namelist() if n.endswith('.csv') and not n.startswith('__MACOSX/')]
+            if len(names)!=1: raise ValueError(f'Ambiguous archive: {path.name}')
+            with z.open(names[0]) as f: return pd.read_csv(f,usecols=cols)
+    return pd.read_csv(path,usecols=cols)
+
+def mp_load(root):
+    folder=root/'nhl_data'
+    if not folder.exists(): return {}
+    specs={'teams':['games_played','xGoalsFor','xGoalsAgainst','highDangerxGoalsFor','highDangerxGoalsAgainst','xGoalsPercentage'], 'goalies':['icetime','xGoals','goals'], 'skaters':['icetime','I_F_xGoals','I_F_points'], 'lines':['icetime','xGoalsFor','xGoalsAgainst']}
+    tables={}
+    for kind,cols in specs.items():
+        frames=[mp_read(folder/f'nhl_{kind}_{season}.csv',['team','season','situation']+cols) for season in ('historical','2025')]
+        d=pd.concat(frames,ignore_index=True); d['team']=d.team.map(MP_CODES)
+        if d.team.isna().any(): raise ValueError('Unknown MoneyPuck team code')
+        tables[kind]=d
+    result={}
+    for (season,team),g in tables['teams'].groupby(['season','team']):
+        allg=g[g.situation=='all']; pp=g[g.situation=='5on4']; pk=g[g.situation=='4on5']
+        if len(allg)!=1: continue
+        r=allg.iloc[0]; n=max(1,r.games_played)
+        v=[r.xGoalsFor/n,r.xGoalsAgainst/n,r.highDangerxGoalsFor/n,r.highDangerxGoalsAgainst/n,r.xGoalsPercentage,pp.xGoalsFor.sum()/n,pk.xGoalsAgainst.sum()/n]
+        for kind,cols in [('goalies',['xGoals','goals']),('skaters',['I_F_xGoals','I_F_points']),('lines',['xGoalsFor','xGoalsAgainst'])]:
+            t=tables[kind]; t=t[(t.season==season)&(t.team==team)&(t.situation==('5on5' if kind=='lines' else 'all'))]; seconds=t.icetime.sum()
+            v.extend([3600*t[c].sum()/seconds if seconds>0 else np.nan for c in cols])
+        result[(int(season),norm(team))]=v
+    return result
+
+def mp_features(table,h,a,date):
+    # July boundary is after the normal NHL season; 2020 playoffs ended in September.
+    season=date.year if date.month>=10 else date.year-1
+    prior=season-1
+    if prior==2019 and date < pd.Timestamp('2020-09-29'): return [np.nan]*(2*MP_WIDTH)
+    out=[]
+    for team in (h,a):
+        key=norm(team)
+        if key=='utah hockey club': key='utah mammoth'
+        out.extend(table.get((prior,key),[np.nan]*MP_WIDTH))
+    return out
 
 def quote_features(prices, spread, total):
     try:
@@ -231,7 +284,7 @@ def engine_predictions(bundle,engines,h,a,date,sport,quote):
     hist=bundle[2]; hh=resolve(h,hist); aa=resolve(a,hist); x=None
     if hh and aa and hh!=aa and all((date-hist[t][-1][0]).days<=300 for t in (hh,aa)):
         x=features(hist,hh,aa,date)
-        if x is not None and bundle[5]:x=x+advanced_features(bundle[5],hh,aa)
+        if x is not None and bundle[5]:x=x+mp_features(bundle[5],hh,aa,date)
     out={}
     for name,(models,res,calibrators) in engines.items():
         z=quote if name=='Market' else (x+quote if name=='Hybrid' and x is not None and quote is not None else x if name=='Independent' else None)
@@ -239,12 +292,13 @@ def engine_predictions(bundle,engines,h,a,date,sport,quote):
     return out
 
 def train(path, sport=None, snapshot_date=None):
-    tables=read_advanced(sport,Path(path).parent) if snapshot_date else []
+    tables=mp_load(Path(path).parent)
     cutoff=pd.Timestamp(snapshot_date) if snapshot_date else None
     d=pd.read_csv(path,usecols=COLS);
     canonical={}
     for team in sorted(set(d.home_team.dropna()) | set(d.away_team.dropna())):
         canonical.setdefault(norm(team),team)
+    if 'utah mammoth' in canonical: canonical['utah hockey club']=canonical['utah mammoth']
     for col in ('home_team','away_team'):
         d[col]=d[col].map(lambda team: canonical.get(norm(team),team) if pd.notna(team) else team)
     d['date']=pd.to_datetime(d.date,errors='coerce'); d=d.dropna(subset=['date','home_team','away_team','home_score','away_score']).sort_values('date'); d=d[(d.home_score>=0)&(d.away_score>=0)].drop_duplicates(['date','home_team','away_team'])
@@ -254,9 +308,7 @@ def train(path, sport=None, snapshot_date=None):
             x=features(hist,r.home_team,r.away_team,date)
             if x is not None:
                 if tables:
-                    if date<=cutoff: continue
-                    extra=advanced_features(tables,r.home_team,r.away_team)
-                    if not np.isfinite(extra).any(): continue
+                    extra=mp_features(tables,r.home_team,r.away_team,date)
                     x=x+extra
                 X.append(x); Y.append([r.home_score-r.away_score,r.home_score+r.away_score]); records.append(r)
         for r in group.itertuples(index=False):
@@ -270,6 +322,8 @@ def train(path, sport=None, snapshot_date=None):
 
 TEAM_ALIASES = {'la kings': ('los_angeles_kings',), 'saint louis blues': ('st._louis_blues',), 'las vegas golden knights': ('vegas_golden_knights',), 'utah hockey club': ('utah_mammoth',), 'st louis blues': ('st._louis_blues',), 'utah mammoth': ('utah_mammoth',)}
 TEAM_MASCOTS = ('fighting leathernecks', 'fighting blue hens', 'fighting cardinals', 'fighting kangaroos', 'fighting squirrels', 'fighting bulldogs', 'fighting dutchmen', 'fighting panthers', 'fighting penguins', 'golden hurricanes', 'bison basketball', 'bison university', 'fighting falcons', 'fighting hornets', 'fighting knights', 'fighting muskies', 'fighting quakers', 'golden grizzlies', 'golden hurricane', 'golden tornadoes', 'princeton tigers', 'rainbow warriors', 'running bulldogs', 'bison athletics', 'fighting camels', 'fighting eagles', 'fighting illini', 'fighting koalas', 'fighting saints', 'fighting tigers', 'golden griffins', 'golden panthers', 'revolutionaries', 'runnin bulldogs', 'scarlet knights', 'thundering herd', 'bison football', 'fighting bears', 'fighting hawks', 'fighting irish', 'fighting lions', 'fighting scots', 'golden flashes', 'golden gophers', 'golden knights', 'mountain hawks', 'mountain lions', 'rainbow wahine', 'running rebels', 'yellow jackets', 'bison college', 'bison players', 'black knights', 'demon deacons', 'fighting bees', 'fighting owls', 'golden eagles', 'nittany lions', 'purple eagles', 'raging cajuns', 'runnin rebels', 'trail blazers', 'bison school', 'bison sports', 'blue raiders', 'boilermakers', 'chanticleers', 'crimson tide', 'golden bears', 'golden bulls', 'golden lions', 'horned frogs', 'leathernecks', 'mountaineers', 'ragin cajuns', 'thunderbirds', 'trailblazers', 'bison squad', 'bison state', 'bison women', 'black bears', 'blue demons', 'blue devils', 'great danes', 'highlanders', 'hilltoppers', 'jackrabbits', 'lumberjacks', 'purple aces', 'red raiders', 'river hawks', 'roadrunners', 'bison club', 'bison herd', 'bison team', 'bisonettes', 'blackbirds', 'buccaneers', 'catamounts', 'commodores', 'green wave', 'hurricanes', 'mean green', 'midshipmen', 'musketeers', 'privateers', 'razorbacks', 'red wolves', 'retrievers', 'sea wolves', 'sun devils', 'volunteers', 'wolverines', 'anteaters', 'bear cats', 'bear kats', 'big green', 'billikens', 'bison men', 'blue gold', 'blue hens', 'blue hose', 'blue jays', 'buffaloes', 'cardinals', 'cavaliers', 'chippewas', 'crusaders', 'explorers', 'governors', 'grizzlies', 'hurricane', 'islanders', 'kangaroos', 'mastodons', 'mavericks', 'minutemen', 'moccasins', 'red flash', 'red foxes', 'red hawks', 'red storm', 'sea hawks', 'seawolves', 'seminoles', 'sky hawks', 'sycamores', 'tar heels', 'terrapins', 'wolf pack', 'bearcats', 'bearkats', 'big blue', 'bluejays', 'buckeyes', 'bulldogs', 'colonels', 'cyclones', 'dolphins', 'dutchmen', 'hawkeyes', 'hoosiers', 'jayhawks', 'leopards', 'matadors', 'monarchs', 'mustangs', 'paladins', 'panthers', 'patriots', 'peacocks', 'penguins', 'pioneers', 'ramblers', 'redbirds', 'redhawks', 'seahawks', 'shockers', 'skyhawks', 'spartans', 'terriers', 'vaqueros', 'warhawks', 'warriors', 'wildcats', 'wolfpack', 'badgers', 'beavers', 'bengals', 'big red', 'blazers', 'bobcats', 'bonnies', 'broncos', 'cougars', 'cowboys', 'crimson', 'dragons', 'falcons', 'gauchos', 'hatters', 'hornets', 'huskies', 'jaguars', 'jaspers', 'keydets', 'knights', 'ospreys', 'phoenix', 'pirates', 'quakers', 'rockets', 'salukis', 'sooners', 'spiders', 'thunder', 'tommies', 'toreros', 'trojans', 'aggies', 'aztecs', 'bisons', 'broncs', 'bruins', 'camels', 'demons', 'eagles', 'flames', 'flyers', 'friars', 'gators', 'hokies', 'lakers', 'miners', 'orange', 'pilots', 'racers', 'rebels', 'saints', 'sharks', 'tigers', 'titans', '49ers', 'beach', 'bears', 'bison', 'bulls', 'ducks', 'gaels', 'hawks', 'hoyas', 'lions', 'lobos', 'lopes', 'norse', 'pride', 'stags', 'tribe', 'waves', 'aces', 'dons', 'mocs', 'owls', 'rams', 'utes', 'zags', 'zips')
+TEAM_ALIASES.update({'montreal canadiens': ('montreal_canadiens',)})
+
 def resolve(name,hist):
     if name in hist: return name
     n=norm(name)
@@ -316,8 +370,7 @@ def predict(bundle,h,a,date,sport):
     x=features(hist,h,a,date)
     if x is None:return None
     if tables:
-        extra=advanced_features(tables,h,a)
-        if not np.isfinite(extra).any(): return None
+        extra=mp_features(tables,h,a,date)
         x=x+extra
     mu=np.array([m.predict(np.asarray([x]))[0] for m in models]); draws=res+mu
     # Reconstruct integer scores; enforce nonnegative scores and no final ties except NFL.
@@ -415,7 +468,7 @@ def agreement_fields(row):
     status = next(label for limit,label in labels if gap<=limit) if gap is not None else '⚪ Insufficient models'
     if len(vals)<4: status += f' ({len(vals)}/4 available)'
     ev_status = ('⚪ Insufficient EV estimates' if len(evs)<2 else '🟢 All positive' if all(v>0 for v in evs) else '🔴 All negative' if all(v<0 for v in evs) else '⚪ All break-even' if all(v==0 for v in evs) else '🟡 Mixed / break-even')
-    return {'Model agreement':status,'All-model gap (pp)':gap if gap is not None else 'N/A','EV agreement':ev_status+f' ({len(evs)}/4 available)'}
+    return {'Model agreement':status,'All-model gap (pp)':round(gap,2) if gap is not None else 'N/A','EV agreement':ev_status+f' ({len(evs)}/4 available)'}
 
 def finite_number(v):
     return isinstance(v, (int,float,np.number)) and np.isfinite(v)
@@ -471,12 +524,11 @@ def _render_body(sport):
     if not path.exists():st.error('No CSV data found.');return
     snapshot=os.getenv(sport.upper()+'_ADVANCED_AS_OF','').strip() or None
     try:
-        mtimes=tuple((name,(ROOT/name).stat().st_mtime) for name,_,_ in ADVANCED[sport]) if snapshot else ()
+        mtimes=tuple((str(p),p.stat().st_mtime) for p in sorted((ROOT/'nhl_data').glob('*.csv')))
         bundle,engines,report=load_model(str(path),path.stat().st_mtime,sport,snapshot,mtimes)
     except (ValueError,OSError) as exc:
-        st.warning(f'Advanced model unavailable: {exc}. Using historical baseline.')
-        bundle,engines,report=load_model(str(path),path.stat().st_mtime,sport,None,())
-    st.caption('Advanced CSV features active' if bundle[-1] else 'Advanced CSV features inactive: verified snapshot date and sufficient subsequent historical games required.')
+        st.error(f'Model data unavailable: {exc}'); return
+    st.caption('MoneyPuck prior-season features active (credit: MoneyPuck.com)' if bundle[-1] else 'MoneyPuck folder absent; historical baseline only.')
     st.caption(f'Historical results through {bundle[-2].date()}. Experimental validation-selected score ensemble (XGBoost, histogram boosting, ridge); no live injuries or roster updates. PLAY disabled until independently validated.')
     with st.expander('Chronological holdout results'):
         st.json(bundle[3]); st.json(report)
@@ -501,7 +553,7 @@ def _render_body(sport):
         else:st.warning('No API teams returned; audit not verified.')
     if st.button('Audit all scheduled API teams (no odds credits)'):
         try:
-            response=requests.get(f'https://api.the-odds-api.com/v4/sports/{SPORTS[sport]}/events',headers={'x-api-key':key},timeout=20)
+            response=requests.get(f'https://api.the-odds-api.com/v4/sports/{SPORTS[sport]}/events',params={'apiKey':key},timeout=20)
             response.raise_for_status()
             events=response.json()
             if not isinstance(events,list): raise ValueError('Unexpected events response')
