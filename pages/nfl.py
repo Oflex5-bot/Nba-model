@@ -38,21 +38,23 @@ def get_odds():
 def get_opening_odds(sport="americanfootball_nfl"):
     if not API_KEY:
         return {}
-    for hours in [24, 36, 48, 12]:
+    for hours in [24, 36, 48, 12, 6]:
         try:
             date = (datetime.utcnow() - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
             url = f"https://api.the-odds-api.com/v4/historical/sports/{sport}/odds/?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals&oddsFormat=american&date={date}"
-            r = requests.get(url, timeout=12)
+            r = requests.get(url, timeout=15)
             if r.status_code == 200:
                 data = r.json()
-                if isinstance(data, list) and data:
+                if isinstance(data, list) and len(data) > 0:
                     return {g.get("id"): g for g in data if g.get("id")}
-        except:
-            continue
+            else:
+                st.warning(f"Historical request failed ({hours}h ago): {r.status_code} - {r.text[:150]}")
+        except Exception as e:
+            st.warning(f"Historical request error ({hours}h ago): {str(e)}")
     return {}
 
 def american_to_implied(odds):
-    if not odds:
+    if not odds or odds == 0:
         return None
     if odds > 0:
         return 100 / (odds + 100)
