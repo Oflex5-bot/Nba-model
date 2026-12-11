@@ -183,13 +183,33 @@ def train(path, sport=None, snapshot_date=None):
     return (models,residual,dict(hist),metrics,d.date.max(),tables),engines,report
 
 def resolve(name,hist):
-    n=norm(name); keys={norm(k):k for k in hist}
-    aliases={'la clippers':'los angeles clippers','la lakers':'los angeles lakers','utah mammoth':'utah hockey club','utah hockey club':'utah mammoth','washington commanders':'washington football team'}
-    if n not in keys and aliases.get(n) in keys:n=aliases[n]
-    if n in keys:return keys[n]
-    candidates=[k for k in keys if n.startswith(k+' ') or k.startswith(n+' ')]
-    if len(candidates)==1:return keys[candidates[0]]
-    return None
+    n=norm(name)
+    keys=defaultdict(list)
+    for k in hist: keys[norm(k)].append(k)
+    aliases={'uconn':'connecticut','uconn huskies':'connecticut','connecticut huskies':'connecticut','fau':'florida atlantic','fau owls':'florida atlantic','la clippers':'los angeles clippers','la lakers':'los angeles lakers','la kings':'los angeles kings','la rams':'los angeles rams','la chargers':'los angeles chargers','utah mammoth':'utah hockey club','utah hockey club':'utah mammoth','washington commanders':'washington football team','appalachian state':'appalachian st','app state':'appalachian st','nc state':'north carolina state','ole miss':'mississippi','umass':'massachusetts','ucf':'central florida','utsa':'texas san antonio','byu cougars':'byu'}
+    def unique(k):
+        return keys[k][0] if len(keys.get(k,[]))==1 else None
+    if n in keys: return unique(n)
+    if n in aliases and aliases[n] in keys: return unique(aliases[n])
+    # Strip only recognized mascot suffixes, never arbitrary words or fuzzy guesses.
+    mascots=('huskies','owls','bulldogs','jaguars','crimson tide','buckeyes','wolverines','spartans','wildcats','tigers','bears','eagles','cougars','panthers','lions','knights','golden knights','golden bears','golden gophers','fighting irish','nittany lions','sun devils','red raiders','horned frogs','yellow jackets','blue devils','tar heels','wolfpack','mountaineers','rebels','minutemen','roadrunners','aggies','broncos','cardinals','falcons','rockets','bobcats','rams','buffaloes','utes','ducks','beavers','trojans','bruins','seminoles','gators','hurricanes','volunteers','commodores','razorbacks','sooners','cowboys','jayhawks','cyclones','boilermakers','hoosiers','hawkeyes','badgers','terrapins','scarlet knights','demon deacons','cavaliers','hokies','orange','golden flashes','zips','thundering herd','hilltoppers','mean green','raging cajuns','ragin cajuns','chanticleers','monarchs','pirates','mustangs','green wave','bearcats','bulls','blazers','rainbow warriors','aztecs','lobos','wolf pack','spartans','fighting illini','redhawks','chippewas','golden eagles','black knights','midshipmen','paladins','catamounts','blue hens','penguins','salukis','jackrabbits','bison','grizzlies','redbirds','sycamores','colonels','governors','mocs','keydets','spiders','tribe','crusaders','terriers','big red','quakers','princeton tigers','dolphins','seawolves','great danes','phoenix','titans','matadors','anteaters','gauchos','highlanders','49ers','explorers','friars','musketeers','bluejays','shockers','gaels','dons','pilots','toreros','waves','zags','billikens','bonnies','ramblers','flyers','patriots','revolutionaries','hoyas','red storm','peacocks','jaspers','broncs','stags','saints','purple eagles','golden griffins','bearkats','lumberjacks','thunderbirds','trailblazers','lopes','vaqueros','islanders','privateers','demons','warhawks','trojans','aces','racers','bruins','bisons','hatters','ospreys','dolphins','flames','camels','fighting camels','buccaneers','blue hose','running bulldogs','retrievers','river hawks','black bears','seahawks','dragons','pride','fighting hawks')
+    candidates=set()
+    for mascot in mascots:
+        if n.endswith(' '+mascot):
+            base=n[:-len(mascot)-1]; base=aliases.get(base,base)
+            if base in keys: candidates.update(keys[base])
+    return next(iter(candidates)) if len(candidates)==1 else None
+
+def prediction_issue(bundle,h,a,date):
+    hist=bundle[2]; last=bundle[4]; missing=[t for t in (h,a) if resolve(t,hist) is None]
+    if missing:return 'Unmatched or ambiguous team: '+', '.join(missing)
+    hh,aa=resolve(h,hist),resolve(a,hist)
+    if hh==aa:return 'Both teams map to the same historical team.'
+    if date<=last:return f'Game date is not after historical cutoff ({last.date()}).'
+    for t in (hh,aa):
+        if len(hist[t])<5:return f'Insufficient history for {t}: fewer than five games.'
+        if (date-hist[t][-1][0]).days>300:return f'Stale history for {t}: last game {hist[t][-1][0].date()}.'
+    return 'Required model features unavailable; check advanced statistics coverage.'
 
 def predict(bundle,h,a,date,sport):
     models,res,hist,metrics,last,tables=bundle; h=resolve(h,hist); a=resolve(a,hist)
@@ -280,8 +300,24 @@ def movement(game, book, market, outcome, stamp):
             'Live point change':current[2]-prev[2] if prev and current[2] is not None and prev[2] is not None else 'N/A',
             'Quote time':stamp,'First seen time':first[0]}
 
+import math
+
+def agreement_fields(row):
+    names = ('Independent', 'Market', 'Hybrid', 'Consensus')
+    def valid(v):
+        return isinstance(v, (int, float)) and math.isfinite(v)
+    vals = [row.get(n+' %') for n in names if valid(row.get(n+' %'))]
+    evs = [row.get(n+' EV %') for n in names if valid(row.get(n+' EV %'))]
+    gap = max(vals)-min(vals) if len(vals)>=2 else None
+    labels = [(3,'🟢 Strong agreement'),(5,'🟢 Good agreement'),(10,'🟡 Moderate disagreement'),(15,'🟠 High disagreement'),(20,'🔴 Very high disagreement'),(float('inf'),'🔴 Extreme disagreement')]
+    status = next(label for limit,label in labels if gap<=limit) if gap is not None else '⚪ Insufficient models'
+    if len(vals)<4: status += f' ({len(vals)}/4 available)'
+    ev_status = ('⚪ Insufficient EV estimates' if len(evs)<2 else '🟢 All positive' if all(v>0 for v in evs) else '🔴 All negative' if all(v<0 for v in evs) else '⚪ All break-even' if all(v==0 for v in evs) else '🟡 Mixed / break-even')
+    return {'Model agreement':status,'All-model gap (pp)':gap if gap is not None else 'N/A','EV agreement':ev_status+f' ({len(evs)}/4 available)'}
+
 def display_market(frame, label):
-    cols=['Side','Book','Odds','Current line','Implied %','Vig %','Hold %','No-vig %','No-vig odds','Model % (no push)','Model odds','EV %','Grade','Independent %','Market %','Hybrid %','Consensus %','Consensus EV %','Consensus grade','Extreme model EV flag']
+    cols=['Side','Book','Odds','Current line','Implied %','Vig %','Hold %','No-vig %','No-vig odds','Model % (no push)','Model odds','EV %','Grade','Independent %','Market %','Hybrid %','Consensus %','Independent EV %','Market EV %','Hybrid EV %','Consensus EV %','Consensus grade','Model agreement','All-model gap (pp)','EV agreement','Extreme model EV flag']
+    st.caption("Agreement is descriptive, not validated confidence. Missing models are counted explicitly; shared inputs mean estimates are not independent.")
     st.dataframe(frame[[c for c in cols if c in frame]].round(2),hide_index=True,use_container_width=True)
     with st.expander(label+' — live line movement',expanded=True):
         cols=['Side','Book','First seen odds','Previous odds','Odds','First seen line','Previous line','Current line','Live point change','Live price change (pp)','Quote time','First seen time','Prior odds','Prior line','Line movement','Price movement (pp)','Snapshot']
@@ -351,7 +387,7 @@ def _render_body(sport):
             st.caption(f"Score updated: {score.get('last_update') or 'N/A'}")
             st.info('Live market-consensus EV is shown when at least three other books quote the same line. Independent in-game XGBoost remains unavailable.')
         pred=None if started else predict(bundle,h,a,date,sport)
-        if pred is None and not started:st.warning('Model N/A: team mapping, historical coverage or date unavailable.')
+        if pred is None and not started:st.warning('Model N/A: '+prediction_issue(bundle,h,a,date))
         elif pred is not None:st.write(f'Projected margin (home): {pred[2][0]:.2f} | Projected total: {pred[2][1]:.2f}')
         game_rows=[]
         for b in g.get('bookmakers',[]):
@@ -391,17 +427,24 @@ def _render_body(sport):
                     r['Grade basis']='Provisional; positive grades capped for unvalidated models' if not started else 'No live XGBoost'
                     r['Consensus books']=len(refs)
                     r['Consensus %']=100*float(np.median([v[i] for v in refs])) if len(refs)>=3 else 'N/A'
-                    r['Consensus EV %']=100*(r['Consensus %']/100/implied(outcomes[i]['price'])-1) if len(refs)>=3 else 'N/A'
-                    r['Consensus EV basis']='Conditional on no push' if len(refs)>=3 else 'N/A'
+                    conditional=100*(r['Consensus %']/100/implied(outcomes[i]['price'])-1) if len(refs)>=3 else 'N/A'
+                    r['Consensus EV (conditional) %']=conditional
                     r['Consensus disagreement (pp)']=100*float(np.ptp([v[i] for v in refs])) if len(refs)>=3 else 'N/A'
-                    r['Consensus EV-only grade']=grade(r['Consensus EV %']) if len(refs)>=3 else 'N/A'
-                    r['Consensus grade']=provisional_grade(r['Consensus EV %'],r['Consensus disagreement (pp)'],len(refs)) if len(refs)>=3 else 'N/A'
                     push_possible=(key=='h2h' and sport=='nfl') or (key!='h2h' and float(p).is_integer())
-                    r['Consensus EV (push adjusted) %']='N/A' if push_possible else r['Consensus EV %']
+                    adjusted='N/A' if push_possible else conditional
                     if push_possible and primary is not None and len(refs)>=3:
                         push=probabilities(primary,key,p)[i][2]
-                        r['Consensus EV (push adjusted) %']=r['Consensus EV %']*(1-push)
-                    r['Extreme model EV flag']='REVIEW — unvalidated' if isinstance(r['EV %'],(float,int)) and abs(r['EV %'])>=30 else ''
+                        adjusted=conditional*(1-push)
+                    r['Consensus EV (push adjusted) %']=adjusted
+                    r['Consensus EV %']=adjusted
+                    r['Consensus EV basis']='Model-estimated push adjustment' if push_possible and isinstance(adjusted,(int,float)) else 'No push possible' if not push_possible and len(refs)>=3 else 'Push probability unavailable' if len(refs)>=3 else 'Insufficient eligible books'
+                    r['Consensus EV-only grade']=grade(adjusted) if isinstance(adjusted,(int,float)) else 'N/A'
+                    r['Consensus grade']=provisional_grade(adjusted,r['Consensus disagreement (pp)'],len(refs)) if isinstance(adjusted,(int,float)) else 'N/A'
+                    r.update(agreement_fields(r))
+                    warnings=[]
+                    if isinstance(r['EV %'],(int,float)) and abs(r['EV %'])>=30: warnings.append('Extreme EV (absolute EV ≥30%)')
+                    if isinstance(r['All-model gap (pp)'],(int,float)) and r['All-model gap (pp)']>10: warnings.append('High model disagreement (>10 pp)')
+                    r['Extreme model EV flag']='REVIEW — '+ '; '.join(warnings) if warnings else ''
                 om=next((m for m in ob.get('markets',[]) if m['key']==key),{})
                 for o,r in zip(outcomes,rows):
                     r.update(movement(g['id'],selected,key,o,m.get('last_update') or b.get('last_update') or now.isoformat()))
@@ -420,13 +463,13 @@ def _render_body(sport):
     if not shown: st.info('No matching events with available odds.')
     st.header('Experimental pregame EV rankings — '+active)
     for label in ['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total','Overall']:
-        st.subheader(label); r=[x for x in rankings if isinstance(x['EV %'],(float,int)) and (label=='Overall' or x['Market']==label)]; st.dataframe(pd.DataFrame(sorted(r,key=lambda x:x['EV %'],reverse=True)).reindex(columns=['Game','Market','Side','Book','Odds','No-vig %','Model % (no push)','EV %','Grade']).round(2),hide_index=True,use_container_width=True)
+        st.subheader(label); r=[x for x in rankings if isinstance(x['EV %'],(float,int)) and (label=='Overall' or x['Market']==label)]; st.dataframe(pd.DataFrame(sorted(r,key=lambda x:x['EV %'],reverse=True)).reindex(columns=['Game','Market','Side','Book','Odds','No-vig %','Model % (no push)','EV %','Grade','Model agreement','All-model gap (pp)','EV agreement']).round(2),hide_index=True,use_container_width=True)
 
-    st.header('Market-consensus EV rankings (pregame and live; conditional on no push)')
+    st.header('Market-consensus EV rankings (pregame and live; push adjusted where supported)')
     for label in ['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total','Overall']:
         st.subheader(label)
         r=[x for x in rankings if isinstance(x.get('Consensus EV %'),(float,int)) and (label=='Overall' or x['Market']==label)]
-        st.dataframe(pd.DataFrame(sorted(r,key=lambda x:x['Consensus EV %'],reverse=True)).reindex(columns=['Game','Market','Side','Book','Odds','No-vig %','Consensus %','Consensus EV %','Consensus grade','Extreme model EV flag']).round(2),hide_index=True,use_container_width=True)
+        st.dataframe(pd.DataFrame(sorted(r,key=lambda x:x['Consensus EV %'],reverse=True)).reindex(columns=['Game','Market','Side','Book','Odds','No-vig %','Consensus %','Consensus EV %','Consensus grade','Model agreement','All-model gap (pp)','EV agreement','Extreme model EV flag']).round(2),hide_index=True,use_container_width=True)
 
 if __name__ == "__main__":
     render('nfl')
