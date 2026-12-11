@@ -118,31 +118,112 @@ def score_draws(mu,res,sport):
         tie=hs==aw; hs[tie & (draws[:,0]>=0)]+=1; aw[tie & (draws[:,0]<0)]+=1
     return hs-aw,hs+aw,mu
 
+
+from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.linear_model import Ridge
+from sklearn.pipeline import make_pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+
+class ScoreEnsemble:
+    def __init__(self, models, weights):
+        self.models, self.weights = models, np.asarray(weights)
+    def predict(self, X):
+        return np.column_stack([m.predict(X) for m in self.models]) @ self.weights
+
+def fit_score_ensemble(X, y, dates, sport):
+    # Tune only within the training period; calibration and test stay untouched.
+    unique = np.unique(dates)
+    cutoff = unique[int(len(unique)*.8)]
+    early, late = dates < cutoff, dates >= cutoff
+    depth = {'nba':3,'ncaab':4,'nfl':2,'ncaaf':3,'nhl':2}[sport]
+    def candidates():
+        return [XGBRegressor(n_estimators=120,max_depth=depth,learning_rate=.05,reg_lambda=5,n_jobs=2,random_state=42),
+                XGBRegressor(n_estimators=200,max_depth=depth+1,learning_rate=.035,reg_lambda=10,n_jobs=2,random_state=42),
+                HistGradientBoostingRegressor(max_iter=100,max_leaf_nodes=15,l2_regularization=5,early_stopping=False,random_state=42),
+                make_pipeline(SimpleImputer(strategy='median',keep_empty_features=True),StandardScaler(),Ridge(alpha=20))]
+    models=candidates()
+    if early.sum()<30 or late.sum()<10:
+        return ScoreEnsemble([models[0].fit(X,y)],[1.])
+    for m in models: m.fit(X[early],y[early])
+    P=np.column_stack([m.predict(X[late]) for m in models])
+    # Compare single learners and convex blends; choose by validation MAE.
+    weights=np.array([[a,b,c,4-a-b-c] for a in range(5) for b in range(5-a) for c in range(5-a-b)],dtype=float)/4
+    best=weights[np.argmin(np.abs(P@weights.T-y[late,None]).mean(axis=0))]
+    active=np.flatnonzero(best>0); fresh=candidates()
+    return ScoreEnsemble([fresh[i].fit(X,y) for i in active],best[active])
+
+from sklearn.linear_model import LogisticRegression
+from sklearn.isotonic import IsotonicRegression
+
+def calibration_input(p, method):
+    p=np.clip(np.asarray(p),1e-6,1-1e-6)
+    if method=='beta': return np.column_stack([np.log(p),-np.log1p(-p)])
+    return np.log(p/(1-p)).reshape(-1,1)
+
+def apply_calibrator(p, spec):
+    method,model=spec
+    if method=='raw': return np.asarray(p)
+    if method=='isotonic': return model.predict(np.asarray(p))
+    return model.predict_proba(calibration_input(p,method))[:,1]
+
+def fit_calibrator(samples):
+    if len(samples)<100:return ('raw',None)
+    p,y=np.asarray(samples).T; split=int(len(p)*.7)
+    if len(np.unique(y[:split]))<2 or len(np.unique(y[split:]))<2:return ('raw',None)
+    def fit(method,p,y):
+        if method=='raw':return (method,None)
+        if method=='isotonic':return (method,IsotonicRegression(out_of_bounds='clip').fit(p,y))
+        return (method,LogisticRegression(C=1).fit(calibration_input(p,method),y))
+    methods=['raw','platt','beta','isotonic']
+    best=min(methods,key=lambda m:np.mean((apply_calibrator(p[split:],fit(m,p[:split],y[:split]))-y[split:])**2))
+    return fit(best,p,y)
+
+def market_cases(y,r):
+    return [('h2h',0,y[0],[r.home_money_line,r.away_money_line]),('spreads',r.home_point_spread,y[0]+r.home_point_spread,[r.home_point_spread_line,r.away_point_spread_line]),('totals',r.over_under,y[1]-r.over_under,[r.over_line,r.under_line])]
+
 def fit_engines(X,Y,records,sport):
-    quotes=[historical_quote(r) for r in records]; valid=np.array([q is not None for q in quotes]); Q=np.array([q if q is not None else [np.nan]*3 for q in quotes]); dates=np.array([r.date for r in records]); unique=np.unique(dates); c1=unique[int(len(unique)*.70)]; c2=unique[int(len(unique)*.85)]
-    base_masks=(dates<c1,(dates>=c1)&(dates<c2),dates>=c2)
+    quotes=[historical_quote(r) for r in records]; valid=np.array([q is not None for q in quotes]); Q=np.array([q if q is not None else [np.nan]*3 for q in quotes]); dates=np.array([r.date for r in records]); unique=np.unique(dates); c1=unique[int(len(unique)*.60)]; cr=unique[int(len(unique)*.75)]; c2=unique[int(len(unique)*.85)]
+    base_masks=(dates<c1,(dates>=c1)&(dates<cr),(dates>=cr)&(dates<c2),dates>=c2)
     engines={}; report={}
     for name,Z in [('Independent',X),('Market',Q),('Hybrid',np.column_stack([X,Q]))]:
-        fit,cal,test=[m if name=='Independent' else m&valid for m in base_masks]
-        if min(fit.sum(),cal.sum(),test.sum())<30:continue
-        models=[XGBRegressor(n_estimators=120,max_depth=3,learning_rate=.05,reg_lambda=5,n_jobs=2,random_state=42,objective='reg:squarederror').fit(Z[fit],Y[fit,j]) for j in range(2)]
+        fit,cal,pc,test=[m if name=='Independent' else m&valid for m in base_masks]
+        if min(fit.sum(),cal.sum(),pc.sum(),test.sum())<30:continue
+        models=[fit_score_ensemble(Z[fit],Y[fit,j],dates[fit],sport) for j in range(2)]
         pred=lambda z:np.column_stack([m.predict(z) for m in models]); res=Y[cal]-pred(Z[cal]); tp=pred(Z[test]); actual=Y[test]; rr=np.array(records,dtype=object) if False else [r for r,v in zip(records,test) if v]
-        engines[name]=(models,res); stats={'training':int(fit.sum()),'calibration':int(cal.sum()),'test':int(test.sum()),'margin MAE':float(np.abs(tp[:,0]-actual[:,0]).mean()),'total MAE':float(np.abs(tp[:,1]-actual[:,1]).mean())}
-        samples={k:[] for k in ['h2h','spreads','totals']}; returns={k:[] for k in samples}
+        cal_samples={k:[] for k in ('h2h','spreads','totals')}
+        for mu,y,r in zip(pred(Z[pc]),Y[pc],[r for r,v in zip(records,pc) if v]):
+            draws=score_draws(mu,res,sport)
+            for k,point,outcome,odds in market_cases(y,r):
+                if not np.isfinite([point,outcome]).all() or outcome==0:continue
+                w,l,p=probabilities(draws,k,point)[0]
+                if w+l>0:cal_samples[k].append((w/(w+l),float(outcome>0)))
+        calibrators={k:fit_calibrator(v) for k,v in cal_samples.items()}
+        engines[name]=(models,res,calibrators); stats={'training':int(fit.sum()),'calibration':int(cal.sum()),'test':int(test.sum()),'margin MAE':float(np.abs(tp[:,0]-actual[:,0]).mean()),'total MAE':float(np.abs(tp[:,1]-actual[:,1]).mean())}
+        stats['probability calibration']={k:v[0] for k,v in calibrators.items()}; stats['probability calibration games']=int(pc.sum()); samples={k:[] for k in ['h2h','spreads','totals']}; returns={k:[] for k in samples}; raw_samples={k:[] for k in samples}; thresholds={k:{t:[] for t in (1,3,5,10)} for k in samples}
         for mu,y,r in zip(tp,actual,rr):
             draws=score_draws(mu,res,sport)
             for k,point,outcome,odds in [('h2h',0,y[0],[r.home_money_line,r.away_money_line]),('spreads',r.home_point_spread,y[0]+r.home_point_spread,[r.home_point_spread_line,r.away_point_spread_line]),('totals',r.over_under,y[1]-r.over_under,[r.over_line,r.under_line])]:
                 if not np.isfinite([point,outcome]).all():continue
-                probs=probabilities(draws,k,point); w,l,p=probs[0]
+                raw=probabilities(draws,k,point); rw,rl,_=raw[0]
+                if outcome!=0 and rw+rl>0:raw_samples[k].append((rw/(rw+rl),float(outcome>0)))
+                probs=probabilities((*draws,calibrators),k,point); w,l,p=probs[0]
                 if outcome!=0 and w+l>0:samples[k].append((w/(w+l),float(outcome>0)))
                 try:
                     ev=[v[0]/implied(o)-v[0]-v[1] for v,o in zip(probs,odds)]; i=int(np.argmax(ev))
-                    if ev[i]>=.01:returns[k].append(0 if outcome==0 else 1/implied(odds[i])-1 if (outcome>0)==(i==0) else -1)
+                    result=0 if outcome==0 else 1/implied(odds[i])-1 if (outcome>0)==(i==0) else -1
+                    if ev[i]>=.01:returns[k].append(result)
+                    for t,values in thresholds[k].items():
+                        if ev[i]>=t/100:values.append(result)
                 except (ValueError,TypeError):pass
         for k,vals in samples.items():
             if vals:
                 p,y=np.array(vals).T; p=np.clip(p,1e-6,1-1e-6); stats[k]={'Brier (no push)':float(np.mean((p-y)**2)),'log loss (no push)':float(-np.mean(y*np.log(p)+(1-y)*np.log(1-p))),'accuracy (no push)':float(np.mean((p>=.5)==y)),'experimental bets':len(returns[k]),'experimental ROI %':float(100*np.mean(returns[k])) if returns[k] else None}
-        report[name]=stats
+        for k in samples:
+            if raw_samples[k]:
+                rp,ry=np.array(raw_samples[k]).T; stats[k]['raw Brier']=float(np.mean((rp-ry)**2))
+                stats[k]['fixed threshold sensitivity (not tuned on test)']={str(t):{'bets':len(v),'ROI %':float(100*np.mean(v)) if v else None,'max drawdown units':float(np.max(np.maximum.accumulate(np.r_[0,np.cumsum(v)])-np.r_[0,np.cumsum(v)])) if v else None} for t,v in thresholds[k].items()}
+        stats['margin ensemble'] = [(type(m).__name__,float(w)) for m,w in zip(models[0].models,models[0].weights)]; stats['total ensemble'] = [(type(m).__name__,float(w)) for m,w in zip(models[1].models,models[1].weights)]; report[name]=stats
     return engines,report
 
 def engine_predictions(bundle,engines,h,a,date,sport,quote):
@@ -152,15 +233,21 @@ def engine_predictions(bundle,engines,h,a,date,sport,quote):
         x=features(hist,hh,aa,date)
         if x is not None and bundle[5]:x=x+advanced_features(bundle[5],hh,aa)
     out={}
-    for name,(models,res) in engines.items():
+    for name,(models,res,calibrators) in engines.items():
         z=quote if name=='Market' else (x+quote if name=='Hybrid' and x is not None and quote is not None else x if name=='Independent' else None)
-        if z is not None:out[name]=score_draws(np.array([m.predict(np.array([z]))[0] for m in models]),res,sport)
+        if z is not None:out[name]=(*score_draws(np.array([m.predict(np.array([z]))[0] for m in models]),res,sport),calibrators)
     return out
 
 def train(path, sport=None, snapshot_date=None):
     tables=read_advanced(sport,Path(path).parent) if snapshot_date else []
     cutoff=pd.Timestamp(snapshot_date) if snapshot_date else None
-    d=pd.read_csv(path,usecols=COLS); d['date']=pd.to_datetime(d.date,errors='coerce'); d=d.dropna(subset=['date','home_team','away_team','home_score','away_score']).sort_values('date'); d=d[(d.home_score>=0)&(d.away_score>=0)].drop_duplicates(['date','home_team','away_team'])
+    d=pd.read_csv(path,usecols=COLS);
+    canonical={}
+    for team in sorted(set(d.home_team.dropna()) | set(d.away_team.dropna())):
+        canonical.setdefault(norm(team),team)
+    for col in ('home_team','away_team'):
+        d[col]=d[col].map(lambda team: canonical.get(norm(team),team) if pd.notna(team) else team)
+    d['date']=pd.to_datetime(d.date,errors='coerce'); d=d.dropna(subset=['date','home_team','away_team','home_score','away_score']).sort_values('date'); d=d[(d.home_score>=0)&(d.away_score>=0)].drop_duplicates(['date','home_team','away_team'])
     hist=defaultdict(lambda:deque(maxlen=max(WINDOWS))); X=[]; Y=[]; records=[]
     for date,group in d.groupby('date',sort=True):
         for r in group.itertuples(index=False):
@@ -176,29 +263,43 @@ def train(path, sport=None, snapshot_date=None):
             hist[r.home_team].append((date,r.home_score,r.away_score)); hist[r.away_team].append((date,r.away_score,r.home_score))
     if len(X)<300: raise ValueError("Insufficient games after verified advanced-stat snapshot; need at least 300 eligible games.")
     X=np.array(X); Y=np.array(Y); dates=np.array([r.date for r in records]); unique=np.unique(dates); c1=unique[int(len(unique)*.70)]; c2=unique[int(len(unique)*.85)]; fit=dates<c1; cal=(dates>=c1)&(dates<c2); test=dates>=c2
-    models=[XGBRegressor(n_estimators=120,max_depth=3,learning_rate=.05,reg_lambda=5,n_jobs=2,random_state=42,objective="reg:squarederror").fit(X[fit],Y[fit,j]) for j in range(2)]
-    pred=lambda x:np.column_stack([m.predict(x) for m in models]); residual=Y[cal]-pred(X[cal]); tp=pred(X[test]); actual=Y[test]; metrics={'training':int(fit.sum()),'calibration':int(cal.sum()),'test':int(test.sum()),'margin MAE':float(np.abs(tp[:,0]-actual[:,0]).mean()),'total MAE':float(np.abs(tp[:,1]-actual[:,1]).mean())}
-    # Keep calibration and test separate; no refit on test.
     engines,report=fit_engines(X,Y,records,sport)
+    if 'Independent' not in engines: raise ValueError('Insufficient chronological training data')
+    models,residual,calibrators=engines['Independent']; metrics=report['Independent']
     return (models,residual,dict(hist),metrics,d.date.max(),tables),engines,report
 
 def resolve(name,hist):
+    if name in hist: return name
     n=norm(name)
     keys=defaultdict(list)
     for k in hist: keys[norm(k)].append(k)
     aliases={'uconn':'connecticut','uconn huskies':'connecticut','connecticut huskies':'connecticut','fau':'florida atlantic','fau owls':'florida atlantic','la clippers':'los angeles clippers','la lakers':'los angeles lakers','la kings':'los angeles kings','la rams':'los angeles rams','la chargers':'los angeles chargers','utah mammoth':'utah hockey club','utah hockey club':'utah mammoth','washington commanders':'washington football team','appalachian state':'appalachian st','app state':'appalachian st','nc state':'north carolina state','ole miss':'mississippi','umass':'massachusetts','ucf':'central florida','utsa':'texas san antonio','byu cougars':'byu'}
+    # Verified school-name variants; never select a fuzzy or ambiguous match.
+    variants = {'tulsa golden hurricane':'tulsa','uconn huskies':'connecticut','florida atlantic owls':'florida atlantic','kennesaw state owls':'kennesaw state','app state':'appalachian st','appalachian state':'appalachian st','nc state':'north carolina state','ole miss':'mississippi','ucf':'central florida','utsa':'texas san antonio','umass':'massachusetts','miami fl':'miami florida','miami oh':'miami ohio','san jose state':'san jose st','sam houston':'sam houston state','fiu':'florida international','uab':'alabama birmingham','utep':'texas el paso','unlv':'nevada las vegas','lsu':'louisiana state','smu':'southern methodist','tcu':'texas christian','usc':'southern california'}
+    aliases.update(variants)
+    def forms(base):
+        result={base, aliases.get(base,base)}
+        result.update(k for k,v in aliases.items() if v==base)
+        for x in list(result):
+            if x.endswith(' state'): result.add(x[:-6]+' st')
+            if x.endswith(' st'): result.add(x[:-3]+' state')
+        return result
     def unique(k):
         return keys[k][0] if len(keys.get(k,[]))==1 else None
     if n in keys: return unique(n)
-    if n in aliases and aliases[n] in keys: return unique(aliases[n])
+    direct={k for form in forms(n) for k in keys.get(form,[])}
+    if direct: return next(iter(direct)) if len(direct)==1 else None
     # Strip only recognized mascot suffixes, never arbitrary words or fuzzy guesses.
-    mascots=('huskies','owls','bulldogs','jaguars','crimson tide','buckeyes','wolverines','spartans','wildcats','tigers','bears','eagles','cougars','panthers','lions','knights','golden knights','golden bears','golden gophers','fighting irish','nittany lions','sun devils','red raiders','horned frogs','yellow jackets','blue devils','tar heels','wolfpack','mountaineers','rebels','minutemen','roadrunners','aggies','broncos','cardinals','falcons','rockets','bobcats','rams','buffaloes','utes','ducks','beavers','trojans','bruins','seminoles','gators','hurricanes','volunteers','commodores','razorbacks','sooners','cowboys','jayhawks','cyclones','boilermakers','hoosiers','hawkeyes','badgers','terrapins','scarlet knights','demon deacons','cavaliers','hokies','orange','golden flashes','zips','thundering herd','hilltoppers','mean green','raging cajuns','ragin cajuns','chanticleers','monarchs','pirates','mustangs','green wave','bearcats','bulls','blazers','rainbow warriors','aztecs','lobos','wolf pack','spartans','fighting illini','redhawks','chippewas','golden eagles','black knights','midshipmen','paladins','catamounts','blue hens','penguins','salukis','jackrabbits','bison','grizzlies','redbirds','sycamores','colonels','governors','mocs','keydets','spiders','tribe','crusaders','terriers','big red','quakers','princeton tigers','dolphins','seawolves','great danes','phoenix','titans','matadors','anteaters','gauchos','highlanders','49ers','explorers','friars','musketeers','bluejays','shockers','gaels','dons','pilots','toreros','waves','zags','billikens','bonnies','ramblers','flyers','patriots','revolutionaries','hoyas','red storm','peacocks','jaspers','broncs','stags','saints','purple eagles','golden griffins','bearkats','lumberjacks','thunderbirds','trailblazers','lopes','vaqueros','islanders','privateers','demons','warhawks','trojans','aces','racers','bruins','bisons','hatters','ospreys','dolphins','flames','camels','fighting camels','buccaneers','blue hose','running bulldogs','retrievers','river hawks','black bears','seahawks','dragons','pride','fighting hawks')
+    mascots=('golden hurricane','hurricane','fighting blue hens','fighting leathernecks','leathernecks','fighting saints','fighting knights','fighting bees','fighting scots','fighting owls','fighting bulldogs','fighting eagles','fighting tigers','fighting bears','fighting lions','fighting panthers','fighting cardinals','fighting falcons','fighting hornets','hornets','mountain hawks','mountain lions','red foxes','purple aces','blue raiders','golden lions','golden hurricanes','golden tornadoes','dutchmen','fighting dutchmen','red wolves','blue demons','bearcats','huskies','owls','bulldogs','jaguars','crimson tide','buckeyes','wolverines','spartans','wildcats','tigers','bears','eagles','cougars','panthers','lions','knights','golden knights','golden bears','golden gophers','fighting irish','nittany lions','sun devils','red raiders','horned frogs','yellow jackets','blue devils','tar heels','wolfpack','mountaineers','rebels','minutemen','roadrunners','aggies','broncos','cardinals','falcons','rockets','bobcats','rams','buffaloes','utes','ducks','beavers','trojans','bruins','seminoles','gators','hurricanes','volunteers','commodores','razorbacks','sooners','cowboys','jayhawks','cyclones','boilermakers','hoosiers','hawkeyes','badgers','terrapins','scarlet knights','demon deacons','cavaliers','hokies','orange','golden flashes','zips','thundering herd','hilltoppers','mean green','raging cajuns','ragin cajuns','chanticleers','monarchs','pirates','mustangs','green wave','bearcats','bulls','blazers','rainbow warriors','aztecs','lobos','wolf pack','spartans','fighting illini','redhawks','chippewas','golden eagles','black knights','midshipmen','paladins','catamounts','blue hens','penguins','salukis','jackrabbits','bison','grizzlies','redbirds','sycamores','colonels','governors','mocs','keydets','spiders','tribe','crusaders','terriers','big red','quakers','princeton tigers','dolphins','seawolves','great danes','phoenix','titans','matadors','anteaters','gauchos','highlanders','49ers','explorers','friars','musketeers','bluejays','shockers','gaels','dons','pilots','toreros','waves','zags','billikens','bonnies','ramblers','flyers','patriots','revolutionaries','hoyas','red storm','peacocks','jaspers','broncs','stags','saints','purple eagles','golden griffins','bearkats','lumberjacks','thunderbirds','trailblazers','lopes','vaqueros','islanders','privateers','demons','warhawks','trojans','aces','racers','bruins','bisons','hatters','ospreys','dolphins','flames','camels','fighting camels','buccaneers','blue hose','running bulldogs','retrievers','river hawks','black bears','seahawks','dragons','pride','fighting hawks')
     candidates=set()
     for mascot in mascots:
         if n.endswith(' '+mascot):
-            base=n[:-len(mascot)-1]; base=aliases.get(base,base)
-            if base in keys: candidates.update(keys[base])
+            base=n[:-len(mascot)-1]
+            for form in forms(base): candidates.update(keys.get(form,[]))
     return next(iter(candidates)) if len(candidates)==1 else None
+
+def audit_team_names(names, hist):
+    return [{'API team': name, 'Historical team': resolve(name,hist) or 'UNMATCHED / AMBIGUOUS'} for name in sorted(set(names))]
 
 def prediction_issue(bundle,h,a,date):
     hist=bundle[2]; last=bundle[4]; missing=[t for t in (h,a) if resolve(t,hist) is None]
@@ -231,8 +332,11 @@ def predict(bundle,h,a,date,sport):
 
 def probabilities(pred,key,point=0):
     if pred is None:return None
-    margin,total,_=pred; v=margin if key=='h2h' else margin+point if key=='spreads' else total-point
-    w=float(np.mean(v>0)); l=float(np.mean(v<0)); p=float(np.mean(v==0)); return [(w,l,p),(l,w,p)]
+    margin,total,_=pred[:3]; v=margin if key=='h2h' else margin+point if key=='spreads' else total-point
+    w=float(np.mean(v>0)); l=float(np.mean(v<0)); p=float(np.mean(v==0)); 
+    if len(pred)>3 and w+l>0:
+        q=float(np.clip(apply_calibrator([w/(w+l)],pred[3].get(key,('raw',None)))[0],1e-6,1-1e-6)); w,l=(1-p)*q,(1-p)*(1-q)
+    return [(w,l,p),(l,w,p)]
 
 WINDOWS=(5, 10, 25)
 import os
@@ -345,11 +449,11 @@ def _render_body(sport):
         st.warning(f'Advanced model unavailable: {exc}. Using historical baseline.')
         bundle,engines,report=load_model(str(path),path.stat().st_mtime,sport,None,())
     st.caption('Advanced CSV features active' if bundle[-1] else 'Advanced CSV features inactive: verified snapshot date and sufficient subsequent historical games required.')
-    st.caption(f'Historical results through {bundle[-2].date()}. Experimental XGBoost score model; no live injuries or roster updates. PLAY disabled until independently validated.')
+    st.caption(f'Historical results through {bundle[-2].date()}. Experimental validation-selected score ensemble (XGBoost, histogram boosting, ridge); no live injuries or roster updates. PLAY disabled until independently validated.')
     with st.expander('Chronological holdout results'):
         st.json(bundle[3]); st.json(report)
-    st.caption('Market and Hybrid use historical quoted ML, spread and total; quote timing is unverified. Residual distributions calibrated on a separate period; ROI is exploratory, not validated. Opening movement and consensus are not training inputs.')
-    active=st.selectbox('Primary pregame model',['Independent','Market','Hybrid'])
+    st.caption('Market and Hybrid use historical quoted ML, spread and total; quote timing is unverified. Residuals and probability calibration use separate chronological periods; raw, Platt, beta and isotonic calibration compete on validation Brier score; ROI is exploratory, not validated. Opening movement and consensus are not training inputs.')
+    active=st.selectbox('Primary pregame model',['Hybrid','Independent','Market'])
     key=os.getenv('ODDS_API_KEY','')
     try:key=st.secrets.get('ODDS_API_KEY',key)
     except Exception:pass
@@ -357,6 +461,13 @@ def _render_body(sport):
     if not key:st.warning('Set ODDS_API_KEY to retrieve live odds.');return
     games,_,err=fetch(SPORTS[sport],key)
     if err:st.warning(err);return
+    with st.expander('Team-name audit — all games returned by Odds API',expanded=True):
+        audit=audit_team_names([g[k] for g in games for k in ('home_team','away_team')],bundle[2])
+        st.write(f"Matched {sum(x['Historical team'] != 'UNMATCHED / AMBIGUOUS' for x in audit)} of {len(audit)} API teams")
+        st.dataframe(pd.DataFrame(audit),hide_index=True)
+        if any(x['Historical team']=='UNMATCHED / AMBIGUOUS' for x in audit):st.error('Team audit failed: unresolved names must be reviewed; no guessed match.')
+        elif audit:st.success('All team names in this API response resolved. Identity still requires alias review.')
+        else:st.warning('No API teams returned; audit not verified.')
     historical,stamp,err=fetch(SPORTS[sport],key,True) if st.checkbox('Show 24-hour historical snapshot',value=False) else ([],None,None)
     if err:st.warning(err)
     old={g['id']:g for g in historical}; books=sorted({b['key'] for g in games for b in g.get('bookmakers',[])})
@@ -393,7 +504,7 @@ def _render_body(sport):
         for b in g.get('bookmakers',[]):
             selected=b['key']
             predictions={} if started else engine_predictions(bundle,engines,h,a,date,sport,book_quote(b,h,a))
-            if pred is not None: predictions['Independent']=pred
+            if pred is not None and 'Independent' not in predictions: predictions['Independent']=(*pred,engines['Independent'][2])
             primary=predictions.get(active)
             if book!='All sportsbooks' and selected!=book: continue
             if not started and primary is None: st.caption(f'{selected}: {active} unavailable — '+('complete paired ML/spread/total required' if active in ('Market','Hybrid') and book_quote(b,h,a) is None else 'historical team/date coverage or model training unavailable'))
