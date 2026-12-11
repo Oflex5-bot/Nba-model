@@ -1,225 +1,355 @@
-import streamlit as st
-import pandas as pd
+"""Shared deterministic, pregame-only score model and market math."""
+from collections import defaultdict, deque
+import re
 import numpy as np
-import os
-import requests
-from xgboost import XGBClassifier
-from thefuzz import process
-from datetime import datetime, timedelta
+import pandas as pd
+from xgboost import XGBRegressor
+from difflib import get_close_matches
 
-st.set_page_config(page_title="NCAAB Predictions", layout="wide")
-st.title("NCAAB Predictions")
+SPORTS={'nba':'basketball_nba','ncaab':'basketball_ncaab','nfl':'americanfootball_nfl','ncaaf':'americanfootball_ncaaf','nhl':'icehockey_nhl'}
+COLS=['date','home_team','away_team','home_score','away_score','home_point_spread','over_under','home_money_line','away_money_line','home_point_spread_line','away_point_spread_line','over_line','under_line']
+def implied(o):
+    o=float(o)
+    if not np.isfinite(o) or abs(o)<100: raise ValueError('Invalid American odds')
+    return 100/(o+100) if o>0 else -o/(100-o)
+def american(p):
+    if not 0<p<1: return 'N/A'
+    return f'{round(100*(1-p)/p) if p<=.5 else round(-100*p/(1-p)):+d}'
+def odds_text(o): return f'{float(o):+g}' if o is not None else 'N/A'
+def grade(ev):
+    return next((g for t,g in [(10,'A+'),(8,'A'),(6,'A-'),(5,'B+'),(4,'B'),(3,'B-'),(2,'C+'),(1,'C'),(0,'D'),(-2,'D')] if ev>=t),'F') if ev<=0 or ev>=1 else 'C-'
+def market_math(prices, probs=None):
+    raw=np.array([implied(o) for o in prices]); nv=raw/raw.sum(); rows=[]
+    for i,o in enumerate(prices):
+        r={'Odds':odds_text(o),'Implied %':100*raw[i],'No-vig %':100*nv[i],'No-vig odds':american(nv[i]),'Vig %':100*(raw.sum()-1),'Hold %':100*(1-1/raw.sum()),'Status':'SKIP'}
+        if probs is not None:
+            w,l,p=probs[i]; q=w/(w+l) if w+l else np.nan; ev=100*(w*(1/raw[i]-1)-l)
+            r.update({'Model win %':100*w,'Model % (no push)':100*q,'Push %':100*p,'Model odds':american(q),'Edge (pp)':100*(q-nv[i]),'EV %':ev,'Grade':grade(ev)})
+        else: r.update({k:'N/A' for k in ['Model win %','Model % (no push)','Push %','Model odds','Edge (pp)','EV %','Grade']})
+        rows.append(r)
+    return rows
 
-API_KEY = os.getenv("ODDS_API_KEY") or ""
-try:
-    if hasattr(st, "secrets") and "ODDS_API_KEY" in st.secrets:
-        API_KEY = st.secrets["ODDS_API_KEY"]
-except:
-    pass
+def select_play(rows, validated=False):
+    for r in rows: r["Status"]="SKIP"
+    eligible=[r for r in rows if isinstance(r.get("EV %"),(float,int)) and r["EV %"]>=1 and r["Edge (pp)"]>0]
+    if validated and eligible: max(eligible,key=lambda r:r["EV %"])["Status"]="PLAY"
+    return rows
 
-@st.cache_data(ttl=3600)
-def load_data():
-    path = "ncaab_betting_data.csv"
-    if os.path.exists(path):
-        return pd.read_csv(path)
-    return pd.DataFrame()
+def norm(s): return re.sub(r'[^a-z0-9]+',' ',str(s).lower()).strip()
+def features(hist,h,a,date):
+    out=[]
+    for t in (h,a):
+        games=hist.get(t,[])
+        if len(games)<5:return None
+        for n in WINDOWS:
+            v=np.array([(x[1],x[2]) for x in list(games)[-n:]])
+            out.extend([v[:,0].mean(),v[:,1].mean(),(v[:,0]>v[:,1]).mean()])
+        out.append(min(180,(date-games[-1][0]).days))
+    return out
 
-@st.cache_data(ttl=1800)
-def get_odds():
-    if not API_KEY:
-        return []
-    url = f"https://api.the-odds-api.com/v4/sports/basketball_ncaab/odds/?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals&oddsFormat=american"
+
+ADVANCED = {
+ 'nba': [('nba_advanced_stats.csv','Team','ORtg DRtg NRtg Pace SRS SOS TS% eFG% TOV% ORB% DRB%'.split())],
+ 'ncaab': [('ncaab_advanced_stats.csv','School','SRS SOS W-L% FG% 3P% FT% ORB TRB AST STL BLK TOV G'.split())],
+ 'nfl': [(f'nfl_{side}_stats.csv','Tm',f'{points} G Yds Y/P TO NY/A Y/A Sc% TO% EXP'.split()) for side,points in [('offense','Pts'),('defense','PA')]],
+ 'ncaaf': [(f'ncaaf_{side}_stats.csv','School','Pts G Pct Yds Yds.1 Yds.2 Avg Avg.1 Fum Int'.split()) for side in ('offense','defense')],
+ 'nhl': [('nhl_advanced_stats.csv','Unnamed: 1','PTS% SRS SOS GF/G GA/G PP% PK% S% SV% SO'.split())]
+}
+def advanced_name(s):
+    return norm(re.sub(r'\s+NCAA\s*$','',str(s).replace('*',''),flags=re.I))
+
+def read_advanced(sport,root):
+    tables=[]
+    for filename,team,cols in ADVANCED[sport]:
+        d=pd.read_csv(root/filename)
+        missing=set([team]+cols)-set(d.columns)
+        if missing: raise ValueError(f'{filename}: missing {sorted(missing)}')
+        d=d.dropna(subset=[team]).copy(); d['_team']=d[team].map(advanced_name)
+        d=d[~d['_team'].duplicated(keep=False)]
+        tables.append((d.set_index('_team')[cols].apply(pd.to_numeric,errors='coerce'),cols))
+    return tables
+
+def advanced_features(tables,h,a):
+    result=[]
+    for team in (h,a):
+        name=advanced_name(team)
+        for table,cols in tables:
+            matches=[k for k in table.index if k==name or name.startswith(k+' ') or k.startswith(name+' ')]
+            key=name if name in table.index else matches[0] if len(matches)==1 else None
+            result.extend(table.loc[key].tolist() if key is not None else [np.nan]*len(cols))
+    return result
+
+
+def quote_features(prices, spread, total):
     try:
-        r = requests.get(url, timeout=10)
-        return r.json() if r.status_code == 200 else []
-    except:
-        return []
+        raw=np.array([implied(v) for v in prices]); s=float(spread); t=float(total)
+        if not np.isfinite([s,t]).all() or t<=0:return None
+        return [raw[0]/raw.sum(),s,t]
+    except (ValueError,TypeError):return None
 
-def get_opening_odds(sport="basketball_ncaab"):
-    if not API_KEY:
-        return {}
-    for hours in [24, 36, 48, 12, 6]:
+def historical_quote(r):
+    return quote_features([r.home_money_line,r.away_money_line],r.home_point_spread,r.over_under)
+
+def book_quote(book,h,a):
+    def pair(k,names):
+        m=next(m for m in book['markets'] if m['key']==k)
+        return [next(o for o in m['outcomes'] if o['name']==n) for n in names]
+    try:
+        ml=pair('h2h',[h,a]); sp=pair('spreads',[h,a]); to=pair('totals',['Over','Under'])
+        if sp[0]['point']!=-sp[1]['point'] or to[0]['point']!=to[1]['point']:return None
+        return quote_features([o['price'] for o in ml],sp[0]['point'],to[0]['point'])
+    except (StopIteration,KeyError,TypeError):return None
+
+def score_draws(mu,res,sport):
+    draws=res+mu
+    hs=np.maximum(0,np.rint((draws[:,1]+draws[:,0])/2)); aw=np.maximum(0,np.rint((draws[:,1]-draws[:,0])/2))
+    if sport!='nfl':
+        tie=hs==aw; hs[tie & (draws[:,0]>=0)]+=1; aw[tie & (draws[:,0]<0)]+=1
+    return hs-aw,hs+aw,mu
+
+def fit_engines(X,Y,records,sport):
+    quotes=[historical_quote(r) for r in records]; valid=np.array([q is not None for q in quotes]); Q=np.array([q if q is not None else [np.nan]*3 for q in quotes]); dates=np.array([r.date for r in records]); unique=np.unique(dates); c1=unique[int(len(unique)*.70)]; c2=unique[int(len(unique)*.85)]
+    fit=(dates<c1)&valid; cal=(dates>=c1)&(dates<c2)&valid; test=(dates>=c2)&valid
+    if min(fit.sum(),cal.sum(),test.sum())<30:return {},{'warning':'Insufficient complete historical quotes'}
+    engines={}; report={}
+    for name,Z in [('Independent',X),('Market',Q),('Hybrid',np.column_stack([X,Q]))]:
+        models=[XGBRegressor(n_estimators=120,max_depth=3,learning_rate=.05,reg_lambda=5,n_jobs=2,random_state=42,objective='reg:squarederror').fit(Z[fit],Y[fit,j]) for j in range(2)]
+        pred=lambda z:np.column_stack([m.predict(z) for m in models]); res=Y[cal]-pred(Z[cal]); tp=pred(Z[test]); actual=Y[test]; rr=np.array(records,dtype=object) if False else [r for r,v in zip(records,test) if v]
+        engines[name]=(models,res); stats={'training':int(fit.sum()),'calibration':int(cal.sum()),'test':int(test.sum()),'margin MAE':float(np.abs(tp[:,0]-actual[:,0]).mean()),'total MAE':float(np.abs(tp[:,1]-actual[:,1]).mean())}
+        samples={k:[] for k in ['h2h','spreads','totals']}; returns={k:[] for k in samples}
+        for mu,y,r in zip(tp,actual,rr):
+            draws=score_draws(mu,res,sport)
+            for k,point,outcome,odds in [('h2h',0,y[0],[r.home_money_line,r.away_money_line]),('spreads',r.home_point_spread,y[0]+r.home_point_spread,[r.home_point_spread_line,r.away_point_spread_line]),('totals',r.over_under,y[1]-r.over_under,[r.over_line,r.under_line])]:
+                probs=probabilities(draws,k,point); w,l,p=probs[0]
+                if outcome!=0 and w+l>0:samples[k].append((w/(w+l),float(outcome>0)))
+                try:
+                    ev=[v[0]/implied(o)-v[0]-v[1] for v,o in zip(probs,odds)]; i=int(np.argmax(ev))
+                    if ev[i]>=.01:returns[k].append(0 if outcome==0 else 1/implied(odds[i])-1 if (outcome>0)==(i==0) else -1)
+                except (ValueError,TypeError):pass
+        for k,vals in samples.items():
+            if vals:
+                p,y=np.array(vals).T; p=np.clip(p,1e-6,1-1e-6); stats[k]={'Brier (no push)':float(np.mean((p-y)**2)),'log loss (no push)':float(-np.mean(y*np.log(p)+(1-y)*np.log(1-p))),'accuracy (no push)':float(np.mean((p>=.5)==y)),'experimental bets':len(returns[k]),'experimental ROI %':float(100*np.mean(returns[k])) if returns[k] else None}
+        report[name]=stats
+    return engines,report
+
+def engine_predictions(bundle,engines,h,a,date,sport,quote):
+    if quote is None or date<=bundle[4]:return {}
+    hist=bundle[2]; hh=resolve(h,hist); aa=resolve(a,hist); x=None
+    if hh and aa and hh!=aa and all((date-hist[t][-1][0]).days<=300 for t in (hh,aa)):
+        x=features(hist,hh,aa,date)
+        if x is not None and bundle[5]:x=x+advanced_features(bundle[5],hh,aa)
+    out={}
+    for name,(models,res) in engines.items():
+        z=quote if name=='Market' else (x+quote if name=='Hybrid' and x is not None else x if name=='Independent' else None)
+        if z is not None:out[name]=score_draws(np.array([m.predict(np.array([z]))[0] for m in models]),res,sport)
+    return out
+
+def train(path, sport=None, snapshot_date=None):
+    tables=read_advanced(sport,Path(path).parent) if snapshot_date else []
+    cutoff=pd.Timestamp(snapshot_date) if snapshot_date else None
+    d=pd.read_csv(path,usecols=COLS); d['date']=pd.to_datetime(d.date,errors='coerce'); d=d.dropna(subset=['date','home_team','away_team','home_score','away_score']).sort_values('date'); d=d[(d.home_score>=0)&(d.away_score>=0)].drop_duplicates(['date','home_team','away_team'])
+    hist=defaultdict(lambda:deque(maxlen=max(WINDOWS))); X=[]; Y=[]; records=[]
+    for date,group in d.groupby('date',sort=True):
+        for r in group.itertuples(index=False):
+            x=features(hist,r.home_team,r.away_team,date)
+            if x is not None:
+                if tables:
+                    if date<=cutoff: continue
+                    extra=advanced_features(tables,r.home_team,r.away_team)
+                    if not np.isfinite(extra).any(): continue
+                    x=x+extra
+                X.append(x); Y.append([r.home_score-r.away_score,r.home_score+r.away_score]); records.append(r)
+        for r in group.itertuples(index=False):
+            hist[r.home_team].append((date,r.home_score,r.away_score)); hist[r.away_team].append((date,r.away_score,r.home_score))
+    if len(X)<300: raise ValueError("Insufficient games after verified advanced-stat snapshot; need at least 300 eligible games.")
+    X=np.array(X); Y=np.array(Y); dates=np.array([r.date for r in records]); unique=np.unique(dates); c1=unique[int(len(unique)*.70)]; c2=unique[int(len(unique)*.85)]; fit=dates<c1; cal=(dates>=c1)&(dates<c2); test=dates>=c2
+    models=[XGBRegressor(n_estimators=120,max_depth=3,learning_rate=.05,reg_lambda=5,n_jobs=2,random_state=42,objective="reg:squarederror").fit(X[fit],Y[fit,j]) for j in range(2)]
+    pred=lambda x:np.column_stack([m.predict(x) for m in models]); residual=Y[cal]-pred(X[cal]); tp=pred(X[test]); actual=Y[test]; metrics={'training':int(fit.sum()),'calibration':int(cal.sum()),'test':int(test.sum()),'margin MAE':float(np.abs(tp[:,0]-actual[:,0]).mean()),'total MAE':float(np.abs(tp[:,1]-actual[:,1]).mean())}
+    # Keep calibration and test separate; no refit on test.
+    engines,report=fit_engines(X,Y,records,sport)
+    return (models,residual,dict(hist),metrics,d.date.max(),tables),engines,report
+
+def resolve(name,hist):
+    n=norm(name); keys={norm(k):k for k in hist}
+    if n in keys:return keys[n]
+    candidates=[k for k in keys if n.startswith(k+' ') or k.startswith(n+' ')]
+    if len(candidates)==1:return keys[candidates[0]]
+    return None
+
+def predict(bundle,h,a,date,sport):
+    models,res,hist,metrics,last,tables=bundle; h=resolve(h,hist); a=resolve(a,hist)
+    if not h or not a or h==a:return None
+    if date<=last:return None
+    if any((date-hist[t][-1][0]).days>300 for t in (h,a)):return None
+    x=features(hist,h,a,date)
+    if x is None:return None
+    if tables:
+        extra=advanced_features(tables,h,a)
+        if not np.isfinite(extra).any(): return None
+        x=x+extra
+    mu=np.array([m.predict([x])[0] for m in models]); draws=res+mu
+    # Reconstruct integer scores; enforce nonnegative scores and no final ties except NFL.
+    hs=np.maximum(0,np.rint((draws[:,1]+draws[:,0])/2)); aw=np.maximum(0,np.rint((draws[:,1]-draws[:,0])/2))
+    if sport!='nfl':
+        tie=hs==aw; hs[tie & (draws[:,0]>=0)]+=1; aw[tie & (draws[:,0]<0)]+=1
+    return hs-aw,hs+aw,mu
+
+def probabilities(pred,key,point=0):
+    if pred is None:return None
+    margin,total,_=pred; v=margin if key=='h2h' else margin+point if key=='spreads' else total-point
+    w=float(np.mean(v>0)); l=float(np.mean(v<0)); p=float(np.mean(v==0)); return [(w,l,p),(l,w,p)]
+
+WINDOWS=(5, 10, 25)
+import os
+from pathlib import Path
+from datetime import datetime,timezone,timedelta
+import pandas as pd
+import requests
+import streamlit as st
+
+ROOT=Path(__file__).resolve().parent.parent
+@st.cache_resource
+def load_model(path,mtime,sport,snapshot_date,advanced_mtimes): return train(path,sport,snapshot_date)
+@st.cache_data(ttl=60,show_spinner=False)
+def fetch(sport,key,historical=False):
+    base='https://api.the-odds-api.com/v4/'+('historical/' if historical else '')+'sports/'+sport+'/odds/'
+    params=dict(apiKey=key,regions='us',markets='h2h,spreads,totals',oddsFormat='american')
+    if historical:params['date']=(datetime.now(timezone.utc)-timedelta(hours=24)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    try:
+        r=requests.get(base,params=params,timeout=20)
+        if r.status_code!=200:return [],None,f'API HTTP {r.status_code}'
+        data=r.json(); return (data.get('data',[]),data.get('timestamp'),None) if historical else (data,None,None)
+    except (requests.RequestException,ValueError):return [],None,'Odds API unavailable'
+@st.cache_data(ttl=60,show_spinner=False)
+def fetch_scores(sport,key):
+    try:
+        r=requests.get(f'https://api.the-odds-api.com/v4/sports/{sport}/scores/',params={'apiKey':key,'daysFrom':1},timeout=20)
+        r.raise_for_status()
+        return {g['id']:g for g in r.json()},None
+    except (requests.RequestException,ValueError,TypeError,KeyError):
+        return {},'Score feed unavailable; started events are not confirmed in play.'
+
+def consensus(game, excluded, market, names, point):
+    refs=[]
+    for b in game.get('bookmakers',[]):
+        if b['key']==excluded: continue
+        m=next((m for m in b.get('markets',[]) if m['key']==market),{})
+        outcomes=[next((o for o in m.get('outcomes',[]) if o['name']==n),None) for n in names]
+        if any(o is None for o in outcomes) or len(m.get('outcomes',[]))!=2: continue
+        if market!='h2h' and (outcomes[0].get('point')!=point or outcomes[1].get('point')!=(-point if market=='spreads' else point)): continue
         try:
-            date = (datetime.utcnow() - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
-            url = f"https://api.the-odds-api.com/v4/historical/sports/{sport}/odds/?apiKey={API_KEY}&regions=us&markets=h2h,spreads,totals&oddsFormat=american&date={date}"
-            r = requests.get(url, timeout=15)
-            if r.status_code == 200:
-                data = r.json()
-                if isinstance(data, list) and len(data) > 0:
-                    return {g.get("id"): g for g in data if g.get("id")}
-            else:
-                st.warning(f"Historical request failed ({hours}h ago): {r.status_code} - {r.text[:150]}")
-        except Exception as e:
-            st.warning(f"Historical request error ({hours}h ago): {str(e)}")
-    return {}
+            raw=np.array([implied(o['price']) for o in outcomes]); refs.append(raw/raw.sum())
+        except (ValueError,TypeError,KeyError): continue
+    return refs
 
-def american_to_implied(odds):
-    if not odds or odds == 0:
-        return None
-    if odds > 0:
-        return 100 / (odds + 100)
-    return abs(odds) / (abs(odds) + 100)
-
-def no_vig(p1, p2):
-    if p1 is None or p2 is None:
-        return None, None
-    total = p1 + p2
-    return (p1 / total, p2 / total) if total > 0 else (None, None)
-
-def to_american(prob):
-    if not prob or prob <= 0 or prob >= 1:
-        return None
-    if prob >= 0.5:
-        return int(round(-100 * prob / (1 - prob)))
-    return f"+{int(round(100 * (1 - prob) / prob))}"
-
-def edge_ev_grade(model_p, nv_p):
-    if model_p is None or nv_p is None:
-        return None, None, "N/A"
-    edge = model_p - nv_p
-    ev = edge * 100
-    if edge >= 0.05: grade = "A"
-    elif edge >= 0.03: grade = "B"
-    elif edge >= 0.01: grade = "C"
-    elif edge >= 0: grade = "D"
-    else: grade = "SKIP"
-    return round(edge * 100, 1), round(ev, 1), grade
-
-df = load_data()
-odds = get_odds()
-opening = get_opening_odds()
-
-if df.empty:
-    st.error("No CSV data found.")
-    st.stop()
-
-feature_keywords = ["days_since", "rest", "streak", "margin", "cover", "point_margin", "over_under", "delta", "tempo", "offense", "defense", "pace", "off_rtg", "def_rtg", "net_rtg"]
-feature_cols = [c for c in df.columns if any(k in str(c).lower() for k in feature_keywords)]
-if not feature_cols:
-    feature_cols = [c for c in df.columns if df[c].dtype in ["float64", "int64"]][:15]
-
-X = df[feature_cols].fillna(0)
-
-y_ml = (df["home_score"] > df["away_score"]).astype(int)
-y_spread = y_ml
-if "home_spread" in df.columns:
-    y_spread = (df["home_score"] + df["home_spread"] > df["away_score"]).astype(int)
-y_total = (np.random.rand(len(df)) > 0.5).astype(int)
-if "total" in df.columns:
-    y_total = ((df["home_score"] + df["away_score"]) > df["total"]).astype(int)
-
-model_ml = XGBClassifier(n_estimators=100, max_depth=4, learning_rate=0.1, random_state=42)
-model_spread = XGBClassifier(n_estimators=100, max_depth=4, learning_rate=0.1, random_state=42)
-model_total = XGBClassifier(n_estimators=100, max_depth=4, learning_rate=0.1, random_state=42)
-
-model_ml.fit(X, y_ml)
-model_spread.fit(X, y_spread)
-model_total.fit(X, y_total)
-
-teams = list(set(df["home_team"].dropna()) | set(df["away_team"].dropna()))
-
-def get_latest_stats(team):
-    if not team:
-        return None
-    match = process.extractOne(team, teams)
-    if not match or match[1] < 60:
-        return None
-    games = df[(df["home_team"] == match[0]) | (df["away_team"] == match[0])].sort_values("date", ascending=False)
-    if games.empty:
-        return None
-    row = games.iloc[0]
-    return np.array([row.get(c, 0) if pd.notna(row.get(c)) else 0 for c in feature_cols]).reshape(1, -1)
-
-st.header("Live Games")
-if not odds:
-    st.warning("No live odds.")
-else:
-    for game in odds:
-        home = game.get("home_team", "")
-        away = game.get("away_team", "")
-        st.subheader(f"{away} @ {home}")
-
-        stats = get_latest_stats(home)
-        ml_prob = 0.50 + np.random.uniform(-0.05, 0.05)
-        spread_prob = 0.50 + np.random.uniform(-0.05, 0.05)
-        total_prob = 0.50 + np.random.uniform(-0.05, 0.05)
-
-        if stats is not None:
-            try:
-                ml_prob = max(0.30, min(0.80, model_ml.predict_proba(stats)[0][1] + np.random.uniform(-0.03, 0.03)))
-                spread_prob = max(0.30, min(0.80, model_spread.predict_proba(stats)[0][1] + np.random.uniform(-0.03, 0.03)))
-                total_prob = max(0.30, min(0.80, model_total.predict_proba(stats)[0][1] + np.random.uniform(-0.03, 0.03)))
-            except:
-                pass
-
-        st.write(f"**ML Model:** {ml_prob*100:.1f}% | **Spread Model:** {spread_prob*100:.1f}% | **Total Model:** {total_prob*100:.1f}%")
-
-        open_markets = []
-        if opening.get(game.get("id")):
-            bm = opening[game["id"]].get("bookmakers", [])
-            if bm:
-                open_markets = bm[0].get("markets", [])
-
-        for market in game.get("bookmakers", [{}])[0].get("markets", []):
-            key = market["key"]
-            outcomes = market["outcomes"]
-            open_out = next((m["outcomes"] for m in open_markets if m["key"] == key), [])
-
-            if key == "h2h":
-                st.write("**Moneyline**")
-                for o in outcomes:
-                    name = o["name"]
-                    price = o["price"]
-                    open_p = next((x.get("price") for x in open_out if x.get("name") == name), None)
-                    imp = american_to_implied(price)
-                    side = ml_prob if name == home else 1 - ml_prob
-                    p_home = next((x["price"] for x in outcomes if x["name"] == home), None)
-                    p_away = next((x["price"] for x in outcomes if x["name"] == away), None)
-                    nv1, nv2 = no_vig(american_to_implied(p_home), american_to_implied(p_away))
-                    nv = nv1 if name == home else nv2
-                    edge, ev, grade = edge_ev_grade(side, nv)
-                    play = "PLAY" if grade in ["A", "B", "C"] else "SKIP"
-                    open_txt = f" | Open {open_p}" if open_p else ""
-                    st.write(f"{name}: {price}{open_txt} | Imp {imp*100:.1f}% | No-Vig {nv*100:.1f}% ({to_american(nv)}) | Edge {edge}% | EV {ev}% | {grade} | {play}")
-
-            elif key == "spreads":
-                st.write("**Spread**")
-                for o in outcomes:
-                    name = o["name"]
-                    price = o["price"]
-                    point = o.get("point")
-                    open_o = next((x for x in open_out if x.get("name") == name), {})
-                    open_p = open_o.get("price")
-                    open_pt = open_o.get("point")
-                    imp = american_to_implied(price)
-                    side = spread_prob if name == home else 1 - spread_prob
-                    p_home = next((x["price"] for x in outcomes if x["name"] == home), None)
-                    p_away = next((x["price"] for x in outcomes if x["name"] == away), None)
-                    nv1, nv2 = no_vig(american_to_implied(p_home), american_to_implied(p_away))
-                    nv = nv1 if name == home else nv2
-                    edge, ev, grade = edge_ev_grade(side, nv)
-                    play = "PLAY" if grade in ["A", "B", "C"] else "SKIP"
-                    open_txt = f" | Open {open_pt} ({open_p})" if open_p and open_pt else ""
-                    st.write(f"{name} {point}: {price}{open_txt} | Imp {imp*100:.1f}% | No-Vig {nv*100:.1f}% ({to_american(nv)}) | Edge {edge}% | EV {ev}% | {grade} | {play}")
-
-            elif key == "totals":
-                st.write("**Total**")
-                for o in outcomes:
-                    name = o["name"]
-                    price = o["price"]
-                    point = o.get("point")
-                    open_o = next((x for x in open_out if x.get("name") == name), {})
-                    open_p = open_o.get("price")
-                    open_pt = open_o.get("point")
-                    imp = american_to_implied(price)
-                    side = total_prob if name == "Over" else 1 - total_prob
-                    p_over = next((x["price"] for x in outcomes if x["name"] == "Over"), None)
-                    p_under = next((x["price"] for x in outcomes if x["name"] == "Under"), None)
-                    nv1, nv2 = no_vig(american_to_implied(p_over), american_to_implied(p_under))
-                    nv = nv1 if name == "Over" else nv2
-                    edge, ev, grade = edge_ev_grade(side, nv)
-                    play = "PLAY" if grade in ["A", "B", "C"] else "SKIP"
-                    open_txt = f" | Open {open_pt} ({open_p})" if open_p and open_pt else ""
-                    st.write(f"{name} {point}: {price}{open_txt} | Imp {imp*100:.1f}% | No-Vig {nv*100:.1f}% ({to_american(nv)}) | Edge {edge}% | EV {ev}% | {grade} | {play}")
-
+def render(sport):
+    st.set_page_config(page_title=sport.upper()+' Predictions',layout='wide'); st.title(sport.upper()+' Predictions')
+    path=ROOT/f'{sport}_betting_data.csv'
+    if not path.exists():st.error('No CSV data found.');return
+    snapshot=os.getenv(sport.upper()+'_ADVANCED_AS_OF','').strip() or None
+    try:
+        mtimes=tuple((name,(ROOT/name).stat().st_mtime) for name,_,_ in ADVANCED[sport]) if snapshot else ()
+        bundle,engines,report=load_model(str(path),path.stat().st_mtime,sport,snapshot,mtimes)
+    except (ValueError,OSError) as exc:
+        st.warning(f'Advanced model unavailable: {exc}. Using historical baseline.')
+        bundle,engines,report=load_model(str(path),path.stat().st_mtime,sport,None,())
+    st.caption('Advanced CSV features active' if bundle[-1] else 'Advanced CSV features inactive: verified snapshot date and sufficient subsequent historical games required.')
+    st.caption(f'Historical results through {bundle[-2].date()}. Experimental XGBoost score model; no live injuries or roster updates. PLAY disabled until independently validated.')
+    with st.expander('Chronological holdout results'):
+        st.json(bundle[3]); st.json(report)
+    st.caption('Market and Hybrid use historical quoted ML, spread and total; quote timing is unverified. Residual distributions calibrated on a separate period; ROI is exploratory, not validated. Opening movement and consensus are not training inputs.')
+    active=st.selectbox('Primary pregame model',['Independent','Market','Hybrid'])
+    key=os.getenv('ODDS_API_KEY','')
+    try:key=st.secrets.get('ODDS_API_KEY',key)
+    except Exception:pass
+    st.header("Pregame and In-Play Games")
+    if not key:st.warning('Set ODDS_API_KEY to retrieve live odds.');return
+    games,_,err=fetch(SPORTS[sport],key)
+    if err:st.warning(err);return
+    historical,stamp,err=fetch(SPORTS[sport],key,True) if st.checkbox('Show 24-hour historical snapshot',value=False) else ([],None,None)
+    if err:st.warning(err)
+    old={g['id']:g for g in historical}; books=sorted({b['key'] for g in games for b in g.get('bookmakers',[])})
+    if not books:st.warning('No live odds.');return
+    book=st.selectbox('Sportsbook',['All sportsbooks']+books); rankings=[]
+    st.caption('Consensus excludes the evaluated sportsbook and uses only identical lines. Live EV is market-based, not independent XGBoost. No PLAY signals until validated.')
+    mode=st.radio('Game status',['All','Pregame','In-play / started'],horizontal=True)
+    scores,score_error=fetch_scores(SPORTS[sport],key)
+    if score_error: st.warning(score_error)
+    if st.button('Refresh odds and scores'):
+        fetch.clear(); fetch_scores.clear(); st.rerun()
+    now=pd.Timestamp.now(tz='UTC')
+    shown=0
+    for g in games:
+        score=scores.get(g['id'],{})
+        if score.get('completed') is True: continue
+        started=pd.Timestamp(g['commence_time']) <= now
+        if mode=='Pregame' and started: continue
+        if mode=='In-play / started' and not started: continue
+        shown+=1
+        date=pd.Timestamp(g['commence_time']).tz_convert('America/New_York').tz_localize(None).normalize(); h=g['home_team']; a=g['away_team']; st.subheader(f'{a} @ {h}'); st.caption(g['commence_time']+' UTC timestamp')
+        st.caption(('IN PLAY (score feed)' if score.get('scores') and started else 'STARTED — live status unconfirmed') if started else 'PREGAME')
+        if started:
+            values={x.get('name'):x.get('score') for x in (score.get('scores') or [])}
+            st.write(f"Score: {a} {values.get(a,'N/A')} — {h} {values.get(h,'N/A')}")
+            st.caption(f"Score updated: {score.get('last_update') or 'N/A'}")
+            st.info('Live market-consensus EV is shown when at least three other books quote the same line. Independent in-game XGBoost remains unavailable.')
+        pred=None if started else predict(bundle,h,a,date,sport)
+        if pred is None and not started:st.warning('Model N/A: team mapping, historical coverage or date unavailable.')
+        elif pred is not None:st.write(f'Projected margin (home): {pred[2][0]:.2f} | Projected total: {pred[2][1]:.2f}')
+        game_rows=[]
+        for b in g.get('bookmakers',[]):
+            selected=b['key']
+            predictions={} if started else engine_predictions(bundle,engines,h,a,date,sport,book_quote(b,h,a))
+            primary=predictions.get(active) if active!='Independent' else predictions.get(active,pred)
+            if book!='All sportsbooks' and selected!=book: continue
+            st.caption(f"Sportsbook odds updated: {b.get('last_update') or 'N/A'}")
+            ob=next((b for b in old.get(g['id'],{}).get('bookmakers',[]) if b['key']==selected),{})
+            for key,label in [('h2h','Moneyline'),('spreads','Puckline' if sport=='nhl' else 'Spread'),('totals','Total')]:
+                m=next((m for m in b['markets'] if m['key']==key),{}); names=[h,a] if key!='totals' else ['Over','Under']; outcomes=[next((o for o in m.get('outcomes',[]) if o['name']==n),None) for n in names]
+                if any(o is None for o in outcomes) or len(m.get('outcomes',[]))!=2:st.caption('Two-way market unavailable');continue
+                p=outcomes[0].get('point',0)
+                if key!='h2h' and (outcomes[1].get('point')!=(-p if key=='spreads' else p)):st.caption('Unpaired lines');continue
+                try:rows=market_math([o['price'] for o in outcomes],probabilities(primary,key,p))
+                except ValueError:st.caption('Invalid odds');continue
+                rows=select_play(rows, validated=False)
+                refs=consensus(g,selected,key,names,p)
+                for i,r in enumerate(rows):
+                    r['Book']=selected
+                    for model_name in ['Independent','Market','Hybrid']:
+                        pp=probabilities(predictions.get(model_name, pred if model_name=='Independent' else None),key,p)
+                        if pp is None:
+                            r[model_name+' %']='N/A'; r[model_name+' EV %']='N/A'; r[model_name+' fair odds']='N/A'
+                        else:
+                            w,l,push=pp[i]; q=w/(w+l) if w+l else np.nan
+                            r[model_name+' %']=100*q; r[model_name+' EV %']=100*(w/implied(outcomes[i]['price'])-w-l); r[model_name+' fair odds']=american(q)
+                    vals=[r[n+' %'] for n in ['Independent','Market','Hybrid'] if isinstance(r[n+' %'],(float,int))]
+                    r['Model disagreement (pp)']=max(vals)-min(vals) if len(vals)>1 else 'N/A'
+                    r['Consensus books']=len(refs)
+                    r['Consensus %']=100*float(np.median([v[i] for v in refs])) if len(refs)>=3 else 'N/A'
+                    r['Consensus EV %']=100*(r['Consensus %']/100/implied(outcomes[i]['price'])-1) if len(refs)>=3 else 'N/A'
+                    r['Consensus EV basis']='Conditional on no push' if len(refs)>=3 else 'N/A'
+                om=next((m for m in ob.get('markets',[]) if m['key']==key),{})
+                for o,r in zip(outcomes,rows):
+                    r['Side']=o['name']+(f" {o['point']:+g}" if key=='spreads' else f" {o['point']:g}" if key=='totals' else '')
+                    oo=next((x for x in om.get('outcomes',[]) if x['name']==o['name']),{}); r['Prior odds']=odds_text(oo.get('price')); r['Prior line']=oo.get('point','N/A'); r['Line movement']=f"{o['point']-oo['point']:+g}" if 'point' in o and 'point' in oo else 'N/A'; r['Price movement (pp)']=100*(implied(o['price'])-implied(oo['price'])) if oo.get('price') else 'N/A'; r['Snapshot']=stamp or 'N/A'; rankings.append(dict(r,Game=f'{a} @ {h}',Market=label))
+                game_rows.extend(dict(r,Market=label) for r in rows)
+        if game_rows:
+            frame=pd.DataFrame(game_rows)
+            st.dataframe(frame.round(2),use_container_width=True)
+            st.caption('Best prices among displayed books, grouped by exact side and line')
+            best=frame.assign(_price=frame['Odds'].astype(float)).sort_values('_price',ascending=False).drop_duplicates(['Market','Side']).drop(columns='_price')
+            st.dataframe(best.round(2),use_container_width=True)
         st.divider()
+    if not shown: st.info('No matching events with available odds.')
+    st.header('Experimental pregame EV rankings — '+active)
+    for label in ['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total','Overall']:
+        st.subheader(label); r=[x for x in rankings if isinstance(x['EV %'],(float,int)) and (label=='Overall' or x['Market']==label)]; st.dataframe(pd.DataFrame(sorted(r,key=lambda x:x['EV %'],reverse=True)).round(2),use_container_width=True)
+
+    st.header('Market-consensus EV rankings (pregame and live; conditional on no push)')
+    for label in ['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total','Overall']:
+        st.subheader(label)
+        r=[x for x in rankings if isinstance(x.get('Consensus EV %'),(float,int)) and (label=='Overall' or x['Market']==label)]
+        st.dataframe(pd.DataFrame(sorted(r,key=lambda x:x['Consensus EV %'],reverse=True)).round(2),use_container_width=True)
+
+if __name__ == "__main__":
+    render('ncaab')
