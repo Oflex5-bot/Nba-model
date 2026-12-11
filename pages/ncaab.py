@@ -6,7 +6,7 @@ import pandas as pd
 from xgboost import XGBRegressor
 from difflib import get_close_matches
 
-SPORTS={'nba':'basketball_nba','ncaab':'basketball_ncaab','nfl':'americanfootball_nfl','ncaaf':'americanfootball_ncaaf','nhl':'icehockey_nhl'}
+SPORTS = {'ncaab': 'basketball_ncaab'}
 COLS=['date','home_team','away_team','home_score','away_score','home_point_spread','over_under','home_money_line','away_money_line','home_point_spread_line','away_point_spread_line','over_line','under_line']
 def implied(o):
     o=float(o)
@@ -17,6 +17,7 @@ def american(p):
     return f'{round(100*(1-p)/p) if p<=.5 else round(-100*p/(1-p)):+d}'
 def odds_text(o): return f'{float(o):+g}' if o is not None else 'N/A'
 def grade(ev):
+    ev=round(ev,10)
     return next((g for t,g in [(10,'A+'),(8,'A'),(6,'A-'),(5,'B+'),(4,'B'),(3,'B-'),(2,'C+'),(1,'C'),(0,'D'),(-2,'D')] if ev>=t),'F') if ev<=0 or ev>=1 else 'C-'
 def market_math(prices, probs=None):
     raw=np.array([implied(o) for o in prices]); nv=raw/raw.sum(); rows=[]
@@ -48,13 +49,7 @@ def features(hist,h,a,date):
     return out
 
 
-ADVANCED = {
- 'nba': [('nba_advanced_stats.csv','Team','ORtg DRtg NRtg Pace SRS SOS TS% eFG% TOV% ORB% DRB%'.split())],
- 'ncaab': [('ncaab_advanced_stats.csv','School','SRS SOS W-L% FG% 3P% FT% ORB TRB AST STL BLK TOV G'.split())],
- 'nfl': [(f'nfl_{side}_stats.csv','Tm',f'{points} G Yds Y/P TO NY/A Y/A Sc% TO% EXP'.split()) for side,points in [('offense','Pts'),('defense','PA')]],
- 'ncaaf': [(f'ncaaf_{side}_stats.csv','School','Pts G Pct Yds Yds.1 Yds.2 Avg Avg.1 Fum Int'.split()) for side in ('offense','defense')],
- 'nhl': [('nhl_advanced_stats.csv','Unnamed: 1','PTS% SRS SOS GF/G GA/G PP% PK% S% SV% SO'.split())]
-}
+ADVANCED = {'ncaab': [('ncaab_advanced_stats.csv', 'School', ['SRS', 'SOS', 'W-L%', 'FG%', '3P%', 'FT%', 'ORB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'G'])]}
 def advanced_name(s):
     return norm(re.sub(r'\s+NCAA\s*$','',str(s).replace('*',''),flags=re.I))
 
@@ -93,12 +88,22 @@ def historical_quote(r):
 def book_quote(book,h,a):
     def pair(k,names):
         m=next(m for m in book['markets'] if m['key']==k)
+        if len(m['outcomes'])!=2: raise ValueError('Not two-way')
         return [next(o for o in m['outcomes'] if o['name']==n) for n in names]
+    q=[np.nan]*3
     try:
-        ml=pair('h2h',[h,a]); sp=pair('spreads',[h,a]); to=pair('totals',['Over','Under'])
-        if sp[0]['point']!=-sp[1]['point'] or to[0]['point']!=to[1]['point']:return None
-        return quote_features([o['price'] for o in ml],sp[0]['point'],to[0]['point'])
-    except (StopIteration,KeyError,TypeError):return None
+        ml=pair('h2h',[h,a]); raw=[implied(o['price']) for o in ml]; q[0]=raw[0]/sum(raw)
+    except (StopIteration,KeyError,TypeError,ValueError):pass
+    try:
+        sp=pair('spreads',[h,a]); p=float(sp[0]['point'])
+        if np.isfinite(p) and p==-float(sp[1]['point']):q[1]=p
+    except (StopIteration,KeyError,TypeError,ValueError):pass
+    try:
+        to=pair('totals',['Over','Under']); p=float(to[0]['point'])
+        if np.isfinite(p) and p>0 and p==float(to[1]['point']):q[2]=p
+    except (StopIteration,KeyError,TypeError,ValueError):pass
+    # Market/Hybrid remain unavailable without complete inputs until partial-input models are validated.
+    return q if np.isfinite(q).all() else None
 
 def score_draws(mu,res,sport):
     draws=res+mu
@@ -133,14 +138,14 @@ def fit_engines(X,Y,records,sport):
     return engines,report
 
 def engine_predictions(bundle,engines,h,a,date,sport,quote):
-    if quote is None or date<=bundle[4]:return {}
+    if date<=bundle[4]:return {}
     hist=bundle[2]; hh=resolve(h,hist); aa=resolve(a,hist); x=None
     if hh and aa and hh!=aa and all((date-hist[t][-1][0]).days<=300 for t in (hh,aa)):
         x=features(hist,hh,aa,date)
         if x is not None and bundle[5]:x=x+advanced_features(bundle[5],hh,aa)
     out={}
     for name,(models,res) in engines.items():
-        z=quote if name=='Market' else (x+quote if name=='Hybrid' and x is not None else x if name=='Independent' else None)
+        z=quote if name=='Market' else (x+quote if name=='Hybrid' and x is not None and quote is not None else x if name=='Independent' else None)
         if z is not None:out[name]=score_draws(np.array([m.predict(np.array([z]))[0] for m in models]),res,sport)
     return out
 
@@ -171,6 +176,8 @@ def train(path, sport=None, snapshot_date=None):
 
 def resolve(name,hist):
     n=norm(name); keys={norm(k):k for k in hist}
+    aliases={'la clippers':'los angeles clippers','la lakers':'los angeles lakers','utah mammoth':'utah hockey club','utah hockey club':'utah mammoth','washington commanders':'washington football team'}
+    if n not in keys and aliases.get(n) in keys:n=aliases[n]
     if n in keys:return keys[n]
     candidates=[k for k in keys if n.startswith(k+' ') or k.startswith(n+' ')]
     if len(candidates)==1:return keys[candidates[0]]
@@ -187,7 +194,7 @@ def predict(bundle,h,a,date,sport):
         extra=advanced_features(tables,h,a)
         if not np.isfinite(extra).any(): return None
         x=x+extra
-    mu=np.array([m.predict([x])[0] for m in models]); draws=res+mu
+    mu=np.array([m.predict(np.asarray([x]))[0] for m in models]); draws=res+mu
     # Reconstruct integer scores; enforce nonnegative scores and no final ties except NFL.
     hs=np.maximum(0,np.rint((draws[:,1]+draws[:,0])/2)); aw=np.maximum(0,np.rint((draws[:,1]-draws[:,0])/2))
     if sport!='nfl':
@@ -242,8 +249,43 @@ def consensus(game, excluded, market, names, point):
         except (ValueError,TypeError,KeyError): continue
     return refs
 
+def movement(game, book, market, outcome, stamp):
+    # Session history is observed quotes, not verified opening odds.
+    store=st.session_state.setdefault('quote_history', {})
+    ident=(game,book,market,outcome['name'])
+    history=store.setdefault(ident,[])
+    current=(stamp, float(outcome['price']), outcome.get('point'))
+    if not history or history[-1][1:]!=current[1:]:
+        history.append(current)
+        if len(history)>500: history.pop(1)
+    first=history[0]; prev=history[-2] if len(history)>1 else None
+    return {'First seen odds':odds_text(first[1]),'Previous odds':odds_text(prev[1]) if prev else 'N/A',
+            'First seen line':first[2] if first[2] is not None else 'N/A',
+            'Previous line':prev[2] if prev and prev[2] is not None else 'N/A',
+            'Current line':current[2] if current[2] is not None else 'N/A',
+            'Live price change (pp)':100*(implied(current[1])-implied(prev[1])) if prev else 'N/A',
+            'Live point change':current[2]-prev[2] if prev and current[2] is not None and prev[2] is not None else 'N/A',
+            'Quote time':stamp,'First seen time':first[0]}
+
+def display_market(frame, label):
+    cols=['Side','Book','Odds','Current line','Implied %','Vig %','Hold %','No-vig %','No-vig odds','Model % (no push)','Model odds','EV %','Grade','Independent %','Market %','Hybrid %','Consensus %','Consensus EV %','Consensus grade']
+    st.dataframe(frame[[c for c in cols if c in frame]].round(2),hide_index=True,use_container_width=True)
+    with st.expander(label+' — live line movement',expanded=True):
+        cols=['Side','Book','First seen odds','Previous odds','Odds','First seen line','Previous line','Current line','Live point change','Live price change (pp)','Quote time','First seen time','Prior odds','Prior line','Line movement','Price movement (pp)','Snapshot']
+        st.dataframe(frame[[c for c in cols if c in frame]].round(2),hide_index=True,use_container_width=True)
+    with st.expander(label+' — all model details'):
+        st.dataframe(frame.round(2),hide_index=True,use_container_width=True)
+
 def render(sport):
-    st.set_page_config(page_title=sport.upper()+' Predictions',layout='wide'); st.title(sport.upper()+' Predictions')
+    st.set_page_config(page_title=sport.upper()+' Predictions',layout='wide')
+    refresh=st.sidebar.checkbox('Auto refresh every 60 seconds',value=False)
+    if refresh and hasattr(st,'fragment'):
+        st.fragment(run_every=60)(_render_body)(sport)
+    else:
+        _render_body(sport)
+
+def _render_body(sport):
+    st.title(sport.upper()+' Predictions')
     path=ROOT/f'{sport}_betting_data.csv'
     if not path.exists():st.error('No CSV data found.');return
     snapshot=os.getenv(sport.upper()+'_ADVANCED_AS_OF','').strip() or None
@@ -270,7 +312,9 @@ def render(sport):
     if err:st.warning(err)
     old={g['id']:g for g in historical}; books=sorted({b['key'] for g in games for b in g.get('bookmakers',[])})
     if not books:st.warning('No live odds.');return
-    book=st.selectbox('Sportsbook',['All sportsbooks']+books); rankings=[]
+    book=st.selectbox('Sportsbook',books+['All sportsbooks']); rankings=[]
+    st.caption('Live movement compares successive observed quotes in this browser session; first seen is not opening. Optional 24-hour snapshot is separate.')
+    st.caption('Positive model grades are provisional and capped until validation; EV-only grades remain in details.')
     st.caption('Consensus excludes the evaluated sportsbook and uses only identical lines. Live EV is market-based, not independent XGBoost. No PLAY signals until validated.')
     mode=st.radio('Game status',['All','Pregame','In-play / started'],horizontal=True)
     scores,score_error=fetch_scores(SPORTS[sport],key)
@@ -300,15 +344,17 @@ def render(sport):
         for b in g.get('bookmakers',[]):
             selected=b['key']
             predictions={} if started else engine_predictions(bundle,engines,h,a,date,sport,book_quote(b,h,a))
-            primary=predictions.get(active) if active!='Independent' else predictions.get(active,pred)
+            if pred is not None: predictions['Independent']=pred
+            primary=predictions.get(active)
             if book!='All sportsbooks' and selected!=book: continue
-            st.caption(f"Sportsbook odds updated: {b.get('last_update') or 'N/A'}")
+            if not started and primary is None: st.caption(f'{selected}: {active} unavailable — '+('complete paired ML/spread/total required' if active in ('Market','Hybrid') and book_quote(b,h,a) is None else 'historical team/date coverage or model training unavailable'))
+            
             ob=next((b for b in old.get(g['id'],{}).get('bookmakers',[]) if b['key']==selected),{})
             for key,label in [('h2h','Moneyline'),('spreads','Puckline' if sport=='nhl' else 'Spread'),('totals','Total')]:
                 m=next((m for m in b['markets'] if m['key']==key),{}); names=[h,a] if key!='totals' else ['Over','Under']; outcomes=[next((o for o in m.get('outcomes',[]) if o['name']==n),None) for n in names]
-                if any(o is None for o in outcomes) or len(m.get('outcomes',[]))!=2:st.caption('Two-way market unavailable');continue
+                if any(o is None for o in outcomes) or len(m.get('outcomes',[]))!=2:continue
                 p=outcomes[0].get('point',0)
-                if key!='h2h' and (outcomes[1].get('point')!=(-p if key=='spreads' else p)):st.caption('Unpaired lines');continue
+                if key!='h2h' and (outcomes[1].get('point')!=(-p if key=='spreads' else p)):continue
                 try:rows=market_math([o['price'] for o in outcomes],probabilities(primary,key,p))
                 except ValueError:st.caption('Invalid odds');continue
                 rows=select_play(rows, validated=False)
@@ -324,32 +370,42 @@ def render(sport):
                             r[model_name+' %']=100*q; r[model_name+' EV %']=100*(w/implied(outcomes[i]['price'])-w-l); r[model_name+' fair odds']=american(q)
                     vals=[r[n+' %'] for n in ['Independent','Market','Hybrid'] if isinstance(r[n+' %'],(float,int))]
                     r['Model disagreement (pp)']=max(vals)-min(vals) if len(vals)>1 else 'N/A'
+                    r['EV-only grade']=r['Grade']
+                    if isinstance(r['EV %'],(int,float)) and r['EV %']>0:
+                        # Conservative cap until out-of-sample profitability and calibration are established.
+                        if r['Grade'] in ('A+','A','A-','B+','B','B-'):r['Grade']='C+'
+                        if len(vals)<2 or max(vals)-min(vals)>5:r['Grade']='C-'
+                    r['Grade basis']='Provisional; positive grades capped for unvalidated models' if not started else 'No live XGBoost'
                     r['Consensus books']=len(refs)
                     r['Consensus %']=100*float(np.median([v[i] for v in refs])) if len(refs)>=3 else 'N/A'
                     r['Consensus EV %']=100*(r['Consensus %']/100/implied(outcomes[i]['price'])-1) if len(refs)>=3 else 'N/A'
                     r['Consensus EV basis']='Conditional on no push' if len(refs)>=3 else 'N/A'
+                    r['Consensus grade']=grade(r['Consensus EV %']) if len(refs)>=3 else 'N/A'
                 om=next((m for m in ob.get('markets',[]) if m['key']==key),{})
                 for o,r in zip(outcomes,rows):
+                    r.update(movement(g['id'],selected,key,o,m.get('last_update') or b.get('last_update') or now.isoformat()))
                     r['Side']=o['name']+(f" {o['point']:+g}" if key=='spreads' else f" {o['point']:g}" if key=='totals' else '')
                     oo=next((x for x in om.get('outcomes',[]) if x['name']==o['name']),{}); r['Prior odds']=odds_text(oo.get('price')); r['Prior line']=oo.get('point','N/A'); r['Line movement']=f"{o['point']-oo['point']:+g}" if 'point' in o and 'point' in oo else 'N/A'; r['Price movement (pp)']=100*(implied(o['price'])-implied(oo['price'])) if oo.get('price') else 'N/A'; r['Snapshot']=stamp or 'N/A'; rankings.append(dict(r,Game=f'{a} @ {h}',Market=label))
                 game_rows.extend(dict(r,Market=label) for r in rows)
         if game_rows:
             frame=pd.DataFrame(game_rows)
-            st.dataframe(frame.round(2),use_container_width=True)
-            st.caption('Best prices among displayed books, grouped by exact side and line')
-            best=frame.assign(_price=frame['Odds'].astype(float)).sort_values('_price',ascending=False).drop_duplicates(['Market','Side']).drop(columns='_price')
-            st.dataframe(best.round(2),use_container_width=True)
+            labels=['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total']
+            for label,tab in zip(labels,st.tabs(labels)):
+                with tab:
+                    subset=frame[frame['Market']==label]
+                    if subset.empty: st.info('No paired market available.')
+                    else: display_market(subset,label)
         st.divider()
     if not shown: st.info('No matching events with available odds.')
     st.header('Experimental pregame EV rankings — '+active)
     for label in ['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total','Overall']:
-        st.subheader(label); r=[x for x in rankings if isinstance(x['EV %'],(float,int)) and (label=='Overall' or x['Market']==label)]; st.dataframe(pd.DataFrame(sorted(r,key=lambda x:x['EV %'],reverse=True)).round(2),use_container_width=True)
+        st.subheader(label); r=[x for x in rankings if isinstance(x['EV %'],(float,int)) and (label=='Overall' or x['Market']==label)]; st.dataframe(pd.DataFrame(sorted(r,key=lambda x:x['EV %'],reverse=True)).reindex(columns=['Game','Market','Side','Book','Odds','No-vig %','Model % (no push)','EV %','Grade']).round(2),hide_index=True,use_container_width=True)
 
     st.header('Market-consensus EV rankings (pregame and live; conditional on no push)')
     for label in ['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total','Overall']:
         st.subheader(label)
         r=[x for x in rankings if isinstance(x.get('Consensus EV %'),(float,int)) and (label=='Overall' or x['Market']==label)]
-        st.dataframe(pd.DataFrame(sorted(r,key=lambda x:x['Consensus EV %'],reverse=True)).round(2),use_container_width=True)
+        st.dataframe(pd.DataFrame(sorted(r,key=lambda x:x['Consensus EV %'],reverse=True)).reindex(columns=['Game','Market','Side','Book','Odds','No-vig %','Consensus %','Consensus EV %','Consensus grade']).round(2),hide_index=True,use_container_width=True)
 
 if __name__ == "__main__":
     render('ncaab')
