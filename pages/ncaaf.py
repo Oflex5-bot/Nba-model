@@ -496,13 +496,15 @@ import math
 
 def agreement_fields(row):
     names=('Independent','Market','Hybrid','Consensus')
-    vals={n:row.get(n+' %') for n in names if finite_number(row.get(n+' %')) and 0<=row[n+' %']<=100}
-    evs=[row[n+' EV %'] for n in names if finite_number(row.get(n+' EV %'))]
+    vals={n:row[n+' %'] for n in names if finite_number(row.get(n+' %')) and 0<=row[n+' %']<=100}
+    evs={n:row[n+' EV %'] for n in names if finite_number(row.get(n+' EV %'))}
     gap=max(vals.values())-min(vals.values()) if len(vals)>=2 else None
     independent='Independent' in vals and any(n in vals for n in ('Market','Consensus'))
     status='Insufficient distinct input families' if not independent else 'Strong' if gap<=3 else 'Good' if gap<=5 else 'Moderate disagreement' if gap<=10 else 'High disagreement'
-    ev_status='Insufficient' if len(evs)<2 else 'All positive' if all(v>0 for v in evs) else 'All negative' if all(v<0 for v in evs) else 'Mixed / break-even'
-    return {'Model agreement':f'{status} ({len(vals)}/4 estimates; correlated inputs)','All-model gap (pp)':gap if gap is not None else 'N/A','EV agreement':ev_status,'Independent comparison available':independent}
+    distinct=len({round(v,6) for v in vals.values()})
+    pos=sum(v>1e-8 for v in evs.values()); neg=sum(v< -1e-8 for v in evs.values()); zero=len(evs)-pos-neg
+    ev_status='Insufficient' if len(evs)<2 else 'All positive' if pos==len(evs) else 'All negative' if neg==len(evs) else 'All break-even' if zero==len(evs) else 'Mixed signs' if pos and neg else 'Mixed / break-even'
+    return {'Model agreement':f'{status} ({len(vals)}/4 estimates; correlated inputs)', 'All-model gap (pp)':gap if gap is not None else 'N/A', 'EV agreement':f'{ev_status} ({pos}+ / {neg}- / {zero} flat; {len(evs)}/4)', 'Distinct probability values':distinct, 'Positive EV count':pos, 'Negative EV count':neg, 'Neutral EV count':zero, 'EV gap (pp)':max(evs.values())-min(evs.values()) if len(evs)>=2 else 'N/A', 'Independent comparison available':independent}
 
 def finite_number(v):
     return isinstance(v, (int,float,np.number)) and np.isfinite(v)
@@ -525,7 +527,7 @@ def market_summary(frame, active):
     evs=[r.get('EV %') for r in rows]
     positive=[r['Side'] for r in rows if finite_number(r.get('EV %')) and r['EV %']>0]
     value=', '.join(positive) if positive else 'No positive EV' if all(finite_number(v) for v in evs) else 'Incomplete EV data'
-    return {'Probability agreement':a.get('Model agreement'),'Gap (pp)':round(a['All-model gap (pp)'],2) if finite_number(a.get('All-model gap (pp)')) else 'N/A', 'Primary model':active,'Higher conditional probability':favorite,'Probability advantage (pp)':advantage,'Directional votes':f"{a['Side']}: {counts[0]} | {b['Side']}: {counts[1]}",'Positive primary EV':value,'Consensus diagnostics':a.get('Consensus diagnostics','N/A'),'Votes by model':votes}
+    return {'Probability agreement':a.get('Model agreement'),'Gap (pp)':round(a['All-model gap (pp)'],2) if finite_number(a.get('All-model gap (pp)')) else 'N/A', 'Primary model':active,'Market statistical weight (%)':a.get('Market statistical weight %','N/A'),'Hybrid statistical weight (%)':a.get('Hybrid statistical weight %','N/A'),'Hybrid weighting status':a.get('Hybrid weight status','N/A'),'Distinct probability values (not independent models)':a.get('Distinct probability values','N/A'),'Higher conditional probability':favorite,'Probability advantage (pp)':advantage,'Directional votes':f"{a['Side']}: {counts[0]} | {b['Side']}: {counts[1]}",'Positive primary EV':value,'EV agreement — '+str(a['Side']):a.get('EV agreement'),'EV agreement — '+str(b['Side']):b.get('EV agreement'),'Consensus diagnostics':a.get('Consensus diagnostics','N/A'),'Votes by model':votes}
 
 def display_market(frame, label, active):
     for book, pair in frame.groupby('Book',sort=False):
@@ -534,9 +536,9 @@ def display_market(frame, label, active):
         votes=summary.pop('Votes by model',{})
         st.table(pd.DataFrame(list(summary.items()),columns=['Market summary','Result']))
         st.caption('Directional votes: '+ ' | '.join(f'{k}: {v}' for k,v in votes.items())+'. Models share inputs; agreement is not validated confidence.')
-        cols=['Side','Odds','Current line','Implied %','Vig %','Hold %','No-vig %','No-vig odds','Model % (no push)','Model odds','Edge (pp)','Break-even edge (pp)','EV %','Grade','EV agreement']
+        cols=['Side','Odds','Current line','Implied %','Vig %','Hold %','No-vig %','No-vig odds','Model % (no push)','Model odds','Edge (pp)','Break-even edge (pp)','EV %','EV-only grade','Grade','Grade basis','Model agreement','All-model gap (pp)','EV agreement','EV gap (pp)']
         st.dataframe(pair.reindex(columns=cols).round(2),hide_index=True,use_container_width=True)
-        cols=['Side','Independent %','Market %','Hybrid %','Consensus %','Independent EV %','Market EV %','Hybrid EV %','Consensus EV %','Consensus grade','Extreme model EV flag']
+        cols=['Side','Independent %','Market %','Hybrid %','Consensus %','Independent EV %','Market EV %','Hybrid EV %','Consensus EV %','Consensus grade','Independent base grade','Market base grade','Hybrid base grade','Consensus base grade','Market statistical weight %','Hybrid statistical weight %','Market weight status','Hybrid weight status','Model agreement','Distinct probability values','EV agreement','Positive EV count','Negative EV count','Neutral EV count','EV gap (pp)','Extreme model EV flag']
         st.dataframe(pair.reindex(columns=cols).round(2),hide_index=True,use_container_width=True)
         with st.expander(label+' — live line movement'):
             cols=['Side','Book','First seen odds','Previous odds','Odds','First seen line','Previous line','Current line','Live point change','Live price change (pp)','Quote time','First seen time','Prior odds','Prior line','Line movement','Price movement (pp)','Snapshot']
@@ -764,7 +766,7 @@ def _render_body(sport):
                             r[model_name+' %']='N/A'; r[model_name+' EV %']='N/A'; r[model_name+' fair odds']='N/A'
                         else:
                             w,l,push=pp[i]; q=w/(w+l) if w+l else np.nan
-                            r[model_name+' %']=100*q; r[model_name+' EV %']=100*(w/implied(outcomes[i]['price'])-w-l); r[model_name+' fair odds']=american(q)
+                            r[model_name+' %']=100*q; r[model_name+' EV %']=100*(w*(1/implied(outcomes[i]['price'])-1)-l); r[model_name+' fair odds']=american(q)
                     vals=[r[n+' %'] for n in ['Independent','Market','Hybrid'] if isinstance(r[n+' %'],(float,int))]
                     r['Model disagreement (pp)']=max(vals)-min(vals) if len(vals)>1 else 'N/A'
                     r['EV-only grade']=r['Grade']
@@ -791,9 +793,19 @@ def _render_body(sport):
                     r['Consensus EV-only grade']=grade(adjusted) if isinstance(adjusted,(int,float)) else 'N/A'
                     r['Consensus grade']=provisional_grade(adjusted,r['Consensus disagreement (pp)'],len(refs)) if isinstance(adjusted,(int,float)) else 'N/A'
                     r.update(agreement_fields(r))
+                    for model_name in ('Market','Hybrid'):
+                        prediction=predictions.get(model_name)
+                        weight=prediction[3].get('_market_weights',{}).get(key) if prediction is not None and len(prediction)>3 else None
+                        r[model_name+' statistical weight %']=100*weight if finite_number(weight) else 'N/A'
+                        r[model_name+' weight status']='Market-only fallback' if weight==0 else 'Learned blend' if finite_number(weight) else 'Unavailable'
+                    for model_name in ('Independent','Market','Hybrid','Consensus'):
+                        value=r.get(model_name+' EV %')
+                        r[model_name+' base grade']=grade(value) if finite_number(value) else 'N/A'
+                    r['EV-only grade']=grade(r['EV %']) if finite_number(r.get('EV %')) else 'N/A'
                     r['Grade'],r['Grade basis']=quality_grade(r,report.get(active,{}).get(key,{}))
                     warnings=[]
-                    if isinstance(r['EV %'],(int,float)) and abs(r['EV %'])>=30: warnings.append('Extreme EV (absolute EV ≥30%)')
+                    extreme=[n for n in ('Independent','Market','Hybrid','Consensus') if finite_number(r.get(n+' EV %')) and abs(r[n+' EV %'])>=30]
+                    if extreme: warnings.append('Extreme EV (absolute EV ≥30%): '+', '.join(extreme))
                     if isinstance(r['All-model gap (pp)'],(int,float)) and r['All-model gap (pp)']>10: warnings.append('High model disagreement (>10 pp)')
                     r['Extreme model EV flag']='REVIEW — '+ '; '.join(warnings) if warnings else ''
                 om=next((m for m in ob.get('markets',[]) if m['key']==key),{})
@@ -814,7 +826,7 @@ def _render_body(sport):
     if not shown: st.info('No matching events with available odds.')
     st.header('Experimental pregame EV rankings — '+active)
     for label in ['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total','Overall']:
-        st.subheader(label); r=[x for x in rankings if isinstance(x['EV %'],(float,int)) and (label=='Overall' or x['Market']==label)]; st.dataframe(pd.DataFrame(sorted(r,key=lambda x:x['EV %'],reverse=True)).reindex(columns=['Game','Market','Side','Book','Odds','No-vig %','Model % (no push)','EV %','Grade','Model agreement','All-model gap (pp)','EV agreement']).round(2),hide_index=True,use_container_width=True)
+        st.subheader(label); r=[x for x in rankings if isinstance(x['EV %'],(float,int)) and (label=='Overall' or x['Market']==label)]; st.dataframe(pd.DataFrame(sorted(r,key=lambda x:x['EV %'],reverse=True)).reindex(columns=['Game','Market','Side','Book','Odds','No-vig %','Model % (no push)','EV %','EV-only grade','Grade','Grade basis','Model agreement','All-model gap (pp)','EV agreement']).round(2),hide_index=True,use_container_width=True)
 
     st.header('Market-consensus EV rankings (pregame and live; push adjusted where supported)')
     for label in ['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total','Overall']:
