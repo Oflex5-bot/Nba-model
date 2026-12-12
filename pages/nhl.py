@@ -17,13 +17,35 @@ def american(p):
     return f'{round(100*(1-p)/p) if p<=.5 else round(-100*p/(1-p)):+d}'
 def odds_text(o): return f'{float(o):+g}' if o is not None else 'N/A'
 def grade(ev):
-    ev=round(ev,10)
-    return next((g for t,g in [(10,'A+'),(8,'A'),(6,'A-'),(5,'B+'),(4,'B'),(3,'B-'),(2,'C+'),(1,'C'),(0,'D'),(-2,'D')] if ev>=t),'F') if ev<=0 or ev>=1 else 'C-'
+    if not np.isfinite(ev): return 'N/A'
+    return next(g for t,g in [(10,'A+'),(8,'A'),(6,'A-'),(5,'B+'),(4,'B'),(3,'B-'),(2,'C+'),(1,'C'),(0.000000001,'C-'),(-2,'D'),(-5,'E'),(-float('inf'),'F')] if ev>=t)
+
+def probability_metrics(p,y):
+    p,y=np.asarray(p,float),np.asarray(y,float)
+    bins=np.minimum((p*10).astype(int),9)
+    ece=sum(np.mean(bins==i)*abs(p[bins==i].mean()-y[bins==i].mean()) for i in range(10) if np.any(bins==i))
+    return {'test decisions':len(y),'ECE':float(ece),'baseline Brier':0.25,'Brier (no push)':float(np.mean((p-y)**2))}
+
+def quality_grade(row, metrics):
+    ev=row.get('EV %')
+    if not finite_number(ev): return 'N/A','Unavailable'
+    g=grade(ev)
+    if ev<=0:return g,'Nonpositive EV'
+    gap=row.get('All-model gap (pp)')
+    supported=metrics.get('test decisions',0)>=200 and metrics.get('ECE',1)<=.05 and metrics.get('Brier (no push)',1)<.25
+    if not finite_number(gap) or gap>10 or ev>=30 or not row.get('Independent comparison available',False): return 'C-','Disagreement or extreme EV; review'
+    if not supported or gap>5: return min_grade(g,'C+'),'Limited historical calibration or agreement'
+    return g,'Historical calibration screen passed; profitability unverified'
+
+def min_grade(a,b):
+    order=['A+','A','A-','B+','B','B-','C+','C','C-','D','E','F']
+    return order[max(order.index(a),order.index(b))]
+
 def provisional_grade(ev, disagreement, count):
     g=grade(ev)
     if ev<=0:return g
-    if count<4 or disagreement>5 or ev>=30:return 'C-'
-    return g if ev<3 else 'C+'
+    if count<4 or disagreement>5 or ev>=30:return min_grade(g,'C-')
+    return min_grade(g,'C+')
 
 def market_math(prices, probs=None):
     raw=np.array([implied(o) for o in prices]); nv=raw/raw.sum(); rows=[]
@@ -303,6 +325,7 @@ def fit_engines(X,Y,records,sport):
         for k in samples:
             if raw_samples[k]:
                 rp,ry=np.array(raw_samples[k]).T; stats[k]['raw Brier']=float(np.mean((rp-ry)**2))
+                stats[k].update(probability_metrics(*np.array(samples[k]).T))
                 stats[k]['fixed threshold sensitivity (not tuned on test)']={str(t):{'bets':len(v),'ROI %':float(100*np.mean(v)) if v else None,'max drawdown units':float(np.max(np.maximum.accumulate(np.r_[0,np.cumsum(v)])-np.r_[0,np.cumsum(v)])) if v else None} for t,v in thresholds[k].items()}
         stats['margin ensemble'] = [(type(m).__name__,float(w)) for m,w in zip(models[0].models,models[0].weights)]; stats['total ensemble'] = [(type(m).__name__,float(w)) for m,w in zip(models[1].models,models[1].weights)]; report[name]=stats
     return engines,report
@@ -486,17 +509,14 @@ def movement(game, book, market, outcome, stamp):
 import math
 
 def agreement_fields(row):
-    names = ('Independent', 'Market', 'Hybrid', 'Consensus')
-    def valid(v):
-        return isinstance(v, (int, float)) and math.isfinite(v)
-    vals = [row.get(n+' %') for n in names if valid(row.get(n+' %'))]
-    evs = [row.get(n+' EV %') for n in names if valid(row.get(n+' EV %'))]
-    gap = max(vals)-min(vals) if len(vals)>=2 else None
-    labels = [(3,'🟢 Strong agreement'),(5,'🟢 Good agreement'),(10,'🟡 Moderate disagreement'),(15,'🟠 High disagreement'),(20,'🔴 Very high disagreement'),(float('inf'),'🔴 Extreme disagreement')]
-    status = next(label for limit,label in labels if gap<=limit) if gap is not None else '⚪ Insufficient models'
-    if len(vals)<4: status += f' ({len(vals)}/4 available)'
-    ev_status = ('⚪ Insufficient EV estimates' if len(evs)<2 else '🟢 All positive' if all(v>0 for v in evs) else '🔴 All negative' if all(v<0 for v in evs) else '⚪ All break-even' if all(v==0 for v in evs) else '🟡 Mixed / break-even')
-    return {'Model agreement':status,'All-model gap (pp)':round(gap,2) if gap is not None else 'N/A','EV agreement':ev_status+f' ({len(evs)}/4 available)'}
+    names=('Independent','Market','Hybrid','Consensus')
+    vals={n:row.get(n+' %') for n in names if finite_number(row.get(n+' %')) and 0<=row[n+' %']<=100}
+    evs=[row[n+' EV %'] for n in names if finite_number(row.get(n+' EV %'))]
+    gap=max(vals.values())-min(vals.values()) if len(vals)>=2 else None
+    independent='Independent' in vals and any(n in vals for n in ('Market','Consensus'))
+    status='Insufficient distinct input families' if not independent else 'Strong' if gap<=3 else 'Good' if gap<=5 else 'Moderate disagreement' if gap<=10 else 'High disagreement'
+    ev_status='Insufficient' if len(evs)<2 else 'All positive' if all(v>0 for v in evs) else 'All negative' if all(v<0 for v in evs) else 'Mixed / break-even'
+    return {'Model agreement':f'{status} ({len(vals)}/4 estimates; correlated inputs)','All-model gap (pp)':gap if gap is not None else 'N/A','EV agreement':ev_status,'Independent comparison available':independent}
 
 def finite_number(v):
     return isinstance(v, (int,float,np.number)) and np.isfinite(v)
@@ -696,6 +716,7 @@ def _render_body(sport):
                     r['Consensus EV-only grade']=grade(adjusted) if isinstance(adjusted,(int,float)) else 'N/A'
                     r['Consensus grade']=provisional_grade(adjusted,r['Consensus disagreement (pp)'],len(refs)) if isinstance(adjusted,(int,float)) else 'N/A'
                     r.update(agreement_fields(r))
+                    r['Grade'],r['Grade basis']=quality_grade(r,report.get(active,{}).get(key,{}))
                     warnings=[]
                     if isinstance(r['EV %'],(int,float)) and abs(r['EV %'])>=30: warnings.append('Extreme EV (absolute EV ≥30%)')
                     if isinstance(r['All-model gap (pp)'],(int,float)) and r['All-model gap (pp)']>10: warnings.append('High model disagreement (>10 pp)')

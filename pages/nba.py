@@ -17,13 +17,35 @@ def american(p):
     return f'{round(100*(1-p)/p) if p<=.5 else round(-100*p/(1-p)):+d}'
 def odds_text(o): return f'{float(o):+g}' if o is not None else 'N/A'
 def grade(ev):
-    ev=round(ev,10)
-    return next((g for t,g in [(10,'A+'),(8,'A'),(6,'A-'),(5,'B+'),(4,'B'),(3,'B-'),(2,'C+'),(1,'C'),(0,'D'),(-2,'D')] if ev>=t),'F') if ev<=0 or ev>=1 else 'C-'
+    if not np.isfinite(ev): return 'N/A'
+    return next(g for t,g in [(10,'A+'),(8,'A'),(6,'A-'),(5,'B+'),(4,'B'),(3,'B-'),(2,'C+'),(1,'C'),(0.000000001,'C-'),(-2,'D'),(-5,'E'),(-float('inf'),'F')] if ev>=t)
+
+def probability_metrics(p,y):
+    p,y=np.asarray(p,float),np.asarray(y,float)
+    bins=np.minimum((p*10).astype(int),9)
+    ece=sum(np.mean(bins==i)*abs(p[bins==i].mean()-y[bins==i].mean()) for i in range(10) if np.any(bins==i))
+    return {'test decisions':len(y),'ECE':float(ece),'baseline Brier':0.25,'Brier (no push)':float(np.mean((p-y)**2))}
+
+def quality_grade(row, metrics):
+    ev=row.get('EV %')
+    if not finite_number(ev): return 'N/A','Unavailable'
+    g=grade(ev)
+    if ev<=0:return g,'Nonpositive EV'
+    gap=row.get('All-model gap (pp)')
+    supported=metrics.get('test decisions',0)>=200 and metrics.get('ECE',1)<=.05 and metrics.get('Brier (no push)',1)<.25
+    if not finite_number(gap) or gap>10 or ev>=30 or not row.get('Independent comparison available',False): return 'C-','Disagreement or extreme EV; review'
+    if not supported or gap>5: return min_grade(g,'C+'),'Limited historical calibration or agreement'
+    return g,'Historical calibration screen passed; profitability unverified'
+
+def min_grade(a,b):
+    order=['A+','A','A-','B+','B','B-','C+','C','C-','D','E','F']
+    return order[max(order.index(a),order.index(b))]
+
 def provisional_grade(ev, disagreement, count):
     g=grade(ev)
     if ev<=0:return g
-    if count<4 or disagreement>5 or ev>=30:return 'C-'
-    return g if ev<3 else 'C+'
+    if count<4 or disagreement>5 or ev>=30:return min_grade(g,'C-')
+    return min_grade(g,'C+')
 
 def market_math(prices, probs=None):
     raw=np.array([implied(o) for o in prices]); nv=raw/raw.sum(); rows=[]
@@ -52,6 +74,14 @@ def features(hist,h,a,date):
             v=np.array([(x[1],x[2]) for x in list(games)[-n:]])
             out.extend([v[:,0].mean(),v[:,1].mean(),(v[:,0]>v[:,1]).mean()])
         out.append(min(180,(date-games[-1][0]).days))
+        # Historical-only derived features; never use the current game's result.
+        v=np.asarray([(g[1],g[2]) for g in games],dtype=float)
+        margin=v[:,0]-v[:,1]; total=v.sum(axis=1)
+        out.extend([margin.std(),total.std(),v[:,0].std(),v[:,1].std(),
+                    margin[-5:].mean()-margin.mean(),total[-5:].mean()-total.mean(),
+                    np.mean(margin>0),np.mean(margin==0),
+                    sum((date-g[0]).days<=7 for g in games),
+                    sum((date-g[0]).days<=14 for g in games)])
     return out
 
 
@@ -125,11 +155,21 @@ from sklearn.pipeline import make_pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 
+def sanitize_features(X):
+    X = np.asarray(X, dtype=float).copy()
+    X[~np.isfinite(X)] = np.nan
+    return X
+
 class ScoreEnsemble:
-    def __init__(self, models, weights):
+    def __init__(self, models, weights, feature_mask):
         self.models, self.weights = models, np.asarray(weights)
+        self.feature_mask = np.asarray(feature_mask, dtype=bool)
     def predict(self, X):
-        return np.column_stack([m.predict(X) for m in self.models]) @ self.weights
+        return np.column_stack([m.predict(sanitize_features(X)[:, self.feature_mask]) for m in self.models]) @ self.weights
+
+def variable_features(X):
+    X = np.asarray(X, dtype=float)
+    return np.array([np.unique(c[np.isfinite(c)]).size > 1 for c in X.T], dtype=bool)
 
 def fit_score_ensemble(X, y, dates, sport):
     # Tune only within the training period; calibration and test stay untouched.
@@ -141,17 +181,22 @@ def fit_score_ensemble(X, y, dates, sport):
         return [XGBRegressor(n_estimators=120,max_depth=depth,learning_rate=.05,reg_lambda=5,n_jobs=2,random_state=42),
                 XGBRegressor(n_estimators=200,max_depth=depth+1,learning_rate=.035,reg_lambda=10,n_jobs=2,random_state=42),
                 HistGradientBoostingRegressor(max_iter=100,max_leaf_nodes=15,l2_regularization=5,early_stopping=False,random_state=42),
-                make_pipeline(SimpleImputer(strategy='median',keep_empty_features=True),StandardScaler(),Ridge(alpha=20))]
+                make_pipeline(SimpleImputer(strategy='median',keep_empty_features=True,add_indicator=True),StandardScaler(),Ridge(alpha=20))]
+    X = sanitize_features(X)
+    full_mask = variable_features(X)
+    if not full_mask.any():
+        raise ValueError("No variable training features")
+    early_mask = variable_features(X[early])
     models=candidates()
-    if early.sum()<30 or late.sum()<10:
-        return ScoreEnsemble([models[0].fit(X,y)],[1.])
-    for m in models: m.fit(X[early],y[early])
-    P=np.column_stack([m.predict(X[late]) for m in models])
+    if early.sum()<30 or late.sum()<10 or not early_mask.any():
+        return ScoreEnsemble([models[0].fit(X[:,full_mask],y)],[1.],full_mask)
+    for m in models: m.fit(X[early][:,early_mask],y[early])
+    P=np.column_stack([m.predict(X[late][:,early_mask]) for m in models])
     # Compare single learners and convex blends; choose by validation MAE.
     weights=np.array([[a,b,c,4-a-b-c] for a in range(5) for b in range(5-a) for c in range(5-a-b)],dtype=float)/4
     best=weights[np.argmin(np.abs(P@weights.T-y[late,None]).mean(axis=0))]
     active=np.flatnonzero(best>0); fresh=candidates()
-    return ScoreEnsemble([fresh[i].fit(X,y) for i in active],best[active])
+    return ScoreEnsemble([fresh[i].fit(X[:,full_mask],y) for i in active],best[active],full_mask)
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.isotonic import IsotonicRegression
@@ -222,6 +267,7 @@ def fit_engines(X,Y,records,sport):
         for k in samples:
             if raw_samples[k]:
                 rp,ry=np.array(raw_samples[k]).T; stats[k]['raw Brier']=float(np.mean((rp-ry)**2))
+                stats[k].update(probability_metrics(*np.array(samples[k]).T))
                 stats[k]['fixed threshold sensitivity (not tuned on test)']={str(t):{'bets':len(v),'ROI %':float(100*np.mean(v)) if v else None,'max drawdown units':float(np.max(np.maximum.accumulate(np.r_[0,np.cumsum(v)])-np.r_[0,np.cumsum(v)])) if v else None} for t,v in thresholds[k].items()}
         stats['margin ensemble'] = [(type(m).__name__,float(w)) for m,w in zip(models[0].models,models[0].weights)]; stats['total ensemble'] = [(type(m).__name__,float(w)) for m,w in zip(models[1].models,models[1].weights)]; report[name]=stats
     return engines,report
@@ -256,7 +302,6 @@ def train(path, sport=None, snapshot_date=None):
                 if tables:
                     if date<=cutoff: continue
                     extra=advanced_features(tables,r.home_team,r.away_team)
-                    if not np.isfinite(extra).any(): continue
                     x=x+extra
                 X.append(x); Y.append([r.home_score-r.away_score,r.home_score+r.away_score]); records.append(r)
         for r in group.itertuples(index=False):
@@ -317,7 +362,6 @@ def predict(bundle,h,a,date,sport):
     if x is None:return None
     if tables:
         extra=advanced_features(tables,h,a)
-        if not np.isfinite(extra).any(): return None
         x=x+extra
     mu=np.array([m.predict(np.asarray([x]))[0] for m in models]); draws=res+mu
     # Reconstruct integer scores; enforce nonnegative scores and no final ties except NFL.
@@ -405,17 +449,14 @@ def movement(game, book, market, outcome, stamp):
 import math
 
 def agreement_fields(row):
-    names = ('Independent', 'Market', 'Hybrid', 'Consensus')
-    def valid(v):
-        return isinstance(v, (int, float)) and math.isfinite(v)
-    vals = [row.get(n+' %') for n in names if valid(row.get(n+' %'))]
-    evs = [row.get(n+' EV %') for n in names if valid(row.get(n+' EV %'))]
-    gap = max(vals)-min(vals) if len(vals)>=2 else None
-    labels = [(3,'🟢 Strong agreement'),(5,'🟢 Good agreement'),(10,'🟡 Moderate disagreement'),(15,'🟠 High disagreement'),(20,'🔴 Very high disagreement'),(float('inf'),'🔴 Extreme disagreement')]
-    status = next(label for limit,label in labels if gap<=limit) if gap is not None else '⚪ Insufficient models'
-    if len(vals)<4: status += f' ({len(vals)}/4 available)'
-    ev_status = ('⚪ Insufficient EV estimates' if len(evs)<2 else '🟢 All positive' if all(v>0 for v in evs) else '🔴 All negative' if all(v<0 for v in evs) else '⚪ All break-even' if all(v==0 for v in evs) else '🟡 Mixed / break-even')
-    return {'Model agreement':status,'All-model gap (pp)':gap if gap is not None else 'N/A','EV agreement':ev_status+f' ({len(evs)}/4 available)'}
+    names=('Independent','Market','Hybrid','Consensus')
+    vals={n:row.get(n+' %') for n in names if finite_number(row.get(n+' %')) and 0<=row[n+' %']<=100}
+    evs=[row[n+' EV %'] for n in names if finite_number(row.get(n+' EV %'))]
+    gap=max(vals.values())-min(vals.values()) if len(vals)>=2 else None
+    independent='Independent' in vals and any(n in vals for n in ('Market','Consensus'))
+    status='Insufficient distinct input families' if not independent else 'Strong' if gap<=3 else 'Good' if gap<=5 else 'Moderate disagreement' if gap<=10 else 'High disagreement'
+    ev_status='Insufficient' if len(evs)<2 else 'All positive' if all(v>0 for v in evs) else 'All negative' if all(v<0 for v in evs) else 'Mixed / break-even'
+    return {'Model agreement':f'{status} ({len(vals)}/4 estimates; correlated inputs)','All-model gap (pp)':gap if gap is not None else 'N/A','EV agreement':ev_status,'Independent comparison available':independent}
 
 def finite_number(v):
     return isinstance(v, (int,float,np.number)) and np.isfinite(v)
@@ -465,6 +506,75 @@ def render(sport):
     else:
         _render_body(sport)
 
+
+def show_advanced_sources(sport, hist):
+    with st.expander('Advanced statistics — current CSV inventory'):
+        st.caption('Undated season snapshots are displayed separately; they are not historical prediction inputs.')
+        for filename, team, cols in ADVANCED[sport]:
+            try:
+                d = pd.read_csv(ROOT / filename)
+                missing = sorted(set([team]+cols)-set(d.columns))
+                if missing:
+                    st.warning(f'{filename}: missing columns {missing}'); continue
+                d = d.dropna(subset=[team]).copy()
+                d['Historical team match'] = d[team].map(lambda n: resolve(str(n), hist) or 'UNMATCHED / AMBIGUOUS')
+                st.write(f'{filename}: {len(d)} rows; {(d["Historical team match"] != "UNMATCHED / AMBIGUOUS").sum()} matched rows')
+                st.dataframe(d[[team]+cols+['Historical team match']], hide_index=True)
+            except (OSError, ValueError) as exc:
+                st.warning(f'{filename}: {exc}')
+
+
+@st.cache_data(ttl=21600, show_spinner=False)
+def external_stats(season, source, key=''):
+    if source == 'NBA API':
+        from nba_api.stats.endpoints import leaguedashteamstats
+        return leaguedashteamstats.LeagueDashTeamStats(season=f'{season}-{str(season+1)[-2:]}', measure_type_detailed_defense='Advanced', timeout=30).get_data_frames()[0]
+    if source == 'NFLverse':
+        import nflreadpy as nfl
+        return pd.DataFrame(nfl.load_team_stats([season]).to_dicts())
+    if source == 'SportsDataverse':
+        from sportsdataverse.mbb import load_mbb_team_boxscore
+        data=load_mbb_team_boxscore(seasons=[season+1])
+        return pd.DataFrame(data.to_dicts()) if hasattr(data,'to_dicts') else pd.DataFrame(data)
+    if not key:
+        raise ValueError('Set CFBD_API_KEY in your environment or Streamlit secrets.')
+    if source == 'CollegeFootballData':
+        url='https://api.collegefootballdata.com/stats/season'
+        params={'year':season}
+    elif source == 'CollegeBasketballData':
+        url='https://api.collegebasketballdata.com/stats/team/season'
+        params={'season':season+1}
+    else:
+        raise ValueError('Unknown source')
+    response=requests.get(url,params=params,headers={'Authorization':'Bearer '+key},timeout=30)
+    response.raise_for_status()
+    data=response.json()
+    if not isinstance(data,list): raise ValueError('Unexpected API response format')
+    return pd.json_normalize(data)
+
+def show_external_stats(sport):
+    sources={'nba':['NBA API'],'nfl':['NFLverse'],'ncaaf':['CollegeFootballData'],'ncaab':['CollegeBasketballData','SportsDataverse']}[sport]
+    with st.expander('External statistics API — connection and data preview'):
+        st.caption('Fetched statistics are cached for six hours. Preview only: not yet trained prediction features.')
+        source=st.selectbox('Statistics provider',sources,key=sport+'_provider')
+        now=datetime.now(timezone.utc)
+        default=now.year if now.month>= (10 if sport in ('nba','ncaab') else 8) else now.year-1
+        season=int(st.number_input('Season starting year',min_value=2000,max_value=now.year,value=default,key=sport+'_api_season'))
+        key=os.getenv('CFBD_API_KEY','')
+        try: key=st.secrets.get('CFBD_API_KEY',key)
+        except Exception: pass
+        if st.button('Load / test statistics API',key=sport+'_api_load'):
+            try:
+                with st.spinner('Retrieving statistics...'):
+                    frame=external_stats(season,source,key if source.startswith('College') else '')
+                if frame.empty: st.warning('Provider returned no records; connection not validated.')
+                else:
+                    st.success(f'{source}: {len(frame)} records received.')
+                    st.dataframe(frame,hide_index=True)
+            except Exception as exc:
+                # Avoid printing request URLs or credentials.
+                st.error(f'{source} request failed ({type(exc).__name__}). Check installation, provider availability and API permissions.')
+
 def _render_body(sport):
     st.title(sport.upper()+' Predictions')
     path=ROOT/f'{sport}_betting_data.csv'
@@ -477,7 +587,9 @@ def _render_body(sport):
         st.warning(f'Advanced model unavailable: {exc}. Using historical baseline.')
         bundle,engines,report=load_model(str(path),path.stat().st_mtime,sport,None,())
     st.caption('Advanced CSV features active' if bundle[-1] else 'Advanced CSV features inactive: verified snapshot date and sufficient subsequent historical games required.')
-    st.caption(f'Historical results through {bundle[-2].date()}. Experimental validation-selected score ensemble (XGBoost, histogram boosting, ridge); no live injuries or roster updates. PLAY disabled until independently validated.')
+    st.caption(f'Historical results through {bundle[-2].date()}. Historical rolling form, scoring volatility, trend and workload features; experimental validation-selected score ensemble (XGBoost, histogram boosting, ridge); no live injuries or roster updates. PLAY disabled until independently validated.')
+    show_advanced_sources(sport, bundle[2])
+    show_external_stats(sport)
     with st.expander('Chronological holdout results'):
         st.json(bundle[3]); st.json(report)
     st.caption('Market and Hybrid use historical quoted ML, spread and total; quote timing is unverified. Residuals and probability calibration use separate chronological periods; raw, Platt, beta and isotonic calibration compete on validation Brier score; ROI is exploratory, not validated. Opening movement and consensus are not training inputs.')
@@ -611,6 +723,7 @@ def _render_body(sport):
                     r['Consensus EV-only grade']=grade(adjusted) if isinstance(adjusted,(int,float)) else 'N/A'
                     r['Consensus grade']=provisional_grade(adjusted,r['Consensus disagreement (pp)'],len(refs)) if isinstance(adjusted,(int,float)) else 'N/A'
                     r.update(agreement_fields(r))
+                    r['Grade'],r['Grade basis']=quality_grade(r,report.get(active,{}).get(key,{}))
                     warnings=[]
                     if isinstance(r['EV %'],(int,float)) and abs(r['EV %'])>=30: warnings.append('Extreme EV (absolute EV ≥30%)')
                     if isinstance(r['All-model gap (pp)'],(int,float)) and r['All-model gap (pp)']>10: warnings.append('High model disagreement (>10 pp)')
