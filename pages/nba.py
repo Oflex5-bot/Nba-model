@@ -310,6 +310,49 @@ def fit_market_weight(samples, spec):
 def market_cases(y,r):
     return [('h2h',0,y[0],[r.home_money_line,r.away_money_line]),('spreads',r.home_point_spread,y[0]+r.home_point_spread,[r.home_point_spread_line,r.away_point_spread_line]),('totals',r.over_under,y[1]-r.over_under,[r.over_line,r.under_line])]
 
+
+# Direct conditional outcome models, fitted only on the chronological fit partition.
+def direct_input(z, key, point):
+    return np.r_[np.asarray(z,dtype=float), float(point)]
+
+def direct_models(Z,Y,records,fit,cal,models,res,sport):
+    result={}
+    for key in ('h2h','spreads','totals'):
+        xx=[]; yy=[]
+        for z,y,r in zip(Z[fit],Y[fit],[r for r,v in zip(records,fit) if v]):
+            _,point,outcome,_=next(c for c in market_cases(y,r) if c[0]==key)
+            if np.isfinite([point,outcome]).all() and outcome!=0:
+                xx.append(direct_input(z,key,point)); yy.append(int(outcome>0))
+        if len(yy)<200 or len(set(yy))<2: continue
+        model=make_pipeline(SimpleImputer(strategy='median',keep_empty_features=True,add_indicator=True),StandardScaler(),LogisticRegression(C=.05,max_iter=1000))
+        model=checkpoint_fit(model,sanitize_features(xx),np.asarray(yy),sport)
+        raw=[]; direct=[]; actual=[]
+        for z,y,r in zip(Z[cal],Y[cal],[r for r,v in zip(records,cal) if v]):
+            _,point,outcome,_=next(c for c in market_cases(y,r) if c[0]==key)
+            if not np.isfinite([point,outcome]).all() or outcome==0: continue
+            draws=score_draws(np.array([m.predict(z[None,:])[0] for m in models]),res,sport)
+            w,l,_=probabilities(draws,key,point)[0]
+            if w+l==0: continue
+            raw.append(w/(w+l)); direct.append(direct_probability(model,z,key,point)); actual.append(int(outcome>0))
+        if len(actual)<100: continue
+        a,b,y=map(np.asarray,(raw,direct,actual))
+        def loss(weight):
+            q=np.clip((1-weight)*a+weight*b,1e-6,1-1e-6)
+            return float(np.mean(-y*np.log(q)-(1-y)*np.log1p(-q)))
+        weight=min((0.,.25,.5,.75,1.),key=loss)
+        if loss(0)-loss(weight)>.001: result[key]=(model,weight)
+    return result
+
+def direct_probability(model,z,key,point):
+    return float(model.predict_proba(sanitize_features([direct_input(z,key,point)]))[0,1])
+
+def direct_blend(draws, z, direct, key, point):
+    w,l,p=probabilities(draws,key,point)[0]
+    if key in direct and w+l>0:
+        model,weight=direct[key]; q=(1-weight)*w/(w+l)+weight*direct_probability(model,z,key,point)
+        w,l=(1-p)*q,(1-p)*(1-q)
+    return w,l,p
+
 def fit_engines(X,Y,records,sport):
     quotes=[historical_quote(r) for r in records]; valid=np.array([q is not None for q in quotes]); Q=np.array([q if q is not None else [np.nan]*3 for q in quotes]); dates=np.array([r.date for r in records]); unique=np.unique(dates); c1=unique[int(len(unique)*.60)]; cr=unique[int(len(unique)*.75)]; c2=unique[int(len(unique)*.85)]
     base_masks=(dates<c1,(dates>=c1)&(dates<cr),(dates>=cr)&(dates<c2),dates>=c2)
@@ -319,27 +362,29 @@ def fit_engines(X,Y,records,sport):
         if min(fit.sum(),cal.sum(),pc.sum(),test.sum())<30:continue
         models=[fit_score_ensemble(Z[fit],Y[fit,j],dates[fit],sport) for j in range(2)]
         pred=lambda z:np.column_stack([m.predict(z) for m in models]); res=Y[cal]-pred(Z[cal]); tp=pred(Z[test]); actual=Y[test]; rr=np.array(records,dtype=object) if False else [r for r,v in zip(records,test) if v]
+        direct=direct_models(Z,Y,records,fit,cal,models,res,sport)
         cal_samples={k:[] for k in ('h2h','spreads','totals')}; anchor_samples={k:[] for k in cal_samples}
-        for mu,y,r in zip(pred(Z[pc]),Y[pc],[r for r,v in zip(records,pc) if v]):
+        for mu,y,r,z in zip(pred(Z[pc]),Y[pc],[r for r,v in zip(records,pc) if v],Z[pc]):
             draws=score_draws(mu,res,sport)
             for k,point,outcome,odds in market_cases(y,r):
                 if not np.isfinite([point,outcome]).all() or outcome==0:continue
-                w,l,p=probabilities(draws,k,point)[0]
+                w,l,p=direct_blend(draws,z,direct,k,point)
                 if w+l>0:
                     cal_samples[k].append((w/(w+l),float(outcome>0)))
                     b=paired_market_probability(odds)
                     if np.isfinite(b):anchor_samples[k].append((w/(w+l),b,float(outcome>0)))
         calibrators={k:fit_calibrator(v) for k,v in cal_samples.items()}
         if name!='Independent':calibrators['_market_weights']={k:fit_market_weight(anchor_samples[k],calibrators[k]) for k in cal_samples}
+        calibrators['_direct']=direct
         engines[name]=(models,res,calibrators); stats={'training':int(fit.sum()),'calibration':int(cal.sum()),'test':int(test.sum()),'margin MAE':float(np.abs(tp[:,0]-actual[:,0]).mean()),'total MAE':float(np.abs(tp[:,1]-actual[:,1]).mean())}
-        stats['probability calibration']={k:v[0] for k,v in calibrators.items() if k!='_market_weights'}; stats['learned model weights']=calibrators.get('_market_weights',{}); stats['probability calibration games']=int(pc.sum()); samples={k:[] for k in ['h2h','spreads','totals']}; returns={k:[] for k in samples}; raw_samples={k:[] for k in samples}; paired={k:[] for k in samples}; audit={k:[] for k in samples}; thresholds={k:{t:[] for t in (1,3,5,10)} for k in samples}
-        for mu,y,r in zip(tp,actual,rr):
+        stats['probability calibration']={k:v[0] for k,v in calibrators.items() if not k.startswith('_')}; stats['direct probability weights']={k:v[1] for k,v in direct.items()}; stats['learned model weights']=calibrators.get('_market_weights',{}); stats['probability calibration games']=int(pc.sum()); samples={k:[] for k in ['h2h','spreads','totals']}; returns={k:[] for k in samples}; raw_samples={k:[] for k in samples}; paired={k:[] for k in samples}; audit={k:[] for k in samples}; thresholds={k:{t:[] for t in (1,3,5,10)} for k in samples}
+        for mu,y,r,z in zip(tp,actual,rr,Z[test]):
             draws=score_draws(mu,res,sport)
             for k,point,outcome,odds in [('h2h',0,y[0],[r.home_money_line,r.away_money_line]),('spreads',r.home_point_spread,y[0]+r.home_point_spread,[r.home_point_spread_line,r.away_point_spread_line]),('totals',r.over_under,y[1]-r.over_under,[r.over_line,r.under_line])]:
                 if not np.isfinite([point,outcome]).all():continue
                 raw=probabilities(draws,k,point); rw,rl,_=raw[0]
                 if outcome!=0 and rw+rl>0:raw_samples[k].append((rw/(rw+rl),float(outcome>0)))
-                probs=probabilities((*draws,calibrators),k,point,odds); w,l,p=probs[0]
+                probs=probabilities((*draws,calibrators,z),k,point,odds); w,l,p=probs[0]
                 if outcome!=0 and w+l>0:samples[k].append((w/(w+l),float(outcome>0)))
                 try:
                     if not np.isfinite(paired_market_probability(odds)): continue
@@ -384,7 +429,7 @@ def engine_predictions(bundle,engines,h,a,date,sport,quote):
     out={}
     for name,(models,res,calibrators) in engines.items():
         z=quote if name=='Market' else (x+quote if name=='Hybrid' and x is not None and quote is not None else x if name=='Independent' else None)
-        if z is not None:out[name]=(*score_draws(np.array([m.predict(np.array([z]))[0] for m in models]),res,sport),calibrators)
+        if z is not None:out[name]=(*score_draws(np.array([m.predict(np.array([z]))[0] for m in models]),res,sport),calibrators,z)
     return out
 
 def train(path, sport=None, snapshot_date=None):
@@ -478,6 +523,8 @@ def probabilities(pred,key,point=0,odds=None):
     if pred is None:return None
     margin,total,_=pred[:3]; v=margin if key=='h2h' else margin+point if key=='spreads' else total-point
     w=float(np.mean(v>0)); l=float(np.mean(v<0)); p=float(np.mean(v==0)); 
+    if len(pred)>4 and w+l>0:
+        w,l,p=direct_blend(pred[:3],pred[4],pred[3].get('_direct',{}),key,point)
     if len(pred)>3 and w+l>0:
         q=float(np.clip(apply_calibrator([w/(w+l)],pred[3].get(key,('raw',None)))[0],1e-6,1-1e-6)); w,l=(1-p)*q,(1-p)*(1-q)
     if len(pred)>3 and odds is not None and w+l>0 and key in pred[3].get('_market_weights',{}):
@@ -583,7 +630,7 @@ def market_summary(frame, active):
         if not (finite_number(x) and finite_number(y)): votes[name]='Unavailable'; continue
         i=0 if x>y+1e-8 else 1 if y>x+1e-8 else None
         votes[name]=rows[i]['Side'] if i is not None else 'Even'
-        if i is not None: counts[i]+=1
+        if i is not None and name in ('Independent','Market'): counts[i]+=1
     x,y=a.get('Model % (no push)'),b.get('Model % (no push)')
     favorite='Unavailable'; advantage='N/A'
     if finite_number(x) and finite_number(y):
@@ -592,7 +639,7 @@ def market_summary(frame, active):
     evs=[r.get('EV %') for r in rows]
     positive=[r['Side'] for r in rows if finite_number(r.get('EV %')) and r['EV %']>0]
     value=', '.join(positive) if positive else 'No positive EV' if all(finite_number(v) for v in evs) else 'Incomplete EV data'
-    return {'Probability agreement':a.get('Model agreement'),'Independent vs market gap (pp)':a.get('Family gap (pp)'),'Input families (not independent votes)':a.get('Input family count'),'Gap (pp)':round(a['All-model gap (pp)'],2) if finite_number(a.get('All-model gap (pp)')) else 'N/A', 'Primary model':active,'Market statistical weight (%)':a.get('Market statistical weight %','N/A'),'Hybrid statistical weight (%)':a.get('Hybrid statistical weight %','N/A'),'Hybrid weighting status':a.get('Hybrid weight status','N/A'),'Distinct probability values (not independent models)':a.get('Distinct probability values','N/A'),'Higher conditional probability':favorite,'Probability advantage (pp)':advantage,'Directional votes':f"{a['Side']}: {counts[0]} | {b['Side']}: {counts[1]}",'Positive primary EV':value,'EV agreement — '+str(a['Side']):a.get('EV agreement'),'EV agreement — '+str(b['Side']):b.get('EV agreement'),'Consensus diagnostics':a.get('Consensus diagnostics','N/A'),'Votes by model':votes}
+    return {'Probability agreement':a.get('Model agreement'),'Independent vs market gap (pp)':a.get('Family gap (pp)'),'Input families (not independent votes)':a.get('Input family count'),'Gap (pp)':round(a['All-model gap (pp)'],2) if finite_number(a.get('All-model gap (pp)')) else 'N/A', 'Primary model':a.get('Primary model status',active),'Market statistical weight (%)':a.get('Market statistical weight %','N/A'),'Hybrid statistical weight (%)':a.get('Hybrid statistical weight %','N/A'),'Hybrid weighting status':a.get('Hybrid weight status','N/A'),'Distinct probability values (not independent models)':a.get('Distinct probability values','N/A'),'Higher conditional probability':favorite,'Probability advantage (pp)':advantage,'Statistical / market directional votes (max 2)':f"{a['Side']}: {counts[0]} | {b['Side']}: {counts[1]}",'Positive primary EV':value,'EV agreement — '+str(a['Side']):a.get('EV agreement'),'EV agreement — '+str(b['Side']):b.get('EV agreement'),'Consensus diagnostics':a.get('Consensus diagnostics','N/A'),'Votes by model':votes}
 
 def display_market(frame, label, active):
     for book, pair in frame.groupby('Book',sort=False):
@@ -600,10 +647,12 @@ def display_market(frame, label, active):
         summary=market_summary(pair,active)
         votes=summary.pop('Votes by model',{})
         st.table(pd.DataFrame(list(summary.items()),columns=['Market summary','Result']))
-        st.caption('Directional votes: '+ ' | '.join(f'{k}: {v}' for k,v in votes.items())+'. Models share inputs; agreement is not validated confidence.')
-        cols=['Side','Odds','Current line','Implied %','Vig %','Hold %','No-vig %','No-vig odds','Model % (no push)','Model odds','Edge (pp)','Break-even edge (pp)','EV %','EV-only grade','Grade','Grade basis','Model agreement','All-model gap (pp)','EV agreement','EV gap (pp)']
+        if active in ('Hybrid','Market') and pair.get(active+' weight status',pd.Series(dtype=str)).eq('Market-only fallback').any():
+            st.warning('Market-only fallback: statistical weight is zero. Negative EV and repeated E grades are expected at these prices. Select Independent to inspect experimental statistical estimates; these are not validated betting edges.')
+        st.caption('Displayed model directions (not independent votes): '+ ' | '.join(f'{k}: {v}' for k,v in votes.items())+'. Models share inputs; agreement is not validated confidence.')
+        cols=['Side','Odds','Current line','Implied %','Vig %','Hold %','No-vig %','No-vig odds','Model % (no push)','Model odds','Edge (pp)','Break-even edge (pp)','EV %','EV-only grade','Grade','Primary model status','Grade basis','Model agreement','All-model gap (pp)','EV agreement','EV gap (pp)']
         st.dataframe(pair.reindex(columns=cols).round(2),hide_index=True,use_container_width=True)
-        cols=['Side','Independent %','Market %','Hybrid %','Consensus %','Independent EV %','Market EV %','Hybrid EV %','Consensus EV %','Consensus grade','Independent base grade','Market base grade','Hybrid base grade','Consensus base grade','Market statistical weight %','Hybrid statistical weight %','Market weight status','Hybrid weight status','Model agreement','Distinct probability values','EV agreement','Positive EV count','Negative EV count','Neutral EV count','EV gap (pp)','Extreme model EV flag']
+        cols=['Side','Independent %','Market %','Hybrid %','Consensus %','Independent EV %','Market EV %','Hybrid EV %','Consensus EV %','Consensus grade','Independent base grade','Independent adjusted grade','Market base grade','Market adjusted grade','Hybrid base grade','Hybrid adjusted grade','Consensus base grade','Consensus adjusted grade','Market statistical weight %','Hybrid statistical weight %','Market weight status','Hybrid weight status','Model agreement','Distinct probability values','EV agreement','Positive EV count','Negative EV count','Neutral EV count','EV gap (pp)','Extreme model EV flag']
         st.dataframe(pair.reindex(columns=cols).round(2),hide_index=True,use_container_width=True)
         with st.expander(label+' — live line movement'):
             cols=['Side','Book','First seen odds','Previous odds','Odds','First seen line','Previous line','Current line','Live point change','Live price change (pp)','Quote time','First seen time','Prior odds','Prior line','Line movement','Price movement (pp)','Snapshot']
@@ -706,7 +755,7 @@ def _render_body(sport):
     with st.expander('Chronological holdout results'):
         st.json(bundle[3]); st.json(report)
     st.caption('Market and Hybrid use historical quoted ML, spread and total; quote timing is unverified. Residuals and probability calibration use separate chronological periods; raw, Platt, beta and isotonic calibration compete on validation Brier score; ROI is exploratory, not validated. Market and Hybrid probabilities use calibration-period learned market weights when paired odds are available; independent probabilities remain separate. Opening movement and consensus are not training inputs.')
-    active=st.selectbox('Primary pregame model',['Hybrid','Independent','Market'])
+    active=st.selectbox('Primary pregame model',['Independent','Hybrid','Market'], help='Independent is an experimental statistical estimate. Hybrid may fall back to market-only when validation rejects its statistical component.')
     key=os.getenv('ODDS_API_KEY','')
     try:key=st.secrets.get('ODDS_API_KEY',key)
     except Exception:pass
@@ -846,6 +895,14 @@ def _render_body(sport):
                         r[model_name+' base grade']=grade(value) if finite_number(value) else 'N/A'
                     r['EV-only grade']=grade(r['EV %']) if finite_number(r.get('EV %')) else 'N/A'
                     r['Grade'],r['Grade basis']=quality_grade(r,report.get(active,{}).get(key,{}))
+                    r['Primary model status']=active if not started else 'Unavailable (live)'
+                    if not started and active in ('Hybrid','Market') and r.get(active+' weight status')=='Market-only fallback':
+                        r['Primary model status']=active+' — market-only benchmark'
+                        r['Grade basis']='Market-only fallback; no validated statistical edge'
+                    for name in ('Independent','Market','Hybrid'):
+                        candidate=dict(r, **{'EV %':r.get(name+' EV %')})
+                        r[name+' adjusted grade'],_=quality_grade(candidate,report.get(name,{}).get(key,{}))
+                    r['Consensus adjusted grade']=r['Consensus grade']
                     warnings=[]
                     extreme=[n for n in ('Independent','Market','Hybrid','Consensus') if finite_number(r.get(n+' EV %')) and abs(r[n+' EV %'])>=30]
                     if extreme: warnings.append('Extreme EV (absolute EV ≥30%): '+', '.join(extreme))
@@ -869,7 +926,7 @@ def _render_body(sport):
     if not shown: st.info('No matching events with available odds.')
     st.header('Experimental pregame EV rankings — '+active)
     for label in ['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total','Overall']:
-        st.subheader(label); r=[x for x in rankings if isinstance(x['EV %'],(float,int)) and (label=='Overall' or x['Market']==label)]; st.dataframe(pd.DataFrame(sorted(r,key=lambda x:x['EV %'],reverse=True)).reindex(columns=['Game','Market','Side','Book','Odds','No-vig %','Model % (no push)','EV %','EV-only grade','Grade','Grade basis','Model agreement','All-model gap (pp)','EV agreement']).round(2),hide_index=True,use_container_width=True)
+        st.subheader(label); r=[x for x in rankings if isinstance(x['EV %'],(float,int)) and (label=='Overall' or x['Market']==label)]; st.dataframe(pd.DataFrame(sorted(r,key=lambda x:x['EV %'],reverse=True)).reindex(columns=['Game','Market','Side','Book','Odds','No-vig %','Model % (no push)','EV %','EV-only grade','Grade','Primary model status','Grade basis','Model agreement','All-model gap (pp)','EV agreement']).round(2),hide_index=True,use_container_width=True)
 
     st.header('Market-consensus EV rankings (pregame and live; push adjusted where supported)')
     for label in ['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total','Overall']:
