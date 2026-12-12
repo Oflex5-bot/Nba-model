@@ -56,6 +56,14 @@ def features(hist,h,a,date):
             v=np.array([(x[1],x[2]) for x in list(games)[-n:]])
             out.extend([v[:,0].mean(),v[:,1].mean(),(v[:,0]>v[:,1]).mean()])
         out.append(min(180,(date-games[-1][0]).days))
+        # Historical-only derived features; never use the current game's result.
+        v=np.asarray([(g[1],g[2]) for g in games],dtype=float)
+        margin=v[:,0]-v[:,1]; total=v.sum(axis=1)
+        out.extend([margin.std(),total.std(),v[:,0].std(),v[:,1].std(),
+                    margin[-5:].mean()-margin.mean(),total[-5:].mean()-total.mean(),
+                    np.mean(margin>0),np.mean(margin==0),
+                    sum((date-g[0]).days<=7 for g in games),
+                    sum((date-g[0]).days<=14 for g in games)])
     return out
 
 
@@ -106,7 +114,7 @@ def mp_load(root):
     specs={'teams':['games_played','xGoalsFor','xGoalsAgainst','highDangerxGoalsFor','highDangerxGoalsAgainst','xGoalsPercentage'], 'goalies':['icetime','xGoals','goals'], 'skaters':['icetime','I_F_xGoals','I_F_points'], 'lines':['icetime','xGoalsFor','xGoalsAgainst']}
     tables={}
     for kind,cols in specs.items():
-        frames=[mp_read(folder/f'nhl_{kind}_{season}.csv',['team','season','situation']+cols) for season in ('historical','2025')]
+        frames=[mp_read(folder/f'nhl_{kind}_{season}.csv',['team','season','situation']+cols) for season in ('historical','2025','current') if (folder/f'nhl_{kind}_{season}.csv').exists()]
         d=pd.concat(frames,ignore_index=True); d['team']=d.team.map(MP_CODES)
         if d.team.isna().any(): raise ValueError('Unknown MoneyPuck team code')
         tables[kind]=d
@@ -122,10 +130,15 @@ def mp_load(root):
         result[(int(season),norm(team))]=v
     return result
 
+def mp_current_rows(table):
+    labels=['xG for/game','xG against/game','High danger xG for/game','High danger xG against/game','xG share','PP xG/game','PK xG against/game','Goalie xG against/60','Goalie goals against/60','Skater xG/60','Skater points/60','Line xG for/60','Line xG against/60']
+    return [{'Team':team, **dict(zip(labels,values))} for (season,team),values in sorted(table.items()) if season==2026]
+
 def mp_features(table,h,a,date):
     # July boundary is after the normal NHL season; 2020 playoffs ended in September.
     season=date.year if date.month>=10 else date.year-1
     prior=season-1
+    if prior>=2026: return [np.nan]*(2*MP_WIDTH)
     if prior==2019 and date < pd.Timestamp('2020-09-29'): return [np.nan]*(2*MP_WIDTH)
     out=[]
     for team in (h,a):
@@ -178,11 +191,21 @@ from sklearn.pipeline import make_pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 
+def sanitize_features(X):
+    X = np.asarray(X, dtype=float).copy()
+    X[~np.isfinite(X)] = np.nan
+    return X
+
 class ScoreEnsemble:
-    def __init__(self, models, weights):
+    def __init__(self, models, weights, feature_mask):
         self.models, self.weights = models, np.asarray(weights)
+        self.feature_mask = np.asarray(feature_mask, dtype=bool)
     def predict(self, X):
-        return np.column_stack([m.predict(X) for m in self.models]) @ self.weights
+        return np.column_stack([m.predict(sanitize_features(X)[:, self.feature_mask]) for m in self.models]) @ self.weights
+
+def variable_features(X):
+    X = np.asarray(X, dtype=float)
+    return np.array([np.unique(c[np.isfinite(c)]).size > 1 for c in X.T], dtype=bool)
 
 def fit_score_ensemble(X, y, dates, sport):
     # Tune only within the training period; calibration and test stay untouched.
@@ -194,17 +217,22 @@ def fit_score_ensemble(X, y, dates, sport):
         return [XGBRegressor(n_estimators=120,max_depth=depth,learning_rate=.05,reg_lambda=5,n_jobs=2,random_state=42),
                 XGBRegressor(n_estimators=200,max_depth=depth+1,learning_rate=.035,reg_lambda=10,n_jobs=2,random_state=42),
                 HistGradientBoostingRegressor(max_iter=100,max_leaf_nodes=15,l2_regularization=5,early_stopping=False,random_state=42),
-                make_pipeline(SimpleImputer(strategy='median',keep_empty_features=True),StandardScaler(),Ridge(alpha=20))]
+                make_pipeline(SimpleImputer(strategy='median',keep_empty_features=True,add_indicator=True),StandardScaler(),Ridge(alpha=20))]
+    X = sanitize_features(X)
+    full_mask = variable_features(X)
+    if not full_mask.any():
+        raise ValueError("No variable training features")
+    early_mask = variable_features(X[early])
     models=candidates()
-    if early.sum()<30 or late.sum()<10:
-        return ScoreEnsemble([models[0].fit(X,y)],[1.])
-    for m in models: m.fit(X[early],y[early])
-    P=np.column_stack([m.predict(X[late]) for m in models])
+    if early.sum()<30 or late.sum()<10 or not early_mask.any():
+        return ScoreEnsemble([models[0].fit(X[:,full_mask],y)],[1.],full_mask)
+    for m in models: m.fit(X[early][:,early_mask],y[early])
+    P=np.column_stack([m.predict(X[late][:,early_mask]) for m in models])
     # Compare single learners and convex blends; choose by validation MAE.
     weights=np.array([[a,b,c,4-a-b-c] for a in range(5) for b in range(5-a) for c in range(5-a-b)],dtype=float)/4
     best=weights[np.argmin(np.abs(P@weights.T-y[late,None]).mean(axis=0))]
     active=np.flatnonzero(best>0); fresh=candidates()
-    return ScoreEnsemble([fresh[i].fit(X,y) for i in active],best[active])
+    return ScoreEnsemble([fresh[i].fit(X[:,full_mask],y) for i in active],best[active],full_mask)
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.isotonic import IsotonicRegression
@@ -529,7 +557,12 @@ def _render_body(sport):
     except (ValueError,OSError) as exc:
         st.error(f'Model data unavailable: {exc}'); return
     st.caption('MoneyPuck prior-season features active (credit: MoneyPuck.com)' if bundle[-1] else 'MoneyPuck folder absent; historical baseline only.')
-    st.caption(f'Historical results through {bundle[-2].date()}. Experimental validation-selected score ensemble (XGBoost, histogram boosting, ridge); no live injuries or roster updates. PLAY disabled until independently validated.')
+    current=mp_current_rows(bundle[-1])
+    with st.expander('MoneyPuck 2026–27 current-season statistics'):
+        st.caption('Current snapshot is displayed separately; not a trained prediction input. Historical backtests use completed prior seasons only. Credit: MoneyPuck.com.')
+        if current: st.dataframe(pd.DataFrame(current).round(3),hide_index=True)
+        else: st.warning('No 2026 team statistics loaded.')
+    st.caption(f'Historical results through {bundle[-2].date()}. Historical rolling form, scoring volatility, trend and workload features; experimental validation-selected score ensemble (XGBoost, histogram boosting, ridge); no live injuries or roster updates. PLAY disabled until independently validated.')
     with st.expander('Chronological holdout results'):
         st.json(bundle[3]); st.json(report)
     st.caption('Market and Hybrid use historical quoted ML, spread and total; quote timing is unverified. Residuals and probability calibration use separate chronological periods; raw, Platt, beta and isotonic calibration compete on validation Brier score; ROI is exploratory, not validated. Opening movement and consensus are not training inputs.')
