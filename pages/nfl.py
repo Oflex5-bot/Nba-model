@@ -170,12 +170,16 @@ def read_dated_advanced(sport, root):
     tables=[]
     for filename,team,cols in ADVANCED[sport]:
         path=root/('nfl_provider_stats_history.csv' if filename=='nfl_provider_stats.csv' else filename.replace('.csv','_history.csv'))
-        if not path.exists():
+        reconstructed=root/f'{sport}_provider_stats_reconstructed.csv'
+        sources=[path] if path.exists() else []
+        if filename==f'{sport}_provider_stats.csv' and reconstructed.exists():
+            sources.insert(0,reconstructed)
+        if not sources:
             tables.append(({},cols)); continue
-        d=pd.read_csv(path)
+        d=pd.concat([pd.read_csv(source) for source in sources],ignore_index=True)
         missing=set([team,'available_at']+cols)-set(d.columns)
         if missing: raise ValueError(f'{path.name}: missing {sorted(missing)}')
-        d['_date']=pd.to_datetime(d['available_at'],errors='raise',utc=True).dt.tz_convert(None)
+        d['_date']=pd.to_datetime(d['available_at'],format='mixed',errors='raise',utc=True).dt.tz_convert(None)
         if d['_date'].isna().any(): raise ValueError(f'{path.name}: missing availability date')
         d['_team']=d[team].map(advanced_name)
         # Preserve full UTC timestamps; repeated collection on one day is valid.
