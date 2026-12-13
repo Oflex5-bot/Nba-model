@@ -124,6 +124,17 @@ def features(hist,h,a,date):
             out.extend([np.mean([g[1]-g[2] for g in subset]) if subset else np.nan,len(subset)])
         adjusted=[g[4] for g in games if len(g)>4 and np.isfinite(g[4])]
         out.extend([np.mean(adjusted[-5:]) if adjusted else np.nan,np.mean(adjusted) if adjusted else np.nan])
+        # Score-derived schedule strength, not provider SOS or possession efficiency.
+        opponents=[g[4]-(g[1]-g[2]) for g in games if len(g)>4 and np.isfinite(g[4])]
+        out.extend([np.mean(opponents[-5:]) if opponents else np.nan,
+                    np.mean(opponents) if opponents else np.nan,
+                    np.std(opponents) if opponents else np.nan])
+        real=[g for g in games if len(g)>4 and (date-g[0]).days<=365]
+        for half in (30,120):
+            if not real: out.extend([np.nan]*4); continue
+            v=np.asarray([g[1:3] for g in real],float)
+            w=np.exp2(-np.asarray([(date-g[0]).days for g in real],float)/half); w/=w.sum()
+            out.extend([float(w@v[:,0]),float(w@v[:,1]),float(w@(v[:,0]-v[:,1])),float(w@(v[:,0]>v[:,1]))])
     return out
 
 
@@ -532,7 +543,7 @@ def profitability_evidence(audit):
     return {'bets':len(a),'ROI %':float(100*a.mean()) if len(a) else None,'lower bound %':None if lower is None else 100*lower,'chronological blocks':[{'bets':len(b),'ROI %':float(100*b.mean()) if len(b) else None} for b in blocks],'holdout evidence passed':passed,'live profitability established':False}
 
 def evaluate_batch(tp,actual,rr,zz,res,calibrators,sport):
-        samples={k:[] for k in ('h2h','spreads','totals')}; returns={k:[] for k in samples}; raw_samples={k:[] for k in samples}; paired={k:[] for k in samples}; audit={k:[] for k in samples}; thresholds={k:{t:[] for t in (1,3,5,10)} for k in samples}
+        samples={k:[] for k in ('h2h','spreads','totals')}; returns={k:[] for k in samples}; raw_samples={k:[] for k in samples}; paired={k:[] for k in samples}; audit={k:[] for k in samples}; thresholds={k:{t:[] for t in (1,3,5,10)} for k in samples}; raw_thresholds={k:{t:[] for t in (1,3,5,10)} for k in samples}
         batch_direct=batch_direct_predictions(zz,actual,rr,calibrators.get('_direct',{}))
         for game_index,(mu,y,r,z) in enumerate(zip(tp,actual,rr,zz)):
             draws=score_draws(mu,res,sport)
@@ -545,6 +556,12 @@ def evaluate_batch(tp,actual,rr,zz,res,calibrators,sport):
                 if outcome!=0 and w+l>0:samples[k].append((w/(w+l),float(outcome>0)))
                 try:
                     if not np.isfinite(paired_market_probability(odds)): continue
+                    # Audit calibrated forecast EV separately from the conservative decision gate.
+                    raw_ev=[expected_return(o,*v) for v,o in zip(forecast,odds)]
+                    raw_side=int(np.argmax(raw_ev))
+                    raw_result=0 if outcome==0 else 1/implied(odds[raw_side])-1 if (outcome>0)==(raw_side==0) else -1
+                    for t,values in raw_thresholds[k].items():
+                        if raw_ev[raw_side]>=t/100: values.append((float(raw_ev[raw_side]),float(raw_result)))
                     ev=[expected_return(o,*v) for v,o in zip(probs,odds)]; side_index=int(np.argmax(ev))
                     if outcome!=0 and w+l>0:
                         ip=np.array([implied(o) for o in odds]); paired[k].append((w/(w+l),ip[0]/ip.sum(),float(outcome>0)))
@@ -555,7 +572,7 @@ def evaluate_batch(tp,actual,rr,zz,res,calibrators,sport):
                     for t,values in thresholds[k].items():
                         if calibrators.get('_decision_weights',{}).get(k,0)>0 and ev[side_index]>=t/100:values.append(result)
                 except (ValueError,TypeError):pass
-        return samples,returns,raw_samples,paired,audit,thresholds
+        return samples,returns,raw_samples,paired,audit,thresholds,raw_thresholds
 
 def fit_engines(X,Y,records,sport):
     quotes=[historical_quote(r) for r in records]; valid=np.array([q is not None for q in quotes]); Q=np.array([q if q is not None else [np.nan]*3 for q in quotes]); dates=np.array([r.date for r in records]); unique=np.unique(dates); c1=unique[int(len(unique)*.60)]; cr=unique[int(len(unique)*.75)]; c2=unique[int(len(unique)*.85)]
@@ -586,8 +603,8 @@ def fit_engines(X,Y,records,sport):
         calibrators['_decision_weights']={k:fit_decision_weight(decision_samples[k],k) for k in cal_samples}
         calibrators['_direct']=direct
         engines[name]=(models,res,calibrators); stats={'training':int(fit.sum()),'calibration':int(cal.sum()),'test':int(test.sum()),'margin MAE':float(np.abs(tp[:,0]-actual[:,0]).mean()),'total MAE':float(np.abs(tp[:,1]-actual[:,1]).mean())}
-        stats['line calibration policy']='Monotone calibration; flat forecasts are permitted when validation finds no signal'; stats['probability calibration']={k:v[0] for k,v in calibrators.items() if not k.startswith('_')}; stats['direct probability weights']={k:v[1] for k,v in direct.items()}; stats['decision model weights']=calibrators['_decision_weights']; stats['learned model weights']=calibrators.get('_market_weights',{}); stats['probability calibration games']=int(pc.sum()); samples={k:[] for k in ['h2h','spreads','totals']}; returns={k:[] for k in samples}; raw_samples={k:[] for k in samples}; paired={k:[] for k in samples}; audit={k:[] for k in samples}; thresholds={k:{t:[] for t in (1,3,5,10)} for k in samples}
-        cache=Memory(Path(os.environ.get('SPORT_MODEL_CACHE',str(Path(__file__).resolve().parent.parent / '.training_cache'))) / sport / 'evaluation_v9_profitability_validation',verbose=0)
+        stats['line calibration policy']='Monotone calibration; flat forecasts are permitted when validation finds no signal'; stats['probability calibration']={k:v[0] for k,v in calibrators.items() if not k.startswith('_')}; stats['direct probability weights']={k:v[1] for k,v in direct.items()}; stats['decision model weights']=calibrators['_decision_weights']; stats['learned model weights']=calibrators.get('_market_weights',{}); stats['probability calibration games']=int(pc.sum()); samples={k:[] for k in ['h2h','spreads','totals']}; returns={k:[] for k in samples}; raw_samples={k:[] for k in samples}; paired={k:[] for k in samples}; audit={k:[] for k in samples}; thresholds={k:{t:[] for t in (1,3,5,10)} for k in samples}; raw_thresholds={k:{t:[] for t in (1,3,5,10)} for k in samples}
+        cache=Memory(Path(os.environ.get('SPORT_MODEL_CACHE',str(Path(__file__).resolve().parent.parent / '.training_cache'))) / sport / 'evaluation_v10_raw_forecast_audit',verbose=0)
         cached_batch=cache.cache(evaluate_batch)
         for lo in range(0,len(rr),250):
             hi=min(lo+250,len(rr))
@@ -596,6 +613,8 @@ def fit_engines(X,Y,records,sport):
                 for k in target: target[k].extend(part[k])
             for k in thresholds:
                 for t in thresholds[k]: thresholds[k][t].extend(parts[5][k][t])
+                for t in raw_thresholds[k]: raw_thresholds[k][t].extend(parts[6][k][t])
+        stats['ungated forecast EV audit (experimental only)']={k:{str(t):{'bets':len(v),'mean projected EV %':float(100*np.mean([x[0] for x in v])) if v else None,'ROI %':float(100*np.mean([x[1] for x in v])) if v else None} for t,v in ts.items()} for k,ts in raw_thresholds.items()}
         stats['calibration probability range']={k:float(np.ptp(apply_calibrator(np.linspace(.01,.99,99),calibrators[k]))) for k in ('h2h','spreads','totals')}
         stats['evaluation batch size']=250
         stats['evaluation batches']=(len(rr)+249)//250
@@ -671,6 +690,8 @@ def train(path, sport=None, snapshot_date=None):
     fit_cutoff=unique[int(len(unique)*.60)]
     provider_fit=X[dates<fit_cutoff][:,provider_cols]
     coverage=report['advanced_data_coverage']
+    coverage['score_derived_features_added']=22
+    coverage['score_derived_features_note']='Prior-game scores and opponent margin proxies only; not historical provider statistics.'
     coverage['provider_fit_nonmissing_fraction']=float(np.isfinite(provider_fit).mean())
     coverage['provider_fit_games_with_data']=int(np.isfinite(provider_fit).any(axis=1).sum())
     coverage['provider_active_score_features']={name:[int(np.asarray(m.feature_mask)[provider_cols].sum()) for m in engines[name][0]] for name in ('Independent','Hybrid') if name in engines}
