@@ -58,16 +58,37 @@ def run(sport,limit):
         try:
             target=h[h.date==day]; expected={(r.home_team,r.away_team,float(r.home_score),float(r.away_score)) for r in target.itertuples()}
             board=get(LEAGUES[sport],'scoreboard',dates=day.strftime('%Y%m%d'),limit=1000,**({'groups':50} if sport=='ncaab' else {'groups':80} if sport=='ncaaf' else {}))
-            rows=[]
-            for e in board.get('events',[]):
-                c=e['competitions'][0]; cs=c['competitors']
-                if not c['status']['type'].get('completed') or len(cs)!=2:continue
+            rows=[]; malformed=0
+            if not isinstance(board,dict) or not isinstance(board.get('events'),list):
+                raise ValueError('Invalid scoreboard: missing events list')
+            for e in board['events']:
+                competitions=e.get('competitions') if isinstance(e,dict) else None
+                if not isinstance(competitions,list) or not competitions or not isinstance(competitions[0],dict):
+                    malformed+=1; continue
+                c=competitions[0]; cs=c.get('competitors')
+                if not isinstance(cs,list) or len(cs)!=2 or any(not isinstance(x,dict) or not isinstance(x.get('team'),dict) or not x['team'].get('id') for x in cs):
+                    malformed+=1; continue
+                status=c.get('status') or e.get('status') or {}
+                if not (status.get('type') or {}).get('completed'):continue
+                if not e.get('id') or not e.get('date'):
+                    malformed+=1; continue
                 cs=sorted(cs,key=lambda x:x.get('homeAway')!='home'); names=[match(x['team'],teams) for x in cs]; scores=[number(x.get('score')) for x in cs]
                 if (*names,*scores) not in expected:continue
                 summary=get(LEAGUES[sport],'summary',event=e['id']); boxes={str(b['team']['id']):{k:s.get('displayValue',s.get('value')) for s in b.get('statistics',[]) for k in (s.get('name'),s.get('abbreviation'),s.get('label')) if k} for b in summary.get('boxscore',{}).get('teams',[])}
                 m=[metrics(sport,boxes.get(str(x['team']['id']),{}),p) for x,p in zip(cs,scores)]
                 if any(x[0] is None for x in m):continue
                 rows.append({'id':e['id'],'date':e['date'],'rows':[dict(Team=names[i],offensive_efficiency=m[i][0],defensive_efficiency=m[1-i][0],pace=m[i][1],team_rating=scores[i]-scores[1-i]) for i in range(2)]})
+            matched={(g['rows'][0]['Team'],g['rows'][1]['Team']) for g in rows}
+            expected_pairs={(r[0],r[1]) for r in expected}
+            missing=expected_pairs-matched
+            if malformed or missing:
+                audit={'malformed_events':malformed,'expected_pairs':len(expected_pairs),'matched_pairs':len(matched),'unmatched_pairs':sorted(missing)}
+                atomic(cache/f'{day:%Y%m%d}.coverage',json.dumps(audit).encode())
+                print(sport,day.date(),'coverage warning:',len(missing),'unmatched pairs;',malformed,'malformed events',flush=True)
+            else:
+                (cache/f'{day:%Y%m%d}.coverage').unlink(missing_ok=True)
+            if not rows and expected:
+                raise ValueError('No matched boxscores; date retained for retry')
             atomic(cache/f'{day:%Y%m%d}.json',json.dumps(rows,allow_nan=False).encode()); print(sport,day.date(),len(rows),'matched boxscores',flush=True)
             failure.unlink(missing_ok=True)
         except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as exc:
