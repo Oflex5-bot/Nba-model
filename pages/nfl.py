@@ -17,14 +17,18 @@ def american(p):
     return f'{round(100*(1-p)/p) if p<=.5 else round(-100*p/(1-p)):+d}'
 def odds_text(o): return f'{float(o):+g}' if o is not None else 'N/A'
 def grade(ev):
-    if not np.isfinite(ev): return 'N/A'
+    if not isinstance(ev,(int,float,np.number)) or not np.isfinite(ev): return 'N/A'
+    if abs(ev)<1e-10: ev=0.0
+    for boundary in (-5,-2,0,1,2,3,4,5,6,8,10):
+        if abs(ev-boundary)<1e-10: ev=float(boundary); break
+    if 0<ev<1: return 'C-'
     return next(g for t,g in [(10,'A+'),(8,'A'),(6,'A-'),(5,'B+'),(4,'B'),(3,'B-'),(2,'C+'),(1,'C'),(0.000000001,'C-'),(-2,'D'),(-5,'E'),(-float('inf'),'F')] if ev>=t)
 
 def probability_metrics(p,y):
     p,y=np.asarray(p,float),np.asarray(y,float)
     bins=np.minimum((p*10).astype(int),9)
     ece=sum(np.mean(bins==i)*abs(p[bins==i].mean()-y[bins==i].mean()) for i in range(10) if np.any(bins==i))
-    return {'test decisions':len(y),'ECE':float(ece),'baseline Brier':0.25,'Brier (no push)':float(np.mean((p-y)**2))}
+    return {'test decisions':len(y),'ECE':float(ece),'baseline Brier':0.25,'Brier baseline basis':'constant 50% forecast','Brier (no push)':float(np.mean((p-y)**2))}
 
 def quality_grade(row, metrics):
     ev=row.get('EV %')
@@ -35,6 +39,7 @@ def quality_grade(row, metrics):
     if not finite_number(gap) or gap>10 or ev>=30:return min_grade(g,'C-'),'Missing benchmark, disagreement or extreme EV'
     evidence=metrics.get('grade evidence',{}).get(g,{})
     if not metrics.get('probability validation passed',False):return min_grade(g,'C-'),'Held-out probability validation not passed'
+    if metrics.get('EV calibration gap pp',float('inf'))>5:return min_grade(g,'C-'),'Historical EV exceeds realized ROI by more than 5 pp'
     if not evidence.get('passed',False):return min_grade(g,'C-'),'Grade-specific held-out return evidence insufficient'
     return min_grade(g,'C+'),'Single holdout evidence only; prospective validation required'
 
@@ -48,14 +53,23 @@ def provisional_grade(ev, disagreement, count):
     if count<4 or disagreement>5 or ev>=30:return min_grade(g,'C-')
     return min_grade(g,'C+')
 
+def expected_return(odds, win, loss, push):
+    """Net expected return per unit staked, including refunded pushes."""
+    a=np.asarray([win,loss,push],dtype=float)
+    if not np.isfinite(a).all() or (a<0).any() or (a>1).any() or not np.isclose(a.sum(),1,atol=1e-8,rtol=0):
+        raise ValueError('Invalid win/loss/push probabilities')
+    return float(win*(1/implied(odds)-1)-loss)
+
 def market_math(prices, probs=None):
+    if len(prices)!=2 or (probs is not None and len(probs)!=2): raise ValueError("Expected paired market")
+    if probs is not None and not np.allclose(probs[0], [probs[1][1],probs[1][0],probs[1][2]],atol=1e-8,rtol=0): raise ValueError("Inconsistent paired probabilities")
     raw=np.array([implied(o) for o in prices]); nv=raw/raw.sum(); rows=[]
     for i,o in enumerate(prices):
         r={'Odds':odds_text(o),'Implied %':100*raw[i],'No-vig %':100*nv[i],'No-vig odds':american(nv[i]),'Vig %':100*(raw.sum()-1),'Hold %':100*(1-1/raw.sum()),'Status':'SKIP'}
         if probs is not None:
-            w,l,p=probs[i]; q=w/(w+l) if w+l else np.nan; ev=100*(w*(1/raw[i]-1)-l)
-            r.update({'Model win %':100*w,'Model % (no push)':100*q,'Push %':100*p,'Model odds':american(q),'Edge (pp)':100*(q-nv[i]),'EV %':ev,'Grade':grade(ev)})
-        else: r.update({k:'N/A' for k in ['Model win %','Model % (no push)','Push %','Model odds','Edge (pp)','EV %','Grade']})
+            w,l,p=probs[i]; q=w/(w+l) if w+l else np.nan; ev=100*expected_return(o,w,l,p)
+            r.update({'Model win %':100*w,'Model loss %':100*l,'Model % (no push)':100*q,'Push %':100*p,'Model odds':american(q),'Edge (pp)':100*(q-nv[i]),'EV %':ev,'Grade':grade(ev)})
+        else: r.update({k:'N/A' for k in ['Model win %','Model loss %','Model % (no push)','Push %','Model odds','Edge (pp)','EV %','Grade']})
         rows.append(r)
     return rows
 
@@ -67,13 +81,21 @@ def select_play(rows, validated=False):
 
 def norm(s): return re.sub(r'[^a-z0-9]+',' ',str(s).lower()).strip()
 def features(hist,h,a,date):
+    # Strictly pregame history, with neutral priors for sparse or old records.
+    hist={t: sorted([g for g in hist.get(t,[]) if g[0]<date],key=lambda g:g[0]) for t in (h,a)}
     out=[]
     for t in (h,a):
-        games=hist.get(t,[])
-        if len(games)<5:return None
+        games=hist[t]
+        age=(date-games[-1][0]).days if games else 999
+        effective=sum(2**(-((date-g[0]).days)/180) for g in games)
+        strength=effective/(effective+5)
+        out.extend([len(games),effective,min(age,999),strength])
+        if not games:
+            games=[(date-pd.Timedelta(days=999),22,22)]
+        hist[t]=games
         for n in WINDOWS:
             v=np.array([(x[1],x[2]) for x in list(games)[-n:]])
-            out.extend([v[:,0].mean(),v[:,1].mean(),(v[:,0]>v[:,1]).mean()])
+            out.extend([22+strength*(v[:,0].mean()-22),22+strength*(v[:,1].mean()-22),.5+strength*((v[:,0]>v[:,1]).mean()-.5)])
         out.append(min(180,(date-games[-1][0]).days))
         # Historical-only derived features; never use the current game's result.
         v=np.asarray([(g[1],g[2]) for g in games],dtype=float)
@@ -83,6 +105,25 @@ def features(hist,h,a,date):
                     np.mean(margin>0),np.mean(margin==0),
                     sum((date-g[0]).days<=7 for g in games),
                     sum((date-g[0]).days<=14 for g in games)])
+    hv=np.asarray([(g[1],g[2]) for g in hist[h]],float); av=np.asarray([(g[1],g[2]) for g in hist[a]],float)
+    for n in (5,8,16):
+        u,v=hv[-n:],av[-n:]
+        out.extend([u[:,0].mean()-v[:,1].mean(),v[:,0].mean()-u[:,1].mean(),
+                    np.mean(u[:,0]-u[:,1])-np.mean(v[:,0]-v[:,1]),
+                    np.mean(u.sum(axis=1))-np.mean(v.sum(axis=1))])
+    # Pregame-only opponent-adjusted and recency-weighted team form.
+    for team in (h,a):
+        games=list(hist[team]); v=np.asarray([g[1:3] for g in games],float)
+        margin=v[:,0]-v[:,1]; total=v.sum(axis=1)
+        for half in (5,15,40):
+            age=np.asarray([(date-g[0]).days for g in games],float)
+            weights=np.exp(-np.log(2)*(age-age.min())/half); weights/=weights.sum()
+            out.extend([float(weights@margin),float(weights@total),float(weights@(margin>0)),float(np.sqrt(weights@((margin-weights@margin)**2)))])
+        for venue in (1,0):
+            subset=[g for g in games if len(g)>3 and g[3]==venue]
+            out.extend([np.mean([g[1]-g[2] for g in subset]) if subset else np.nan,len(subset)])
+        adjusted=[g[4] for g in games if len(g)>4 and np.isfinite(g[4])]
+        out.extend([np.mean(adjusted[-5:]) if adjusted else np.nan,np.mean(adjusted) if adjusted else np.nan])
     return out
 
 
@@ -112,11 +153,14 @@ def advanced_features(tables,h,a):
     return result
 
 
+ADVANCED['nfl'].append(('nfl_provider_stats.csv', "Team", ['offensive_efficiency', 'defensive_efficiency', 'team_rating', 'strength_of_schedule', 'pace', 'epa_offense', 'epa_defense', 'expected_goals_for', 'expected_goals_against', 'player_impact', 'injury_impact', 'lineup_impact', 'roster_change']))
+
 def read_dated_advanced(sport, root):
     tables=[]
     for filename,team,cols in ADVANCED[sport]:
         path=root/filename.replace('.csv','_history.csv')
-        if not path.exists(): continue
+        if not path.exists():
+            tables.append(({},cols)); continue
         d=pd.read_csv(path)
         missing=set([team,'available_at']+cols)-set(d.columns)
         if missing: raise ValueError(f'{path.name}: missing {sorted(missing)}')
@@ -136,13 +180,19 @@ def dated_features(tables,h,a,date):
         name=advanced_name(team)
         for groups,cols in tables:
             key=name if name in groups else None
-            if key is None:
+            if key is None and cols != ['offensive_efficiency', 'defensive_efficiency', 'team_rating', 'strength_of_schedule', 'pace', 'epa_offense', 'epa_defense', 'expected_goals_for', 'expected_goals_against', 'player_impact', 'injury_impact', 'lineup_impact', 'roster_change']:
                 matches=[k for k in groups if name.startswith(k+' ') or k.startswith(name+' ')]
                 key=matches[0] if len(matches)==1 else None
             if key is None: result.extend([np.nan]*len(cols)); continue
             dates,values=groups[key]; i=dates.searchsorted(cutoff,side='left')-1
             result.extend(values[i].tolist() if i>=0 and cutoff-dates[i]<=np.timedelta64(365,'D') else [np.nan]*len(cols))
     return result
+
+def provider_indices(tables):
+    # Negative indices relative to the complete feature vector.
+    width=sum(len(c) for _,c in tables)
+    n=13
+    return list(range(-width-n,-width))+list(range(-n,0))
 
 def quote_features(prices, spread, total):
     try:
@@ -161,7 +211,8 @@ def book_quote(book,h,a):
         return [next(o for o in m['outcomes'] if o['name']==n) for n in names]
     q=[np.nan]*3
     try:
-        ml=pair('h2h',[h,a]); raw=[implied(o['price']) for o in ml]; q[0]=raw[0]/sum(raw)
+        ml=pair('h2h',[h,a]); raw=[implied(o['price']) for o in ml]
+        if 1.0 <= sum(raw) <= 1.25: q[0]=raw[0]/sum(raw)
     except (StopIteration,KeyError,TypeError,ValueError):pass
     try:
         sp=pair('spreads',[h,a]); p=float(sp[0]['point'])
@@ -183,7 +234,9 @@ def score_draws(mu,res,sport):
 
 
 from sklearn.ensemble import HistGradientBoostingRegressor
-from sklearn.linear_model import Ridge
+from sklearn.linear_model import Ridge, BayesianRidge
+from lightgbm import LGBMRegressor
+from catboost import CatBoostRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
@@ -216,7 +269,7 @@ def checkpoint_fit(model, X, y, sport):
     import os
     from pathlib import Path
     root = Path(os.environ.get('SPORT_MODEL_CACHE', str(Path(__file__).resolve().parent.parent / '.training_cache')))
-    cache = Memory(root / sport / 'learner_v1', verbose=0)
+    cache = Memory(root / sport / 'learner_v2_season', verbose=0)
     return cache.cache(_fit_checkpoint)(model, X, y)
 
 def fit_score_ensemble(X, y, dates, sport):
@@ -229,7 +282,10 @@ def fit_score_ensemble(X, y, dates, sport):
         return [XGBRegressor(n_estimators=120,max_depth=depth,learning_rate=.05,reg_lambda=5,n_jobs=2,random_state=42),
                 XGBRegressor(n_estimators=200,max_depth=depth+1,learning_rate=.035,reg_lambda=10,n_jobs=2,random_state=42),
                 HistGradientBoostingRegressor(max_iter=100,max_leaf_nodes=15,l2_regularization=5,early_stopping=False,random_state=42),
-                make_pipeline(SimpleImputer(strategy='median',keep_empty_features=True,add_indicator=True),StandardScaler(),Ridge(alpha=20))]
+                make_pipeline(SimpleImputer(strategy='median',keep_empty_features=True,add_indicator=True),StandardScaler(),Ridge(alpha=20)),
+                LGBMRegressor(n_estimators=120,num_leaves=15,learning_rate=.04,reg_lambda=10,n_jobs=2,verbosity=-1,random_state=42),
+                CatBoostRegressor(iterations=120,depth=depth+1,learning_rate=.04,l2_leaf_reg=10,thread_count=2,verbose=False,allow_writing_files=False,random_seed=42),
+                make_pipeline(SimpleImputer(strategy='median',keep_empty_features=True,add_indicator=True),StandardScaler(),BayesianRidge())]
     X = sanitize_features(X)
     full_mask = variable_features(X)
     if not full_mask.any():
@@ -241,7 +297,13 @@ def fit_score_ensemble(X, y, dates, sport):
     models=[checkpoint_fit(m,X[early][:,early_mask],y[early],sport) for m in models]
     P=np.column_stack([m.predict(X[late][:,early_mask]) for m in models])
     # Compare single learners and convex blends; choose by validation MAE.
-    weights=np.array([[a,b,c,4-a-b-c] for a in range(5) for b in range(5-a) for c in range(5-a-b)],dtype=float)/4
+    # Compare every learner and every pair, without exponential grid growth.
+    n=P.shape[1]; weights=list(np.eye(n))
+    for i in range(n):
+        for j in range(i+1,n):
+            for w in (.25,.5,.75):
+                v=np.zeros(n); v[i]=w; v[j]=1-w; weights.append(v)
+    weights=np.asarray(weights)
     best=weights[np.argmin(np.abs(P@weights.T-y[late,None]).mean(axis=0))]
     active=np.flatnonzero(best>0); fresh=candidates()
     return ScoreEnsemble([checkpoint_fit(fresh[i],X[:,full_mask],y,sport) for i in active],best[active],full_mask)
@@ -269,7 +331,7 @@ def paired_market_probability(odds):
         return a/(a+b)
     except (ValueError,TypeError): return np.nan
 
-def fit_calibrator(samples):
+def fit_calibrator(samples, market=None):
     # Chronological model selection; final test is never used here.
     if len(samples)<100:return ('raw',None)
     p,y=np.asarray(samples).T; split=int(len(p)*.7)
@@ -281,31 +343,70 @@ def fit_calibrator(samples):
         if method=='isotonic':return (method,IsotonicRegression(out_of_bounds='clip',y_min=.005,y_max=.995).fit(p,y))
         return (method,LogisticRegression(C=.1).fit(calibration_input(p,method),y))
     methods=['raw','shrink','platt','beta','linear_probability'] + (['isotonic'] if split>=1000 else [])
+    if market in ('h2h','spreads','totals'):
+        # Only strictly increasing nonconstant calibration maps for line markets.
+        methods=['raw','shrink','platt','beta','linear_probability']
+    def usable(spec):
+        if market not in ('h2h','spreads','totals'): return True
+        grid=np.linspace(.01,.99,99)
+        q=apply_calibrator(grid,spec)
+        return bool(np.isfinite(q).all() and np.all(np.diff(q)>=-1e-9) and np.ptp(q)>1e-4)
     def loss(m):
-        losses=[]
+        losses=[]; gains=[]; brier_gains=[]
         for lo,hi in [(int(len(p)*.5),int(len(p)*.7)),(int(len(p)*.7),int(len(p)*.85)),(int(len(p)*.85),len(p))]:
             if len(np.unique(y[:lo]))<2 or hi<=lo: continue
-            q=np.clip(apply_calibrator(p[lo:hi],fit(m,p[:lo],y[:lo])),.005,.995)
-            losses.extend((-y[lo:hi]*np.log(q)-(1-y[lo:hi])*np.log1p(-q)).tolist())
+            spec=fit(m,p[:lo],y[:lo])
+            if not usable(spec): return float('inf')
+            q=np.clip(apply_calibrator(p[lo:hi],spec),.005,.995)
+            t=y[lo:hi]; base=np.clip(p[lo:hi],.005,.995)
+            ll=-t*np.log(q)-(1-t)*np.log1p(-q)
+            gains.append(float(np.mean(-t*np.log(base)-(1-t)*np.log1p(-base)-ll)))
+            brier_gains.append(float(np.mean((base-t)**2-(q-t)**2)))
+            losses.extend(ll.tolist())
+        if m!='raw' and (sum(g>0 for g in gains)<2 or sum(g>0 for g in brier_gains)<2 or np.mean(brier_gains)<=0 or np.mean(gains)<=.0005): return float('inf')
         return float(np.mean(losses)) if losses else float('inf')
-    best=min(methods,key=lambda m:loss(m)+(0 if m=='raw' else .002))
-    return fit(best,p,y)
+    best=min(methods,key=lambda m:loss(m))
+    chosen=fit(best,p,y)
+    return chosen if usable(chosen) else ('raw',None)
 
-def fit_market_weight(samples, spec):
-    # Learn only from calibration-period observations, not final test outcomes.
-    if len(samples)<200:return 0.0
+def fit_market_weight(samples, spec, market=None):
+    if len(samples)<300:return 0.0
     p,b,y=np.asarray(samples,float).T
-    # Refit calibration on early observations for honest weight selection.
-    cut=int(len(p)*.6)
-    early=fit_calibrator(list(zip(p[:cut],y[:cut])))
-    q=np.clip(apply_calibrator(p[cut:],early),.005,.995); b=b[cut:]; y=y[cut:]
-    def loss(w):
-        z=np.clip(w*q+(1-w)*b,1e-6,1-1e-6)
-        return -np.mean(y*np.log(z)+(1-y)*np.log1p(-z))
-    # Prefer the market baseline unless the learned adjustment improves log loss.
-    w=float(min(np.linspace(0,1,21),key=lambda w:loss(w)+.002*w*w))
-    # Require improvement on chronological validation, not merely a nonzero weight.
-    return w if loss(0)-loss(w)>.002 else 0.0
+    grid=np.linspace(0,1,21); improvements=[]
+    for start,end in ((.5,.65),(.65,.8),(.8,1.0)):
+        lo,hi=int(len(p)*start),int(len(p)*end)
+        early=fit_calibrator(list(zip(p[:lo],y[:lo])),market)
+        q=np.clip(apply_calibrator(p[lo:hi],early),.005,.995)
+        base=np.clip(b[lo:hi],.005,.995); target=y[lo:hi]
+        z=np.clip(base[:,None]+(q-base)[:,None]*grid,.005,.995)
+        losses=-np.mean(target[:,None]*np.log(z)+(1-target[:,None])*np.log1p(-z),axis=0)
+        improvements.append(losses[0]-losses)
+    gains=np.asarray(improvements); score=gains.mean(axis=0)-.5*gains.std(axis=0)-.001*grid**2
+    score[(gains>0).sum(axis=0)<2]=-np.inf; score[0]=0
+    j=int(np.argmax(score)); return float(grid[j]) if score[j]>.0005 else 0.0
+
+def fit_decision_weight(samples, market):
+    # Only pre-test calibration records; no realized test returns enter the fit.
+    if len(samples)<300:return 0.0
+    anchors=[(p,b,y) for p,b,y,odds in samples]
+    weight=fit_market_weight(anchors,None,market)
+    if weight<=0:return 0.0
+    # Require evidence of positive realized returns on chronological validation folds.
+    results=[]
+    for start,end in ((.5,.65),(.65,.8),(.8,1.0)):
+        lo,hi=int(len(samples)*start),int(len(samples)*end)
+        spec=fit_calibrator([(p,y) for p,b,y,o in samples[:lo]],market)
+        fold=[]
+        for p,b,y,odds in samples[lo:hi]:
+            q=b+weight*(float(apply_calibrator([p],spec)[0])-b)
+            ev=[q/implied(odds[0])-1,(1-q)/implied(odds[1])-1]
+            side=int(np.argmax(ev))
+            if ev[side]>=.01:fold.append(1/implied(odds[side])-1 if int(y)==1-side else -1.)
+        if len(fold)<30 or np.mean(fold)<=0:return 0.0
+        results.extend(fold)
+    if len(results)<200:return 0.0
+    a=np.asarray(results)
+    return float(weight) if a.mean()-1.96*a.std(ddof=1)/np.sqrt(len(a))>0 else 0.0
 
 def market_cases(y,r):
     return [('h2h',0,y[0],[r.home_money_line,r.away_money_line]),('spreads',r.home_point_spread,y[0]+r.home_point_spread,[r.home_point_spread_line,r.away_point_spread_line]),('totals',r.over_under,y[1]-r.over_under,[r.over_line,r.under_line])]
@@ -315,43 +416,131 @@ def market_cases(y,r):
 def direct_input(z, key, point):
     return np.r_[np.asarray(z,dtype=float), float(point)]
 
+def select_probability_blend(raw, candidates, outcomes):
+    # Require improvement in both proper scoring rules across chronological blocks.
+    a=np.asarray(raw,float); b=np.asarray(candidates,float); y=np.asarray(outcomes,float)
+    if len(y)<150: return 0.,0
+    blocks=np.array_split(np.arange(len(y)),3)
+    def scores(q,idx):
+        q=np.clip(q[idx],1e-6,1-1e-6); t=y[idx]
+        return np.array([np.mean(-t*np.log(q)-(1-t)*np.log1p(-q)),np.mean((q-t)**2)])
+    baseline=np.array([scores(a,i) for i in blocks]); best=(0.,0); best_gain=0.
+    for j in range(b.shape[1]):
+        for w in (.1,.25,.5,.75,1.):
+            q=a+w*(b[:,j]-a)
+            if not np.isfinite(q).all(): continue
+            gains=baseline-np.array([scores(q,i) for i in blocks])
+            score=float(gains[:,0].mean()-.5*gains[:,0].std())
+            if (gains[:,0]>0).sum()>=2 and (gains[:,1]>0).sum()>=2 and gains[:,1].mean()>0 and score>best_gain+.0005:
+                best=(w,j); best_gain=score
+    return best
+
 def direct_models(Z,Y,records,fit,cal,models,res,sport):
     result={}
     for key in ('h2h','spreads','totals'):
         xx=[]; yy=[]
         for z,y,r in zip(Z[fit],Y[fit],[r for r,v in zip(records,fit) if v]):
             _,point,outcome,_=next(c for c in market_cases(y,r) if c[0]==key)
-            if np.isfinite([point,outcome]).all() and outcome!=0:
+            if np.isfinite([point,outcome]).all() and outcome!=0 and (key!='totals' or point>0):
                 xx.append(direct_input(z,key,point)); yy.append(int(outcome>0))
         if len(yy)<200 or len(set(yy))<2: continue
-        model=make_pipeline(SimpleImputer(strategy='median',keep_empty_features=True,add_indicator=True),StandardScaler(),LogisticRegression(C=.05,max_iter=1000))
-        model=checkpoint_fit(model,sanitize_features(xx),np.asarray(yy),sport)
-        raw=[]; direct=[]; actual=[]
-        for z,y,r in zip(Z[cal],Y[cal],[r for r,v in zip(records,cal) if v]):
+        from lightgbm import LGBMClassifier
+        from catboost import CatBoostClassifier
+        from xgboost import XGBClassifier
+        direction=1 if key=='spreads' else -1 if key=='totals' else 0
+        constraints=[0]*(len(xx[0])-1)+[direction]
+        candidates=[make_pipeline(SimpleImputer(strategy='median',keep_empty_features=True,add_indicator=True),StandardScaler(),LogisticRegression(C=.05,max_iter=1000)),
+            LGBMClassifier(n_estimators=100,num_leaves=7,learning_rate=.04,reg_lambda=10,monotone_constraints=constraints,n_jobs=2,verbosity=-1,random_state=42),
+            CatBoostClassifier(iterations=100,depth=4,learning_rate=.04,l2_leaf_reg=10,monotone_constraints=constraints,thread_count=2,verbose=False,allow_writing_files=False,random_seed=42),
+            XGBClassifier(n_estimators=100,max_depth=3,learning_rate=.04,reg_lambda=10,monotone_constraints=tuple(constraints),n_jobs=2,random_state=42)]
+        fitted=[]
+        for candidate in candidates:
+            model=checkpoint_fit(candidate,sanitize_features(xx),np.asarray(yy),sport)
+            if direction:
+                probe=np.asarray(xx[:min(128,len(xx))],float); lower=probe.copy(); upper=probe.copy(); lower[:,-1]-=1; upper[:,-1]+=1
+                delta=model.predict_proba(sanitize_features(upper))[:,1]-model.predict_proba(sanitize_features(lower))[:,1]
+                if not np.isfinite(delta).all() or np.any(direction*delta < -1e-9):continue
+            fitted.append(model)
+        if not fitted:continue
+        raw=[]; direct=[]; actual=[]; inputs=[]
+        cal_z=Z[cal]
+        cal_mu=np.column_stack([m.predict(cal_z) for m in models])
+        for z,y,r,mu in zip(cal_z,Y[cal],[r for r,v in zip(records,cal) if v],cal_mu):
             _,point,outcome,_=next(c for c in market_cases(y,r) if c[0]==key)
-            if not np.isfinite([point,outcome]).all() or outcome==0: continue
-            draws=score_draws(np.array([m.predict(z[None,:])[0] for m in models]),res,sport)
+            if not np.isfinite([point,outcome]).all() or outcome==0 or (key=='totals' and point<=0): continue
+            draws=score_draws(mu,res,sport)
             w,l,_=probabilities(draws,key,point)[0]
             if w+l==0: continue
-            raw.append(w/(w+l)); direct.append(direct_probability(model,z,key,point)); actual.append(int(outcome>0))
+            raw.append(w/(w+l)); inputs.append(direct_input(z,key,point)); actual.append(int(outcome>0))
         if len(actual)<100: continue
+        direct=np.column_stack([m.predict_proba(sanitize_features(inputs))[:,1] for m in fitted])
         a,b,y=map(np.asarray,(raw,direct,actual))
-        def loss(weight):
-            q=np.clip((1-weight)*a+weight*b,1e-6,1-1e-6)
-            return float(np.mean(-y*np.log(q)-(1-y)*np.log1p(-q)))
-        weight=min((0.,.25,.5,.75,1.),key=loss)
-        if loss(0)-loss(weight)>.001: result[key]=(model,weight)
+        weight,j=select_probability_blend(a,b,y)
+        if weight>0: result[key]=(fitted[j],weight)
     return result
 
 def direct_probability(model,z,key,point):
     return float(model.predict_proba(sanitize_features([direct_input(z,key,point)]))[0,1])
 
-def direct_blend(draws, z, direct, key, point):
+def direct_blend(draws, z, direct, key, point, precomputed=None):
     w,l,p=probabilities(draws,key,point)[0]
     if key in direct and w+l>0:
-        model,weight=direct[key]; q=(1-weight)*w/(w+l)+weight*direct_probability(model,z,key,point)
+        model,weight=direct[key]; q=(1-weight)*w/(w+l)+weight*(direct_probability(model,z,key,point) if precomputed is None else precomputed)
         w,l=(1-p)*q,(1-p)*(1-q)
     return w,l,p
+
+def batch_direct_predictions(zz, actual, records, direct):
+    out={}
+    for key,(model,weight) in direct.items():
+        inputs=[]; indices=[]
+        for i,(z,y,r) in enumerate(zip(zz,actual,records)):
+            _,point,_,_=next(c for c in market_cases(y,r) if c[0]==key)
+            if np.isfinite(point):
+                inputs.append(direct_input(z,key,point)); indices.append(i)
+        if inputs:
+            values=model.predict_proba(sanitize_features(inputs))[:,1]
+            out[key]=dict(zip(indices,values))
+    return out
+
+def profitability_evidence(audit):
+    # Fixed policy, evaluated only on untouched chronological test records.
+    a=np.asarray([r[2] for r in audit],dtype=float)
+    blocks=np.array_split(a,3)
+    # Contiguous block bootstrap preserves some serial dependence; diagnostic only.
+    lower=None
+    if len(a)>=200 and np.isfinite(a).all():
+        rng=np.random.default_rng(42); size=20
+        starts=rng.integers(0,len(a),size=(2000,int(np.ceil(len(a)/size))))
+        indices=(starts[:,:,None]+np.arange(size))%len(a)
+        lower=float(np.quantile(a[indices.reshape(2000,-1)[:,:len(a)]].mean(axis=1),.05))
+    passed=bool(lower is not None and lower>0 and all(len(b)>=30 and b.mean()>0 for b in blocks))
+    return {'bets':len(a),'ROI %':float(100*a.mean()) if len(a) else None,'lower bound %':None if lower is None else 100*lower,'chronological blocks':[{'bets':len(b),'ROI %':float(100*b.mean()) if len(b) else None} for b in blocks],'holdout evidence passed':passed,'live profitability established':False}
+
+def evaluate_batch(tp,actual,rr,zz,res,calibrators,sport):
+        samples={k:[] for k in ('h2h','spreads','totals')}; returns={k:[] for k in samples}; raw_samples={k:[] for k in samples}; paired={k:[] for k in samples}; audit={k:[] for k in samples}; thresholds={k:{t:[] for t in (1,3,5,10)} for k in samples}
+        batch_direct=batch_direct_predictions(zz,actual,rr,calibrators.get('_direct',{}))
+        for game_index,(mu,y,r,z) in enumerate(zip(tp,actual,rr,zz)):
+            draws=score_draws(mu,res,sport)
+            for k,point,outcome,odds in [('h2h',0,y[0],[r.home_money_line,r.away_money_line]),('spreads',r.home_point_spread,y[0]+r.home_point_spread,[r.home_point_spread_line,r.away_point_spread_line]),('totals',r.over_under,y[1]-r.over_under,[r.over_line,r.under_line])]:
+                if not np.isfinite([point,outcome]).all() or (k=='totals' and point<=0):continue
+                raw=probabilities(draws,k,point); rw,rl,_=raw[0]
+                if outcome!=0 and rw+rl>0:raw_samples[k].append((rw/(rw+rl),float(outcome>0)))
+                forecast=probabilities((*draws,calibrators,z),k,point,odds,precomputed=batch_direct.get(k,{}).get(game_index)); w,l,p=forecast[0]
+                probs=probabilities((*draws,calibrators,z),k,point,odds,precomputed=batch_direct.get(k,{}).get(game_index),decision=True)
+                if outcome!=0 and w+l>0:samples[k].append((w/(w+l),float(outcome>0)))
+                try:
+                    if not np.isfinite(paired_market_probability(odds)): continue
+                    ev=[expected_return(o,*v) for v,o in zip(probs,odds)]; side_index=int(np.argmax(ev))
+                    if outcome!=0 and w+l>0:
+                        ip=np.array([implied(o) for o in odds]); paired[k].append((w/(w+l),ip[0]/ip.sum(),float(outcome>0)))
+                    result=0 if outcome==0 else 1/implied(odds[side_index])-1 if (outcome>0)==(side_index==0) else -1
+                    if calibrators.get('_decision_weights',{}).get(k,0)>0 and ev[side_index]>=.01:
+                        returns[k].append(result)
+                        audit[k].append((str(r.date)[:4],float(ev[side_index]),float(result)))
+                    for t,values in thresholds[k].items():
+                        if calibrators.get('_decision_weights',{}).get(k,0)>0 and ev[side_index]>=t/100:values.append(result)
+                except (ValueError,TypeError):pass
+        return samples,returns,raw_samples,paired,audit,thresholds
 
 def fit_engines(X,Y,records,sport):
     quotes=[historical_quote(r) for r in records]; valid=np.array([q is not None for q in quotes]); Q=np.array([q if q is not None else [np.nan]*3 for q in quotes]); dates=np.array([r.date for r in records]); unique=np.unique(dates); c1=unique[int(len(unique)*.60)]; cr=unique[int(len(unique)*.75)]; c2=unique[int(len(unique)*.85)]
@@ -363,59 +552,59 @@ def fit_engines(X,Y,records,sport):
         models=[fit_score_ensemble(Z[fit],Y[fit,j],dates[fit],sport) for j in range(2)]
         pred=lambda z:np.column_stack([m.predict(z) for m in models]); res=Y[cal]-pred(Z[cal]); tp=pred(Z[test]); actual=Y[test]; rr=np.array(records,dtype=object) if False else [r for r,v in zip(records,test) if v]
         direct=direct_models(Z,Y,records,fit,cal,models,res,sport)
-        cal_samples={k:[] for k in ('h2h','spreads','totals')}; anchor_samples={k:[] for k in cal_samples}
-        for mu,y,r,z in zip(pred(Z[pc]),Y[pc],[r for r,v in zip(records,pc) if v],Z[pc]):
+        cal_samples={k:[] for k in ('h2h','spreads','totals')}; anchor_samples={k:[] for k in cal_samples}; decision_samples={k:[] for k in cal_samples}
+        pc_records=[r for r,v in zip(records,pc) if v]
+        pc_direct=batch_direct_predictions(Z[pc],Y[pc],pc_records,direct)
+        for i,(mu,y,r,z) in enumerate(zip(pred(Z[pc]),Y[pc],pc_records,Z[pc])):
             draws=score_draws(mu,res,sport)
             for k,point,outcome,odds in market_cases(y,r):
-                if not np.isfinite([point,outcome]).all() or outcome==0:continue
-                w,l,p=direct_blend(draws,z,direct,k,point)
+                if not np.isfinite([point,outcome]).all() or outcome==0 or (k=='totals' and point<=0):continue
+                w,l,p=direct_blend(draws,z,direct,k,point,pc_direct.get(k,{}).get(i))
                 if w+l>0:
                     cal_samples[k].append((w/(w+l),float(outcome>0)))
                     b=paired_market_probability(odds)
-                    if np.isfinite(b):anchor_samples[k].append((w/(w+l),b,float(outcome>0)))
-        calibrators={k:fit_calibrator(v) for k,v in cal_samples.items()}
-        if name!='Independent':calibrators['_market_weights']={k:fit_market_weight(anchor_samples[k],calibrators[k]) for k in cal_samples}
+                    if np.isfinite(b):
+                        anchor_samples[k].append((w/(w+l),b,float(outcome>0)))
+                        decision_samples[k].append((w/(w+l),b,float(outcome>0),tuple(odds)))
+        calibrators={k:fit_calibrator(v,k) for k,v in cal_samples.items()}
+        if name!='Independent':calibrators['_market_weights']={k:fit_market_weight(anchor_samples[k],calibrators[k],k) for k in cal_samples}
+        calibrators['_decision_weights']={k:fit_decision_weight(decision_samples[k],k) for k in cal_samples}
         calibrators['_direct']=direct
         engines[name]=(models,res,calibrators); stats={'training':int(fit.sum()),'calibration':int(cal.sum()),'test':int(test.sum()),'margin MAE':float(np.abs(tp[:,0]-actual[:,0]).mean()),'total MAE':float(np.abs(tp[:,1]-actual[:,1]).mean())}
-        stats['probability calibration']={k:v[0] for k,v in calibrators.items() if not k.startswith('_')}; stats['direct probability weights']={k:v[1] for k,v in direct.items()}; stats['learned model weights']=calibrators.get('_market_weights',{}); stats['probability calibration games']=int(pc.sum()); samples={k:[] for k in ['h2h','spreads','totals']}; returns={k:[] for k in samples}; raw_samples={k:[] for k in samples}; paired={k:[] for k in samples}; audit={k:[] for k in samples}; thresholds={k:{t:[] for t in (1,3,5,10)} for k in samples}
-        for mu,y,r,z in zip(tp,actual,rr,Z[test]):
-            draws=score_draws(mu,res,sport)
-            for k,point,outcome,odds in [('h2h',0,y[0],[r.home_money_line,r.away_money_line]),('spreads',r.home_point_spread,y[0]+r.home_point_spread,[r.home_point_spread_line,r.away_point_spread_line]),('totals',r.over_under,y[1]-r.over_under,[r.over_line,r.under_line])]:
-                if not np.isfinite([point,outcome]).all():continue
-                raw=probabilities(draws,k,point); rw,rl,_=raw[0]
-                if outcome!=0 and rw+rl>0:raw_samples[k].append((rw/(rw+rl),float(outcome>0)))
-                probs=probabilities((*draws,calibrators,z),k,point,odds); w,l,p=probs[0]
-                if outcome!=0 and w+l>0:samples[k].append((w/(w+l),float(outcome>0)))
-                try:
-                    if not np.isfinite(paired_market_probability(odds)): continue
-                    ev=[v[0]/implied(o)-v[0]-v[1] for v,o in zip(probs,odds)]; i=int(np.argmax(ev))
-                    if outcome!=0 and w+l>0:
-                        ip=np.array([implied(o) for o in odds]); paired[k].append((w/(w+l),ip[0]/ip.sum(),float(outcome>0)))
-                    result=0 if outcome==0 else 1/implied(odds[i])-1 if (outcome>0)==(i==0) else -1
-                    if ev[i]>=.01:
-                        returns[k].append(result)
-                        audit[k].append((str(r.date)[:4],float(ev[i]),float(result)))
-                    for t,values in thresholds[k].items():
-                        if ev[i]>=t/100:values.append(result)
-                except (ValueError,TypeError):pass
+        stats['line calibration policy']='Monotone calibration; flat forecasts are permitted when validation finds no signal'; stats['probability calibration']={k:v[0] for k,v in calibrators.items() if not k.startswith('_')}; stats['direct probability weights']={k:v[1] for k,v in direct.items()}; stats['decision model weights']=calibrators['_decision_weights']; stats['learned model weights']=calibrators.get('_market_weights',{}); stats['probability calibration games']=int(pc.sum()); samples={k:[] for k in ['h2h','spreads','totals']}; returns={k:[] for k in samples}; raw_samples={k:[] for k in samples}; paired={k:[] for k in samples}; audit={k:[] for k in samples}; thresholds={k:{t:[] for t in (1,3,5,10)} for k in samples}
+        cache=Memory(Path(os.environ.get('SPORT_MODEL_CACHE',str(Path(__file__).resolve().parent.parent / '.training_cache'))) / sport / 'evaluation_v9_profitability_validation',verbose=0)
+        cached_batch=cache.cache(evaluate_batch)
+        for lo in range(0,len(rr),250):
+            hi=min(lo+250,len(rr))
+            parts=cached_batch(tp[lo:hi],actual[lo:hi],rr[lo:hi],Z[test][lo:hi],res,calibrators,sport)
+            for target,part in zip((samples,returns,raw_samples,paired,audit),parts[:5]):
+                for k in target: target[k].extend(part[k])
+            for k in thresholds:
+                for t in thresholds[k]: thresholds[k][t].extend(parts[5][k][t])
+        stats['calibration probability range']={k:float(np.ptp(apply_calibrator(np.linspace(.01,.99,99),calibrators[k]))) for k in ('h2h','spreads','totals')}
+        stats['evaluation batch size']=250
+        stats['evaluation batches']=(len(rr)+249)//250
         for k,vals in samples.items():
             if vals:
-                p,y=np.array(vals).T; p=np.clip(p,1e-6,1-1e-6); stats[k]={'Brier (no push)':float(np.mean((p-y)**2)),'log loss (no push)':float(-np.mean(y*np.log(p)+(1-y)*np.log(1-p))),'accuracy (no push)':float(np.mean((p>=.5)==y)),'experimental bets':len(returns[k]),'experimental ROI %':float(100*np.mean(returns[k])) if returns[k] else None}
+                p,y=np.array(vals).T; p=np.clip(p,1e-6,1-1e-6); stats[k]={'Brier (no push)':float(np.mean((p-y)**2)),'log loss (no push)':float(-np.mean(y*np.log(p)+(1-y)*np.log(1-p))),'accuracy (no push)':float(np.mean(np.where(p==.5,.5,(p>.5)==y))),'experimental bets':len(returns[k]),'experimental ROI %':float(100*np.mean(returns[k])) if returns[k] else None}
         for k in samples:
-            if raw_samples[k]:
+            if k in stats: stats[k]['decision policy evidence']=profitability_evidence(audit[k])
+            if raw_samples[k] and samples[k]:
                 rp,ry=np.array(raw_samples[k]).T; stats[k]['raw Brier']=float(np.mean((rp-ry)**2))
                 stats[k].update(probability_metrics(*np.array(samples[k]).T))
                 if paired[k]:
                     mp,bp,yy=np.array(paired[k]).T; stats[k]['matched market Brier']=float(np.mean((bp-yy)**2)); stats[k]['matched model Brier']=float(np.mean((mp-yy)**2))
-                    stats[k]['probability validation passed']=bool(len(yy)>=200 and stats[k]['ECE']<=.05 and stats[k]['matched model Brier']<stats[k]['matched market Brier'])
+                    stats[k]['matched ECE']=probability_metrics(mp,yy)['ECE']; stats[k]['matched market accuracy']=float(np.mean(np.where(bp==.5,.5,(bp>.5)==yy))); stats[k]['matched model accuracy']=float(np.mean(np.where(mp==.5,.5,(mp>.5)==yy))); stats[k]['probability validation passed']=bool(len(yy)>=200 and stats[k]['matched ECE']<=.05 and np.ptp(mp)>1e-6 and stats[k]['matched model Brier']<stats[k]['matched market Brier'])
                 if audit[k]:
-                    af=pd.DataFrame(audit[k],columns=['year','expected','realized']); v=af.realized.to_numpy(); stats[k]['profit units']=float(v.sum()); stats[k]['mean projected EV %']=float(100*af.expected.mean()); stats[k]['ROI by calendar year']={str(year):{'bets':int(len(g)),'ROI %':float(100*g.realized.mean())} for year,g in af.groupby('year')}; stats[k]['profitability screen passed']=False # single holdout cannot establish persistent profitability
+                    af=pd.DataFrame(audit[k],columns=['year','expected','realized']); v=af.realized.to_numpy(); stats[k]['profit units']=float(v.sum()); stats[k]['mean projected EV %']=float(100*af.expected.mean()); stats[k]['ROI by calendar year']={str(year):{'bets':int(len(g)),'ROI %':float(100*g.realized.mean())} for year,g in af.groupby('year')}; stats[k]['profitability screen passed']=False # live validation remains mandatory
                     stats[k]['EV-only grade audit']={str(g):{'bets':int(len(a)),'ROI %':float(100*a.realized.mean())} for g,a in af.groupby(af.expected.map(lambda e:grade(100*e)))}
+                    stats[k]['EV calibration gap pp']=float(100*(af.expected.mean()-af.realized.mean()))
+                    daily=af.groupby('year').realized.mean()
                     stats[k]['grade evidence']={}
                     for label, group in af.groupby(af.expected.map(lambda e:grade(100*e))):
                         annual=group.groupby('year').realized.agg(['size','mean'])
-                        n=len(group); roi=float(group.realized.mean())
-                        stats[k]['grade evidence'][label]={'bets':n,'ROI %':100*roi,'years':len(annual),'passed':bool(n>=200 and len(annual)>=3 and (annual['size']>=30).all() and (annual['mean']>0).all())}
+                        n=len(group); roi=float(group.realized.mean()); lower=roi-1.96*float(group.realized.std(ddof=1))/np.sqrt(n) if n>1 else -float('inf')
+                        stats[k]['grade evidence'][label]={'bets':n,'ROI %':100*roi,'years':len(annual),'approximate ROI lower bound %':100*lower if np.isfinite(lower) else None,'passed':bool(lower>0 and n>=200 and len(annual)>=3 and (annual['size']>=30).all() and (annual['mean']>0).all())}
                 stats[k]['fixed threshold sensitivity (not tuned on test)']={str(t):{'bets':len(v),'ROI %':float(100*np.mean(v)) if v else None,'max drawdown units':float(np.max(np.maximum.accumulate(np.r_[0,np.cumsum(v)])-np.r_[0,np.cumsum(v)])) if v else None} for t,v in thresholds[k].items()}
         stats['margin ensemble'] = [(type(m).__name__,float(w)) for m,w in zip(models[0].models,models[0].weights)]; stats['total ensemble'] = [(type(m).__name__,float(w)) for m,w in zip(models[1].models,models[1].weights)]; report[name]=stats
     return engines,report
@@ -423,7 +612,7 @@ def fit_engines(X,Y,records,sport):
 def engine_predictions(bundle,engines,h,a,date,sport,quote):
     if date<=bundle[4]:return {}
     hist=bundle[2]; hh=resolve(h,hist); aa=resolve(a,hist); x=None
-    if hh and aa and hh!=aa and all((date-hist[t][-1][0]).days<=300 for t in (hh,aa)):
+    if hh and aa and hh!=aa:
         x=features(hist,hh,aa,date)
         if x is not None and bundle[5]:x=x+dated_features(bundle[5],hh,aa,date)
     out={}
@@ -434,14 +623,14 @@ def engine_predictions(bundle,engines,h,a,date,sport,quote):
 
 def train(path, sport=None, snapshot_date=None):
     tables=read_dated_advanced(sport,Path(path).parent)
-    cutoff=pd.Timestamp(snapshot_date) if snapshot_date else None
+    cutoff=pd.to_datetime(snapshot_date,utc=True).tz_convert(None).normalize() if snapshot_date else None
     d=pd.read_csv(path,usecols=COLS);
     canonical={}
     for team in sorted(set(d.home_team.dropna()) | set(d.away_team.dropna())):
         canonical.setdefault(norm(team),team)
     for col in ('home_team','away_team'):
         d[col]=d[col].map(lambda team: canonical.get(norm(team),team) if pd.notna(team) else team)
-    d['date']=pd.to_datetime(d.date,errors='coerce'); d=d.dropna(subset=['date','home_team','away_team','home_score','away_score']).sort_values('date'); d=d[(d.home_score>=0)&(d.away_score>=0)].drop_duplicates(['date','home_team','away_team'])
+    d['date']=pd.to_datetime(d.date,errors='coerce',utc=True).dt.tz_convert(None).dt.normalize(); d=d.dropna(subset=['date','home_team','away_team','home_score','away_score']).sort_values('date'); d=d[(d.home_score>=0)&(d.away_score>=0)].drop_duplicates(['date','home_team','away_team'])
     if cutoff is not None:
         d=d[d.date < cutoff]
     hist=defaultdict(lambda:deque(maxlen=max(WINDOWS))); X=[]; Y=[]; records=[]
@@ -452,12 +641,17 @@ def train(path, sport=None, snapshot_date=None):
                 if tables:
                     extra=dated_features(tables,r.home_team,r.away_team,date)
                     x=x+extra
-                X.append(x); Y.append([r.home_score-r.away_score,r.home_score+r.away_score]); records.append(r)
+                X.append(x); Y.append([r.home_score-r.away_score,r.home_score+r.away_score]); records.append(__import__("types").SimpleNamespace(**r._asdict()))
+        prior_strength={t:float(np.mean([g[1]-g[2] for g in hist[t]])) if hist[t] else 0.0 for t in set(group.home_team)|set(group.away_team)}
         for r in group.itertuples(index=False):
-            hist[r.home_team].append((date,r.home_score,r.away_score)); hist[r.away_team].append((date,r.away_score,r.home_score))
+            # Opponent strength is frozen before any results on this date are added.
+            hm,am=prior_strength[r.home_team],prior_strength[r.away_team]
+            margin=r.home_score-r.away_score
+            hist[r.home_team].append((date,r.home_score,r.away_score,1,margin+am)); hist[r.away_team].append((date,r.away_score,r.home_score,0,-margin+hm))
     if len(X)<300: raise ValueError("Insufficient games after verified advanced-stat snapshot; need at least 300 eligible games.")
     X=np.array(X); Y=np.array(Y); dates=np.array([r.date for r in records]); unique=np.unique(dates); c1=unique[int(len(unique)*.70)]; c2=unique[int(len(unique)*.85)]; fit=dates<c1; cal=(dates>=c1)&(dates<c2); test=dates>=c2
     engines,report=fit_engines(X,Y,records,sport)
+    report["advanced_data_coverage"]={"games":len(X),"columns":int(X.shape[1]),"dated_tables":len(tables),"provider_fields":['offensive_efficiency', 'defensive_efficiency', 'team_rating', 'strength_of_schedule', 'pace', 'epa_offense', 'epa_defense', 'expected_goals_for', 'expected_goals_against', 'player_impact', 'injury_impact', 'lineup_impact', 'roster_change'],"provider_nonmissing_fraction":float(np.isfinite(X[:, provider_indices(tables)]).mean())}
     if 'Independent' not in engines: raise ValueError('Insufficient chronological training data')
     models,residual,calibrators=engines['Independent']; metrics=report['Independent']
     return (models,residual,dict(hist),metrics,d.date.max(),tables),engines,report
@@ -497,16 +691,12 @@ def prediction_issue(bundle,h,a,date):
     hh,aa=resolve(h,hist),resolve(a,hist)
     if hh==aa:return 'Both teams map to the same historical team.'
     if date<=last:return f'Game date is not after historical cutoff ({last.date()}).'
-    for t in (hh,aa):
-        if len(hist[t])<5:return f'Insufficient history for {t}: fewer than five games.'
-        if (date-hist[t][-1][0]).days>300:return f'Stale history for {t}: last game {hist[t][-1][0].date()}.'
     return 'Required model features unavailable; check advanced statistics coverage.'
 
 def predict(bundle,h,a,date,sport):
     models,res,hist,metrics,last,tables=bundle; h=resolve(h,hist); a=resolve(a,hist)
     if not h or not a or h==a:return None
     if date<=last:return None
-    if any((date-hist[t][-1][0]).days>300 for t in (h,a)):return None
     x=features(hist,h,a,date)
     if x is None:return None
     if tables:
@@ -519,18 +709,26 @@ def predict(bundle,h,a,date,sport):
         tie=hs==aw; hs[tie & (draws[:,0]>=0)]+=1; aw[tie & (draws[:,0]<0)]+=1
     return hs-aw,hs+aw,mu
 
-def probabilities(pred,key,point=0,odds=None):
+def probabilities(pred,key,point=0,odds=None,precomputed=None,decision=False):
     if pred is None:return None
+    if key not in ('h2h','spreads','totals') or not np.isfinite(point): raise ValueError("Invalid market or line")
     margin,total,_=pred[:3]; v=margin if key=='h2h' else margin+point if key=='spreads' else total-point
+    if not len(v) or not np.isfinite(v).all(): raise ValueError("Invalid score draws")
     w=float(np.mean(v>0)); l=float(np.mean(v<0)); p=float(np.mean(v==0)); 
     if len(pred)>4 and w+l>0:
-        w,l,p=direct_blend(pred[:3],pred[4],pred[3].get('_direct',{}),key,point)
+        w,l,p=direct_blend(pred[:3],pred[4],pred[3].get('_direct',{}),key,point,precomputed)
     if len(pred)>3 and w+l>0:
         q=float(np.clip(apply_calibrator([w/(w+l)],pred[3].get(key,('raw',None)))[0],1e-6,1-1e-6)); w,l=(1-p)*q,(1-p)*(1-q)
     if len(pred)>3 and odds is not None and w+l>0 and key in pred[3].get('_market_weights',{}):
         b=paired_market_probability(odds)
         if np.isfinite(b):
             weight=pred[3]['_market_weights'][key]; q=weight*w/(w+l)+(1-weight)*b
+            w,l=(1-p)*q,(1-p)*(1-q)
+    if decision and len(pred)>3 and odds is not None and w+l>0:
+        b=paired_market_probability(odds)
+        if np.isfinite(b):
+            weight=pred[3].get('_decision_weights',{}).get(key,0.0)
+            q=b+weight*(w/(w+l)-b)
             w,l=(1-p)*q,(1-p)*(1-q)
     return [(w,l,p),(l,w,p)]
 
@@ -544,7 +742,16 @@ import streamlit as st
 
 ROOT=Path(__file__).resolve().parent.parent
 @st.cache_resource
-def load_model(path,mtime,sport,snapshot_date,advanced_mtimes): return train(path,sport,snapshot_date)
+def load_model(path,mtime,sport,snapshot_date,advanced_mtimes,artifact_mtime=0):
+    import hashlib, joblib
+    artifact=ROOT/'trained_models'/f'{sport}.joblib'
+    if artifact.exists():
+        saved=joblib.load(artifact)
+        if saved['code']==hashlib.sha256(Path(__file__).read_bytes()).hexdigest() and saved['snapshot']==snapshot_date:
+            return saved['result']
+    if os.getenv('REQUIRE_PRETRAINED','0')=='1':
+        raise ValueError('Scheduled model missing or incompatible; run weekly training workflow.')
+    return train(path,sport,snapshot_date)
 @st.cache_data(ttl=60,show_spinner=False)
 def fetch(sport,key,historical=False):
     base='https://api.the-odds-api.com/v4/'+('historical/' if historical else '')+'sports/'+sport+'/odds/'
@@ -609,14 +816,14 @@ def agreement_fields(row):
     vals={n:row[n+' %'] for n in names if finite_number(row.get(n+' %')) and 0<=row[n+' %']<=100}
     evs={n:row[n+' EV %'] for n in names if finite_number(row.get(n+' EV %'))}
     gap=max(vals.values())-min(vals.values()) if len(vals)>=2 else None
-    benchmark=vals.get('Consensus',vals.get('Market'))
+    benchmark=vals.get('Market',vals.get('Consensus'))
     independent='Independent' in vals and benchmark is not None
     family_gap=abs(vals['Independent']-benchmark) if independent else None
-    status='Insufficient distinct input families' if not independent else 'Strong' if gap<=3 else 'Good' if gap<=5 else 'Moderate disagreement' if gap<=10 else 'High disagreement'
+    status='Insufficient distinct input families' if not independent else 'Close' if family_gap<=3 else 'Moderate gap' if family_gap<=5 else 'Elevated gap' if family_gap<=10 else 'High disagreement'
     distinct=len({round(v,6) for v in vals.values()})
     pos=sum(v>1e-8 for v in evs.values()); neg=sum(v< -1e-8 for v in evs.values()); zero=len(evs)-pos-neg
     ev_status='Insufficient' if len(evs)<2 else 'All positive' if pos==len(evs) else 'All negative' if neg==len(evs) else 'All break-even' if zero==len(evs) else 'Mixed signs' if pos and neg else 'Mixed / break-even'
-    return {'Model agreement':f'{status} ({len(vals)}/4 estimates; correlated inputs)', 'All-model gap (pp)':gap if gap is not None else 'N/A', 'EV agreement':f'{ev_status} ({pos}+ / {neg}- / {zero} flat; {len(evs)}/4)', 'Distinct probability values':distinct, 'Positive EV count':pos, 'Negative EV count':neg, 'Neutral EV count':zero, 'EV gap (pp)':max(evs.values())-min(evs.values()) if len(evs)>=2 else 'N/A', 'Independent comparison available':independent, 'Family gap (pp)':family_gap if independent else 'N/A', 'Input family count':2 if independent else int(bool(vals))}
+    return {'Model agreement':f'{status} (statistical vs market; not confidence)' if independent else status, 'All-model gap (pp)':gap if gap is not None else 'N/A', 'EV agreement':f'{ev_status} (correlated estimates; {pos}+ / {neg}- / {zero} flat; {len(evs)}/4)', 'Distinct probability values':distinct, 'Positive EV count':pos, 'Negative EV count':neg, 'Neutral EV count':zero, 'EV gap (pp)':max(evs.values())-min(evs.values()) if len(evs)>=2 else 'N/A', 'Independent comparison available':independent, 'Family gap (pp)':family_gap if independent else 'N/A', 'Input family count':2 if independent else int(bool(vals)), 'Independence verified':False}
 
 def finite_number(v):
     return isinstance(v, (int,float,np.number)) and np.isfinite(v)
@@ -634,31 +841,49 @@ def market_summary(frame, active):
     x,y=a.get('Model % (no push)'),b.get('Model % (no push)')
     favorite='Unavailable'; advantage='N/A'
     if finite_number(x) and finite_number(y):
-        favorite=a['Side'] if x>y+1e-8 else b['Side'] if y>x+1e-8 else 'Even'
+        favorite=a['Side'] if x>y+1e-8 else b['Side'] if y>x+1e-8 else 'Even (primary model only)'
         advantage=round(abs(x-y),2)
     evs=[r.get('EV %') for r in rows]
     positive=[r['Side'] for r in rows if finite_number(r.get('EV %')) and r['EV %']>0]
     value=', '.join(positive) if positive else 'No positive EV' if all(finite_number(v) for v in evs) else 'Incomplete EV data'
-    return {'Probability agreement':a.get('Model agreement'),'Independent vs market gap (pp)':a.get('Family gap (pp)'),'Input families (not independent votes)':a.get('Input family count'),'Gap (pp)':round(a['All-model gap (pp)'],2) if finite_number(a.get('All-model gap (pp)')) else 'N/A', 'Primary model':a.get('Primary model status',active),'Market statistical weight (%)':a.get('Market statistical weight %','N/A'),'Hybrid statistical weight (%)':a.get('Hybrid statistical weight %','N/A'),'Hybrid weighting status':a.get('Hybrid weight status','N/A'),'Distinct probability values (not independent models)':a.get('Distinct probability values','N/A'),'Higher conditional probability':favorite,'Probability advantage (pp)':advantage,'Statistical / market directional votes (max 2)':f"{a['Side']}: {counts[0]} | {b['Side']}: {counts[1]}",'Positive primary EV':value,'EV agreement — '+str(a['Side']):a.get('EV agreement'),'EV agreement — '+str(b['Side']):b.get('EV agreement'),'Consensus diagnostics':a.get('Consensus diagnostics','N/A'),'Votes by model':votes}
+    return {'Probability agreement':a.get('Model agreement'),'Independent vs market benchmark gap (pp)':round(a['Family gap (pp)'],2) if finite_number(a.get('Family gap (pp)')) else 'N/A','Input families (not independent votes)':a.get('Input family count'),'Gap (pp)':round(a['All-model gap (pp)'],2) if finite_number(a.get('All-model gap (pp)')) else 'N/A', 'Primary model':a.get('Primary model status',active),'Market statistical weight (%)':a.get('Market statistical weight %','N/A'),'Hybrid statistical weight (%)':a.get('Hybrid statistical weight %','N/A'),'Hybrid weighting status':a.get('Hybrid weight status','N/A'),'Distinct probability values (not independent models)':a.get('Distinct probability values','N/A'),'Primary conditional probabilities (%)':f'{x:.4f} / {y:.4f}' if finite_number(x) and finite_number(y) else 'N/A','Higher conditional probability':favorite,'Primary side probability gap (pp)':advantage,'Statistical / market directional votes (max 2)':f"{a['Side']}: {counts[0]} | {b['Side']}: {counts[1]}",'Positive primary EV':value,'EV agreement — '+str(a['Side']):a.get('EV agreement'),'EV agreement — '+str(b['Side']):b.get('EV agreement'),'Consensus diagnostics':a.get('Consensus diagnostics','N/A'),'Votes by model':votes}
 
-def display_market(frame, label, active):
+def light_table(frame):
+    # Plain HTML-free markdown, no browser canvas or Arrow payload.
+    def cell(v):
+        if isinstance(v,(float,np.floating)):
+            v = f'{v:.2f}' if np.isfinite(v) else 'N/A'
+        return str(v).replace('|','\\|').replace('\n',' ')
+    if frame.empty:
+        st.caption('No records available.'); return
+    # Split wide tables into narrow groups, repeating identifying column.
+    columns=list(frame.columns)
+    for start in range(1,len(columns),5) if len(columns)>1 else [0]:
+        cols=columns[:1]+columns[start:start+5] if len(columns)>1 else columns
+        sub=frame[cols]
+        lines=['| '+' | '.join(map(cell,cols))+' |','| '+' | '.join(['---']*len(cols))+' |']
+        lines += ['| '+' | '.join(map(cell,row))+' |' for row in sub.itertuples(index=False,name=None)]
+        st.markdown('\n'.join(lines))
+
+def display_market(frame, label, active, details=False):
     for book, pair in frame.groupby('Book',sort=False):
         st.markdown('**'+str(book)+' — '+label+'**')
         summary=market_summary(pair,active)
+        if pair['Model % (no push)'].map(lambda x: finite_number(x) and abs(x-50)<0.005).all():
+            st.caption('Primary calibrated estimate is 50/50. This is not a frozen EV: offered prices and push probability determine each side’s return.')
         votes=summary.pop('Votes by model',{})
-        st.table(pd.DataFrame(list(summary.items()),columns=['Market summary','Result']))
+        light_table(pd.DataFrame(list(summary.items()),columns=['Market summary','Result']))
         if active in ('Hybrid','Market') and pair.get(active+' weight status',pd.Series(dtype=str)).eq('Market-only fallback').any():
             st.warning('Market-only fallback: statistical weight is zero. Negative EV and repeated E grades are expected at these prices. Select Independent to inspect experimental statistical estimates; these are not validated betting edges.')
         st.caption('Displayed model directions (not independent votes): '+ ' | '.join(f'{k}: {v}' for k,v in votes.items())+'. Models share inputs; agreement is not validated confidence.')
-        cols=['Side','Odds','Current line','Implied %','Vig %','Hold %','No-vig %','No-vig odds','Model % (no push)','Model odds','Edge (pp)','Break-even edge (pp)','EV %','EV-only grade','Grade','Primary model status','Grade basis','Model agreement','All-model gap (pp)','EV agreement','EV gap (pp)']
-        st.dataframe(pair.reindex(columns=cols).round(2),hide_index=True,use_container_width=True)
-        cols=['Side','Independent %','Market %','Hybrid %','Consensus %','Independent EV %','Market EV %','Hybrid EV %','Consensus EV %','Consensus grade','Independent base grade','Independent adjusted grade','Market base grade','Market adjusted grade','Hybrid base grade','Hybrid adjusted grade','Consensus base grade','Consensus adjusted grade','Market statistical weight %','Hybrid statistical weight %','Market weight status','Hybrid weight status','Model agreement','Distinct probability values','EV agreement','Positive EV count','Negative EV count','Neutral EV count','EV gap (pp)','Extreme model EV flag']
-        st.dataframe(pair.reindex(columns=cols).round(2),hide_index=True,use_container_width=True)
-        with st.expander(label+' — live line movement'):
+        cols=['Side','Odds','Current line','Implied %','Vig %','Hold %','No-vig %','No-vig odds','Model win %','Model loss %','Push %','Model % (no push)','Model odds','Edge (pp)','Break-even edge (pp)','EV %','EV-only grade','Grade','Primary model status','Grade basis','Model agreement','All-model gap (pp)','EV agreement','EV gap (pp)']
+        light_table(pair.reindex(columns=cols).round(2))
+        cols=['Side','Independent %','Market %','Hybrid %','Consensus %','Independent win %','Independent loss %','Independent push %','Independent fair odds','Market win %','Market loss %','Market push %','Market fair odds','Hybrid win %','Hybrid loss %','Hybrid push %','Hybrid fair odds','Consensus fair odds','Independent EV %','Market EV %','Hybrid EV %','Consensus EV %','Consensus grade','Independent base grade','Independent adjusted grade','Market base grade','Market adjusted grade','Hybrid base grade','Hybrid adjusted grade','Consensus base grade','Consensus adjusted grade','Market statistical weight %','Hybrid statistical weight %','Market weight status','Hybrid weight status','Model agreement','Distinct probability values','EV agreement','Positive EV count','Negative EV count','Neutral EV count','EV gap (pp)','Extreme model EV flag']
+        light_table(pair.reindex(columns=cols).round(2))
+        if details:
             cols=['Side','Book','First seen odds','Previous odds','Odds','First seen line','Previous line','Current line','Live point change','Live price change (pp)','Quote time','First seen time','Prior odds','Prior line','Line movement','Price movement (pp)','Snapshot']
-            st.dataframe(pair.reindex(columns=cols).round(2),hide_index=True,use_container_width=True)
-        with st.expander(label+' — all model details'):
-            st.dataframe(pair.round(2),hide_index=True,use_container_width=True)
+            light_table(pair.reindex(columns=cols).round(2))
+        # Full raw duplicate table omitted; all fields remain in the structured sections.
 
 def render(sport):
     st.set_page_config(page_title=sport.upper()+' Predictions',layout='wide')
@@ -670,7 +895,7 @@ def render(sport):
 
 
 def show_advanced_sources(sport, hist):
-    with st.expander('Advanced statistics — current CSV inventory'):
+    if st.checkbox('Load advanced statistics inventory',value=False):
         st.caption('Undated season snapshots are displayed separately; they are not historical prediction inputs.')
         for filename, team, cols in ADVANCED[sport]:
             try:
@@ -681,7 +906,7 @@ def show_advanced_sources(sport, hist):
                 d = d.dropna(subset=[team]).copy()
                 d['Historical team match'] = d[team].map(lambda n: resolve(str(n), hist) or 'UNMATCHED / AMBIGUOUS')
                 st.write(f'{filename}: {len(d)} rows; {(d["Historical team match"] != "UNMATCHED / AMBIGUOUS").sum()} matched rows')
-                st.dataframe(d[[team]+cols+['Historical team match']], hide_index=True)
+                light_table(d[[team]+cols+['Historical team match']])
             except (OSError, ValueError) as exc:
                 st.warning(f'{filename}: {exc}')
 
@@ -753,7 +978,7 @@ def show_external_stats(sport):
                 if frame.empty: st.warning('Provider returned no records; connection not validated.')
                 else:
                     st.success(f'{source}: {len(frame)} records received.')
-                    st.dataframe(frame,hide_index=True)
+                    light_table(frame)
             except Exception as exc:
                 # Avoid printing request URLs or credentials.
                 st.error(f'{source} request failed ({type(exc).__name__}). Check installation, provider availability and API permissions.')
@@ -765,7 +990,7 @@ def _render_body(sport):
     snapshot=os.getenv(sport.upper()+'_ADVANCED_AS_OF','').strip() or None
     try:
         mtimes=tuple((p.name,p.stat().st_mtime) for p in sorted(ROOT.glob(sport+'*_history.csv')))
-        bundle,engines,report=load_model(str(path),path.stat().st_mtime,sport,snapshot,mtimes)
+        bundle,engines,report=load_model(str(path),path.stat().st_mtime,sport,snapshot,mtimes,(ROOT/'trained_models'/f'{sport}.joblib').stat().st_mtime if (ROOT/'trained_models'/f'{sport}.joblib').exists() else 0)
     except (ValueError,OSError) as exc:
         st.warning(f'Advanced model unavailable: {exc}. Using historical baseline.')
         st.error('Correct the historical advanced CSV inputs before training.');return
@@ -773,8 +998,9 @@ def _render_body(sport):
     st.caption(f'Historical results through {bundle[-2].date()}. Historical rolling form, scoring volatility, trend and workload features; experimental validation-selected score ensemble (XGBoost, histogram boosting, ridge); no live injuries or roster updates. PLAY disabled until independently validated.')
     show_advanced_sources(sport, bundle[2])
     show_external_stats(sport)
-    with st.expander('Chronological holdout results'):
-        st.json(bundle[3]); st.json(report)
+    if st.checkbox('Load chronological holdout results',value=False):
+        st.json(bundle[3],expanded=False); st.json(report,expanded=False)
+    st.caption('Primary EV and grades use a conservative market-anchored decision probability; individual model EV columns are diagnostic, not validated. Zero decision weight means no demonstrated edge.')
     st.caption('Market and Hybrid use historical quoted ML, spread and total; quote timing is unverified. Residuals and probability calibration use separate chronological periods; raw, Platt, beta and isotonic calibration compete on validation Brier score; ROI is exploratory, not validated. Market and Hybrid probabilities use calibration-period learned market weights when paired odds are available; independent probabilities remain separate. Opening movement and consensus are not training inputs.')
     active=st.selectbox('Primary pregame model',['Independent','Hybrid','Market'], help='Independent is an experimental statistical estimate. Hybrid may fall back to market-only when validation rejects its statistical component.')
     key=os.getenv('ODDS_API_KEY','')
@@ -784,14 +1010,14 @@ def _render_body(sport):
     if not key:st.warning('Set ODDS_API_KEY to retrieve live odds.');return
     games,_,err=fetch(SPORTS[sport],key)
     if err:st.warning(err);return
-    with st.expander('Team-name audit — all games returned by Odds API',expanded=True):
+    if st.checkbox('Load team-name audit',value=False):
         audit=audit_team_names([g[k] for g in games for k in ('home_team','away_team')],bundle[2])
         st.write(f"Matched {sum(x['Historical team'] != 'UNMATCHED / AMBIGUOUS' for x in audit)} of {len(audit)} API teams")
-        st.dataframe(pd.DataFrame(audit),hide_index=True)
+        light_table(pd.DataFrame(audit))
         if any(x['Historical team']=='UNMATCHED / AMBIGUOUS' for x in audit):
             unresolved=[x for x in audit if x['Historical team']=='UNMATCHED / AMBIGUOUS']
             st.error(f'{len(unresolved)} unresolved API team names — predictions withheld for affected games only.')
-            st.dataframe(pd.DataFrame(unresolved),hide_index=True)
+            light_table(pd.DataFrame(unresolved))
         elif audit:st.success('All team names in this API response resolved. Identity still requires alias review.')
         else:st.warning('No API teams returned; audit not verified.')
     if st.button('Audit all scheduled API teams (no odds credits)'):
@@ -803,7 +1029,7 @@ def _render_body(sport):
             rows=audit_team_names([g[k] for g in events for k in ('home_team','away_team')],bundle[2])
             failures=[r for r in rows if r['Historical team']=='UNMATCHED / AMBIGUOUS']
             st.write(f'Scheduled team audit: {len(rows)-len(failures)}/{len(rows)} resolved; {len(failures)} unresolved. Empty results do not verify coverage.')
-            st.dataframe(pd.DataFrame(failures or rows),hide_index=True)
+            light_table(pd.DataFrame(failures or rows))
             st.download_button('Download scheduled team audit CSV',pd.DataFrame(rows).to_csv(index=False),file_name=f'{sport}_team_audit.csv',mime='text/csv')
         except (requests.RequestException,ValueError,KeyError,TypeError):
             st.warning('Scheduled team audit unavailable; check API access. No coverage claim made.')
@@ -821,8 +1047,16 @@ def _render_body(sport):
     if st.button('Refresh odds and scores'):
         fetch.clear(); fetch_scores.clear(); st.rerun()
     now=pd.Timestamp.now(tz='UTC')
+    eligible=[g for g in games if scores.get(g['id'],{}).get('completed') is not True and (mode=='All' or (mode=='Pregame' and pd.Timestamp(g['commence_time'])>now) or (mode=='In-play / started' and pd.Timestamp(g['commence_time'])<=now))]
+    page_size=st.selectbox('Games per page',[1,3,5,10],index=0)
+    page=st.selectbox('Game page',list(range(1,max(1,(len(eligible)+page_size-1)//page_size)+1)))
+    visible_ids={g['id'] for g in eligible[(page-1)*page_size:page*page_size]}
+    selected_market=st.radio('Market details to display',['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total'],horizontal=True)
+    details=st.checkbox('Load full model and movement details',value=False)
+    st.caption('Game details and rankings cover the selected page only. Select another page or market to view more.')
     shown=0
     for g in games:
+        if g['id'] not in visible_ids: continue
         score=scores.get(g['id'],{})
         if score.get('completed') is True: continue
         started=pd.Timestamp(g['commence_time']) <= now
@@ -843,6 +1077,7 @@ def _render_body(sport):
         game_rows=[]
         for b in g.get('bookmakers',[]):
             selected=b['key']
+            if book!='All sportsbooks' and selected!=book: continue
             predictions={} if started else engine_predictions(bundle,engines,h,a,date,sport,book_quote(b,h,a))
             if pred is not None and 'Independent' not in predictions: predictions['Independent']=(*pred,engines['Independent'][2])
             primary=predictions.get(active)
@@ -852,13 +1087,15 @@ def _render_body(sport):
                 for name, prediction in predictions.items():
                     margins, totals = prediction[:2]
                     margin,total=float(np.mean(margins)),float(np.mean(totals))
-                    probs=probabilities(prediction,'h2h')
+                    ml=next((m for m in b.get('markets',[]) if m['key']=='h2h'),{})
+                    ml_prices=[next((o['price'] for o in ml.get('outcomes',[]) if o['name']==team),None) for team in (h,a)]
+                    probs=probabilities(prediction,'h2h',0,ml_prices if all(v is not None for v in ml_prices) else None)
                     q=probs[0][0]/(probs[0][0]+probs[0][1]) if probs[0][0]+probs[0][1]>0 else np.nan
                     score_fav=h if margin>0 else a if margin<0 else 'Even'
                     prob_fav=h if q>0.5 else a if q<0.5 else 'Even' if np.isfinite(q) else 'Unavailable'
                     projection_rows.append({'Model':name,'Home score':(total+margin)/2,'Away score':(total-margin)/2,'Home margin':margin,'Total':total,'Score favorite':score_fav,'ML probability favorite':prob_fav,'Home ML % (no push)':100*q,'Consistency':'Different favorites — review' if score_fav!=prob_fav else 'Same favorite'})
                 st.caption(f'{selected}: score means from simulated outcomes; calibrated ML probabilities may differ. Home: {h}; Away: {a}.')
-                st.dataframe(pd.DataFrame(projection_rows).round(2),hide_index=True,use_container_width=True)
+                light_table(pd.DataFrame(projection_rows).round(2))
 
             if not started and primary is None: st.caption(f'{selected}: {active} unavailable — '+('complete paired ML/spread/total required' if active in ('Market','Hybrid') and book_quote(b,h,a) is None else 'historical team/date coverage or model training unavailable'))
             
@@ -868,19 +1105,23 @@ def _render_body(sport):
                 if any(o is None for o in outcomes) or len(m.get('outcomes',[]))!=2:continue
                 p=outcomes[0].get('point',0)
                 if key!='h2h' and (outcomes[1].get('point')!=(-p if key=='spreads' else p)):continue
-                try:rows=market_math([o['price'] for o in outcomes],probabilities(primary,key,p,[o['price'] for o in outcomes]))
+                try:
+                    prices=[o['price'] for o in outcomes]
+                    model_probs={name:probabilities(predictions.get(name),key,p,prices) for name in ('Independent','Market','Hybrid')}
+                    rows=market_math(prices,probabilities(predictions.get(active),key,p,prices,decision=True))
                 except ValueError:st.caption('Invalid odds');continue
                 rows=select_play(rows, validated=False)
                 refs,diag=consensus(g,selected,key,names,p)
                 for i,r in enumerate(rows):
                     r['Book']=selected
+                    r['EV basis']='Market-anchored decision estimate; separate model EV columns are unadjusted diagnostics'
                     for model_name in ['Independent','Market','Hybrid']:
-                        pp=probabilities(predictions.get(model_name, pred if model_name=='Independent' else None),key,p,[o['price'] for o in outcomes])
+                        pp=model_probs[model_name]
                         if pp is None:
                             r[model_name+' %']='N/A'; r[model_name+' EV %']='N/A'; r[model_name+' fair odds']='N/A'
                         else:
                             w,l,push=pp[i]; q=w/(w+l) if w+l else np.nan
-                            r[model_name+' %']=100*q; r[model_name+' EV %']=100*(w*(1/implied(outcomes[i]['price'])-1)-l); r[model_name+' fair odds']=american(q)
+                            r[model_name+' win %']=100*w; r[model_name+' loss %']=100*l; r[model_name+' push %']=100*push; r[model_name+' %']=100*q; r[model_name+' EV %']=100*expected_return(outcomes[i]['price'],w,l,push); r[model_name+' fair odds']=american(q)
                     vals=[r[n+' %'] for n in ['Independent','Market','Hybrid'] if isinstance(r[n+' %'],(float,int))]
                     r['Model disagreement (pp)']=max(vals)-min(vals) if len(vals)>1 else 'N/A'
                     r['EV-only grade']=r['Grade']
@@ -898,11 +1139,12 @@ def _render_body(sport):
                     r['Consensus disagreement (pp)']=100*float(np.ptp([v[i] for v in refs])) if len(refs)>=3 else 'N/A'
                     push_possible=(key=='h2h' and sport=='nfl') or (key!='h2h' and float(p).is_integer())
                     adjusted='N/A' if push_possible else conditional
-                    if push_possible and primary is not None and len(refs)>=3:
-                        push=probabilities(primary,key,p,[o['price'] for o in outcomes])[i][2]
+                    if push_possible and model_probs.get(active) is not None and len(refs)>=3:
+                        push=model_probs[active][i][2]
                         adjusted=conditional*(1-push)
                     r['Consensus EV (push adjusted) %']=adjusted
                     r['Consensus EV %']=adjusted
+                    r['Consensus fair odds']=american(r['Consensus %']/100) if finite_number(r['Consensus %']) else 'N/A'
                     r['Consensus EV basis']='Model-estimated push adjustment' if push_possible and isinstance(adjusted,(int,float)) else 'No push possible' if not push_possible and len(refs)>=3 else 'Push probability unavailable' if len(refs)>=3 else 'Insufficient eligible books'
                     r['Consensus EV-only grade']=grade(adjusted) if isinstance(adjusted,(int,float)) else 'N/A'
                     r['Consensus grade']=provisional_grade(adjusted,r['Consensus disagreement (pp)'],len(refs)) if isinstance(adjusted,(int,float)) else 'N/A'
@@ -939,22 +1181,21 @@ def _render_body(sport):
         if game_rows:
             frame=pd.DataFrame(game_rows)
             labels=['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total']
-            for label,tab in zip(labels,st.tabs(labels)):
-                with tab:
-                    subset=frame[frame['Market']==label]
-                    if subset.empty: st.info('No paired market available.')
-                    else: display_market(subset,label,active if not started else "Unavailable (live)")
+            label=selected_market
+            subset=frame[frame['Market']==label]
+            if subset.empty: st.info('No paired market available.')
+            else: display_market(subset,label,active if not started else "Unavailable (live)",details)
         st.divider()
     if not shown: st.info('No matching events with available odds.')
     st.header('Experimental pregame EV rankings — '+active)
-    for label in ['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total','Overall']:
-        st.subheader(label); r=[x for x in rankings if isinstance(x['EV %'],(float,int)) and (label=='Overall' or x['Market']==label)]; st.dataframe(pd.DataFrame(sorted(r,key=lambda x:x['EV %'],reverse=True)).reindex(columns=['Game','Market','Side','Book','Odds','No-vig %','Model % (no push)','EV %','EV-only grade','Grade','Primary model status','Grade basis','Model agreement','All-model gap (pp)','EV agreement']).round(2),hide_index=True,use_container_width=True)
+    for label in [st.selectbox('Ranking market',['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total','Overall'],key='rank_'+sport)]:
+        st.subheader(label); r=[x for x in rankings if isinstance(x['EV %'],(float,int)) and (label=='Overall' or x['Market']==label)]; light_table(pd.DataFrame(sorted(r,key=lambda x:x['EV %'],reverse=True)).reindex(columns=['Game','Market','Side','Book','Odds','No-vig %','Model % (no push)','EV %','EV-only grade','Grade','Primary model status','Grade basis','Model agreement','All-model gap (pp)','EV agreement']).round(2))
 
     st.header('Market-consensus EV rankings (pregame and live; push adjusted where supported)')
-    for label in ['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total','Overall']:
+    for label in [st.selectbox('Consensus ranking market',['Moneyline','Puckline' if sport=='nhl' else 'Spread','Total','Overall'],key='cons_rank_'+sport)]:
         st.subheader(label)
         r=[x for x in rankings if isinstance(x.get('Consensus EV %'),(float,int)) and (label=='Overall' or x['Market']==label)]
-        st.dataframe(pd.DataFrame(sorted(r,key=lambda x:x['Consensus EV %'],reverse=True)).reindex(columns=['Game','Market','Side','Book','Odds','No-vig %','Consensus %','Consensus EV %','Consensus grade','Model agreement','All-model gap (pp)','EV agreement','Extreme model EV flag']).round(2),hide_index=True,use_container_width=True)
+        light_table(pd.DataFrame(sorted(r,key=lambda x:x['Consensus EV %'],reverse=True)).reindex(columns=['Game','Market','Side','Book','Odds','No-vig %','Consensus %','Consensus EV %','Consensus grade','Model agreement','All-model gap (pp)','EV agreement','Extreme model EV flag']).round(2))
 
 if __name__ == "__main__":
     render('nfl')
