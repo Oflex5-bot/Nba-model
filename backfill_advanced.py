@@ -1,11 +1,29 @@
 """Resumable historical ESPN boxscore reconstruction; never rewrites live snapshots."""
-import argparse, json
+import argparse, json, time, random
+import requests
 from pathlib import Path
 from collections import defaultdict
 import pandas as pd
-from update_advanced import LEAGUES, FIELDS, WINDOWS, clean, match, metrics, number, get
+from update_advanced import LEAGUES, FIELDS, WINDOWS, clean, match, metrics, number, get as provider_get
 from update_data import atomic
 ROOT=Path(__file__).resolve().parent
+
+def get(league, endpoint, **params):
+    for attempt in range(6):
+        try:
+            return provider_get(league, endpoint, **params)
+        except (requests.RequestException, ValueError) as exc:
+            response=getattr(exc,'response',None)
+            status=response.status_code if response is not None else None
+            if status is not None and status not in (408,429,500,502,503,504): raise
+            if attempt==5: raise
+            delay=min(60,2**(attempt+1))+random.random()
+            if response is not None:
+                try: delay=max(delay,float(response.headers.get('Retry-After',0)))
+                except ValueError: pass
+            print(f'API retry {attempt+1}/5 in {delay:.1f}s: {exc}',flush=True)
+            time.sleep(delay)
+
 
 def snapshots(games, dates, sport):
     by=defaultdict(list)
@@ -36,23 +54,30 @@ def run(sport,limit):
     dates=sorted(h.date.unique()); cache=ROOT/'automation_data'/'historical_boxscores'/sport; cache.mkdir(parents=True,exist_ok=True)
     pending=[d for d in dates if not (cache/f'{d:%Y%m%d}.json').exists()]
     for day in pending[:limit]:
-        target=h[h.date==day]; expected={(r.home_team,r.away_team,float(r.home_score),float(r.away_score)) for r in target.itertuples()}
-        board=get(LEAGUES[sport],'scoreboard',dates=day.strftime('%Y%m%d'),limit=1000,**({'groups':50} if sport=='ncaab' else {'groups':80} if sport=='ncaaf' else {}))
-        rows=[]
-        for e in board.get('events',[]):
-            c=e['competitions'][0]; cs=c['competitors']
-            if not c['status']['type'].get('completed') or len(cs)!=2:continue
-            cs=sorted(cs,key=lambda x:x.get('homeAway')!='home'); names=[match(x['team'],teams) for x in cs]; scores=[number(x.get('score')) for x in cs]
-            if (*names,*scores) not in expected:continue
-            summary=get(LEAGUES[sport],'summary',event=e['id']); boxes={str(b['team']['id']):{k:s.get('displayValue',s.get('value')) for s in b.get('statistics',[]) for k in (s.get('name'),s.get('abbreviation'),s.get('label')) if k} for b in summary.get('boxscore',{}).get('teams',[])}
-            m=[metrics(sport,boxes.get(str(x['team']['id']),{}),p) for x,p in zip(cs,scores)]
-            if any(x[0] is None for x in m):continue
-            rows.append({'id':e['id'],'date':e['date'],'rows':[dict(Team=names[i],offensive_efficiency=m[i][0],defensive_efficiency=m[1-i][0],pace=m[i][1],team_rating=scores[i]-scores[1-i]) for i in range(2)]})
-        atomic(cache/f'{day:%Y%m%d}.json',json.dumps(rows,allow_nan=False).encode()); print(sport,day.date(),len(rows),'matched boxscores',flush=True)
+        failure=cache/f'{day:%Y%m%d}.failed'
+        try:
+            target=h[h.date==day]; expected={(r.home_team,r.away_team,float(r.home_score),float(r.away_score)) for r in target.itertuples()}
+            board=get(LEAGUES[sport],'scoreboard',dates=day.strftime('%Y%m%d'),limit=1000,**({'groups':50} if sport=='ncaab' else {'groups':80} if sport=='ncaaf' else {}))
+            rows=[]
+            for e in board.get('events',[]):
+                c=e['competitions'][0]; cs=c['competitors']
+                if not c['status']['type'].get('completed') or len(cs)!=2:continue
+                cs=sorted(cs,key=lambda x:x.get('homeAway')!='home'); names=[match(x['team'],teams) for x in cs]; scores=[number(x.get('score')) for x in cs]
+                if (*names,*scores) not in expected:continue
+                summary=get(LEAGUES[sport],'summary',event=e['id']); boxes={str(b['team']['id']):{k:s.get('displayValue',s.get('value')) for s in b.get('statistics',[]) for k in (s.get('name'),s.get('abbreviation'),s.get('label')) if k} for b in summary.get('boxscore',{}).get('teams',[])}
+                m=[metrics(sport,boxes.get(str(x['team']['id']),{}),p) for x,p in zip(cs,scores)]
+                if any(x[0] is None for x in m):continue
+                rows.append({'id':e['id'],'date':e['date'],'rows':[dict(Team=names[i],offensive_efficiency=m[i][0],defensive_efficiency=m[1-i][0],pace=m[i][1],team_rating=scores[i]-scores[1-i]) for i in range(2)]})
+            atomic(cache/f'{day:%Y%m%d}.json',json.dumps(rows,allow_nan=False).encode()); print(sport,day.date(),len(rows),'matched boxscores',flush=True)
+            failure.unlink(missing_ok=True)
+        except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as exc:
+            atomic(failure,str(exc).encode())
+            print(sport,day.date(),'FAILED; will retry next run:',exc,flush=True)
+        time.sleep(0.25)
     games={g['id']:g for p in sorted(cache.glob('*.json')) for g in json.loads(p.read_text())}
     frame=snapshots(list(games.values()),dates,sport)
     atomic(ROOT/f'{sport}_provider_stats_reconstructed.csv',frame.to_csv(index=False).encode())
-    print(sport,'cached games',len(games),'snapshots',len(frame),'remaining dates',max(0,len(pending)-limit),flush=True)
+    print(sport,'cached games',len(games),'snapshots',len(frame),'remaining dates',sum(not (cache/f'{d:%Y%m%d}.json').exists() for d in dates),flush=True)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(); p.add_argument('sports',nargs='*',default=['nfl','nhl','ncaaf','ncaab','nba']); p.add_argument('--days',type=int,default=10); a=p.parse_args()
