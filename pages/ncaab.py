@@ -167,7 +167,22 @@ def read_dated_advanced(sport, root):
         d['_date']=pd.to_datetime(d['available_at'],errors='raise',utc=True).dt.tz_convert(None)
         if d['_date'].isna().any(): raise ValueError(f'{path.name}: missing availability date')
         d['_team']=d[team].map(advanced_name)
-        if d.duplicated(['_team','_date']).any(): raise ValueError(f'{path.name}: duplicate team/date')
+        # Preserve full UTC timestamps; repeated collection on one day is valid.
+        # Resolve only collisions at the exact normalized team/timestamp in memory.
+        d=d.dropna(subset=[team]).copy()
+        d=d[d['_team']!=''].copy()
+        d[cols]=d[cols].apply(pd.to_numeric,errors='coerce').replace([np.inf,-np.inf],np.nan)
+        keys=['_team','_date']
+        duplicate=d.duplicated(keys,keep=False)
+        if duplicate.any():
+            import warnings
+            repeated=d.loc[duplicate,keys+cols].groupby(keys,sort=False)
+            counts=repeated[cols].nunique(dropna=True)
+            merged=repeated[cols].first().mask(counts>1).reset_index()
+            conflicts=int((counts>1).sum().sum())
+            if conflicts:
+                warnings.warn(f'{path.name}: {conflicts} conflicting same-timestamp values treated as missing; source CSV preserved',RuntimeWarning)
+            d=pd.concat([d.loc[~duplicate,keys+cols],merged],ignore_index=True)
         groups={k:(g['_date'].to_numpy(),g[cols].apply(pd.to_numeric,errors='coerce').to_numpy()) for k,g in d.sort_values('_date').groupby('_team')}
         tables.append((groups,cols))
     return tables

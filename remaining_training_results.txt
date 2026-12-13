@@ -1,0 +1,20 @@
+2026-12-12 23:41:23.712 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-12 23:41:23.713 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+nhl trained
+2026-12-12 23:42:17.756 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-12 23:42:17.758 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-12 23:42:17.758 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-12 23:42:17.758 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+ncaaf trained
+2026-12-12 23:43:05.410 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-12 23:43:05.410 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-12 23:43:05.410 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+Traceback (most recent call last):
+  File "/Users/omarifelix/Documents/GitHub/Nba-model/scheduled_train.py", line 8, in <module>
+    result=m.train(path,sport,snapshot)
+  File "/Users/omarifelix/Documents/GitHub/Nba-model/pages/ncaab.py", line 625, in train
+    tables=read_dated_advanced(sport,Path(path).parent)
+  File "/Users/omarifelix/Documents/GitHub/Nba-model/pages/ncaab.py", line 170, in read_dated_advanced
+    if d.duplicated(['_team','_date']).any(): raise ValueError(f'{path.name}: duplicate team/date')
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: ncaab_provider_stats_history.csv: duplicate team/date
