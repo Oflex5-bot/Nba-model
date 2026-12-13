@@ -158,7 +158,7 @@ ADVANCED['ncaab'].append(('ncaab_provider_stats.csv', "Team", ['offensive_effici
 def read_dated_advanced(sport, root):
     tables=[]
     for filename,team,cols in ADVANCED[sport]:
-        path=root/filename.replace('.csv','_history.csv')
+        path=root/('ncaab_provider_stats_history.csv' if filename=='ncaab_provider_stats.csv' else filename.replace('.csv','_history.csv'))
         if not path.exists():
             tables.append(({},cols)); continue
         d=pd.read_csv(path)
@@ -185,7 +185,7 @@ def dated_features(tables,h,a,date):
                 key=matches[0] if len(matches)==1 else None
             if key is None: result.extend([np.nan]*len(cols)); continue
             dates,values=groups[key]; i=dates.searchsorted(cutoff,side='left')-1
-            result.extend(values[i].tolist() if i>=0 and cutoff-dates[i]<=np.timedelta64(365,'D') else [np.nan]*len(cols))
+            result.extend(values[i].tolist() if i>=0 and cutoff-dates[i]<=np.timedelta64(3 if len(cols)==13 and cols[0]=='offensive_efficiency' else 365,'D') else [np.nan]*len(cols))
     return result
 
 def provider_indices(tables):
@@ -652,6 +652,13 @@ def train(path, sport=None, snapshot_date=None):
     X=np.array(X); Y=np.array(Y); dates=np.array([r.date for r in records]); unique=np.unique(dates); c1=unique[int(len(unique)*.70)]; c2=unique[int(len(unique)*.85)]; fit=dates<c1; cal=(dates>=c1)&(dates<c2); test=dates>=c2
     engines,report=fit_engines(X,Y,records,sport)
     report["advanced_data_coverage"]={"games":len(X),"columns":int(X.shape[1]),"dated_tables":len(tables),"provider_fields":['offensive_efficiency', 'defensive_efficiency', 'team_rating', 'strength_of_schedule', 'pace', 'epa_offense', 'epa_defense', 'expected_goals_for', 'expected_goals_against', 'player_impact', 'injury_impact', 'lineup_impact', 'roster_change'],"provider_nonmissing_fraction":float(np.isfinite(X[:, provider_indices(tables)]).mean())}
+    provider_cols=np.arange(X.shape[1])[provider_indices(tables)]
+    fit_cutoff=unique[int(len(unique)*.60)]
+    provider_fit=X[dates<fit_cutoff][:,provider_cols]
+    coverage=report['advanced_data_coverage']
+    coverage['provider_fit_nonmissing_fraction']=float(np.isfinite(provider_fit).mean())
+    coverage['provider_fit_games_with_data']=int(np.isfinite(provider_fit).any(axis=1).sum())
+    coverage['provider_active_score_features']={name:[int(np.asarray(m.feature_mask)[provider_cols].sum()) for m in engines[name][0]] for name in ('Independent','Hybrid') if name in engines}
     if 'Independent' not in engines: raise ValueError('Insufficient chronological training data')
     models,residual,calibrators=engines['Independent']; metrics=report['Independent']
     return (models,residual,dict(hist),metrics,d.date.max(),tables),engines,report
@@ -757,7 +764,9 @@ def load_model(path,mtime,sport,snapshot_date,advanced_mtimes,artifact_mtime=0):
     if artifact.exists():
         saved=joblib.load(artifact)
         if saved['code']==hashlib.sha256(Path(__file__).read_bytes()).hexdigest() and saved['snapshot']==snapshot_date:
-            return saved['result']
+            bundle, engines, report = saved['result']
+            tables = read_dated_advanced(sport,Path(path).parent)
+            return (*bundle[:5], tables), engines, report
     if os.getenv('REQUIRE_PRETRAINED','0')=='1':
         raise ValueError('Scheduled model missing or incompatible; run weekly training workflow.')
     return train(path,sport,snapshot_date)
@@ -908,7 +917,7 @@ def show_advanced_sources(sport, hist):
         st.caption('Undated season snapshots are displayed separately; they are not historical prediction inputs.')
         for filename, team, cols in ADVANCED[sport]:
             try:
-                d = pd.read_csv(ROOT / filename)
+                d = pd.read_csv(ROOT / ('ncaab_provider_stats_history.csv' if filename=='ncaab_provider_stats.csv' else filename))
                 missing = sorted(set([team]+cols)-set(d.columns))
                 if missing:
                     st.warning(f'{filename}: missing columns {missing}'); continue
@@ -979,6 +988,11 @@ def _render_body(sport):
     try:
         mtimes=tuple((p.name,p.stat().st_mtime) for p in sorted(ROOT.glob(sport+'*_history.csv')))
         bundle,engines,report=load_model(str(path),path.stat().st_mtime,sport,snapshot,mtimes,(ROOT/'trained_models'/f'{sport}.joblib').stat().st_mtime if (ROOT/'trained_models'/f'{sport}.joblib').exists() else 0)
+        provider_audit=report.get('advanced_data_coverage',{})
+        if not any(any(v) for v in provider_audit.get('provider_active_score_features',{}).values()):
+            st.warning('Provider snapshots are connected, but no provider fields were learned by the score models. Historical pregame coverage is required.')
+        if st.checkbox('Show provider training coverage',key='provider_training_coverage'):
+            st.json(provider_audit)
     except (ValueError,OSError) as exc:
         st.warning(f'Advanced model unavailable: {exc}. Using historical baseline.')
         st.error('Correct the historical advanced CSV inputs before training.');return

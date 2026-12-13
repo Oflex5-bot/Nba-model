@@ -1,0 +1,51 @@
+name: Sports data and training
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+    - cron: '43 8 * * 1'
+  workflow_dispatch:
+    inputs:
+      train:
+        description: Train all five models after updating data
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: sports-data-training
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      HISTORY_BOOK: ${{ vars.HISTORY_BOOK || 'draftkings' }}
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Update and preserve data
+        run: |
+          status=0
+          python update_data.py || status=$?
+          python update_advanced.py || status=$?
+          git config user.name sports-automation
+          git config user.email sports-automation@users.noreply.github.com
+          git add -- '*_betting_data.csv' automation_data/
+          git add -- '*_provider_stats_history.csv' || true
+          git diff --cached --quiet || (git commit -m 'Update historical sports data' && git push)
+          exit "$status"
+      - name: Train weekly or on demand
+        if: github.event.schedule == '43 8 * * 1' || (github.event_name == 'workflow_dispatch' && inputs.train)
+        run: |
+          for sport in nfl nhl ncaaf ncaab nba; do
+            python scheduled_train.py "$sport" || exit 1
+            git add trained_models/
+            git diff --cached --quiet || (git commit -m "Refresh $sport model" && git push) || exit 1
+          done
