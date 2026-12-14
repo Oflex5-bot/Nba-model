@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2009-10-18",
+  "expected_games": 13,
+  "matched_games": 11,
+  "unmatched_games": [
+    [
+      "jacksonville_jaguars",
+      "saint_louis_rams",
+      23.0,
+      20.0
+    ],
+    [
+      "washington_football_team",
+      "kansas_city_chiefs",
+      6.0,
+      14.0
+    ]
+  ],
+  "cached_games": 11,
+  "complete_efficiency_games": 11,
+  "complete_statistics_games": 11,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "291018028",
+      "teams": [
+        "Washington Redskins",
+        "Kansas City Chiefs"
+      ],
+      "scores": [
+        6.0,
+        14.0
+      ],
+      "search_day": "20091018"
+    },
+    {
+      "event_id": "291018030",
+      "teams": [
+        "Jacksonville Jaguars",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        23.0,
+        20.0
+      ],
+      "search_day": "20091018"
+    }
+  ]
+}

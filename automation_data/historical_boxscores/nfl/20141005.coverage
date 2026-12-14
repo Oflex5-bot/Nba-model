@@ -1,0 +1,47 @@
+{
+  "sport": "nfl",
+  "date": "2014-10-05",
+  "expected_games": 13,
+  "matched_games": 12,
+  "unmatched_games": [
+    [
+      "philadelphia_eagles",
+      "saint_louis_rams",
+      34.0,
+      28.0
+    ]
+  ],
+  "cached_games": 12,
+  "complete_efficiency_games": 12,
+  "complete_statistics_games": 12,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2
+  },
+  "rejected_events": [
+    {
+      "event_id": "400554205",
+      "teams": [
+        "Philadelphia Eagles",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        34.0,
+        28.0
+      ],
+      "search_day": "20141005"
+    },
+    {
+      "event_id": "400554282",
+      "teams": [
+        "Washington Redskins",
+        "Seattle Seahawks"
+      ],
+      "scores": [
+        17.0,
+        27.0
+      ],
+      "search_day": "20141006"
+    }
+  ]
+}

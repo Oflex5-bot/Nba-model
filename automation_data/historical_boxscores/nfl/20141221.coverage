@@ -1,0 +1,48 @@
+{
+  "sport": "nfl",
+  "date": "2014-12-21",
+  "expected_games": 12,
+  "matched_games": 11,
+  "unmatched_games": [
+    [
+      "saint_louis_rams",
+      "new_york_giants",
+      27.0,
+      37.0
+    ]
+  ],
+  "cached_games": 11,
+  "complete_efficiency_games": 11,
+  "complete_statistics_games": 11,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 2
+  },
+  "rejected_events": [
+    {
+      "event_id": "400554439",
+      "teams": [
+        "St. Louis Rams",
+        "New York Giants"
+      ],
+      "scores": [
+        27.0,
+        37.0
+      ],
+      "search_day": "20141221"
+    },
+    {
+      "event_id": "400554366",
+      "teams": [
+        "Washington Redskins",
+        "Philadelphia Eagles"
+      ],
+      "scores": [
+        27.0,
+        24.0
+      ],
+      "search_day": "20141220"
+    }
+  ]
+}

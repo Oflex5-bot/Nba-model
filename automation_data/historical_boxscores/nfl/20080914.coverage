@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2008-09-14",
+  "expected_games": 14,
+  "matched_games": 12,
+  "unmatched_games": [
+    [
+      "saint_louis_rams",
+      "new_york_giants",
+      13.0,
+      41.0
+    ],
+    [
+      "washington_football_team",
+      "new_orleans_saints",
+      29.0,
+      24.0
+    ]
+  ],
+  "cached_games": 12,
+  "complete_efficiency_games": 12,
+  "complete_statistics_games": 12,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "280914014",
+      "teams": [
+        "St. Louis Rams",
+        "New York Giants"
+      ],
+      "scores": [
+        13.0,
+        41.0
+      ],
+      "search_day": "20080914"
+    },
+    {
+      "event_id": "280914028",
+      "teams": [
+        "Washington Redskins",
+        "New Orleans Saints"
+      ],
+      "scores": [
+        29.0,
+        24.0
+      ],
+      "search_day": "20080914"
+    }
+  ]
+}

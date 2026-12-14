@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2015-12-13",
+  "expected_games": 14,
+  "matched_games": 12,
+  "unmatched_games": [
+    [
+      "chicago_bears",
+      "washington_football_team",
+      21.0,
+      24.0
+    ],
+    [
+      "saint_louis_rams",
+      "detroit_lions",
+      21.0,
+      14.0
+    ]
+  ],
+  "cached_games": 12,
+  "complete_efficiency_games": 12,
+  "complete_statistics_games": 12,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "400791580",
+      "teams": [
+        "Chicago Bears",
+        "Washington Redskins"
+      ],
+      "scores": [
+        21.0,
+        24.0
+      ],
+      "search_day": "20151213"
+    },
+    {
+      "event_id": "400791534",
+      "teams": [
+        "St. Louis Rams",
+        "Detroit Lions"
+      ],
+      "scores": [
+        21.0,
+        14.0
+      ],
+      "search_day": "20151213"
+    }
+  ]
+}

@@ -335,47 +335,38 @@ def match_game(
     ids,
 ):
 
-    names = [
-        resolve_team(c["team"], teams, ids)
-        for c in competitors
+    # Resolve against the historical matchup, not today's franchise name.
+    groups = [
+        {"washington redskins", "washington football team", "washington commanders"},
+        {"saint louis rams", "st louis rams", "los angeles rams"},
+        {"oakland raiders", "las vegas raiders", "los angeles raiders"},
+        {"san diego chargers", "los angeles chargers"},
+        {"new jersey nets", "brooklyn nets"},
+        {"seattle supersonics", "oklahoma city thunder"},
+        {"new orleans hornets", "new orleans pelicans", "new orleans oklahoma city hornets"},
+        {"charlotte bobcats", "charlotte hornets"},
+        {"phoenix coyotes", "arizona coyotes"},
+        {"utah hockey club", "utah mammoth"},
+        {"atlanta thrashers", "winnipeg jets"},
     ]
+    groups = [{clean(n) for n in group} for group in groups]
+    def compatible(team, target):
+        if resolve_team(team, teams, ids) == target:
+            return True
+        name = clean(target)
+        display = clean(team.get("displayName"))
+        return any(name in group and display in group for group in groups)
 
-    if None in names or names[0] == names[1]:
-        return None
-
-    direct = (
-        names[0],
-        names[1],
-        scores[0],
-        scores[1],
-    )
-
-    reverse = (
-        names[1],
-        names[0],
-        scores[1],
-        scores[0],
-    )
-
-    if direct in expected:
-
-        return (
-            competitors,
-            names,
-            scores,
-            direct,
-        )
-
-    if reverse in expected:
-
-        return (
-            competitors[::-1],
-            names[::-1],
-            scores[::-1],
-            reverse,
-        )
-
-    return None
+    candidates = []
+    for cs, ss in ((competitors, scores), (competitors[::-1], scores[::-1])):
+        for signature in expected:
+            h, a, hs, aws = signature
+            if (ss[0], ss[1]) != (hs, aws):
+                continue
+            if compatible(cs[0]["team"], h) and compatible(cs[1]["team"], a):
+                candidates.append((cs, [h, a], ss, signature))
+    # Never select between ambiguous historical matchups.
+    return candidates[0] if len(candidates) == 1 else None
 
 
 # ============================================================

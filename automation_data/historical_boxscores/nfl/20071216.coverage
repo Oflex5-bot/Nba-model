@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2007-12-16",
+  "expected_games": 13,
+  "matched_games": 11,
+  "unmatched_games": [
+    [
+      "new_york_giants",
+      "washington_football_team",
+      10.0,
+      22.0
+    ],
+    [
+      "saint_louis_rams",
+      "green_bay_packers",
+      14.0,
+      33.0
+    ]
+  ],
+  "cached_games": 11,
+  "complete_efficiency_games": 11,
+  "complete_statistics_games": 11,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 2
+  },
+  "rejected_events": [
+    {
+      "event_id": "271216014",
+      "teams": [
+        "St. Louis Rams",
+        "Green Bay Packers"
+      ],
+      "scores": [
+        14.0,
+        33.0
+      ],
+      "search_day": "20071216"
+    },
+    {
+      "event_id": "271216019",
+      "teams": [
+        "New York Giants",
+        "Washington Redskins"
+      ],
+      "scores": [
+        10.0,
+        22.0
+      ],
+      "search_day": "20071216"
+    }
+  ]
+}

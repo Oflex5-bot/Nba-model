@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2007-11-11",
+  "expected_games": 13,
+  "matched_games": 11,
+  "unmatched_games": [
+    [
+      "new_orleans_saints",
+      "saint_louis_rams",
+      29.0,
+      37.0
+    ],
+    [
+      "washington_football_team",
+      "philadelphia_eagles",
+      25.0,
+      33.0
+    ]
+  ],
+  "cached_games": 11,
+  "complete_efficiency_games": 11,
+  "complete_statistics_games": 11,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "271111018",
+      "teams": [
+        "New Orleans Saints",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        29.0,
+        37.0
+      ],
+      "search_day": "20071111"
+    },
+    {
+      "event_id": "271111028",
+      "teams": [
+        "Washington Redskins",
+        "Philadelphia Eagles"
+      ],
+      "scores": [
+        25.0,
+        33.0
+      ],
+      "search_day": "20071111"
+    }
+  ]
+}

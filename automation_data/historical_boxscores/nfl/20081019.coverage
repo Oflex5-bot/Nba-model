@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2008-10-19",
+  "expected_games": 13,
+  "matched_games": 11,
+  "unmatched_games": [
+    [
+      "saint_louis_rams",
+      "dallas_cowboys",
+      34.0,
+      14.0
+    ],
+    [
+      "washington_football_team",
+      "cleveland_browns",
+      14.0,
+      11.0
+    ]
+  ],
+  "cached_games": 11,
+  "complete_efficiency_games": 11,
+  "complete_statistics_games": 11,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "281019014",
+      "teams": [
+        "St. Louis Rams",
+        "Dallas Cowboys"
+      ],
+      "scores": [
+        34.0,
+        14.0
+      ],
+      "search_day": "20081019"
+    },
+    {
+      "event_id": "281019028",
+      "teams": [
+        "Washington Redskins",
+        "Cleveland Browns"
+      ],
+      "scores": [
+        14.0,
+        11.0
+      ],
+      "search_day": "20081019"
+    }
+  ]
+}

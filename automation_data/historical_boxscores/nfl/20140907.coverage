@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2014-09-07",
+  "expected_games": 13,
+  "matched_games": 11,
+  "unmatched_games": [
+    [
+      "houston_texans",
+      "washington_football_team",
+      17.0,
+      6.0
+    ],
+    [
+      "saint_louis_rams",
+      "minnesota_vikings",
+      6.0,
+      34.0
+    ]
+  ],
+  "cached_games": 11,
+  "complete_efficiency_games": 11,
+  "complete_statistics_games": 11,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 2
+  },
+  "rejected_events": [
+    {
+      "event_id": "400554217",
+      "teams": [
+        "St. Louis Rams",
+        "Minnesota Vikings"
+      ],
+      "scores": [
+        6.0,
+        34.0
+      ],
+      "search_day": "20140907"
+    },
+    {
+      "event_id": "400554256",
+      "teams": [
+        "Houston Texans",
+        "Washington Redskins"
+      ],
+      "scores": [
+        17.0,
+        6.0
+      ],
+      "search_day": "20140907"
+    }
+  ]
+}

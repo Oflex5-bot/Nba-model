@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2010-11-28",
+  "expected_games": 12,
+  "matched_games": 10,
+  "unmatched_games": [
+    [
+      "denver_broncos",
+      "saint_louis_rams",
+      33.0,
+      36.0
+    ],
+    [
+      "washington_football_team",
+      "minnesota_vikings",
+      13.0,
+      17.0
+    ]
+  ],
+  "cached_games": 10,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "301128028",
+      "teams": [
+        "Washington Redskins",
+        "Minnesota Vikings"
+      ],
+      "scores": [
+        13.0,
+        17.0
+      ],
+      "search_day": "20101128"
+    },
+    {
+      "event_id": "301128007",
+      "teams": [
+        "Denver Broncos",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        33.0,
+        36.0
+      ],
+      "search_day": "20101128"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2012-10-21",
+  "expected_games": 11,
+  "matched_games": 9,
+  "unmatched_games": [
+    [
+      "new_york_giants",
+      "washington_football_team",
+      27.0,
+      23.0
+    ],
+    [
+      "saint_louis_rams",
+      "green_bay_packers",
+      20.0,
+      30.0
+    ]
+  ],
+  "cached_games": 9,
+  "complete_efficiency_games": 9,
+  "complete_statistics_games": 9,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "321021014",
+      "teams": [
+        "St. Louis Rams",
+        "Green Bay Packers"
+      ],
+      "scores": [
+        20.0,
+        30.0
+      ],
+      "search_day": "20121021"
+    },
+    {
+      "event_id": "321021019",
+      "teams": [
+        "New York Giants",
+        "Washington Redskins"
+      ],
+      "scores": [
+        27.0,
+        23.0
+      ],
+      "search_day": "20121021"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2014-11-16",
+  "expected_games": 12,
+  "matched_games": 10,
+  "unmatched_games": [
+    [
+      "saint_louis_rams",
+      "denver_broncos",
+      22.0,
+      7.0
+    ],
+    [
+      "washington_football_team",
+      "tampa_bay_buccaneers",
+      7.0,
+      27.0
+    ]
+  ],
+  "cached_games": 10,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "400554383",
+      "teams": [
+        "St. Louis Rams",
+        "Denver Broncos"
+      ],
+      "scores": [
+        22.0,
+        7.0
+      ],
+      "search_day": "20141116"
+    },
+    {
+      "event_id": "400554378",
+      "teams": [
+        "Washington Redskins",
+        "Tampa Bay Buccaneers"
+      ],
+      "scores": [
+        7.0,
+        27.0
+      ],
+      "search_day": "20141116"
+    }
+  ]
+}

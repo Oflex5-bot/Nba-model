@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2011-11-06",
+  "expected_games": 13,
+  "matched_games": 11,
+  "unmatched_games": [
+    [
+      "arizona_cardinals",
+      "saint_louis_rams",
+      19.0,
+      13.0
+    ],
+    [
+      "washington_football_team",
+      "san_francisco_49ers",
+      11.0,
+      19.0
+    ]
+  ],
+  "cached_games": 11,
+  "complete_efficiency_games": 11,
+  "complete_statistics_games": 11,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "311106028",
+      "teams": [
+        "Washington Redskins",
+        "San Francisco 49ers"
+      ],
+      "scores": [
+        11.0,
+        19.0
+      ],
+      "search_day": "20111106"
+    },
+    {
+      "event_id": "311106022",
+      "teams": [
+        "Arizona Cardinals",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        19.0,
+        13.0
+      ],
+      "search_day": "20111106"
+    }
+  ]
+}

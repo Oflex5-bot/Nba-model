@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2015-11-29",
+  "expected_games": 12,
+  "matched_games": 10,
+  "unmatched_games": [
+    [
+      "cincinnati_bengals",
+      "saint_louis_rams",
+      31.0,
+      7.0
+    ],
+    [
+      "washington_football_team",
+      "new_york_giants",
+      20.0,
+      14.0
+    ]
+  ],
+  "cached_games": 10,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "400791516",
+      "teams": [
+        "Cincinnati Bengals",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        31.0,
+        7.0
+      ],
+      "search_day": "20151129"
+    },
+    {
+      "event_id": "400791506",
+      "teams": [
+        "Washington Redskins",
+        "New York Giants"
+      ],
+      "scores": [
+        20.0,
+        14.0
+      ],
+      "search_day": "20151129"
+    }
+  ]
+}

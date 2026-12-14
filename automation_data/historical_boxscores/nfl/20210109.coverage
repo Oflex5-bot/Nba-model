@@ -1,0 +1,36 @@
+{
+  "sport": "nfl",
+  "date": "2021-01-09",
+  "expected_games": 3,
+  "matched_games": 2,
+  "unmatched_games": [
+    [
+      "washington_football_team",
+      "tampa_bay_buccaneers",
+      23.0,
+      31.0
+    ]
+  ],
+  "cached_games": 2,
+  "complete_efficiency_games": 2,
+  "complete_statistics_games": 2,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 1,
+    "already_cached": 3
+  },
+  "rejected_events": [
+    {
+      "event_id": "401220371",
+      "teams": [
+        "Washington Commanders",
+        "Tampa Bay Buccaneers"
+      ],
+      "scores": [
+        23.0,
+        31.0
+      ],
+      "search_day": "20210109"
+    }
+  ]
+}

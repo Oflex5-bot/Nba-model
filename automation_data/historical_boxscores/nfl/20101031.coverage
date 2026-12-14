@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2010-10-31",
+  "expected_games": 12,
+  "matched_games": 10,
+  "unmatched_games": [
+    [
+      "detroit_lions",
+      "washington_football_team",
+      37.0,
+      25.0
+    ],
+    [
+      "saint_louis_rams",
+      "carolina_panthers",
+      20.0,
+      10.0
+    ]
+  ],
+  "cached_games": 10,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "301031008",
+      "teams": [
+        "Detroit Lions",
+        "Washington Redskins"
+      ],
+      "scores": [
+        37.0,
+        25.0
+      ],
+      "search_day": "20101031"
+    },
+    {
+      "event_id": "301031014",
+      "teams": [
+        "St. Louis Rams",
+        "Carolina Panthers"
+      ],
+      "scores": [
+        20.0,
+        10.0
+      ],
+      "search_day": "20101031"
+    }
+  ]
+}

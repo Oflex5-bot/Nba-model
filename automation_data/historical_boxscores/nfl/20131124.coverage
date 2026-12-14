@@ -1,0 +1,47 @@
+{
+  "sport": "nfl",
+  "date": "2013-11-24",
+  "expected_games": 12,
+  "matched_games": 11,
+  "unmatched_games": [
+    [
+      "saint_louis_rams",
+      "chicago_bears",
+      42.0,
+      21.0
+    ]
+  ],
+  "cached_games": 11,
+  "complete_efficiency_games": 11,
+  "complete_statistics_games": 11,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2
+  },
+  "rejected_events": [
+    {
+      "event_id": "331124014",
+      "teams": [
+        "St. Louis Rams",
+        "Chicago Bears"
+      ],
+      "scores": [
+        42.0,
+        21.0
+      ],
+      "search_day": "20131124"
+    },
+    {
+      "event_id": "331125028",
+      "teams": [
+        "Washington Redskins",
+        "San Francisco 49ers"
+      ],
+      "scores": [
+        6.0,
+        27.0
+      ],
+      "search_day": "20131125"
+    }
+  ]
+}

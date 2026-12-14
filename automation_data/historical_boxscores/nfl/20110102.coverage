@@ -1,0 +1,53 @@
+{
+  "sport": "nfl",
+  "date": "2011-01-02",
+  "expected_games": 16,
+  "matched_games": 14,
+  "unmatched_games": [
+    [
+      "seattle_seahawks",
+      "saint_louis_rams",
+      16.0,
+      6.0
+    ],
+    [
+      "washington_football_team",
+      "new_york_giants",
+      14.0,
+      17.0
+    ]
+  ],
+  "cached_games": 14,
+  "complete_efficiency_games": 14,
+  "complete_statistics_games": 14,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2
+  },
+  "rejected_events": [
+    {
+      "event_id": "310102028",
+      "teams": [
+        "Washington Redskins",
+        "New York Giants"
+      ],
+      "scores": [
+        14.0,
+        17.0
+      ],
+      "search_day": "20110102"
+    },
+    {
+      "event_id": "310102026",
+      "teams": [
+        "Seattle Seahawks",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        16.0,
+        6.0
+      ],
+      "search_day": "20110102"
+    }
+  ]
+}

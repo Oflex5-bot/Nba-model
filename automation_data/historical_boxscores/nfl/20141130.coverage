@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2014-11-30",
+  "expected_games": 12,
+  "matched_games": 10,
+  "unmatched_games": [
+    [
+      "indianapolis_colts",
+      "washington_football_team",
+      49.0,
+      27.0
+    ],
+    [
+      "saint_louis_rams",
+      "oakland_raiders",
+      52.0,
+      0.0
+    ]
+  ],
+  "cached_games": 10,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "400554292",
+      "teams": [
+        "Indianapolis Colts",
+        "Washington Redskins"
+      ],
+      "scores": [
+        49.0,
+        27.0
+      ],
+      "search_day": "20141130"
+    },
+    {
+      "event_id": "400554354",
+      "teams": [
+        "St. Louis Rams",
+        "Oakland Raiders"
+      ],
+      "scores": [
+        52.0,
+        0.0
+      ],
+      "search_day": "20141130"
+    }
+  ]
+}

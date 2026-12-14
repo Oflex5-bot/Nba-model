@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2015-10-11",
+  "expected_games": 12,
+  "matched_games": 10,
+  "unmatched_games": [
+    [
+      "atlanta_falcons",
+      "washington_football_team",
+      25.0,
+      19.0
+    ],
+    [
+      "green_bay_packers",
+      "saint_louis_rams",
+      24.0,
+      10.0
+    ]
+  ],
+  "cached_games": 10,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "400791495",
+      "teams": [
+        "Atlanta Falcons",
+        "Washington Redskins"
+      ],
+      "scores": [
+        25.0,
+        19.0
+      ],
+      "search_day": "20151011"
+    },
+    {
+      "event_id": "400791548",
+      "teams": [
+        "Green Bay Packers",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        24.0,
+        10.0
+      ],
+      "search_day": "20151011"
+    }
+  ]
+}

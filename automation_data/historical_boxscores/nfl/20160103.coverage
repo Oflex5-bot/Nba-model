@@ -1,0 +1,53 @@
+{
+  "sport": "nfl",
+  "date": "2016-01-03",
+  "expected_games": 16,
+  "matched_games": 14,
+  "unmatched_games": [
+    [
+      "dallas_cowboys",
+      "washington_football_team",
+      23.0,
+      34.0
+    ],
+    [
+      "san_francisco_49ers",
+      "saint_louis_rams",
+      19.0,
+      16.0
+    ]
+  ],
+  "cached_games": 14,
+  "complete_efficiency_games": 14,
+  "complete_statistics_games": 14,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2
+  },
+  "rejected_events": [
+    {
+      "event_id": "400791651",
+      "teams": [
+        "Dallas Cowboys",
+        "Washington Redskins"
+      ],
+      "scores": [
+        23.0,
+        34.0
+      ],
+      "search_day": "20160103"
+    },
+    {
+      "event_id": "400791691",
+      "teams": [
+        "San Francisco 49ers",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        19.0,
+        16.0
+      ],
+      "search_day": "20160103"
+    }
+  ]
+}

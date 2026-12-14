@@ -1,0 +1,47 @@
+{
+  "sport": "nfl",
+  "date": "2011-12-11",
+  "expected_games": 14,
+  "matched_games": 13,
+  "unmatched_games": [
+    [
+      "washington_football_team",
+      "new_england_patriots",
+      27.0,
+      34.0
+    ]
+  ],
+  "cached_games": 13,
+  "complete_efficiency_games": 13,
+  "complete_statistics_games": 13,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2
+  },
+  "rejected_events": [
+    {
+      "event_id": "311211028",
+      "teams": [
+        "Washington Redskins",
+        "New England Patriots"
+      ],
+      "scores": [
+        27.0,
+        34.0
+      ],
+      "search_day": "20111211"
+    },
+    {
+      "event_id": "311212026",
+      "teams": [
+        "Seattle Seahawks",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        30.0,
+        13.0
+      ],
+      "search_day": "20111212"
+    }
+  ]
+}

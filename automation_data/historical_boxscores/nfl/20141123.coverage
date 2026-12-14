@@ -1,0 +1,55 @@
+{
+  "sport": "nfl",
+  "date": "2014-11-23",
+  "expected_games": 12,
+  "matched_games": 10,
+  "unmatched_games": [
+    [
+      "san_diego_chargers",
+      "saint_louis_rams",
+      27.0,
+      24.0
+    ],
+    [
+      "san_francisco_49ers",
+      "washington_football_team",
+      17.0,
+      13.0
+    ]
+  ],
+  "cached_games": 10,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "skipped_events": 1,
+    "already_cached": 2
+  },
+  "rejected_events": [
+    {
+      "event_id": "400554360",
+      "teams": [
+        "San Diego Chargers",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        27.0,
+        24.0
+      ],
+      "search_day": "20141123"
+    },
+    {
+      "event_id": "400554365",
+      "teams": [
+        "San Francisco 49ers",
+        "Washington Redskins"
+      ],
+      "scores": [
+        17.0,
+        13.0
+      ],
+      "search_day": "20141123"
+    }
+  ]
+}

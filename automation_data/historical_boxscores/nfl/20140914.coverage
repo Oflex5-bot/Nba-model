@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2014-09-14",
+  "expected_games": 14,
+  "matched_games": 12,
+  "unmatched_games": [
+    [
+      "tampa_bay_buccaneers",
+      "saint_louis_rams",
+      17.0,
+      19.0
+    ],
+    [
+      "washington_football_team",
+      "jacksonville_jaguars",
+      41.0,
+      10.0
+    ]
+  ],
+  "cached_games": 12,
+  "complete_efficiency_games": 12,
+  "complete_statistics_games": 12,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "400554202",
+      "teams": [
+        "Washington Redskins",
+        "Jacksonville Jaguars"
+      ],
+      "scores": [
+        41.0,
+        10.0
+      ],
+      "search_day": "20140914"
+    },
+    {
+      "event_id": "400554274",
+      "teams": [
+        "Tampa Bay Buccaneers",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        17.0,
+        19.0
+      ],
+      "search_day": "20140914"
+    }
+  ]
+}

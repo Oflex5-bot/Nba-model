@@ -1,0 +1,36 @@
+{
+  "sport": "nfl",
+  "date": "2022-01-02",
+  "expected_games": 15,
+  "matched_games": 14,
+  "unmatched_games": [
+    [
+      "washington_football_team",
+      "philadelphia_eagles",
+      16.0,
+      20.0
+    ]
+  ],
+  "cached_games": 14,
+  "complete_efficiency_games": 14,
+  "complete_statistics_games": 14,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 1,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "401326578",
+      "teams": [
+        "Washington Commanders",
+        "Philadelphia Eagles"
+      ],
+      "scores": [
+        16.0,
+        20.0
+      ],
+      "search_day": "20220102"
+    }
+  ]
+}

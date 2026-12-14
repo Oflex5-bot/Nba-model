@@ -1,0 +1,48 @@
+{
+  "sport": "nfl",
+  "date": "2009-12-20",
+  "expected_games": 13,
+  "matched_games": 12,
+  "unmatched_games": [
+    [
+      "saint_louis_rams",
+      "houston_texans",
+      13.0,
+      16.0
+    ]
+  ],
+  "cached_games": 12,
+  "complete_efficiency_games": 12,
+  "complete_statistics_games": 12,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "291220014",
+      "teams": [
+        "St. Louis Rams",
+        "Houston Texans"
+      ],
+      "scores": [
+        13.0,
+        16.0
+      ],
+      "search_day": "20091220"
+    },
+    {
+      "event_id": "291221028",
+      "teams": [
+        "Washington Redskins",
+        "New York Giants"
+      ],
+      "scores": [
+        12.0,
+        45.0
+      ],
+      "search_day": "20091221"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2008-09-21",
+  "expected_games": 15,
+  "matched_games": 13,
+  "unmatched_games": [
+    [
+      "seattle_seahawks",
+      "saint_louis_rams",
+      37.0,
+      13.0
+    ],
+    [
+      "washington_football_team",
+      "arizona_cardinals",
+      24.0,
+      17.0
+    ]
+  ],
+  "cached_games": 13,
+  "complete_efficiency_games": 13,
+  "complete_statistics_games": 13,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "280921028",
+      "teams": [
+        "Washington Redskins",
+        "Arizona Cardinals"
+      ],
+      "scores": [
+        24.0,
+        17.0
+      ],
+      "search_day": "20080921"
+    },
+    {
+      "event_id": "280921026",
+      "teams": [
+        "Seattle Seahawks",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        37.0,
+        13.0
+      ],
+      "search_day": "20080921"
+    }
+  ]
+}

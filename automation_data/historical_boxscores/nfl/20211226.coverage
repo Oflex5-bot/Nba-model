@@ -1,0 +1,36 @@
+{
+  "sport": "nfl",
+  "date": "2021-12-26",
+  "expected_games": 12,
+  "matched_games": 11,
+  "unmatched_games": [
+    [
+      "dallas_cowboys",
+      "washington_football_team",
+      56.0,
+      14.0
+    ]
+  ],
+  "cached_games": 11,
+  "complete_efficiency_games": 11,
+  "complete_statistics_games": 11,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 1,
+    "already_cached": 3
+  },
+  "rejected_events": [
+    {
+      "event_id": "401326567",
+      "teams": [
+        "Dallas Cowboys",
+        "Washington Commanders"
+      ],
+      "scores": [
+        56.0,
+        14.0
+      ],
+      "search_day": "20211226"
+    }
+  ]
+}

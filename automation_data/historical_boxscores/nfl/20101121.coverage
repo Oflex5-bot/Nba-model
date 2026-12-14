@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2010-11-21",
+  "expected_games": 14,
+  "matched_games": 12,
+  "unmatched_games": [
+    [
+      "saint_louis_rams",
+      "atlanta_falcons",
+      17.0,
+      34.0
+    ],
+    [
+      "tennessee_titans",
+      "washington_football_team",
+      16.0,
+      19.0
+    ]
+  ],
+  "cached_games": 12,
+  "complete_efficiency_games": 12,
+  "complete_statistics_games": 12,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "301121010",
+      "teams": [
+        "Tennessee Titans",
+        "Washington Redskins"
+      ],
+      "scores": [
+        16.0,
+        19.0
+      ],
+      "search_day": "20101121"
+    },
+    {
+      "event_id": "301121014",
+      "teams": [
+        "St. Louis Rams",
+        "Atlanta Falcons"
+      ],
+      "scores": [
+        17.0,
+        34.0
+      ],
+      "search_day": "20101121"
+    }
+  ]
+}

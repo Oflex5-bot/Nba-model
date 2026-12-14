@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2014-11-02",
+  "expected_games": 11,
+  "matched_games": 9,
+  "unmatched_games": [
+    [
+      "minnesota_vikings",
+      "washington_football_team",
+      29.0,
+      26.0
+    ],
+    [
+      "san_francisco_49ers",
+      "saint_louis_rams",
+      10.0,
+      13.0
+    ]
+  ],
+  "cached_games": 9,
+  "complete_efficiency_games": 9,
+  "complete_statistics_games": 9,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "400554351",
+      "teams": [
+        "Minnesota Vikings",
+        "Washington Redskins"
+      ],
+      "scores": [
+        29.0,
+        26.0
+      ],
+      "search_day": "20141102"
+    },
+    {
+      "event_id": "400554377",
+      "teams": [
+        "San Francisco 49ers",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        10.0,
+        13.0
+      ],
+      "search_day": "20141102"
+    }
+  ]
+}

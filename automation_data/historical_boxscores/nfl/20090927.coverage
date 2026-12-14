@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2009-09-27",
+  "expected_games": 15,
+  "matched_games": 13,
+  "unmatched_games": [
+    [
+      "detroit_lions",
+      "washington_football_team",
+      19.0,
+      14.0
+    ],
+    [
+      "saint_louis_rams",
+      "green_bay_packers",
+      17.0,
+      36.0
+    ]
+  ],
+  "cached_games": 13,
+  "complete_efficiency_games": 13,
+  "complete_statistics_games": 13,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "290927008",
+      "teams": [
+        "Detroit Lions",
+        "Washington Redskins"
+      ],
+      "scores": [
+        19.0,
+        14.0
+      ],
+      "search_day": "20090927"
+    },
+    {
+      "event_id": "290927014",
+      "teams": [
+        "St. Louis Rams",
+        "Green Bay Packers"
+      ],
+      "scores": [
+        17.0,
+        36.0
+      ],
+      "search_day": "20090927"
+    }
+  ]
+}

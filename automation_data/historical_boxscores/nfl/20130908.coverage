@@ -1,0 +1,48 @@
+{
+  "sport": "nfl",
+  "date": "2013-09-08",
+  "expected_games": 13,
+  "matched_games": 12,
+  "unmatched_games": [
+    [
+      "saint_louis_rams",
+      "arizona_cardinals",
+      27.0,
+      24.0
+    ]
+  ],
+  "cached_games": 12,
+  "complete_efficiency_games": 12,
+  "complete_statistics_games": 12,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "330908014",
+      "teams": [
+        "St. Louis Rams",
+        "Arizona Cardinals"
+      ],
+      "scores": [
+        27.0,
+        24.0
+      ],
+      "search_day": "20130908"
+    },
+    {
+      "event_id": "330909028",
+      "teams": [
+        "Washington Redskins",
+        "Philadelphia Eagles"
+      ],
+      "scores": [
+        27.0,
+        33.0
+      ],
+      "search_day": "20130909"
+    }
+  ]
+}

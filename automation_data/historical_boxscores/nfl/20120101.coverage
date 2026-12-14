@@ -1,0 +1,53 @@
+{
+  "sport": "nfl",
+  "date": "2012-01-01",
+  "expected_games": 16,
+  "matched_games": 14,
+  "unmatched_games": [
+    [
+      "philadelphia_eagles",
+      "washington_football_team",
+      34.0,
+      10.0
+    ],
+    [
+      "saint_louis_rams",
+      "san_francisco_49ers",
+      27.0,
+      34.0
+    ]
+  ],
+  "cached_games": 14,
+  "complete_efficiency_games": 14,
+  "complete_statistics_games": 14,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2
+  },
+  "rejected_events": [
+    {
+      "event_id": "320101014",
+      "teams": [
+        "St. Louis Rams",
+        "San Francisco 49ers"
+      ],
+      "scores": [
+        27.0,
+        34.0
+      ],
+      "search_day": "20120101"
+    },
+    {
+      "event_id": "320101021",
+      "teams": [
+        "Philadelphia Eagles",
+        "Washington Redskins"
+      ],
+      "scores": [
+        34.0,
+        10.0
+      ],
+      "search_day": "20120101"
+    }
+  ]
+}

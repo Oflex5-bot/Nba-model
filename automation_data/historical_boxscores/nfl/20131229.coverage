@@ -1,0 +1,53 @@
+{
+  "sport": "nfl",
+  "date": "2013-12-29",
+  "expected_games": 16,
+  "matched_games": 14,
+  "unmatched_games": [
+    [
+      "new_york_giants",
+      "washington_football_team",
+      20.0,
+      6.0
+    ],
+    [
+      "seattle_seahawks",
+      "saint_louis_rams",
+      27.0,
+      9.0
+    ]
+  ],
+  "cached_games": 14,
+  "complete_efficiency_games": 14,
+  "complete_statistics_games": 14,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2
+  },
+  "rejected_events": [
+    {
+      "event_id": "331229019",
+      "teams": [
+        "New York Giants",
+        "Washington Redskins"
+      ],
+      "scores": [
+        20.0,
+        6.0
+      ],
+      "search_day": "20131229"
+    },
+    {
+      "event_id": "331229026",
+      "teams": [
+        "Seattle Seahawks",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        27.0,
+        9.0
+      ],
+      "search_day": "20131229"
+    }
+  ]
+}

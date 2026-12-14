@@ -1,0 +1,35 @@
+{
+  "sport": "nfl",
+  "date": "2023-01-01",
+  "expected_games": 14,
+  "matched_games": 13,
+  "unmatched_games": [
+    [
+      "washington_football_team",
+      "cleveland_browns",
+      10.0,
+      24.0
+    ]
+  ],
+  "cached_games": 13,
+  "complete_efficiency_games": 13,
+  "complete_statistics_games": 13,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "401437942",
+      "teams": [
+        "Washington Commanders",
+        "Cleveland Browns"
+      ],
+      "scores": [
+        10.0,
+        24.0
+      ],
+      "search_day": "20230101"
+    }
+  ]
+}

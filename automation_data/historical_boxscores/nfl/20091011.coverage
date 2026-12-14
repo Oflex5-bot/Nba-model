@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2009-10-11",
+  "expected_games": 13,
+  "matched_games": 11,
+  "unmatched_games": [
+    [
+      "carolina_panthers",
+      "washington_football_team",
+      20.0,
+      17.0
+    ],
+    [
+      "saint_louis_rams",
+      "minnesota_vikings",
+      10.0,
+      38.0
+    ]
+  ],
+  "cached_games": 11,
+  "complete_efficiency_games": 11,
+  "complete_statistics_games": 11,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "291011014",
+      "teams": [
+        "St. Louis Rams",
+        "Minnesota Vikings"
+      ],
+      "scores": [
+        10.0,
+        38.0
+      ],
+      "search_day": "20091011"
+    },
+    {
+      "event_id": "291011029",
+      "teams": [
+        "Carolina Panthers",
+        "Washington Redskins"
+      ],
+      "scores": [
+        20.0,
+        17.0
+      ],
+      "search_day": "20091011"
+    }
+  ]
+}

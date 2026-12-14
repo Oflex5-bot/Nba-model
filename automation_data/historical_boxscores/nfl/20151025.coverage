@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2015-10-25",
+  "expected_games": 12,
+  "matched_games": 10,
+  "unmatched_games": [
+    [
+      "saint_louis_rams",
+      "cleveland_browns",
+      24.0,
+      6.0
+    ],
+    [
+      "washington_football_team",
+      "tampa_bay_buccaneers",
+      31.0,
+      30.0
+    ]
+  ],
+  "cached_games": 10,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "400791529",
+      "teams": [
+        "St. Louis Rams",
+        "Cleveland Browns"
+      ],
+      "scores": [
+        24.0,
+        6.0
+      ],
+      "search_day": "20151025"
+    },
+    {
+      "event_id": "400791511",
+      "teams": [
+        "Washington Redskins",
+        "Tampa Bay Buccaneers"
+      ],
+      "scores": [
+        31.0,
+        30.0
+      ],
+      "search_day": "20151025"
+    }
+  ]
+}

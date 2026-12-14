@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2008-12-07",
+  "expected_games": 14,
+  "matched_games": 12,
+  "unmatched_games": [
+    [
+      "arizona_cardinals",
+      "saint_louis_rams",
+      34.0,
+      10.0
+    ],
+    [
+      "baltimore_ravens",
+      "washington_football_team",
+      24.0,
+      10.0
+    ]
+  ],
+  "cached_games": 12,
+  "complete_efficiency_games": 12,
+  "complete_statistics_games": 12,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "281207022",
+      "teams": [
+        "Arizona Cardinals",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        34.0,
+        10.0
+      ],
+      "search_day": "20081207"
+    },
+    {
+      "event_id": "281207033",
+      "teams": [
+        "Baltimore Ravens",
+        "Washington Redskins"
+      ],
+      "scores": [
+        24.0,
+        10.0
+      ],
+      "search_day": "20081207"
+    }
+  ]
+}
