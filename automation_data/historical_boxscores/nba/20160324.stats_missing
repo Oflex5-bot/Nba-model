@@ -1,0 +1,64 @@
+{
+  "sport": "nba",
+  "date": "2016-03-24",
+  "expected_games": 5,
+  "matched_games": 5,
+  "unmatched_games": [],
+  "cached_games": 5,
+  "complete_efficiency_games": 3,
+  "complete_statistics_games": 3,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "new_verified_games": 5,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2
+  },
+  "games": [
+    {
+      "event_id": "400828955",
+      "teams": [
+        "indiana_pacers",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "indiana_pacers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "11": []
+      }
+    },
+    {
+      "event_id": "400828957",
+      "teams": [
+        "new_york_knicks",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "new_york_knicks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "18": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "sport": "nba",
+  "date": "2013-12-01",
+  "expected_games": 8,
+  "matched_games": 7,
+  "unmatched_games": [
+    [
+      "miami_heat",
+      "charlotte_hornets",
+      99.0,
+      98.0
+    ]
+  ],
+  "cached_games": 7,
+  "complete_efficiency_games": 6,
+  "complete_statistics_games": 6,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 7,
+    "unrelated_or_unmatched_event": 6,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "already_cached": 7
+  },
+  "games": [
+    {
+      "event_id": "400489127",
+      "teams": [
+        "new_york_knicks",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "new_york_knicks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "18": []
+      }
+    }
+  ]
+}

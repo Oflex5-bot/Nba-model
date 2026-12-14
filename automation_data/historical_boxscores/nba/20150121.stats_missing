@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2015-01-21",
+  "expected_games": 12,
+  "matched_games": 12,
+  "unmatched_games": [],
+  "cached_games": 12,
+  "complete_efficiency_games": 11,
+  "complete_statistics_games": 11,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 12,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400578924",
+      "teams": [
+        "new_orleans_pelicans",
+        "los_angeles_lakers"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "los_angeles_lakers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "13": [],
+        "3": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2015-02-09",
+  "expected_games": 9,
+  "matched_games": 9,
+  "unmatched_games": [],
+  "cached_games": 9,
+  "complete_efficiency_games": 8,
+  "complete_statistics_games": 8,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 9,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400579072",
+      "teams": [
+        "new_orleans_pelicans",
+        "utah_jazz"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "utah_jazz": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "26": [],
+        "3": []
+      }
+    }
+  ]
+}

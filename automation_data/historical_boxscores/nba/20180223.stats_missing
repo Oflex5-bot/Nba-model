@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2018-02-23",
+  "expected_games": 11,
+  "matched_games": 11,
+  "unmatched_games": [],
+  "cached_games": 11,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 11,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400975625",
+      "teams": [
+        "new_orleans_pelicans",
+        "miami_heat"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "miami_heat": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "14": [],
+        "3": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2016-01-03",
+  "expected_games": 5,
+  "matched_games": 5,
+  "unmatched_games": [],
+  "cached_games": 5,
+  "complete_efficiency_games": 4,
+  "complete_statistics_games": 4,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 5,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400828394",
+      "teams": [
+        "toronto_raptors",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "toronto_raptors": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "28": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "sport": "nba",
+  "date": "2013-11-08",
+  "expected_games": 12,
+  "matched_games": 11,
+  "unmatched_games": [
+    [
+      "charlotte_hornets",
+      "new_york_knicks",
+      91.0,
+      101.0
+    ]
+  ],
+  "cached_games": 11,
+  "complete_efficiency_games": 9,
+  "complete_statistics_games": 9,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 10,
+    "new_verified_games": 11,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2,
+    "already_cached": 3
+  },
+  "games": [
+    {
+      "event_id": "400488952",
+      "teams": [
+        "chicago_bulls",
+        "utah_jazz"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "utah_jazz": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "26": [],
+        "4": []
+      }
+    },
+    {
+      "event_id": "400488954",
+      "teams": [
+        "new_orleans_pelicans",
+        "los_angeles_lakers"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "los_angeles_lakers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "13": [],
+        "3": []
+      }
+    }
+  ]
+}

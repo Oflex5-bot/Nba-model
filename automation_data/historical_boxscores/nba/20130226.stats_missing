@@ -1,0 +1,56 @@
+{
+  "sport": "nba",
+  "date": "2013-02-26",
+  "expected_games": 8,
+  "matched_games": 6,
+  "unmatched_games": [
+    [
+      "los_angeles_clippers",
+      "charlotte_hornets",
+      106.0,
+      84.0
+    ],
+    [
+      "new_orleans_pelicans",
+      "brooklyn_nets",
+      97.0,
+      101.0
+    ]
+  ],
+  "cached_games": 6,
+  "complete_efficiency_games": 5,
+  "complete_statistics_games": 5,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 6,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "unrelated_or_unmatched_event": 12,
+    "already_cached": 4
+  },
+  "games": [
+    {
+      "event_id": "400278566",
+      "teams": [
+        "chicago_bulls",
+        "cleveland_cavaliers"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "cleveland_cavaliers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "5": [],
+        "4": []
+      }
+    }
+  ]
+}

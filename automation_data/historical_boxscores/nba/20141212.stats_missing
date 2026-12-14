@@ -1,0 +1,64 @@
+{
+  "sport": "nba",
+  "date": "2014-12-12",
+  "expected_games": 12,
+  "matched_games": 12,
+  "unmatched_games": [],
+  "cached_games": 12,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "new_verified_games": 12,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2
+  },
+  "games": [
+    {
+      "event_id": "400578620",
+      "teams": [
+        "chicago_bulls",
+        "portland_trail_blazers"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "portland_trail_blazers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "22": [],
+        "4": []
+      }
+    },
+    {
+      "event_id": "400578628",
+      "teams": [
+        "new_orleans_pelicans",
+        "cleveland_cavaliers"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "cleveland_cavaliers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "5": [],
+        "3": []
+      }
+    }
+  ]
+}

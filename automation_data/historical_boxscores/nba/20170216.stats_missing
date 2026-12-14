@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2017-02-16",
+  "expected_games": 2,
+  "matched_games": 2,
+  "unmatched_games": [],
+  "cached_games": 2,
+  "complete_efficiency_games": 1,
+  "complete_statistics_games": 1,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 2,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400900255",
+      "teams": [
+        "chicago_bulls",
+        "boston_celtics"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "boston_celtics": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2": [],
+        "4": []
+      }
+    }
+  ]
+}

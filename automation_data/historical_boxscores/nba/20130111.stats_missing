@@ -1,0 +1,56 @@
+{
+  "sport": "nba",
+  "date": "2013-01-11",
+  "expected_games": 11,
+  "matched_games": 9,
+  "unmatched_games": [
+    [
+      "new_orleans_pelicans",
+      "minnesota_timberwolves",
+      104.0,
+      92.0
+    ],
+    [
+      "toronto_raptors",
+      "charlotte_hornets",
+      99.0,
+      78.0
+    ]
+  ],
+  "cached_games": 9,
+  "complete_efficiency_games": 8,
+  "complete_statistics_games": 8,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 10,
+    "new_verified_games": 9,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "already_cached": 3
+  },
+  "games": [
+    {
+      "event_id": "400278254",
+      "teams": [
+        "new_york_knicks",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "new_york_knicks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "18": []
+      }
+    }
+  ]
+}

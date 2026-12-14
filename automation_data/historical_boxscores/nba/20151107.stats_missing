@@ -1,0 +1,64 @@
+{
+  "sport": "nba",
+  "date": "2015-11-07",
+  "expected_games": 9,
+  "matched_games": 9,
+  "unmatched_games": [],
+  "cached_games": 9,
+  "complete_efficiency_games": 7,
+  "complete_statistics_games": 7,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "new_verified_games": 9,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2
+  },
+  "games": [
+    {
+      "event_id": "400827972",
+      "teams": [
+        "chicago_bulls",
+        "minnesota_timberwolves"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "minnesota_timberwolves": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "16": [],
+        "4": []
+      }
+    },
+    {
+      "event_id": "400827975",
+      "teams": [
+        "dallas_mavericks",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "dallas_mavericks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "6": []
+      }
+    }
+  ]
+}

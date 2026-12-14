@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2016-03-12",
+  "expected_games": 10,
+  "matched_games": 10,
+  "unmatched_games": [],
+  "cached_games": 10,
+  "complete_efficiency_games": 9,
+  "complete_statistics_games": 9,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 10,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400828865",
+      "teams": [
+        "milwaukee_bucks",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "milwaukee_bucks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "15": []
+      }
+    }
+  ]
+}

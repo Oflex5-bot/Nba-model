@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2017-03-01",
+  "expected_games": 11,
+  "matched_games": 11,
+  "unmatched_games": [],
+  "cached_games": 11,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 11,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400899409",
+      "teams": [
+        "new_orleans_pelicans",
+        "detroit_pistons"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "detroit_pistons": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "8": [],
+        "3": []
+      }
+    }
+  ]
+}

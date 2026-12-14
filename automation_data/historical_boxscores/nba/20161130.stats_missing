@@ -1,0 +1,42 @@
+{
+  "sport": "nba",
+  "date": "2016-11-30",
+  "expected_games": 9,
+  "matched_games": 9,
+  "unmatched_games": [],
+  "cached_games": 9,
+  "complete_efficiency_games": 8,
+  "complete_statistics_games": 8,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "skipped_events": 1,
+    "new_verified_games": 9,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400899719",
+      "teams": [
+        "chicago_bulls",
+        "los_angeles_lakers"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "los_angeles_lakers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "13": [],
+        "4": []
+      }
+    }
+  ]
+}

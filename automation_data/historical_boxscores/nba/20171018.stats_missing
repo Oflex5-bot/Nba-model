@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2017-10-18",
+  "expected_games": 11,
+  "matched_games": 11,
+  "unmatched_games": [],
+  "cached_games": 11,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 11,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400974704",
+      "teams": [
+        "memphis_grizzlies",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "memphis_grizzlies": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "29": []
+      }
+    }
+  ]
+}

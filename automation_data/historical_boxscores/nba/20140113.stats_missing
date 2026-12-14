@@ -1,0 +1,64 @@
+{
+  "sport": "nba",
+  "date": "2014-01-13",
+  "expected_games": 7,
+  "matched_games": 7,
+  "unmatched_games": [],
+  "cached_games": 7,
+  "complete_efficiency_games": 5,
+  "complete_statistics_games": 5,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "new_verified_games": 7,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2
+  },
+  "games": [
+    {
+      "event_id": "400489431",
+      "teams": [
+        "chicago_bulls",
+        "washington_wizards"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "washington_wizards": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "27": [],
+        "4": []
+      }
+    },
+    {
+      "event_id": "400489432",
+      "teams": [
+        "new_orleans_pelicans",
+        "san_antonio_spurs"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "san_antonio_spurs": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "24": [],
+        "3": []
+      }
+    }
+  ]
+}

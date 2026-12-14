@@ -885,7 +885,9 @@ def run(
 
             pending.append(day)
 
-        elif repair_partial and coverage.exists():
+        elif repair_partial and (coverage.exists() or
+            expected_by_day[day] - {existing_signature(g, expected_by_day[day])
+                for g in read_json(datafile, [])}):
 
             pending.append(day)
 
@@ -1074,8 +1076,6 @@ def run(
                     if event_id in seen:
                         continue
 
-                    seen.add(event_id)
-
                     owner = event_owners.get(event_id)
 
                     if owner and owner != stem:
@@ -1110,6 +1110,7 @@ def run(
 
                     if result is None:
 
+                        rejected.append({"event_id": event_id, "teams": [c["team"].get("displayName") for c in competitors], "scores": scores, "search_day": search_day})
                         diagnostics[
                             "unrelated_or_unmatched_event"
                         ] += 1
@@ -1143,6 +1144,7 @@ def run(
 
                             continue
 
+                    seen.add(event_id)
                     game = collect_game(
 
                         sport,
@@ -1274,6 +1276,7 @@ def run(
                     len(incomplete_games),
 
                 "diagnostics": dict(diagnostics),
+                "rejected_events": rejected,
 
             }
 
@@ -1436,6 +1439,9 @@ def run(
     # ========================================================
 
     all_games = {}
+    unmatched_cache_records = 0
+    duplicate_cache_records = 0
+    matched_by_day = defaultdict(set)
 
     for path in sorted(cache.glob("*.json")):
 
@@ -1443,10 +1449,16 @@ def run(
 
             event_id = str(game["id"])
 
-            all_games.setdefault(
-                event_id,
-                game,
-            )
+            day = pd.to_datetime(path.stem, format="%Y%m%d", utc=True, errors="coerce")
+            signature = existing_signature(game, expected_by_day.get(day, set()))
+            if signature is None:
+                unmatched_cache_records += 1
+                continue
+            if event_id in all_games or signature in matched_by_day[day]:
+                duplicate_cache_records += 1
+                continue
+            matched_by_day[day].add(signature)
+            all_games[event_id] = game
 
     frame = snapshots(
 
@@ -1521,6 +1533,10 @@ def run(
         "sport": sport,
 
         "cached_games": len(all_games),
+        "expected_games": sum(map(len, expected_by_day.values())),
+        "unmatched_expected_games": sum(len(expected_by_day[d] - matched_by_day[d]) for d in dates),
+        "excluded_unmatched_cache_records": unmatched_cache_records,
+        "excluded_duplicate_cache_records": duplicate_cache_records,
 
         "snapshots": len(frame),
 

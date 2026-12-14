@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2017-11-04",
+  "expected_games": 5,
+  "matched_games": 5,
+  "unmatched_games": [],
+  "cached_games": 5,
+  "complete_efficiency_games": 4,
+  "complete_statistics_games": 4,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 5,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400974884",
+      "teams": [
+        "chicago_bulls",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "4": []
+      }
+    }
+  ]
+}

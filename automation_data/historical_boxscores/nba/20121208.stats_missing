@@ -1,0 +1,56 @@
+{
+  "sport": "nba",
+  "date": "2012-12-08",
+  "expected_games": 10,
+  "matched_games": 8,
+  "unmatched_games": [
+    [
+      "charlotte_hornets",
+      "san_antonio_spurs",
+      102.0,
+      132.0
+    ],
+    [
+      "miami_heat",
+      "new_orleans_pelicans",
+      106.0,
+      90.0
+    ]
+  ],
+  "cached_games": 8,
+  "complete_efficiency_games": 7,
+  "complete_statistics_games": 7,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 8,
+    "unrelated_or_unmatched_event": 10,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "already_cached": 10
+  },
+  "games": [
+    {
+      "event_id": "400278008",
+      "teams": [
+        "chicago_bulls",
+        "new_york_knicks"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_york_knicks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "18": [],
+        "4": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "sport": "nba",
+  "date": "2013-02-04",
+  "expected_games": 8,
+  "matched_games": 7,
+  "unmatched_games": [
+    [
+      "miami_heat",
+      "charlotte_hornets",
+      99.0,
+      94.0
+    ]
+  ],
+  "cached_games": 7,
+  "complete_efficiency_games": 6,
+  "complete_statistics_games": 6,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 7,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "unrelated_or_unmatched_event": 6,
+    "already_cached": 3
+  },
+  "games": [
+    {
+      "event_id": "400440940",
+      "teams": [
+        "indiana_pacers",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "indiana_pacers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "11": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "sport": "nba",
+  "date": "2016-11-19",
+  "expected_games": 9,
+  "matched_games": 9,
+  "unmatched_games": [],
+  "cached_games": 9,
+  "complete_efficiency_games": 7,
+  "complete_statistics_games": 7,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "new_verified_games": 9,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2
+  },
+  "games": [
+    {
+      "event_id": "400899635",
+      "teams": [
+        "new_orleans_pelicans",
+        "charlotte_hornets"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "charlotte_hornets": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "30": [],
+        "3": []
+      }
+    },
+    {
+      "event_id": "400899642",
+      "teams": [
+        "los_angeles_clippers",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "los_angeles_clippers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "12": []
+      }
+    }
+  ]
+}

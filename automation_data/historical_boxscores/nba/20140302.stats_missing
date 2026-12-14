@@ -1,0 +1,50 @@
+{
+  "sport": "nba",
+  "date": "2014-03-02",
+  "expected_games": 7,
+  "matched_games": 6,
+  "unmatched_games": [
+    [
+      "oklahoma_city_thunder",
+      "charlotte_hornets",
+      116.0,
+      99.0
+    ]
+  ],
+  "cached_games": 6,
+  "complete_efficiency_games": 5,
+  "complete_statistics_games": 5,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 6,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "unrelated_or_unmatched_event": 9,
+    "already_cached": 9
+  },
+  "games": [
+    {
+      "event_id": "400489756",
+      "teams": [
+        "chicago_bulls",
+        "new_york_knicks"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_york_knicks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "18": [],
+        "4": []
+      }
+    }
+  ]
+}

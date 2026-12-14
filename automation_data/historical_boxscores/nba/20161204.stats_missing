@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2016-12-04",
+  "expected_games": 4,
+  "matched_games": 4,
+  "unmatched_games": [],
+  "cached_games": 4,
+  "complete_efficiency_games": 3,
+  "complete_statistics_games": 3,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 4,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400899743",
+      "teams": [
+        "oklahoma_city_thunder",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "oklahoma_city_thunder": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "25": []
+      }
+    }
+  ]
+}

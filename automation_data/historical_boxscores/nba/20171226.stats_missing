@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2017-12-26",
+  "expected_games": 8,
+  "matched_games": 8,
+  "unmatched_games": [],
+  "cached_games": 8,
+  "complete_efficiency_games": 7,
+  "complete_statistics_games": 7,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 8,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400975247",
+      "teams": [
+        "milwaukee_bucks",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "milwaukee_bucks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "15": []
+      }
+    }
+  ]
+}

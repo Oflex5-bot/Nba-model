@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2014-03-29",
+  "expected_games": 6,
+  "matched_games": 6,
+  "unmatched_games": [],
+  "cached_games": 6,
+  "complete_efficiency_games": 5,
+  "complete_statistics_games": 5,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 6,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400489965",
+      "teams": [
+        "san_antonio_spurs",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "san_antonio_spurs": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "24": []
+      }
+    }
+  ]
+}

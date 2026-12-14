@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2015-05-06",
+  "expected_games": 2,
+  "matched_games": 2,
+  "unmatched_games": [],
+  "cached_games": 2,
+  "complete_efficiency_games": 1,
+  "complete_statistics_games": 1,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 2,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400793122",
+      "teams": [
+        "cleveland_cavaliers",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "cleveland_cavaliers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "5": []
+      }
+    }
+  ]
+}

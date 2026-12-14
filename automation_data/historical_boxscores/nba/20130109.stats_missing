@@ -1,0 +1,56 @@
+{
+  "sport": "nba",
+  "date": "2013-01-09",
+  "expected_games": 11,
+  "matched_games": 9,
+  "unmatched_games": [
+    [
+      "charlotte_hornets",
+      "utah_jazz",
+      102.0,
+      112.0
+    ],
+    [
+      "new_orleans_pelicans",
+      "houston_rockets",
+      88.0,
+      79.0
+    ]
+  ],
+  "cached_games": 9,
+  "complete_efficiency_games": 8,
+  "complete_statistics_games": 8,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 9,
+    "unrelated_or_unmatched_event": 5,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "already_cached": 5
+  },
+  "games": [
+    {
+      "event_id": "400278240",
+      "teams": [
+        "chicago_bulls",
+        "milwaukee_bucks"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "milwaukee_bucks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "15": [],
+        "4": []
+      }
+    }
+  ]
+}

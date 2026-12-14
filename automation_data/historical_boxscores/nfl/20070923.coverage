@@ -1,0 +1,54 @@
+{
+  "sport": "nfl",
+  "date": "2007-09-23",
+  "expected_games": 15,
+  "matched_games": 13,
+  "unmatched_games": [
+    [
+      "tampa_bay_buccaneers",
+      "saint_louis_rams",
+      24.0,
+      3.0
+    ],
+    [
+      "washington_football_team",
+      "new_york_giants",
+      17.0,
+      24.0
+    ]
+  ],
+  "cached_games": 13,
+  "complete_efficiency_games": 13,
+  "complete_statistics_games": 13,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "270923027",
+      "teams": [
+        "Tampa Bay Buccaneers",
+        "St. Louis Rams"
+      ],
+      "scores": [
+        24.0,
+        3.0
+      ],
+      "search_day": "20070923"
+    },
+    {
+      "event_id": "270923028",
+      "teams": [
+        "Washington Redskins",
+        "New York Giants"
+      ],
+      "scores": [
+        17.0,
+        24.0
+      ],
+      "search_day": "20070923"
+    }
+  ]
+}

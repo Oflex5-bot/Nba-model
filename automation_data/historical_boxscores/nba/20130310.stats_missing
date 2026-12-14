@@ -1,0 +1,50 @@
+{
+  "sport": "nba",
+  "date": "2013-03-10",
+  "expected_games": 9,
+  "matched_games": 8,
+  "unmatched_games": [
+    [
+      "new_orleans_pelicans",
+      "portland_trail_blazers",
+      98.0,
+      96.0
+    ]
+  ],
+  "cached_games": 8,
+  "complete_efficiency_games": 7,
+  "complete_statistics_games": 7,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 8,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "unrelated_or_unmatched_event": 8,
+    "already_cached": 5
+  },
+  "games": [
+    {
+      "event_id": "400278655",
+      "teams": [
+        "los_angeles_lakers",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "los_angeles_lakers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "13": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "sport": "nba",
+  "date": "2016-11-25",
+  "expected_games": 15,
+  "matched_games": 15,
+  "unmatched_games": [],
+  "cached_games": 15,
+  "complete_efficiency_games": 13,
+  "complete_statistics_games": 13,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "new_verified_games": 15,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2
+  },
+  "games": [
+    {
+      "event_id": "400899679",
+      "teams": [
+        "philadelphia_76ers",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "philadelphia_76ers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "20": []
+      }
+    },
+    {
+      "event_id": "400899687",
+      "teams": [
+        "portland_trail_blazers",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "portland_trail_blazers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "22": []
+      }
+    }
+  ]
+}

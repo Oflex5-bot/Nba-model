@@ -1,0 +1,56 @@
+{
+  "sport": "nba",
+  "date": "2013-04-05",
+  "expected_games": 12,
+  "matched_games": 10,
+  "unmatched_games": [
+    [
+      "charlotte_hornets",
+      "miami_heat",
+      79.0,
+      89.0
+    ],
+    [
+      "utah_jazz",
+      "new_orleans_pelicans",
+      95.0,
+      83.0
+    ]
+  ],
+  "cached_games": 10,
+  "complete_efficiency_games": 9,
+  "complete_statistics_games": 9,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 10,
+    "unrelated_or_unmatched_event": 9,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "already_cached": 3
+  },
+  "games": [
+    {
+      "event_id": "400278851",
+      "teams": [
+        "chicago_bulls",
+        "orlando_magic"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "orlando_magic": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "19": [],
+        "4": []
+      }
+    }
+  ]
+}

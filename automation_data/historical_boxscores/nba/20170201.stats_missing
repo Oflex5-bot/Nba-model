@@ -1,0 +1,64 @@
+{
+  "sport": "nba",
+  "date": "2017-02-01",
+  "expected_games": 12,
+  "matched_games": 12,
+  "unmatched_games": [],
+  "cached_games": 12,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "new_verified_games": 12,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2
+  },
+  "games": [
+    {
+      "event_id": "400899400",
+      "teams": [
+        "detroit_pistons",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "detroit_pistons": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "8": []
+      }
+    },
+    {
+      "event_id": "400899433",
+      "teams": [
+        "oklahoma_city_thunder",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "oklahoma_city_thunder": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "25": []
+      }
+    }
+  ]
+}

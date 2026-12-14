@@ -1,0 +1,64 @@
+{
+  "sport": "nba",
+  "date": "2018-03-27",
+  "expected_games": 8,
+  "matched_games": 8,
+  "unmatched_games": [],
+  "cached_games": 8,
+  "complete_efficiency_games": 6,
+  "complete_statistics_games": 6,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "new_verified_games": 8,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2
+  },
+  "games": [
+    {
+      "event_id": "400975857",
+      "teams": [
+        "houston_rockets",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "houston_rockets": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "10": []
+      }
+    },
+    {
+      "event_id": "400975858",
+      "teams": [
+        "new_orleans_pelicans",
+        "portland_trail_blazers"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "portland_trail_blazers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "22": [],
+        "3": []
+      }
+    }
+  ]
+}

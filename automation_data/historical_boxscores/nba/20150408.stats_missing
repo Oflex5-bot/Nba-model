@@ -1,0 +1,64 @@
+{
+  "sport": "nba",
+  "date": "2015-04-08",
+  "expected_games": 13,
+  "matched_games": 13,
+  "unmatched_games": [],
+  "cached_games": 13,
+  "complete_efficiency_games": 11,
+  "complete_statistics_games": 11,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "new_verified_games": 13,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2
+  },
+  "games": [
+    {
+      "event_id": "400579453",
+      "teams": [
+        "orlando_magic",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "orlando_magic": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "19": []
+      }
+    },
+    {
+      "event_id": "400579458",
+      "teams": [
+        "memphis_grizzlies",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "memphis_grizzlies": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "29": []
+      }
+    }
+  ]
+}

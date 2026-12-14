@@ -1,0 +1,50 @@
+{
+  "sport": "nba",
+  "date": "2014-02-22",
+  "expected_games": 8,
+  "matched_games": 7,
+  "unmatched_games": [
+    [
+      "charlotte_hornets",
+      "memphis_grizzlies",
+      92.0,
+      89.0
+    ]
+  ],
+  "cached_games": 7,
+  "complete_efficiency_games": 6,
+  "complete_statistics_games": 6,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 10,
+    "new_verified_games": 7,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "already_cached": 9
+  },
+  "games": [
+    {
+      "event_id": "400489699",
+      "teams": [
+        "washington_wizards",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "washington_wizards": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "27": []
+      }
+    }
+  ]
+}

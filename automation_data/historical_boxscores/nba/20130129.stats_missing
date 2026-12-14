@@ -1,0 +1,96 @@
+{
+  "sport": "nba",
+  "date": "2013-01-29",
+  "expected_games": 4,
+  "matched_games": 3,
+  "unmatched_games": [
+    [
+      "los_angeles_lakers",
+      "new_orleans_pelicans",
+      111.0,
+      106.0
+    ]
+  ],
+  "cached_games": 3,
+  "complete_efficiency_games": 0,
+  "complete_statistics_games": 0,
+  "incomplete_statistics_games": 3,
+  "diagnostics": {
+    "new_verified_games": 3,
+    "missing_efficiency": 3,
+    "incomplete_statistics": 3,
+    "unrelated_or_unmatched_event": 14,
+    "already_cached": 6
+  },
+  "games": [
+    {
+      "event_id": "400278386",
+      "teams": [
+        "cleveland_cavaliers",
+        "golden_state_warriors"
+      ],
+      "missing_fields": {
+        "cleveland_cavaliers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "golden_state_warriors": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "9": [],
+        "5": []
+      }
+    },
+    {
+      "event_id": "400278387",
+      "teams": [
+        "detroit_pistons",
+        "milwaukee_bucks"
+      ],
+      "missing_fields": {
+        "detroit_pistons": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "milwaukee_bucks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "15": [],
+        "8": []
+      }
+    },
+    {
+      "event_id": "400278388",
+      "teams": [
+        "portland_trail_blazers",
+        "dallas_mavericks"
+      ],
+      "missing_fields": {
+        "portland_trail_blazers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "dallas_mavericks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "6": [],
+        "22": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "sport": "nba",
+  "date": "2017-10-26",
+  "expected_games": 5,
+  "matched_games": 5,
+  "unmatched_games": [],
+  "cached_games": 5,
+  "complete_efficiency_games": 3,
+  "complete_statistics_games": 3,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "new_verified_games": 5,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2
+  },
+  "games": [
+    {
+      "event_id": "400974816",
+      "teams": [
+        "chicago_bulls",
+        "atlanta_hawks"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "atlanta_hawks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "1": [],
+        "4": []
+      }
+    },
+    {
+      "event_id": "400974820",
+      "teams": [
+        "sacramento_kings",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "sacramento_kings": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "23": []
+      }
+    }
+  ]
+}

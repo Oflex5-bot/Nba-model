@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2016-01-31",
+  "expected_games": 7,
+  "matched_games": 7,
+  "unmatched_games": [],
+  "cached_games": 7,
+  "complete_efficiency_games": 6,
+  "complete_statistics_games": 6,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 7,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400828601",
+      "teams": [
+        "los_angeles_clippers",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "los_angeles_clippers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "12": []
+      }
+    }
+  ]
+}

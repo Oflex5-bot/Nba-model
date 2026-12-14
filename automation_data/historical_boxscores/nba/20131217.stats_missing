@@ -1,0 +1,50 @@
+{
+  "sport": "nba",
+  "date": "2013-12-17",
+  "expected_games": 5,
+  "matched_games": 4,
+  "unmatched_games": [
+    [
+      "charlotte_hornets",
+      "sacramento_kings",
+      95.0,
+      87.0
+    ]
+  ],
+  "cached_games": 4,
+  "complete_efficiency_games": 3,
+  "complete_statistics_games": 3,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 13,
+    "new_verified_games": 4,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "already_cached": 8
+  },
+  "games": [
+    {
+      "event_id": "400489241",
+      "teams": [
+        "golden_state_warriors",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "golden_state_warriors": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "9": []
+      }
+    }
+  ]
+}

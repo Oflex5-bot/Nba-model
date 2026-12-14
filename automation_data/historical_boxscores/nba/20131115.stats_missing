@@ -1,0 +1,50 @@
+{
+  "sport": "nba",
+  "date": "2013-11-15",
+  "expected_games": 11,
+  "matched_games": 10,
+  "unmatched_games": [
+    [
+      "cleveland_cavaliers",
+      "charlotte_hornets",
+      80.0,
+      86.0
+    ]
+  ],
+  "cached_games": 10,
+  "complete_efficiency_games": 9,
+  "complete_statistics_games": 9,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 10,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "unrelated_or_unmatched_event": 12,
+    "already_cached": 2
+  },
+  "games": [
+    {
+      "event_id": "400488999",
+      "teams": [
+        "toronto_raptors",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "toronto_raptors": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "28": []
+      }
+    }
+  ]
+}

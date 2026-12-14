@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2018-02-28",
+  "expected_games": 9,
+  "matched_games": 9,
+  "unmatched_games": [],
+  "cached_games": 9,
+  "complete_efficiency_games": 8,
+  "complete_statistics_games": 8,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 9,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400975666",
+      "teams": [
+        "san_antonio_spurs",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "san_antonio_spurs": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "24": []
+      }
+    }
+  ]
+}

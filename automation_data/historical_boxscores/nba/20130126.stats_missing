@@ -1,0 +1,50 @@
+{
+  "sport": "nba",
+  "date": "2013-01-26",
+  "expected_games": 10,
+  "matched_games": 9,
+  "unmatched_games": [
+    [
+      "charlotte_hornets",
+      "minnesota_timberwolves",
+      102.0,
+      101.0
+    ]
+  ],
+  "cached_games": 9,
+  "complete_efficiency_games": 8,
+  "complete_statistics_games": 8,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 9,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "unrelated_or_unmatched_event": 9,
+    "already_cached": 9
+  },
+  "games": [
+    {
+      "event_id": "400278364",
+      "teams": [
+        "washington_wizards",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "washington_wizards": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "27": []
+      }
+    }
+  ]
+}

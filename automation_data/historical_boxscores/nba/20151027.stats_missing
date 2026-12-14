@@ -1,0 +1,64 @@
+{
+  "sport": "nba",
+  "date": "2015-10-27",
+  "expected_games": 3,
+  "matched_games": 3,
+  "unmatched_games": [],
+  "cached_games": 3,
+  "complete_efficiency_games": 1,
+  "complete_statistics_games": 1,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "new_verified_games": 3,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2
+  },
+  "games": [
+    {
+      "event_id": "400827889",
+      "teams": [
+        "chicago_bulls",
+        "cleveland_cavaliers"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "cleveland_cavaliers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "5": [],
+        "4": []
+      }
+    },
+    {
+      "event_id": "400827890",
+      "teams": [
+        "golden_state_warriors",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "golden_state_warriors": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "9": []
+      }
+    }
+  ]
+}

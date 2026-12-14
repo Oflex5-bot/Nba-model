@@ -1,0 +1,56 @@
+{
+  "sport": "nba",
+  "date": "2013-03-06",
+  "expected_games": 14,
+  "matched_games": 12,
+  "unmatched_games": [
+    [
+      "charlotte_hornets",
+      "brooklyn_nets",
+      78.0,
+      99.0
+    ],
+    [
+      "new_orleans_pelicans",
+      "los_angeles_lakers",
+      102.0,
+      108.0
+    ]
+  ],
+  "cached_games": 12,
+  "complete_efficiency_games": 11,
+  "complete_statistics_games": 11,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 4,
+    "new_verified_games": 12,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "already_cached": 3
+  },
+  "games": [
+    {
+      "event_id": "400278629",
+      "teams": [
+        "san_antonio_spurs",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "san_antonio_spurs": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "24": []
+      }
+    }
+  ]
+}

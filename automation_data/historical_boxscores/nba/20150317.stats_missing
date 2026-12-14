@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2015-03-17",
+  "expected_games": 5,
+  "matched_games": 5,
+  "unmatched_games": [],
+  "cached_games": 5,
+  "complete_efficiency_games": 4,
+  "complete_statistics_games": 4,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 5,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400579295",
+      "teams": [
+        "new_orleans_pelicans",
+        "milwaukee_bucks"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "milwaukee_bucks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "15": [],
+        "3": []
+      }
+    }
+  ]
+}

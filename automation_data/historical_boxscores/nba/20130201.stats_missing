@@ -1,0 +1,50 @@
+{
+  "sport": "nba",
+  "date": "2013-02-01",
+  "expected_games": 12,
+  "matched_games": 11,
+  "unmatched_games": [
+    [
+      "denver_nuggets",
+      "new_orleans_pelicans",
+      113.0,
+      98.0
+    ]
+  ],
+  "cached_games": 11,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 11,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "unrelated_or_unmatched_event": 10,
+    "already_cached": 2
+  },
+  "games": [
+    {
+      "event_id": "400278407",
+      "teams": [
+        "brooklyn_nets",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "brooklyn_nets": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "17": []
+      }
+    }
+  ]
+}

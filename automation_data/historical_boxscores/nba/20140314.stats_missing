@@ -1,0 +1,50 @@
+{
+  "sport": "nba",
+  "date": "2014-03-14",
+  "expected_games": 10,
+  "matched_games": 9,
+  "unmatched_games": [
+    [
+      "charlotte_hornets",
+      "minnesota_timberwolves",
+      105.0,
+      93.0
+    ]
+  ],
+  "cached_games": 9,
+  "complete_efficiency_games": 8,
+  "complete_statistics_games": 8,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 7,
+    "new_verified_games": 9,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "already_cached": 3
+  },
+  "games": [
+    {
+      "event_id": "400489850",
+      "teams": [
+        "new_orleans_pelicans",
+        "portland_trail_blazers"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "portland_trail_blazers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "22": [],
+        "3": []
+      }
+    }
+  ]
+}

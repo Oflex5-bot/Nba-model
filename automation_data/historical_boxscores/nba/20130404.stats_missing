@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2013-04-04",
+  "expected_games": 3,
+  "matched_games": 3,
+  "unmatched_games": [],
+  "cached_games": 3,
+  "complete_efficiency_games": 2,
+  "complete_statistics_games": 2,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 3,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400278843",
+      "teams": [
+        "brooklyn_nets",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "brooklyn_nets": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "17": []
+      }
+    }
+  ]
+}

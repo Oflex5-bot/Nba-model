@@ -1,0 +1,64 @@
+{
+  "sport": "nba",
+  "date": "2016-02-10",
+  "expected_games": 12,
+  "matched_games": 12,
+  "unmatched_games": [],
+  "cached_games": 12,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "new_verified_games": 12,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2
+  },
+  "games": [
+    {
+      "event_id": "400828683",
+      "teams": [
+        "chicago_bulls",
+        "atlanta_hawks"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "atlanta_hawks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "1": [],
+        "4": []
+      }
+    },
+    {
+      "event_id": "400828685",
+      "teams": [
+        "new_orleans_pelicans",
+        "utah_jazz"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "utah_jazz": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "26": [],
+        "3": []
+      }
+    }
+  ]
+}

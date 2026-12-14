@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2016-12-20",
+  "expected_games": 11,
+  "matched_games": 11,
+  "unmatched_games": [],
+  "cached_games": 11,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 11,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400899860",
+      "teams": [
+        "philadelphia_76ers",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "philadelphia_76ers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "20": []
+      }
+    }
+  ]
+}

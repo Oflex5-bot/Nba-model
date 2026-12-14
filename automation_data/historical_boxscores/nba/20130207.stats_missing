@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2013-02-07",
+  "expected_games": 2,
+  "matched_games": 2,
+  "unmatched_games": [],
+  "cached_games": 2,
+  "complete_efficiency_games": 1,
+  "complete_statistics_games": 1,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 2,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400278454",
+      "teams": [
+        "denver_nuggets",
+        "chicago_bulls"
+      ],
+      "missing_fields": {
+        "denver_nuggets": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "4": [],
+        "7": []
+      }
+    }
+  ]
+}

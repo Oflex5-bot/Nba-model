@@ -1,0 +1,73 @@
+{
+  "sport": "nba",
+  "date": "2014-01-04",
+  "expected_games": 9,
+  "matched_games": 8,
+  "unmatched_games": [
+    [
+      "sacramento_kings",
+      "charlotte_hornets",
+      103.0,
+      113.0
+    ]
+  ],
+  "cached_games": 8,
+  "complete_efficiency_games": 6,
+  "complete_statistics_games": 6,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "new_verified_games": 8,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2,
+    "unrelated_or_unmatched_event": 8,
+    "already_cached": 7
+  },
+  "games": [
+    {
+      "event_id": "400489362",
+      "teams": [
+        "indiana_pacers",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "indiana_pacers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "11": []
+      }
+    },
+    {
+      "event_id": "400489365",
+      "teams": [
+        "chicago_bulls",
+        "atlanta_hawks"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "atlanta_hawks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "1": [],
+        "4": []
+      }
+    }
+  ]
+}

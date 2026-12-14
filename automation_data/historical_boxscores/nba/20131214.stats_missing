@@ -1,0 +1,50 @@
+{
+  "sport": "nba",
+  "date": "2013-12-14",
+  "expected_games": 8,
+  "matched_games": 7,
+  "unmatched_games": [
+    [
+      "charlotte_hornets",
+      "los_angeles_lakers",
+      85.0,
+      88.0
+    ]
+  ],
+  "cached_games": 7,
+  "complete_efficiency_games": 6,
+  "complete_statistics_games": 6,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 8,
+    "new_verified_games": 7,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "already_cached": 12
+  },
+  "games": [
+    {
+      "event_id": "400489219",
+      "teams": [
+        "chicago_bulls",
+        "toronto_raptors"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "toronto_raptors": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "28": [],
+        "4": []
+      }
+    }
+  ]
+}

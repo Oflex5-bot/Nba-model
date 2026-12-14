@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2016-04-02",
+  "expected_games": 5,
+  "matched_games": 5,
+  "unmatched_games": [],
+  "cached_games": 5,
+  "complete_efficiency_games": 4,
+  "complete_statistics_games": 4,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 5,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400829026",
+      "teams": [
+        "chicago_bulls",
+        "detroit_pistons"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "detroit_pistons": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "8": [],
+        "4": []
+      }
+    }
+  ]
+}

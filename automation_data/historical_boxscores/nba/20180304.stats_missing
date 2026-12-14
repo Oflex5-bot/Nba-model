@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2018-03-04",
+  "expected_games": 7,
+  "matched_games": 7,
+  "unmatched_games": [],
+  "cached_games": 7,
+  "complete_efficiency_games": 6,
+  "complete_statistics_games": 6,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 7,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400975692",
+      "teams": [
+        "dallas_mavericks",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "dallas_mavericks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "6": []
+      }
+    }
+  ]
+}

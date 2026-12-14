@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2018-03-22",
+  "expected_games": 6,
+  "matched_games": 6,
+  "unmatched_games": [],
+  "cached_games": 6,
+  "complete_efficiency_games": 5,
+  "complete_statistics_games": 5,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 6,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400975821",
+      "teams": [
+        "new_orleans_pelicans",
+        "los_angeles_lakers"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "los_angeles_lakers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "13": [],
+        "3": []
+      }
+    }
+  ]
+}

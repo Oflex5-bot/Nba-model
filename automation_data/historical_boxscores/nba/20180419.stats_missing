@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2018-04-19",
+  "expected_games": 3,
+  "matched_games": 3,
+  "unmatched_games": [],
+  "cached_games": 3,
+  "complete_efficiency_games": 2,
+  "complete_statistics_games": 2,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 3,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "401029461",
+      "teams": [
+        "new_orleans_pelicans",
+        "portland_trail_blazers"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "portland_trail_blazers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "22": [],
+        "3": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2021-05-20",
+  "expected_games": 1,
+  "matched_games": 1,
+  "unmatched_games": [],
+  "cached_games": 1,
+  "complete_efficiency_games": 0,
+  "complete_statistics_games": 0,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 1,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "401326993",
+      "teams": [
+        "washington_wizards",
+        "indiana_pacers"
+      ],
+      "missing_fields": {
+        "washington_wizards": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "indiana_pacers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "11": [],
+        "27": []
+      }
+    }
+  ]
+}

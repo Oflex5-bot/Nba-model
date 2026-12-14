@@ -1,0 +1,95 @@
+{
+  "sport": "ncaab",
+  "date": "2011-11-09",
+  "expected_games": 4,
+  "matched_games": 3,
+  "unmatched_games": [
+    [
+      "texas_am",
+      "liberty",
+      81.0,
+      59.0
+    ]
+  ],
+  "cached_games": 3,
+  "complete_efficiency_games": 0,
+  "complete_statistics_games": 0,
+  "incomplete_statistics_games": 3,
+  "diagnostics": {
+    "new_verified_games": 3,
+    "missing_efficiency": 3,
+    "incomplete_statistics": 3,
+    "unrelated_or_unmatched_event": 1
+  },
+  "games": [
+    {
+      "event_id": "313132599",
+      "teams": [
+        "st._john's",
+        "lehigh"
+      ],
+      "missing_fields": {
+        "st._john's": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "lehigh": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2329": [],
+        "2599": []
+      }
+    },
+    {
+      "event_id": "313130344",
+      "teams": [
+        "mississippi_state",
+        "akron"
+      ],
+      "missing_fields": {
+        "mississippi_state": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "akron": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2006": [],
+        "344": []
+      }
+    },
+    {
+      "event_id": "313130012",
+      "teams": [
+        "arizona",
+        "duquesne"
+      ],
+      "missing_fields": {
+        "arizona": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "duquesne": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2184": [],
+        "12": []
+      }
+    }
+  ]
+}

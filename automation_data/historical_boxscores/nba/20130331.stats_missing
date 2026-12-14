@@ -1,0 +1,50 @@
+{
+  "sport": "nba",
+  "date": "2013-03-31",
+  "expected_games": 5,
+  "matched_games": 4,
+  "unmatched_games": [
+    [
+      "new_orleans_pelicans",
+      "cleveland_cavaliers",
+      112.0,
+      92.0
+    ]
+  ],
+  "cached_games": 4,
+  "complete_efficiency_games": 3,
+  "complete_statistics_games": 3,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 4,
+    "unrelated_or_unmatched_event": 10,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "already_cached": 9
+  },
+  "games": [
+    {
+      "event_id": "400278817",
+      "teams": [
+        "chicago_bulls",
+        "detroit_pistons"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "detroit_pistons": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "8": [],
+        "4": []
+      }
+    }
+  ]
+}

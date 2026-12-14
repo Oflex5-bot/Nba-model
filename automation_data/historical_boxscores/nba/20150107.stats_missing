@@ -1,0 +1,64 @@
+{
+  "sport": "nba",
+  "date": "2015-01-07",
+  "expected_games": 13,
+  "matched_games": 13,
+  "unmatched_games": [],
+  "cached_games": 13,
+  "complete_efficiency_games": 11,
+  "complete_statistics_games": 11,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "new_verified_games": 13,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2
+  },
+  "games": [
+    {
+      "event_id": "400578814",
+      "teams": [
+        "charlotte_hornets",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "charlotte_hornets": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "30": []
+      }
+    },
+    {
+      "event_id": "400578820",
+      "teams": [
+        "chicago_bulls",
+        "utah_jazz"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "utah_jazz": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "26": [],
+        "4": []
+      }
+    }
+  ]
+}

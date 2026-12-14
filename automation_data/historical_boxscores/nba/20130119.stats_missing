@@ -1,0 +1,56 @@
+{
+  "sport": "nba",
+  "date": "2013-01-19",
+  "expected_games": 8,
+  "matched_games": 6,
+  "unmatched_games": [
+    [
+      "charlotte_hornets",
+      "sacramento_kings",
+      93.0,
+      97.0
+    ],
+    [
+      "new_orleans_pelicans",
+      "golden_state_warriors",
+      112.0,
+      116.0
+    ]
+  ],
+  "cached_games": 6,
+  "complete_efficiency_games": 5,
+  "complete_statistics_games": 5,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "unrelated_or_unmatched_event": 7,
+    "new_verified_games": 6,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "already_cached": 8
+  },
+  "games": [
+    {
+      "event_id": "400278315",
+      "teams": [
+        "chicago_bulls",
+        "memphis_grizzlies"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "memphis_grizzlies": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "29": [],
+        "4": []
+      }
+    }
+  ]
+}

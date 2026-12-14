@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2018-04-03",
+  "expected_games": 13,
+  "matched_games": 13,
+  "unmatched_games": [],
+  "cached_games": 13,
+  "complete_efficiency_games": 12,
+  "complete_statistics_games": 12,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 13,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400975906",
+      "teams": [
+        "chicago_bulls",
+        "charlotte_hornets"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "charlotte_hornets": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "30": [],
+        "4": []
+      }
+    }
+  ]
+}

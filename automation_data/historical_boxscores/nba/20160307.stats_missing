@@ -1,0 +1,64 @@
+{
+  "sport": "nba",
+  "date": "2016-03-07",
+  "expected_games": 7,
+  "matched_games": 7,
+  "unmatched_games": [],
+  "cached_games": 7,
+  "complete_efficiency_games": 5,
+  "complete_statistics_games": 5,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "new_verified_games": 7,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2
+  },
+  "games": [
+    {
+      "event_id": "400828827",
+      "teams": [
+        "chicago_bulls",
+        "milwaukee_bucks"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "milwaukee_bucks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "15": [],
+        "4": []
+      }
+    },
+    {
+      "event_id": "400828828",
+      "teams": [
+        "new_orleans_pelicans",
+        "sacramento_kings"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "sacramento_kings": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "23": [],
+        "3": []
+      }
+    }
+  ]
+}

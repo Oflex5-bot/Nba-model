@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2012-11-08",
+  "expected_games": 2,
+  "matched_games": 2,
+  "unmatched_games": [],
+  "cached_games": 2,
+  "complete_efficiency_games": 1,
+  "complete_statistics_games": 1,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 2,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400277786",
+      "teams": [
+        "chicago_bulls",
+        "oklahoma_city_thunder"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "oklahoma_city_thunder": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "25": [],
+        "4": []
+      }
+    }
+  ]
+}

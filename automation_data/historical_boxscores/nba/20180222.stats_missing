@@ -1,0 +1,41 @@
+{
+  "sport": "nba",
+  "date": "2018-02-22",
+  "expected_games": 6,
+  "matched_games": 6,
+  "unmatched_games": [],
+  "cached_games": 6,
+  "complete_efficiency_games": 5,
+  "complete_statistics_games": 5,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "new_verified_games": 6,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "games": [
+    {
+      "event_id": "400975616",
+      "teams": [
+        "chicago_bulls",
+        "philadelphia_76ers"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "philadelphia_76ers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "20": [],
+        "4": []
+      }
+    }
+  ]
+}
