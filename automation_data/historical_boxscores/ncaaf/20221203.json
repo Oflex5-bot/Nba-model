@@ -1,1 +1,727 @@
-[{"id": "401437036", "date": "2022-12-03T21:00Z", "rows": [{"Team": "georgia", "offensive_efficiency": 7.2465753424657535, "defensive_efficiency": 7.625, "pace": 73.0, "team_rating": 20.0}, {"Team": "lsu", "offensive_efficiency": 7.625, "defensive_efficiency": 7.2465753424657535, "pace": 72.0, "team_rating": -20.0}]}, {"id": "401437031", "date": "2022-12-04T01:00Z", "rows": [{"Team": "michigan", "offensive_efficiency": 7.0181818181818185, "defensive_efficiency": 5.428571428571429, "pace": 55.0, "team_rating": 21.0}, {"Team": "purdue", "offensive_efficiency": 5.428571428571429, "defensive_efficiency": 7.0181818181818185, "pace": 84.0, "team_rating": -21.0}]}, {"id": "401437030", "date": "2022-12-03T17:00Z", "rows": [{"Team": "tcu", "offensive_efficiency": 6.424657534246576, "defensive_efficiency": 5.315789473684211, "pace": 73.0, "team_rating": -3.0}, {"Team": "kansas_state", "offensive_efficiency": 5.315789473684211, "defensive_efficiency": 6.424657534246576, "pace": 76.0, "team_rating": 3.0}]}, {"id": "401437009", "date": "2022-12-04T01:00Z", "rows": [{"Team": "north_carolina", "offensive_efficiency": 4.886075949367089, "defensive_efficiency": 6.875, "pace": 79.0, "team_rating": -29.0}, {"Team": "clemson", "offensive_efficiency": 6.875, "defensive_efficiency": 4.886075949367089, "pace": 56.0, "team_rating": 29.0}]}, {"id": "401437008", "date": "2022-12-03T21:00Z", "rows": [{"Team": "tulane", "offensive_efficiency": 10.125, "defensive_efficiency": 4.270833333333333, "pace": 64.0, "team_rating": 17.0}, {"Team": "central_florida", "offensive_efficiency": 4.270833333333333, "defensive_efficiency": 10.125, "pace": 96.0, "team_rating": -17.0}]}, {"id": "401437033", "date": "2022-12-03T17:00Z", "rows": [{"Team": "ohio", "offensive_efficiency": 4.366666666666666, "defensive_efficiency": 5.492957746478873, "pace": 60.0, "team_rating": -10.0}, {"Team": "toledo", "offensive_efficiency": 5.492957746478873, "defensive_efficiency": 4.366666666666666, "pace": 71.0, "team_rating": 10.0}]}, {"id": "401506578", "date": "2022-12-03T20:00Z", "rows": [{"Team": "south_dakota_state", "offensive_efficiency": 6.537037037037037, "defensive_efficiency": 2.909090909090909, "pace": 54.0, "team_rating": 36.0}, {"Team": "delaware", "offensive_efficiency": 2.909090909090909, "defensive_efficiency": 6.537037037037037, "pace": 66.0, "team_rating": -36.0}]}, {"id": "401506690", "date": "2022-12-03T20:30Z", "rows": [{"Team": "n_dakota_state", "offensive_efficiency": 9.826923076923077, "defensive_efficiency": 4.379746835443038, "pace": 52.0, "team_rating": 23.0}, {"Team": "montana", "offensive_efficiency": 4.379746835443038, "defensive_efficiency": 9.826923076923077, "pace": 79.0, "team_rating": -23.0}]}, {"id": "401437034", "date": "2022-12-03T21:00Z", "rows": [{"Team": "boise_state", "offensive_efficiency": 4.720588235294118, "defensive_efficiency": 3.9516129032258065, "pace": 68.0, "team_rating": -12.0}, {"Team": "fresno_state", "offensive_efficiency": 3.9516129032258065, "defensive_efficiency": 4.720588235294118, "pace": 62.0, "team_rating": 12.0}]}, {"id": "401506577", "date": "2022-12-03T22:00Z", "rows": [{"Team": "sacramento_state", "offensive_efficiency": 5.7560975609756095, "defensive_efficiency": 4.829268292682927, "pace": 82.0, "team_rating": 7.0}, {"Team": "richmond", "offensive_efficiency": 4.829268292682927, "defensive_efficiency": 5.7560975609756095, "pace": 82.0, "team_rating": -7.0}]}, {"id": "401507088", "date": "2022-12-03T20:00Z", "rows": [{"Team": "new_mexico_st", "offensive_efficiency": 11.942307692307692, "defensive_efficiency": 2.41025641025641, "pace": 52.0, "team_rating": 62.0}, {"Team": "valparaiso", "offensive_efficiency": 2.41025641025641, "defensive_efficiency": 11.942307692307692, "pace": 78.0, "team_rating": -62.0}]}]
+[
+  {
+    "id": "401437036",
+    "date": "2022-12-03T21:00Z",
+    "rows": [
+      {
+        "Team": "georgia",
+        "offensive_efficiency": 7.2465753424657535,
+        "defensive_efficiency": 7.625,
+        "pace": 73.0,
+        "team_rating": 20.0
+      },
+      {
+        "Team": "lsu",
+        "offensive_efficiency": 7.625,
+        "defensive_efficiency": 7.2465753424657535,
+        "pace": 72.0,
+        "team_rating": -20.0
+      }
+    ]
+  },
+  {
+    "id": "401437031",
+    "date": "2022-12-04T01:00Z",
+    "rows": [
+      {
+        "Team": "michigan",
+        "offensive_efficiency": 7.0181818181818185,
+        "defensive_efficiency": 5.428571428571429,
+        "pace": 55.0,
+        "team_rating": 21.0
+      },
+      {
+        "Team": "purdue",
+        "offensive_efficiency": 5.428571428571429,
+        "defensive_efficiency": 7.0181818181818185,
+        "pace": 84.0,
+        "team_rating": -21.0
+      }
+    ]
+  },
+  {
+    "id": "401437030",
+    "date": "2022-12-03T17:00Z",
+    "rows": [
+      {
+        "Team": "tcu",
+        "offensive_efficiency": 6.424657534246576,
+        "defensive_efficiency": 5.315789473684211,
+        "pace": 73.0,
+        "team_rating": -3.0
+      },
+      {
+        "Team": "kansas_state",
+        "offensive_efficiency": 5.315789473684211,
+        "defensive_efficiency": 6.424657534246576,
+        "pace": 76.0,
+        "team_rating": 3.0
+      }
+    ]
+  },
+  {
+    "id": "401437009",
+    "date": "2022-12-04T01:00Z",
+    "rows": [
+      {
+        "Team": "north_carolina",
+        "offensive_efficiency": 4.886075949367089,
+        "defensive_efficiency": 6.875,
+        "pace": 79.0,
+        "team_rating": -29.0
+      },
+      {
+        "Team": "clemson",
+        "offensive_efficiency": 6.875,
+        "defensive_efficiency": 4.886075949367089,
+        "pace": 56.0,
+        "team_rating": 29.0
+      }
+    ]
+  },
+  {
+    "id": "401437008",
+    "date": "2022-12-03T21:00Z",
+    "rows": [
+      {
+        "Team": "tulane",
+        "offensive_efficiency": 10.125,
+        "defensive_efficiency": 4.270833333333333,
+        "pace": 64.0,
+        "team_rating": 17.0
+      },
+      {
+        "Team": "central_florida",
+        "offensive_efficiency": 4.270833333333333,
+        "defensive_efficiency": 10.125,
+        "pace": 96.0,
+        "team_rating": -17.0
+      }
+    ]
+  },
+  {
+    "id": "401437033",
+    "date": "2022-12-03T17:00Z",
+    "rows": [
+      {
+        "Team": "ohio",
+        "offensive_efficiency": 4.366666666666666,
+        "defensive_efficiency": 5.492957746478873,
+        "pace": 60.0,
+        "team_rating": -10.0
+      },
+      {
+        "Team": "toledo",
+        "offensive_efficiency": 5.492957746478873,
+        "defensive_efficiency": 4.366666666666666,
+        "pace": 71.0,
+        "team_rating": 10.0
+      }
+    ]
+  },
+  {
+    "id": "401506578",
+    "date": "2022-12-03T20:00Z",
+    "rows": [
+      {
+        "Team": "south_dakota_state",
+        "offensive_efficiency": 6.537037037037037,
+        "defensive_efficiency": 2.909090909090909,
+        "pace": 54.0,
+        "team_rating": 36.0
+      },
+      {
+        "Team": "delaware",
+        "offensive_efficiency": 2.909090909090909,
+        "defensive_efficiency": 6.537037037037037,
+        "pace": 66.0,
+        "team_rating": -36.0
+      }
+    ]
+  },
+  {
+    "id": "401506690",
+    "date": "2022-12-03T20:30Z",
+    "rows": [
+      {
+        "Team": "n_dakota_state",
+        "offensive_efficiency": 9.826923076923077,
+        "defensive_efficiency": 4.379746835443038,
+        "pace": 52.0,
+        "team_rating": 23.0
+      },
+      {
+        "Team": "montana",
+        "offensive_efficiency": 4.379746835443038,
+        "defensive_efficiency": 9.826923076923077,
+        "pace": 79.0,
+        "team_rating": -23.0
+      }
+    ]
+  },
+  {
+    "id": "401437034",
+    "date": "2022-12-03T21:00Z",
+    "rows": [
+      {
+        "Team": "boise_state",
+        "offensive_efficiency": 4.720588235294118,
+        "defensive_efficiency": 3.9516129032258065,
+        "pace": 68.0,
+        "team_rating": -12.0
+      },
+      {
+        "Team": "fresno_state",
+        "offensive_efficiency": 3.9516129032258065,
+        "defensive_efficiency": 4.720588235294118,
+        "pace": 62.0,
+        "team_rating": 12.0
+      }
+    ]
+  },
+  {
+    "id": "401506577",
+    "date": "2022-12-03T22:00Z",
+    "rows": [
+      {
+        "Team": "sacramento_state",
+        "offensive_efficiency": 5.7560975609756095,
+        "defensive_efficiency": 4.829268292682927,
+        "pace": 82.0,
+        "team_rating": 7.0
+      },
+      {
+        "Team": "richmond",
+        "offensive_efficiency": 4.829268292682927,
+        "defensive_efficiency": 5.7560975609756095,
+        "pace": 82.0,
+        "team_rating": -7.0
+      }
+    ]
+  },
+  {
+    "id": "401507088",
+    "date": "2022-12-03T20:00Z",
+    "rows": [
+      {
+        "Team": "new_mexico_st",
+        "offensive_efficiency": 11.942307692307692,
+        "defensive_efficiency": 2.41025641025641,
+        "pace": 52.0,
+        "team_rating": 62.0
+      },
+      {
+        "Team": "valparaiso",
+        "offensive_efficiency": 2.41025641025641,
+        "defensive_efficiency": 11.942307692307692,
+        "pace": 78.0,
+        "team_rating": -62.0
+      }
+    ]
+  },
+  {
+    "id": "401506610",
+    "date": "2022-12-03T17:00Z",
+    "scores": [
+      35.0,
+      19.0
+    ],
+    "team_ids": [
+      "107",
+      "160"
+    ],
+    "rows": [
+      {
+        "Team": "holy_cross",
+        "offensive_efficiency": 5.083333333333333,
+        "defensive_efficiency": 4.551724137931035,
+        "pace": 72.0,
+        "team_rating": 16.0
+      },
+      {
+        "Team": "new_hampshire",
+        "offensive_efficiency": 4.551724137931035,
+        "defensive_efficiency": 5.083333333333333,
+        "pace": 58.0,
+        "team_rating": -16.0
+      }
+    ],
+    "verified_match": true,
+    "efficiency_complete": true,
+    "statistics_complete": true,
+    "missing_fields": {
+      "holy_cross": [],
+      "new_hampshire": []
+    },
+    "available_boxscore_keys": {
+      "160": [
+        "1st Downs",
+        "3rd down efficiency",
+        "4th down efficiency",
+        "Comp/Att",
+        "Fumbles lost",
+        "Interceptions thrown",
+        "Passing",
+        "Penalties",
+        "Possession",
+        "Rushing",
+        "Rushing Attempts",
+        "Total Yards",
+        "Turnovers",
+        "Yards per pass",
+        "Yards per rush",
+        "completionAttempts",
+        "firstDowns",
+        "fourthDownEff",
+        "fumblesLost",
+        "interceptions",
+        "netPassingYards",
+        "possessionTime",
+        "rushingAttempts",
+        "rushingYards",
+        "thirdDownEff",
+        "totalPenaltiesYards",
+        "totalYards",
+        "turnovers",
+        "yardsPerPass",
+        "yardsPerRushAttempt"
+      ],
+      "107": [
+        "1st Downs",
+        "3rd down efficiency",
+        "4th down efficiency",
+        "Comp/Att",
+        "Fumbles lost",
+        "Interceptions thrown",
+        "Passing",
+        "Penalties",
+        "Possession",
+        "Rushing",
+        "Rushing Attempts",
+        "Total Yards",
+        "Turnovers",
+        "Yards per pass",
+        "Yards per rush",
+        "completionAttempts",
+        "firstDowns",
+        "fourthDownEff",
+        "fumblesLost",
+        "interceptions",
+        "netPassingYards",
+        "possessionTime",
+        "rushingAttempts",
+        "rushingYards",
+        "thirdDownEff",
+        "totalPenaltiesYards",
+        "totalYards",
+        "turnovers",
+        "yardsPerPass",
+        "yardsPerRushAttempt"
+      ]
+    }
+  },
+  {
+    "id": "401506571",
+    "date": "2022-12-03T19:00Z",
+    "scores": [
+      41.0,
+      38.0
+    ],
+    "team_ids": [
+      "2916",
+      "231"
+    ],
+    "rows": [
+      {
+        "Team": "incarnate_word",
+        "offensive_efficiency": 6.319587628865979,
+        "defensive_efficiency": 5.1875,
+        "pace": 97.0,
+        "team_rating": 3.0
+      },
+      {
+        "Team": "furman",
+        "offensive_efficiency": 5.1875,
+        "defensive_efficiency": 6.319587628865979,
+        "pace": 64.0,
+        "team_rating": -3.0
+      }
+    ],
+    "verified_match": true,
+    "efficiency_complete": true,
+    "statistics_complete": true,
+    "missing_fields": {
+      "incarnate_word": [],
+      "furman": []
+    },
+    "available_boxscore_keys": {
+      "231": [
+        "1st Downs",
+        "3rd down efficiency",
+        "4th down efficiency",
+        "Comp/Att",
+        "Fumbles lost",
+        "Interceptions thrown",
+        "Passing",
+        "Penalties",
+        "Possession",
+        "Rushing",
+        "Rushing Attempts",
+        "Total Yards",
+        "Turnovers",
+        "Yards per pass",
+        "Yards per rush",
+        "completionAttempts",
+        "firstDowns",
+        "fourthDownEff",
+        "fumblesLost",
+        "interceptions",
+        "netPassingYards",
+        "possessionTime",
+        "rushingAttempts",
+        "rushingYards",
+        "thirdDownEff",
+        "totalPenaltiesYards",
+        "totalYards",
+        "turnovers",
+        "yardsPerPass",
+        "yardsPerRushAttempt"
+      ],
+      "2916": [
+        "1st Downs",
+        "3rd down efficiency",
+        "4th down efficiency",
+        "Comp/Att",
+        "Fumbles lost",
+        "Interceptions thrown",
+        "Passing",
+        "Penalties",
+        "Possession",
+        "Rushing",
+        "Rushing Attempts",
+        "Total Yards",
+        "Turnovers",
+        "Yards per pass",
+        "Yards per rush",
+        "completionAttempts",
+        "firstDowns",
+        "fourthDownEff",
+        "fumblesLost",
+        "interceptions",
+        "netPassingYards",
+        "possessionTime",
+        "rushingAttempts",
+        "rushingYards",
+        "thirdDownEff",
+        "totalPenaltiesYards",
+        "totalYards",
+        "turnovers",
+        "yardsPerPass",
+        "yardsPerRushAttempt"
+      ]
+    }
+  },
+  {
+    "id": "401506611",
+    "date": "2022-12-03T20:00Z",
+    "scores": [
+      33.0,
+      25.0
+    ],
+    "team_ids": [
+      "147",
+      "2692"
+    ],
+    "rows": [
+      {
+        "Team": "montana_state",
+        "offensive_efficiency": 7.386666666666667,
+        "defensive_efficiency": 5.981132075471698,
+        "pace": 75.0,
+        "team_rating": 8.0
+      },
+      {
+        "Team": "weber_state",
+        "offensive_efficiency": 5.981132075471698,
+        "defensive_efficiency": 7.386666666666667,
+        "pace": 53.0,
+        "team_rating": -8.0
+      }
+    ],
+    "verified_match": true,
+    "efficiency_complete": true,
+    "statistics_complete": true,
+    "missing_fields": {
+      "montana_state": [],
+      "weber_state": []
+    },
+    "available_boxscore_keys": {
+      "2692": [
+        "1st Downs",
+        "3rd down efficiency",
+        "4th down efficiency",
+        "Comp/Att",
+        "Fumbles lost",
+        "Interceptions thrown",
+        "Passing",
+        "Penalties",
+        "Possession",
+        "Rushing",
+        "Rushing Attempts",
+        "Total Yards",
+        "Turnovers",
+        "Yards per pass",
+        "Yards per rush",
+        "completionAttempts",
+        "firstDowns",
+        "fourthDownEff",
+        "fumblesLost",
+        "interceptions",
+        "netPassingYards",
+        "possessionTime",
+        "rushingAttempts",
+        "rushingYards",
+        "thirdDownEff",
+        "totalPenaltiesYards",
+        "totalYards",
+        "turnovers",
+        "yardsPerPass",
+        "yardsPerRushAttempt"
+      ],
+      "147": [
+        "1st Downs",
+        "3rd down efficiency",
+        "4th down efficiency",
+        "Comp/Att",
+        "Fumbles lost",
+        "Interceptions thrown",
+        "Passing",
+        "Penalties",
+        "Possession",
+        "Rushing",
+        "Rushing Attempts",
+        "Total Yards",
+        "Turnovers",
+        "Yards per pass",
+        "Yards per rush",
+        "completionAttempts",
+        "firstDowns",
+        "fourthDownEff",
+        "fumblesLost",
+        "interceptions",
+        "netPassingYards",
+        "possessionTime",
+        "rushingAttempts",
+        "rushingYards",
+        "thirdDownEff",
+        "totalPenaltiesYards",
+        "totalYards",
+        "turnovers",
+        "yardsPerPass",
+        "yardsPerRushAttempt"
+      ]
+    }
+  },
+  {
+    "id": "401506655",
+    "date": "2022-12-03T20:00Z",
+    "scores": [
+      48.0,
+      42.0
+    ],
+    "team_ids": [
+      "2535",
+      "2545"
+    ],
+    "rows": [
+      {
+        "Team": "samford",
+        "offensive_efficiency": 6.3023255813953485,
+        "defensive_efficiency": 6.594936708860759,
+        "pace": 86.0,
+        "team_rating": 6.0
+      },
+      {
+        "Team": "se_louisiana",
+        "offensive_efficiency": 6.594936708860759,
+        "defensive_efficiency": 6.3023255813953485,
+        "pace": 79.0,
+        "team_rating": -6.0
+      }
+    ],
+    "verified_match": true,
+    "efficiency_complete": true,
+    "statistics_complete": true,
+    "missing_fields": {
+      "samford": [],
+      "se_louisiana": []
+    },
+    "available_boxscore_keys": {
+      "2545": [
+        "1st Downs",
+        "3rd down efficiency",
+        "4th down efficiency",
+        "Comp/Att",
+        "Fumbles lost",
+        "Interceptions thrown",
+        "Passing",
+        "Penalties",
+        "Possession",
+        "Rushing",
+        "Rushing Attempts",
+        "Total Yards",
+        "Turnovers",
+        "Yards per pass",
+        "Yards per rush",
+        "completionAttempts",
+        "firstDowns",
+        "fourthDownEff",
+        "fumblesLost",
+        "interceptions",
+        "netPassingYards",
+        "possessionTime",
+        "rushingAttempts",
+        "rushingYards",
+        "thirdDownEff",
+        "totalPenaltiesYards",
+        "totalYards",
+        "turnovers",
+        "yardsPerPass",
+        "yardsPerRushAttempt"
+      ],
+      "2535": [
+        "1st Downs",
+        "3rd down efficiency",
+        "4th down efficiency",
+        "Comp/Att",
+        "Fumbles lost",
+        "Interceptions thrown",
+        "Passing",
+        "Penalties",
+        "Possession",
+        "Rushing",
+        "Rushing Attempts",
+        "Total Yards",
+        "Turnovers",
+        "Yards per pass",
+        "Yards per rush",
+        "completionAttempts",
+        "firstDowns",
+        "fourthDownEff",
+        "fumblesLost",
+        "interceptions",
+        "netPassingYards",
+        "possessionTime",
+        "rushingAttempts",
+        "rushingYards",
+        "thirdDownEff",
+        "totalPenaltiesYards",
+        "totalYards",
+        "turnovers",
+        "yardsPerPass",
+        "yardsPerRushAttempt"
+      ]
+    }
+  },
+  {
+    "id": "401437132",
+    "date": "2022-12-03T21:00Z",
+    "scores": [
+      43.0,
+      24.0
+    ],
+    "team_ids": [
+      "2296",
+      "2582"
+    ],
+    "rows": [
+      {
+        "Team": "jackson_state",
+        "offensive_efficiency": 6.271428571428571,
+        "defensive_efficiency": 5.493333333333333,
+        "pace": 70.0,
+        "team_rating": 19.0
+      },
+      {
+        "Team": "southern",
+        "offensive_efficiency": 5.493333333333333,
+        "defensive_efficiency": 6.271428571428571,
+        "pace": 75.0,
+        "team_rating": -19.0
+      }
+    ],
+    "verified_match": true,
+    "efficiency_complete": true,
+    "statistics_complete": true,
+    "missing_fields": {
+      "jackson_state": [],
+      "southern": []
+    },
+    "available_boxscore_keys": {
+      "2582": [
+        "1st Downs",
+        "3rd down efficiency",
+        "4th down efficiency",
+        "Comp/Att",
+        "Fumbles lost",
+        "Interceptions thrown",
+        "Passing",
+        "Penalties",
+        "Possession",
+        "Rushing",
+        "Rushing Attempts",
+        "Total Yards",
+        "Turnovers",
+        "Yards per pass",
+        "Yards per rush",
+        "completionAttempts",
+        "firstDowns",
+        "fourthDownEff",
+        "fumblesLost",
+        "interceptions",
+        "netPassingYards",
+        "possessionTime",
+        "rushingAttempts",
+        "rushingYards",
+        "thirdDownEff",
+        "totalPenaltiesYards",
+        "totalYards",
+        "turnovers",
+        "yardsPerPass",
+        "yardsPerRushAttempt"
+      ],
+      "2296": [
+        "1st Downs",
+        "3rd down efficiency",
+        "4th down efficiency",
+        "Comp/Att",
+        "Fumbles lost",
+        "Interceptions thrown",
+        "Passing",
+        "Penalties",
+        "Possession",
+        "Rushing",
+        "Rushing Attempts",
+        "Total Yards",
+        "Turnovers",
+        "Yards per pass",
+        "Yards per rush",
+        "completionAttempts",
+        "firstDowns",
+        "fourthDownEff",
+        "fumblesLost",
+        "interceptions",
+        "netPassingYards",
+        "possessionTime",
+        "rushingAttempts",
+        "rushingYards",
+        "thirdDownEff",
+        "totalPenaltiesYards",
+        "totalYards",
+        "turnovers",
+        "yardsPerPass",
+        "yardsPerRushAttempt"
+      ]
+    }
+  }
+]

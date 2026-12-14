@@ -1,1 +1,383 @@
-[{"id": "401237074", "date": "2020-12-20T01:00Z", "rows": [{"Team": "florida", "offensive_efficiency": 7.0, "defensive_efficiency": 7.289156626506024, "pace": 66.0, "team_rating": -6.0}, {"Team": "alabama", "offensive_efficiency": 7.289156626506024, "defensive_efficiency": 7.0, "pace": 83.0, "team_rating": 6.0}]}, {"id": "401262060", "date": "2020-12-19T17:00Z", "rows": [{"Team": "iowa_state", "offensive_efficiency": 6.126760563380282, "defensive_efficiency": 6.030769230769231, "pace": 71.0, "team_rating": -6.0}, {"Team": "oklahoma", "offensive_efficiency": 6.030769230769231, "defensive_efficiency": 6.126760563380282, "pace": 65.0, "team_rating": 6.0}]}, {"id": "401264085", "date": "2020-12-20T01:00Z", "rows": [{"Team": "cincinnati", "offensive_efficiency": 6.268656716417911, "defensive_efficiency": 4.955223880597015, "pace": 67.0, "team_rating": 3.0}, {"Team": "tulsa", "offensive_efficiency": 4.955223880597015, "defensive_efficiency": 6.268656716417911, "pace": 67.0, "team_rating": -3.0}]}, {"id": "401247349", "date": "2020-12-19T17:00Z", "rows": [{"Team": "ohio_state", "offensive_efficiency": 7.225352112676056, "defensive_efficiency": 4.633802816901408, "pace": 71.0, "team_rating": 12.0}, {"Team": "northwestern", "offensive_efficiency": 4.633802816901408, "defensive_efficiency": 7.225352112676056, "pace": 71.0, "team_rating": -12.0}]}, {"id": "401269375", "date": "2020-12-19T18:30Z", "rows": [{"Team": "utah", "offensive_efficiency": 6.857142857142857, "defensive_efficiency": 5.91044776119403, "pace": 77.0, "team_rating": 17.0}, {"Team": "washington_state", "offensive_efficiency": 5.91044776119403, "defensive_efficiency": 6.857142857142857, "pace": 67.0, "team_rating": -17.0}]}, {"id": "401265699", "date": "2020-12-19T20:00Z", "rows": [{"Team": "army", "offensive_efficiency": 3.9726027397260273, "defensive_efficiency": 6.525, "pace": 73.0, "team_rating": 3.0}, {"Team": "air_force", "offensive_efficiency": 6.525, "defensive_efficiency": 3.9726027397260273, "pace": 40.0, "team_rating": -3.0}]}, {"id": "401267165", "date": "2020-12-19T20:30Z", "rows": [{"Team": "lsu", "offensive_efficiency": 6.308510638297872, "defensive_efficiency": 7.44, "pace": 94.0, "team_rating": 5.0}, {"Team": "mississippi", "offensive_efficiency": 7.44, "defensive_efficiency": 6.308510638297872, "pace": 75.0, "team_rating": -5.0}]}, {"id": "401267166", "date": "2020-12-19T20:30Z", "rows": [{"Team": "mississippi_state", "offensive_efficiency": 6.757575757575758, "defensive_efficiency": 4.956521739130435, "pace": 66.0, "team_rating": 19.0}, {"Team": "missouri", "offensive_efficiency": 4.956521739130435, "defensive_efficiency": 6.757575757575758, "pace": 69.0, "team_rating": -19.0}]}, {"id": "401256001", "date": "2020-12-19T21:00Z", "rows": [{"Team": "notre_dame", "offensive_efficiency": 4.5344827586206895, "defensive_efficiency": 8.196969696969697, "pace": 58.0, "team_rating": -24.0}, {"Team": "clemson", "offensive_efficiency": 8.196969696969697, "defensive_efficiency": 4.5344827586206895, "pace": 66.0, "team_rating": 24.0}]}, {"id": "401269384", "date": "2020-12-19T21:00Z", "rows": [{"Team": "wisconsin", "offensive_efficiency": 5.278688524590164, "defensive_efficiency": 5.258064516129032, "pace": 61.0, "team_rating": 3.0}, {"Team": "minnesota", "offensive_efficiency": 5.258064516129032, "defensive_efficiency": 5.278688524590164, "pace": 62.0, "team_rating": -3.0}]}, {"id": "401249043", "date": "2020-12-19T21:40Z", "rows": [{"Team": "san_jose_state", "offensive_efficiency": 6.467532467532467, "defensive_efficiency": 3.5, "pace": 77.0, "team_rating": 14.0}, {"Team": "boise_state", "offensive_efficiency": 3.5, "defensive_efficiency": 6.467532467532467, "pace": 64.0, "team_rating": -14.0}]}, {"id": "401269381", "date": "2020-12-19T22:30Z", "rows": [{"Team": "penn_state", "offensive_efficiency": 7.25, "defensive_efficiency": 4.55, "pace": 80.0, "team_rating": 35.0}, {"Team": "illinois", "offensive_efficiency": 4.55, "defensive_efficiency": 7.25, "pace": 60.0, "team_rating": -35.0}]}, {"id": "401269376", "date": "2020-12-20T00:00Z", "rows": [{"Team": "ucla", "offensive_efficiency": 6.527027027027027, "defensive_efficiency": 6.746987951807229, "pace": 74.0, "team_rating": -1.0}, {"Team": "stanford", "offensive_efficiency": 6.746987951807229, "defensive_efficiency": 6.527027027027027, "pace": 83.0, "team_rating": 1.0}]}, {"id": "401269378", "date": "2020-12-20T03:30Z", "rows": [{"Team": "oregon_state", "offensive_efficiency": 5.780487804878049, "defensive_efficiency": 9.017543859649123, "pace": 82.0, "team_rating": -13.0}, {"Team": "arizona_state", "offensive_efficiency": 9.017543859649123, "defensive_efficiency": 5.780487804878049, "pace": 57.0, "team_rating": 13.0}]}]
+[
+  {
+    "id": "401237074",
+    "date": "2020-12-20T01:00Z",
+    "rows": [
+      {
+        "Team": "florida",
+        "offensive_efficiency": 7.0,
+        "defensive_efficiency": 7.289156626506024,
+        "pace": 66.0,
+        "team_rating": -6.0
+      },
+      {
+        "Team": "alabama",
+        "offensive_efficiency": 7.289156626506024,
+        "defensive_efficiency": 7.0,
+        "pace": 83.0,
+        "team_rating": 6.0
+      }
+    ]
+  },
+  {
+    "id": "401262060",
+    "date": "2020-12-19T17:00Z",
+    "rows": [
+      {
+        "Team": "iowa_state",
+        "offensive_efficiency": 6.126760563380282,
+        "defensive_efficiency": 6.030769230769231,
+        "pace": 71.0,
+        "team_rating": -6.0
+      },
+      {
+        "Team": "oklahoma",
+        "offensive_efficiency": 6.030769230769231,
+        "defensive_efficiency": 6.126760563380282,
+        "pace": 65.0,
+        "team_rating": 6.0
+      }
+    ]
+  },
+  {
+    "id": "401264085",
+    "date": "2020-12-20T01:00Z",
+    "rows": [
+      {
+        "Team": "cincinnati",
+        "offensive_efficiency": 6.268656716417911,
+        "defensive_efficiency": 4.955223880597015,
+        "pace": 67.0,
+        "team_rating": 3.0
+      },
+      {
+        "Team": "tulsa",
+        "offensive_efficiency": 4.955223880597015,
+        "defensive_efficiency": 6.268656716417911,
+        "pace": 67.0,
+        "team_rating": -3.0
+      }
+    ]
+  },
+  {
+    "id": "401247349",
+    "date": "2020-12-19T17:00Z",
+    "rows": [
+      {
+        "Team": "ohio_state",
+        "offensive_efficiency": 7.225352112676056,
+        "defensive_efficiency": 4.633802816901408,
+        "pace": 71.0,
+        "team_rating": 12.0
+      },
+      {
+        "Team": "northwestern",
+        "offensive_efficiency": 4.633802816901408,
+        "defensive_efficiency": 7.225352112676056,
+        "pace": 71.0,
+        "team_rating": -12.0
+      }
+    ]
+  },
+  {
+    "id": "401269375",
+    "date": "2020-12-19T18:30Z",
+    "rows": [
+      {
+        "Team": "utah",
+        "offensive_efficiency": 6.857142857142857,
+        "defensive_efficiency": 5.91044776119403,
+        "pace": 77.0,
+        "team_rating": 17.0
+      },
+      {
+        "Team": "washington_state",
+        "offensive_efficiency": 5.91044776119403,
+        "defensive_efficiency": 6.857142857142857,
+        "pace": 67.0,
+        "team_rating": -17.0
+      }
+    ]
+  },
+  {
+    "id": "401265699",
+    "date": "2020-12-19T20:00Z",
+    "rows": [
+      {
+        "Team": "army",
+        "offensive_efficiency": 3.9726027397260273,
+        "defensive_efficiency": 6.525,
+        "pace": 73.0,
+        "team_rating": 3.0
+      },
+      {
+        "Team": "air_force",
+        "offensive_efficiency": 6.525,
+        "defensive_efficiency": 3.9726027397260273,
+        "pace": 40.0,
+        "team_rating": -3.0
+      }
+    ]
+  },
+  {
+    "id": "401267165",
+    "date": "2020-12-19T20:30Z",
+    "rows": [
+      {
+        "Team": "lsu",
+        "offensive_efficiency": 6.308510638297872,
+        "defensive_efficiency": 7.44,
+        "pace": 94.0,
+        "team_rating": 5.0
+      },
+      {
+        "Team": "mississippi",
+        "offensive_efficiency": 7.44,
+        "defensive_efficiency": 6.308510638297872,
+        "pace": 75.0,
+        "team_rating": -5.0
+      }
+    ]
+  },
+  {
+    "id": "401267166",
+    "date": "2020-12-19T20:30Z",
+    "rows": [
+      {
+        "Team": "mississippi_state",
+        "offensive_efficiency": 6.757575757575758,
+        "defensive_efficiency": 4.956521739130435,
+        "pace": 66.0,
+        "team_rating": 19.0
+      },
+      {
+        "Team": "missouri",
+        "offensive_efficiency": 4.956521739130435,
+        "defensive_efficiency": 6.757575757575758,
+        "pace": 69.0,
+        "team_rating": -19.0
+      }
+    ]
+  },
+  {
+    "id": "401256001",
+    "date": "2020-12-19T21:00Z",
+    "rows": [
+      {
+        "Team": "notre_dame",
+        "offensive_efficiency": 4.5344827586206895,
+        "defensive_efficiency": 8.196969696969697,
+        "pace": 58.0,
+        "team_rating": -24.0
+      },
+      {
+        "Team": "clemson",
+        "offensive_efficiency": 8.196969696969697,
+        "defensive_efficiency": 4.5344827586206895,
+        "pace": 66.0,
+        "team_rating": 24.0
+      }
+    ]
+  },
+  {
+    "id": "401269384",
+    "date": "2020-12-19T21:00Z",
+    "rows": [
+      {
+        "Team": "wisconsin",
+        "offensive_efficiency": 5.278688524590164,
+        "defensive_efficiency": 5.258064516129032,
+        "pace": 61.0,
+        "team_rating": 3.0
+      },
+      {
+        "Team": "minnesota",
+        "offensive_efficiency": 5.258064516129032,
+        "defensive_efficiency": 5.278688524590164,
+        "pace": 62.0,
+        "team_rating": -3.0
+      }
+    ]
+  },
+  {
+    "id": "401249043",
+    "date": "2020-12-19T21:40Z",
+    "rows": [
+      {
+        "Team": "san_jose_state",
+        "offensive_efficiency": 6.467532467532467,
+        "defensive_efficiency": 3.5,
+        "pace": 77.0,
+        "team_rating": 14.0
+      },
+      {
+        "Team": "boise_state",
+        "offensive_efficiency": 3.5,
+        "defensive_efficiency": 6.467532467532467,
+        "pace": 64.0,
+        "team_rating": -14.0
+      }
+    ]
+  },
+  {
+    "id": "401269381",
+    "date": "2020-12-19T22:30Z",
+    "rows": [
+      {
+        "Team": "penn_state",
+        "offensive_efficiency": 7.25,
+        "defensive_efficiency": 4.55,
+        "pace": 80.0,
+        "team_rating": 35.0
+      },
+      {
+        "Team": "illinois",
+        "offensive_efficiency": 4.55,
+        "defensive_efficiency": 7.25,
+        "pace": 60.0,
+        "team_rating": -35.0
+      }
+    ]
+  },
+  {
+    "id": "401269376",
+    "date": "2020-12-20T00:00Z",
+    "rows": [
+      {
+        "Team": "ucla",
+        "offensive_efficiency": 6.527027027027027,
+        "defensive_efficiency": 6.746987951807229,
+        "pace": 74.0,
+        "team_rating": -1.0
+      },
+      {
+        "Team": "stanford",
+        "offensive_efficiency": 6.746987951807229,
+        "defensive_efficiency": 6.527027027027027,
+        "pace": 83.0,
+        "team_rating": 1.0
+      }
+    ]
+  },
+  {
+    "id": "401269378",
+    "date": "2020-12-20T03:30Z",
+    "rows": [
+      {
+        "Team": "oregon_state",
+        "offensive_efficiency": 5.780487804878049,
+        "defensive_efficiency": 9.017543859649123,
+        "pace": 82.0,
+        "team_rating": -13.0
+      },
+      {
+        "Team": "arizona_state",
+        "offensive_efficiency": 9.017543859649123,
+        "defensive_efficiency": 5.780487804878049,
+        "pace": 57.0,
+        "team_rating": 13.0
+      }
+    ]
+  },
+  {
+    "id": "401260158",
+    "date": "2020-12-19T17:00Z",
+    "scores": [
+      13.0,
+      34.0
+    ],
+    "team_ids": [
+      "2633",
+      "245"
+    ],
+    "rows": [
+      {
+        "Team": "tennessee",
+        "offensive_efficiency": 5.756756756756757,
+        "defensive_efficiency": 6.291139240506329,
+        "pace": 37.0,
+        "team_rating": -21.0
+      },
+      {
+        "Team": "texas_am",
+        "offensive_efficiency": 6.291139240506329,
+        "defensive_efficiency": 5.756756756756757,
+        "pace": 79.0,
+        "team_rating": 21.0
+      }
+    ],
+    "verified_match": true,
+    "efficiency_complete": true,
+    "statistics_complete": true,
+    "missing_fields": {
+      "tennessee": [],
+      "texas_am": []
+    },
+    "available_boxscore_keys": {
+      "245": [
+        "1st Downs",
+        "3rd down efficiency",
+        "4th down efficiency",
+        "Comp/Att",
+        "Fumbles lost",
+        "Interceptions thrown",
+        "Passing",
+        "Penalties",
+        "Possession",
+        "Rushing",
+        "Rushing Attempts",
+        "Total Yards",
+        "Turnovers",
+        "Yards per pass",
+        "Yards per rush",
+        "completionAttempts",
+        "firstDowns",
+        "fourthDownEff",
+        "fumblesLost",
+        "interceptions",
+        "netPassingYards",
+        "possessionTime",
+        "rushingAttempts",
+        "rushingYards",
+        "thirdDownEff",
+        "totalPenaltiesYards",
+        "totalYards",
+        "turnovers",
+        "yardsPerPass",
+        "yardsPerRushAttempt"
+      ],
+      "2633": [
+        "1st Downs",
+        "3rd down efficiency",
+        "4th down efficiency",
+        "Comp/Att",
+        "Fumbles lost",
+        "Interceptions thrown",
+        "Passing",
+        "Penalties",
+        "Possession",
+        "Rushing",
+        "Rushing Attempts",
+        "Total Yards",
+        "Turnovers",
+        "Yards per pass",
+        "Yards per rush",
+        "completionAttempts",
+        "firstDowns",
+        "fourthDownEff",
+        "fumblesLost",
+        "interceptions",
+        "netPassingYards",
+        "possessionTime",
+        "rushingAttempts",
+        "rushingYards",
+        "thirdDownEff",
+        "totalPenaltiesYards",
+        "totalYards",
+        "turnovers",
+        "yardsPerPass",
+        "yardsPerRushAttempt"
+      ]
+    }
+  }
+]

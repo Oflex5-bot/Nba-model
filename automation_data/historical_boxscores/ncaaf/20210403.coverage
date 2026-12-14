@@ -1,0 +1,57 @@
+{
+  "sport": "ncaaf",
+  "date": "2021-04-03",
+  "expected_games": 26,
+  "matched_games": 24,
+  "unmatched_games": [
+    [
+      "gardner_webb",
+      "monmouth",
+      19.0,
+      48.0
+    ],
+    [
+      "uc_davis",
+      "e_washington",
+      22.0,
+      32.0
+    ]
+  ],
+  "cached_games": 24,
+  "complete_efficiency_games": 23,
+  "complete_statistics_games": 23,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "skipped_events": 4,
+    "new_verified_games": 22,
+    "unrelated_or_unmatched_event": 2,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "401312900",
+      "teams": [
+        "Gardner-Webb Bulldogs",
+        "Monmouth Hawks"
+      ],
+      "scores": [
+        19.0,
+        48.0
+      ],
+      "search_day": "20210403"
+    },
+    {
+      "event_id": "401281575",
+      "teams": [
+        "UC Davis Aggies",
+        "Eastern Washington Eagles"
+      ],
+      "scores": [
+        22.0,
+        32.0
+      ],
+      "search_day": "20210403"
+    }
+  ]
+}

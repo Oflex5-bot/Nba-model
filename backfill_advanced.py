@@ -237,16 +237,7 @@ def get_scoreboard(sport, day):
         params["groups"] = 80
 
     if sport == "ncaaf":
-        # FBS (80) and FCS (81) schedules; deduplicate crossover games.
-        events = {}
-        for group in (80, 81):
-            board = get(LEAGUES[sport], "scoreboard", dates=day, limit=1000, groups=group)
-            if not isinstance(board.get("events"), list):
-                raise ValueError("Invalid ESPN college football scoreboard")
-            for event in board["events"]:
-                if isinstance(event, dict) and event.get("id"):
-                    events.setdefault(str(event["id"]), event)
-        return list(events.values())
+        return college_scoreboard(day)
 
     board = get(
         LEAGUES[sport],
@@ -262,6 +253,32 @@ def get_scoreboard(sport, day):
         )
 
     return board["events"]
+
+
+@lru_cache(maxsize=16)
+def college_scoreboard(day, expanded=False):
+    # Query separate conference boards to avoid relying on aggregate board limits.
+    groups = (80, 81, None)
+    if expanded:
+        groups = (1, 4, 5, 8, 9, 12, 15, 17, 18, 37, 151,
+                  20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31,
+                  32, 33, 34, 35, 36, 40, 48, 100, 128)
+    events = {}
+    for group in groups:
+        params = dict(dates=day, limit=1000)
+        if group is not None:
+            params["groups"] = group
+        board = get(LEAGUES["ncaaf"], "scoreboard", **params)
+        rows = board.get("events")
+        if not isinstance(rows, list):
+            raise ValueError("Invalid college scoreboard")
+        for event in rows:
+            if isinstance(event, dict) and event.get("id"):
+                key = str(event["id"])
+                if key not in events or (parse_event(events[key]) is None and parse_event(event) is not None):
+                    events[key] = event
+        print(f"ncaaf board {day} group={group} events={len(rows)} unique={len(events)}", flush=True)
+    return list(events.values())
 
 
 # ============================================================
@@ -793,6 +810,7 @@ def run(
     limit,
     repair_partial=False,
     repair_stats=False,
+    start_date=None,
 ):
 
     print(
@@ -942,6 +960,9 @@ def run(
 
     blocked = False
 
+    if start_date is not None:
+        pending = [day for day in pending if day.strftime("%Y-%m-%d") >= start_date]
+
     for day in pending[:limit]:
 
         stem = day.strftime("%Y%m%d")
@@ -1055,7 +1076,10 @@ def run(
 
             # Search the original date and adjacent dates.
 
-            for offset in (0, -1, 1):
+            for offset, expanded in ((0, False), (0, True), (-1, False), (1, False)):
+
+                if expanded and sport != "ncaaf":
+                    continue
 
                 missing = expected - matched
 
@@ -1073,10 +1097,9 @@ def run(
                     day + pd.Timedelta(days=offset)
                 ).strftime("%Y%m%d")
 
-                events = get_scoreboard(
-                    sport,
-                    search_day,
-                )
+                events = (college_scoreboard(search_day, True) if expanded
+                          else get_scoreboard(sport, search_day))
+                diagnostics["scoreboard_events"] += len(events)
 
                 for event in events:
 
@@ -1676,6 +1699,7 @@ if __name__ == "__main__":
 
     )
 
+    parser.add_argument("--start-date", type=lambda x: pd.Timestamp(x).strftime("%Y-%m-%d"))
     args = parser.parse_args()
 
     if args.days < 1:
@@ -1701,6 +1725,7 @@ if __name__ == "__main__":
             repair_partial=args.repair_partial,
 
             repair_stats=args.repair_stats,
+            start_date=args.start_date,
 
         )
 
