@@ -389,6 +389,8 @@ def match_game(
             {"grambling", "grambling state", "grambling tigers", "grambling state tigers"},
             {"liu brooklyn", "liu", "long island university", "liu sharks"},
         ]
+    if sport == "ncaaf":
+        groups += [['north dakota state', 'n dakota state', 'north dakota state bison'], ['bethune cookman', 'bethune cookman wildcats'], ['alabama am', 'alabama a m', 'alabama a m bulldogs'], ['florida am', 'florida a m', 'florida a m rattlers'], ['gardner webb', 'gardner webb runnin bulldogs', 'gardner webb bulldogs'], ['sacramento', 'sacramento state', 'sacramento state hornets'], ['e washington', 'eastern washington', 'eastern washington eagles'], ['n carolina a t', 'n carolina at', 'north carolina a t', 'north carolina a t aggies'], ['cal poly s l o', 'cal poly slo', 'cal poly', 'cal poly mustangs'], ['tarleton state', 'tarleton', 'tarleton texans'], ['texas a m commerce', 'texas am commerce', 'east texas a m', 'east texas a m lions', 'texas a m commerce lions'], ['st thomas minn', 'st thomas minnesota', 'st thomas minnesota tommies'], ['miss valley st', 'mississippi valley state', 'mississippi valley state delta devils'], ['s carolina st', 'south carolina state', 'south carolina state bulldogs'], ['n carolina cent', 'north carolina central', 'north carolina central eagles'], ['ark pine bluff', 'arkansas pine bluff', 'arkansas pine bluff golden lions'], ['charl southern', 'charleston southern', 'charleston southern buccaneers'], ['coast carolina', 'coastal carolina', 'coastal carolina chanticleers'], ['central florida', 'ucf', 'ucf knights'], ['prairie view am', 'prairie view a m', 'prairie view panthers'], ['appalachian st', 'appalachian state', 'app state', 'app state mountaineers'], ['cent arkansas', 'central arkansas', 'central arkansas bears'], ['mcneese state', 'mcneese', 'mcneese cowboys'], ['dixie state', 'utah tech', 'dixie state trailblazers', 'utah tech trailblazers']]
     groups = [{clean(n) for n in group} for group in groups]
     def compatible(team, target):
         if resolve_team(team, teams, ids) == target:
@@ -397,6 +399,11 @@ def match_game(
         display = clean(team.get("displayName"))
         if sport == "ncaaf":
             labels = {clean(team.get(k)) for k in ("displayName", "location", "shortDisplayName")}
+            mascot = clean(team.get("name", ""))
+            if mascot and display.endswith(" " + mascot):
+                labels.add(display[:-len(mascot)-1])
+            if name in labels and name not in {"", "none"}:
+                return True
             return any(name in group and bool(labels & group) for group in groups)
         return any(name in group and display in group for group in groups)
 
@@ -1076,7 +1083,7 @@ def run(
 
             # Search the original date and adjacent dates.
 
-            for offset, expanded in ((0, False), (0, True), (-1, False), (1, False)):
+            for offset, expanded in ((0, False), (0, True), (-1, False), (1, False), (-1, True), (1, True)):
 
                 if expanded and sport != "ncaaf":
                     continue
