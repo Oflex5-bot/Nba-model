@@ -236,6 +236,18 @@ def get_scoreboard(sport, day):
     elif sport == "ncaaf":
         params["groups"] = 80
 
+    if sport == "ncaaf":
+        # FBS (80) and FCS (81) schedules; deduplicate crossover games.
+        events = {}
+        for group in (80, 81):
+            board = get(LEAGUES[sport], "scoreboard", dates=day, limit=1000, groups=group)
+            if not isinstance(board.get("events"), list):
+                raise ValueError("Invalid ESPN college football scoreboard")
+            for event in board["events"]:
+                if isinstance(event, dict) and event.get("id"):
+                    events.setdefault(str(event["id"]), event)
+        return list(events.values())
+
     board = get(
         LEAGUES[sport],
         "scoreboard",
@@ -333,6 +345,7 @@ def match_game(
     expected,
     teams,
     ids,
+    sport=None,
 ):
 
     # Resolve against the historical matchup, not today's franchise name.
@@ -349,12 +362,25 @@ def match_game(
         {"utah hockey club", "utah mammoth"},
         {"atlanta thrashers", "winnipeg jets"},
     ]
+    if sport == "ncaaf":
+        groups += [
+            {"texas am", "texas a m", "texas a m aggies"},
+            {"prairie view am", "prairie view a m", "prairie view a m panthers"},
+            {"elon college", "elon", "elon phoenix"},
+            {"miami ohio", "miami oh", "miami oh redhawks"},
+            {"miami florida", "miami fl", "miami hurricanes"},
+            {"grambling", "grambling state", "grambling tigers", "grambling state tigers"},
+            {"liu brooklyn", "liu", "long island university", "liu sharks"},
+        ]
     groups = [{clean(n) for n in group} for group in groups]
     def compatible(team, target):
         if resolve_team(team, teams, ids) == target:
             return True
         name = clean(target)
         display = clean(team.get("displayName"))
+        if sport == "ncaaf":
+            labels = {clean(team.get(k)) for k in ("displayName", "location", "shortDisplayName")}
+            return any(name in group and bool(labels & group) for group in groups)
         return any(name in group and display in group for group in groups)
 
     candidates = []
@@ -1096,6 +1122,7 @@ def run(
                         teams,
 
                         ids,
+                        sport=sport,
 
                     )
 
