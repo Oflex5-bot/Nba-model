@@ -1,20 +1,21 @@
-"""Resumable historical ESPN boxscore reconstruction.
+"""Historical ESPN collector for NFL, NHL, NCAAF, NCAAB and NBA.
 
-Preserves existing historical caches and live snapshots.
-Supports NFL, NHL, NCAAF, NCAAB and NBA.
+Preserves verified games, existing caches and checkpoints.
+Separates game matching from advanced-statistics coverage.
+Never invents missing statistics.
 """
 
 import argparse
 import json
 import time
 import random
-import requests
 
 from pathlib import Path
 from collections import defaultdict, Counter
 from functools import lru_cache
 
 import pandas as pd
+import requests
 
 from update_advanced import (
     LEAGUES,
@@ -24,6 +25,7 @@ from update_advanced import (
     match,
     metrics,
     number,
+    extract_boxes,
     get as provider_get,
 )
 
@@ -40,9 +42,16 @@ SPORTS = [
     "nba",
 ]
 
+METRIC_FIELDS = [
+    "offensive_efficiency",
+    "defensive_efficiency",
+    "pace",
+    "team_rating",
+]
+
 
 # ============================================================
-# API RETRY
+# API REQUESTS
 # ============================================================
 
 def get(league, endpoint, **params):
@@ -64,11 +73,7 @@ def get(league, endpoint, **params):
             ValueError,
         ) as exc:
 
-            response = getattr(
-                exc,
-                "response",
-                None,
-            )
+            response = getattr(exc, "response", None)
 
             status = (
                 response.status_code
@@ -77,22 +82,17 @@ def get(league, endpoint, **params):
             )
 
             if status is not None and status not in (
-                408,
-                429,
-                500,
-                502,
-                503,
-                504,
+                408, 429, 500, 502, 503, 504
             ):
                 raise
 
             if attempt == 5:
                 raise
 
-            delay = (
-                min(60, 2 ** (attempt + 1))
-                + random.random()
-            )
+            delay = min(
+                60,
+                2 ** (attempt + 1),
+            ) + random.random()
 
             if response is not None:
 
@@ -101,12 +101,10 @@ def get(league, endpoint, **params):
                         delay,
                         float(
                             response.headers.get(
-                                "Retry-After",
-                                0,
+                                "Retry-After", 0
                             )
                         ),
                     )
-
                 except ValueError:
                     pass
 
@@ -128,12 +126,15 @@ def read_json(path, default):
     if not path.exists():
         return default
 
-    return json.loads(
-        path.read_text()
-    )
+    return json.loads(path.read_text())
 
 
 def write_json(path, data):
+
+    path.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
 
     atomic(
         path,
@@ -151,17 +152,15 @@ def write_json(path, data):
 
 def load_team_mapping(sport, history):
 
-    names = (
+    valid = (
         set(history.home_team)
         | set(history.away_team)
     )
 
     groups = defaultdict(set)
 
-    for name in names:
-        groups[clean(name)].add(name)
-
-    # Do not automatically resolve ambiguous names.
+    for team in valid:
+        groups[clean(team)].add(team)
 
     teams = {
         key: next(iter(values))
@@ -169,11 +168,8 @@ def load_team_mapping(sport, history):
         if len(values) == 1
     }
 
-    valid = set(names)
-
     idpath = (
-        ROOT
-        / "automation_data"
+        ROOT / "automation_data"
         / f"{sport}_team_ids.json"
     )
 
@@ -185,10 +181,8 @@ def load_team_mapping(sport, history):
         if value in valid
     }
 
-    aliaspath = ROOT / "team_aliases.json"
-
     aliases = read_json(
-        aliaspath,
+        ROOT / "team_aliases.json",
         {},
     ).get(sport, {})
 
@@ -212,31 +206,20 @@ def load_team_mapping(sport, history):
 
 def resolve_team(team, teams, ids):
 
-    team_id = str(
-        team.get("id", "")
+    mapped = match(team, teams)
+
+    saved = ids.get(
+        str(team.get("id", ""))
     )
 
-    mapped_name = match(
-        team,
-        teams,
-    )
-
-    saved_name = ids.get(team_id)
-
-    # Conflicting identities require verification.
-
-    if (
-        saved_name
-        and mapped_name
-        and saved_name != mapped_name
-    ):
+    if saved and mapped and saved != mapped:
         return None
 
-    return mapped_name or saved_name
+    return mapped or saved
 
 
 # ============================================================
-# SCOREBOARD COLLECTION
+# SCOREBOARD
 # ============================================================
 
 @lru_cache(maxsize=8)
@@ -259,12 +242,8 @@ def get_scoreboard(sport, day):
         **params,
     )
 
-    if (
-        not isinstance(board, dict)
-        or not isinstance(
-            board.get("events"),
-            list,
-        )
+    if not isinstance(
+        board.get("events"), list
     ):
         raise ValueError(
             "Invalid ESPN scoreboard"
@@ -280,46 +259,18 @@ def get_scoreboard(sport, day):
 def parse_event(event):
 
     if not isinstance(event, dict):
-        return None, "malformed_event"
+        return None
 
-    competitions = event.get(
-        "competitions"
-    )
+    competitions = event.get("competitions")
 
     if (
         not isinstance(competitions, list)
         or not competitions
-        or not isinstance(
-            competitions[0],
-            dict,
-        )
+        or not isinstance(competitions[0], dict)
     ):
-        return None, "missing_competitions"
+        return None
 
     competition = competitions[0]
-
-    competitors = competition.get(
-        "competitors"
-    )
-
-    if (
-        not isinstance(competitors, list)
-        or len(competitors) != 2
-    ):
-        return None, "invalid_competitors"
-
-    for competitor in competitors:
-
-        if not isinstance(competitor, dict):
-            return None, "invalid_competitor"
-
-        team = competitor.get("team")
-
-        if (
-            not isinstance(team, dict)
-            or not team.get("id")
-        ):
-            return None, "missing_team_id"
 
     status = (
         competition.get("status")
@@ -330,19 +281,35 @@ def parse_event(event):
     if not (
         status.get("type") or {}
     ).get("completed"):
-        return None, "not_completed"
+        return None
+
+    competitors = competition.get("competitors")
 
     if (
-        not event.get("id")
-        or not event.get("date")
+        not isinstance(competitors, list)
+        or len(competitors) != 2
     ):
-        return None, "missing_event_information"
+        return None
+
+    for competitor in competitors:
+
+        if not isinstance(competitor, dict):
+            return None
+
+        team = competitor.get("team")
+
+        if (
+            not isinstance(team, dict)
+            or not team.get("id")
+        ):
+            return None
+
+    if not event.get("id") or not event.get("date"):
+        return None
 
     competitors = sorted(
         competitors,
-        key=lambda x: (
-            x.get("homeAway") != "home"
-        ),
+        key=lambda x: x.get("homeAway") != "home",
     )
 
     scores = [
@@ -351,16 +318,13 @@ def parse_event(event):
     ]
 
     if None in scores:
-        return None, "missing_scores"
+        return None
 
-    return (
-        competitors,
-        scores,
-    ), None
+    return competitors, scores
 
 
 # ============================================================
-# HISTORICAL GAME MATCHING
+# GAME MATCHING
 # ============================================================
 
 def match_game(
@@ -372,19 +336,12 @@ def match_game(
 ):
 
     names = [
-        resolve_team(
-            c["team"],
-            teams,
-            ids,
-        )
+        resolve_team(c["team"], teams, ids)
         for c in competitors
     ]
 
-    if None in names:
-        return None, "unmatched_team_name"
-
-    if names[0] == names[1]:
-        return None, "ambiguous_team_identity"
+    if None in names or names[0] == names[1]:
+        return None
 
     direct = (
         names[0],
@@ -407,75 +364,56 @@ def match_game(
             names,
             scores,
             direct,
-        ), None
+        )
 
     if reverse in expected:
 
         return (
-            list(reversed(competitors)),
-            list(reversed(names)),
-            list(reversed(scores)),
+            competitors[::-1],
+            names[::-1],
+            scores[::-1],
             reverse,
-        ), None
+        )
 
-    # Never accept a game solely because
-    # the final scores happen to match.
-
-    return None, "team_or_score_mismatch"
+    return None
 
 
 # ============================================================
-# BOXSCORE EXTRACTION
+# STATISTICS COMPLETENESS
 # ============================================================
 
-def extract_boxes(summary):
+def efficiency_complete(game):
 
-    boxes = {}
+    rows = game.get("rows", [])
 
-    boxscore = summary.get(
-        "boxscore"
-    ) or {}
+    return (
+        len(rows) == 2
+        and all(
+            number(row.get("offensive_efficiency"))
+            is not None
+            and number(row.get("defensive_efficiency"))
+            is not None
+            for row in rows
+        )
+    )
 
-    for box in boxscore.get(
-        "teams",
-        [],
-    ):
 
-        team = box.get("team") or {}
+def statistics_complete(game):
 
-        team_id = team.get("id")
+    rows = game.get("rows", [])
 
-        if team_id is None:
-            continue
+    return (
+        efficiency_complete(game)
+        and all(
+            number(row.get("pace")) is not None
+            for row in rows
+        )
+    )
 
-        statistics = {}
 
-        for stat in box.get(
-            "statistics",
-            [],
-        ):
-
-            if not isinstance(stat, dict):
-                continue
-
-            value = stat.get(
-                "displayValue",
-                stat.get("value"),
-            )
-
-            for key in (
-                stat.get("name"),
-                stat.get("abbreviation"),
-                stat.get("label"),
-            ):
-
-                if key:
-                    statistics[key] = value
-
-        boxes[str(team_id)] = statistics
-
-    return boxes
-
+# ============================================================
+# COLLECT VERIFIED GAMES
+# ============================================================
 
 def collect_game(
     sport,
@@ -493,9 +431,6 @@ def collect_game(
 
     boxes = extract_boxes(summary)
 
-    if not boxes:
-        return None, "missing_boxscore"
-
     values = [
         metrics(
             sport,
@@ -511,11 +446,9 @@ def collect_game(
         )
     ]
 
-    if any(
-        value[0] is None
-        for value in values
-    ):
-        return None, "missing_efficiency_statistics"
+    # IMPORTANT FIX:
+    # Missing efficiency no longer discards
+    # a verified historical game.
 
     rows = []
 
@@ -539,7 +472,7 @@ def collect_game(
 
         })
 
-    return {
+    game = {
 
         "id": str(event["id"]),
 
@@ -547,9 +480,171 @@ def collect_game(
 
         "scores": scores,
 
+        "team_ids": [
+            str(c["team"]["id"])
+            for c in competitors
+        ],
+
         "rows": rows,
 
-    }, None
+        "verified_match": True,
+
+    }
+
+    game["efficiency_complete"] = (
+        efficiency_complete(game)
+    )
+
+    game["statistics_complete"] = (
+        statistics_complete(game)
+    )
+
+    game["missing_fields"] = {
+
+        row["Team"]: [
+            key
+            for key in METRIC_FIELDS
+            if row.get(key) is None
+        ]
+
+        for row in rows
+
+    }
+
+    game["available_boxscore_keys"] = {
+
+        team_id: sorted(stats.keys())
+
+        for team_id, stats in boxes.items()
+
+    }
+
+    return game
+
+
+# ============================================================
+# PRESERVE EXISTING STATISTICS
+# ============================================================
+
+def merge_game(old, new):
+
+    if not old:
+        return new
+
+    old_rows = {
+        row["Team"]: row
+        for row in old.get("rows", [])
+    }
+
+    for row in new.get("rows", []):
+
+        previous = old_rows.get(
+            row["Team"], {}
+        )
+
+        for key in METRIC_FIELDS:
+
+            if (
+                row.get(key) is None
+                and previous.get(key) is not None
+            ):
+
+                row[key] = previous[key]
+
+    new["efficiency_complete"] = (
+        efficiency_complete(new)
+    )
+
+    new["statistics_complete"] = (
+        statistics_complete(new)
+    )
+
+    new["missing_fields"] = {
+
+        row["Team"]: [
+            key
+            for key in METRIC_FIELDS
+            if row.get(key) is None
+        ]
+
+        for row in new.get("rows", [])
+
+    }
+
+    return new
+
+
+# ============================================================
+# EXISTING HISTORICAL MATCHES
+# ============================================================
+
+def existing_signature(game, expected):
+
+    rows = game.get("rows", [])
+
+    if len(rows) != 2:
+        return None
+
+    names = (
+        rows[0].get("Team"),
+        rows[1].get("Team"),
+    )
+
+    scores = game.get("scores")
+
+    if isinstance(scores, list) and len(scores) == 2:
+
+        direct = (
+            names[0],
+            names[1],
+            scores[0],
+            scores[1],
+        )
+
+        reverse = (
+            names[1],
+            names[0],
+            scores[1],
+            scores[0],
+        )
+
+        if direct in expected:
+            return direct
+
+        if reverse in expected:
+            return reverse
+
+        return None
+
+    # Compatibility with older cache files
+    # that did not store final scores.
+
+    margin = number(
+        rows[0].get("team_rating")
+    )
+
+    candidates = []
+
+    for item in expected:
+
+        if (
+            item[:2] == names
+            and item[2] - item[3] == margin
+        ):
+
+            candidates.append(item)
+
+        elif (
+            item[:2] == names[::-1]
+            and item[3] - item[2] == margin
+        ):
+
+            candidates.append(item)
+
+    if len(candidates) == 1:
+        return candidates[0]
+
+    return None
 
 
 # ============================================================
@@ -562,31 +657,28 @@ def snapshots(games, dates, sport):
 
     for game in games:
 
-        game_date = pd.to_datetime(
-            game["date"],
+        date = pd.to_datetime(
+            game.get("date"),
             utc=True,
             errors="coerce",
         )
 
-        if pd.isna(game_date):
+        if pd.isna(date):
             continue
 
-        for row in game["rows"]:
+        for row in game.get("rows", []):
 
-            if not row.get("Team"):
-                continue
+            if row.get("Team"):
 
-            by_team[row["Team"]].append(
-                (game_date, row)
-            )
+                by_team[row["Team"]].append(
+                    (date, row)
+                )
 
     output = []
 
     for team, entries in by_team.items():
 
-        entries.sort(
-            key=lambda x: x[0]
-        )
+        entries.sort(key=lambda x: x[0])
 
         index = 0
 
@@ -594,13 +686,10 @@ def snapshots(games, dates, sport):
 
         for day in dates:
 
-            stamp = (
-                day
-                - pd.Timedelta(days=1)
-            )
+            stamp = day - pd.Timedelta(days=1)
 
-            # Preserve the original conservative
-            # historical availability restriction.
+            # Preserve conservative historical
+            # availability restrictions.
 
             while (
                 index < len(entries)
@@ -608,9 +697,7 @@ def snapshots(games, dates, sport):
                 < stamp - pd.Timedelta(days=1)
             ):
 
-                recent.append(
-                    entries[index]
-                )
+                recent.append(entries[index])
 
                 index += 1
 
@@ -622,9 +709,9 @@ def snapshots(games, dates, sport):
             )
 
             recent = [
-                entry
-                for entry in recent
-                if entry[0] >= cutoff
+                item
+                for item in recent
+                if item[0] >= cutoff
             ]
 
             if not recent:
@@ -634,127 +721,50 @@ def snapshots(games, dates, sport):
 
                 "Team": team,
 
-                "available_at":
-                    stamp.isoformat(),
+                "available_at": stamp.isoformat(),
 
                 **dict.fromkeys(FIELDS),
 
             }
 
-            for key in (
+            # Calculate each field independently.
+            # Missing efficiency does not remove
+            # verified team-rating information.
 
-                "offensive_efficiency",
-
-                "defensive_efficiency",
-
-                "pace",
-
-                "team_rating",
-
-            ):
+            for key in METRIC_FIELDS:
 
                 values = [
-                    entry[1].get(key)
-                    for entry in recent[-10:]
-                    if entry[1].get(key)
-                    is not None
+
+                    number(item[1].get(key))
+
+                    for item in recent[-10:]
+
+                ]
+
+                values = [
+                    value
+                    for value in values
+                    if value is not None
                 ]
 
                 if values:
 
                     record[key] = (
-                        sum(values)
-                        / len(values)
+                        sum(values) / len(values)
                     )
 
             output.append(record)
 
     return pd.DataFrame(
+
         output,
+
         columns=[
             "Team",
             "available_at",
         ] + FIELDS,
+
     )
-
-
-# ============================================================
-# RECOVER EXISTING CACHED MATCHES
-# ============================================================
-
-def existing_matches(games, expected):
-
-    matched = set()
-
-    for game in games:
-
-        rows = game.get("rows", [])
-
-        if len(rows) != 2:
-            continue
-
-        names = (
-            rows[0].get("Team"),
-            rows[1].get("Team"),
-        )
-
-        scores = game.get("scores")
-
-        if (
-            isinstance(scores, list)
-            and len(scores) == 2
-        ):
-
-            direct = (
-                names[0],
-                names[1],
-                scores[0],
-                scores[1],
-            )
-
-            reverse = (
-                names[1],
-                names[0],
-                scores[1],
-                scores[0],
-            )
-
-            if direct in expected:
-                matched.add(direct)
-
-            elif reverse in expected:
-                matched.add(reverse)
-
-        else:
-
-            # Older cache files did not store scores.
-            # Only recognize an unambiguous pair
-            # with a matching scoring margin.
-
-            margin = number(
-                rows[0].get("team_rating")
-            )
-
-            candidates = []
-
-            for item in expected:
-
-                if (
-                    item[:2] == names
-                    and item[2] - item[3] == margin
-                ):
-                    candidates.append(item)
-
-                elif (
-                    item[:2] == names[::-1]
-                    and item[3] - item[2] == margin
-                ):
-                    candidates.append(item)
-
-            if len(candidates) == 1:
-                matched.add(candidates[0])
-
-    return matched
 
 
 # ============================================================
@@ -765,6 +775,7 @@ def run(
     sport,
     limit,
     repair_partial=False,
+    repair_stats=False,
 ):
 
     print(
@@ -777,17 +788,11 @@ def run(
         ROOT / f"{sport}_betting_data.csv",
 
         usecols=[
-
             "date",
-
             "home_team",
-
             "away_team",
-
             "home_score",
-
             "away_score",
-
         ],
 
     )
@@ -802,29 +807,18 @@ def run(
 
     ).dt.normalize()
 
-    for key in (
-        "home_score",
-        "away_score",
-    ):
+    for key in ("home_score", "away_score"):
 
         history[key] = pd.to_numeric(
-
             history[key],
-
             errors="coerce",
-
         )
 
     history = history.dropna()
 
     history = history[
-
         history.date
-
-        < pd.Timestamp.now(
-            tz="UTC"
-        ).normalize()
-
+        < pd.Timestamp.now(tz="UTC").normalize()
     ]
 
     history = history.drop_duplicates()
@@ -835,26 +829,33 @@ def run(
     )
 
     grouped = {
-
         day: group
-
-        for day, group
-        in history.groupby("date")
-
+        for day, group in history.groupby("date")
     }
 
     dates = sorted(grouped)
 
+    expected_by_day = {}
+
+    for day, group in grouped.items():
+
+        expected_by_day[day] = {
+
+            (
+                row.home_team,
+                row.away_team,
+                float(row.home_score),
+                float(row.away_score),
+            )
+
+            for row in group.itertuples()
+
+        }
+
     cache = (
-
-        ROOT
-
-        / "automation_data"
-
+        ROOT / "automation_data"
         / "historical_boxscores"
-
         / sport
-
     )
 
     cache.mkdir(
@@ -874,6 +875,8 @@ def run(
 
         coverage = cache / f"{stem}.coverage"
 
+        statfile = cache / f"{stem}.stats_missing"
+
         if not datafile.exists():
 
             pending.append(day)
@@ -882,27 +885,30 @@ def run(
 
             pending.append(day)
 
-        elif (
-            repair_partial
-            and coverage.exists()
-        ):
+        elif repair_partial and coverage.exists():
 
             pending.append(day)
 
+        elif repair_stats:
+
+            games = read_json(datafile, [])
+
+            if (
+                statfile.exists()
+                or any(
+                    not statistics_complete(game)
+                    for game in games
+                )
+            ):
+
+                pending.append(day)
+
     print(
-
         sport,
-
         "historical dates:", len(dates),
-
-        "pending or repair dates:", len(pending),
-
+        "pending dates:", len(pending),
         flush=True,
-
     )
-
-    # Prevent one ESPN event from being assigned
-    # to multiple historical dates.
 
     event_owners = {}
 
@@ -911,12 +917,11 @@ def run(
         for game in read_json(path, []):
 
             event_owners.setdefault(
-
                 str(game["id"]),
-
                 path.stem,
-
             )
+
+    blocked = False
 
     for day in pending[:limit]:
 
@@ -928,137 +933,174 @@ def run(
 
         coverage = cache / f"{stem}.coverage"
 
-        existing = read_json(
-            datafile,
-            [],
-        )
+        statfile = cache / f"{stem}.stats_missing"
 
-        rows = list(existing)
+        existing = read_json(datafile, [])
 
-        existing_ids = {
-
-            str(game["id"])
-
-            for game in rows
-
+        games = {
+            str(game["id"]): game
+            for game in existing
         }
 
-        expected = {
+        expected = expected_by_day[day]
 
-            (
+        matched = set()
 
-                row.home_team,
+        for game in games.values():
 
-                row.away_team,
-
-                float(row.home_score),
-
-                float(row.away_score),
-
+            signature = existing_signature(
+                game,
+                expected,
             )
 
-            for row in grouped[day].itertuples()
-
-        }
-
-        matched = existing_matches(
-
-            rows,
-
-            expected,
-
-        )
+            if signature is not None:
+                matched.add(signature)
 
         diagnostics = Counter()
 
         rejected = []
 
-        seen_events = set()
+        seen = set()
 
         try:
 
-            # First check the expected date.
-            # Only search adjacent dates if needed.
+            # Retry previously matched games with
+            # missing statistics only when requested.
+
+            if repair_stats:
+
+                for event_id, old in list(games.items()):
+
+                    if statistics_complete(old):
+                        continue
+
+                    signature = existing_signature(
+                        old,
+                        expected,
+                    )
+
+                    if signature is None:
+                        continue
+
+                    # Older cached games without team IDs
+                    # are recovered through the scoreboard.
+
+                    team_ids = old.get("team_ids")
+
+                    scores = old.get("scores")
+
+                    if (
+                        not isinstance(team_ids, list)
+                        or len(team_ids) != 2
+                        or not isinstance(scores, list)
+                        or len(scores) != 2
+                    ):
+                        continue
+
+                    competitors = [
+                        {"team": {"id": team_id}}
+                        for team_id in team_ids
+                    ]
+
+                    names = [
+                        row["Team"]
+                        for row in old["rows"]
+                    ]
+
+                    event = {
+                        "id": event_id,
+                        "date": old["date"],
+                    }
+
+                    updated = collect_game(
+                        sport,
+                        event,
+                        competitors,
+                        names,
+                        scores,
+                    )
+
+                    games[event_id] = merge_game(
+                        old,
+                        updated,
+                    )
+
+                    seen.add(event_id)
+
+                    diagnostics["statistics_retried"] += 1
+
+                    write_json(
+                        datafile,
+                        list(games.values()),
+                    )
+
+            # Search the original date and adjacent dates.
 
             for offset in (0, -1, 1):
 
                 missing = expected - matched
 
-                if not missing:
+                incomplete = any(
+                    not statistics_complete(game)
+                    for game in games.values()
+                )
+
+                if not missing and not (
+                    repair_stats and incomplete
+                ):
                     break
 
                 search_day = (
-
-                    day
-
-                    + pd.Timedelta(days=offset)
-
+                    day + pd.Timedelta(days=offset)
                 ).strftime("%Y%m%d")
 
                 events = get_scoreboard(
-
                     sport,
-
                     search_day,
-
                 )
 
                 for event in events:
 
-                    if not isinstance(event, dict):
-
-                        diagnostics[
-                            "malformed_event"
-                        ] += 1
-
-                        continue
-
-                    event_id = str(
-
-                        event.get("id", "")
-
-                    )
-
-                    if event_id in seen_events:
-                        continue
-
-                    if event_id:
-                        seen_events.add(event_id)
-
-                    if event_id in existing_ids:
-                        continue
-
-                    owner = event_owners.get(
-                        event_id
-                    )
-
-                    if owner and owner != stem:
-
-                        diagnostics[
-                            "event_already_cached"
-                        ] += 1
-
-                        continue
-
-                    parsed, reason = parse_event(
-                        event
-                    )
+                    parsed = parse_event(event)
 
                     if parsed is None:
 
-                        diagnostics[reason] += 1
+                        diagnostics["skipped_events"] += 1
 
+                        continue
+
+                    event_id = str(event["id"])
+
+                    if event_id in seen:
+                        continue
+
+                    seen.add(event_id)
+
+                    owner = event_owners.get(event_id)
+
+                    if owner and owner != stem:
+
+                        diagnostics["already_cached"] += 1
+
+                        continue
+
+                    old = games.get(event_id)
+
+                    if old and (
+                        statistics_complete(old)
+                        or not repair_stats
+                    ):
                         continue
 
                     competitors, scores = parsed
 
-                    result, reason = match_game(
+                    result = match_game(
 
                         competitors,
 
                         scores,
 
-                        expected - matched,
+                        expected,
 
                         teams,
 
@@ -1068,100 +1110,40 @@ def run(
 
                     if result is None:
 
-                        diagnostics[reason] += 1
-
-                        rejected.append({
-
-                            "event_id": event_id,
-
-                            "date": event.get("date"),
-
-                            "reason": reason,
-
-                            "teams": [
-
-                                c["team"].get(
-                                    "displayName"
-                                )
-
-                                for c in competitors
-
-                            ],
-
-                            "team_ids": [
-
-                                str(c["team"]["id"])
-
-                                for c in competitors
-
-                            ],
-
-                            "scores": scores,
-
-                        })
+                        diagnostics[
+                            "unrelated_or_unmatched_event"
+                        ] += 1
 
                         continue
 
                     (
-
                         competitors,
-
                         names,
-
                         scores,
-
                         signature,
-
                     ) = result
 
-                    # Adjacent-date recovery must
-                    # not steal a game belonging to
-                    # another historical date.
+                    if signature in matched and not old:
+                        continue
 
-                    if offset != 0:
+                    if offset != 0 and not old:
 
                         other_day = (
-
                             day
-
                             + pd.Timedelta(days=offset)
-
                         )
 
-                        other_group = grouped.get(
-                            other_day
-                        )
+                        if signature in expected_by_day.get(
+                            other_day, set()
+                        ):
 
-                        if other_group is not None:
+                            diagnostics[
+                                "ambiguous_adjacent_date"
+                            ] += 1
 
-                            other_expected = {
+                            continue
 
-                                (
-
-                                    r.home_team,
-
-                                    r.away_team,
-
-                                    float(r.home_score),
-
-                                    float(r.away_score),
-
-                                )
-
-                                for r in
-                                other_group.itertuples()
-
-                            }
-
-                            if signature in other_expected:
-
-                                diagnostics[
-                                    "ambiguous_adjacent_date"
-                                ] += 1
-
-                                continue
-
-                    game, reason = collect_game(
+                    game = collect_game(
 
                         sport,
 
@@ -1175,54 +1157,88 @@ def run(
 
                     )
 
-                    if game is None:
+                    game = merge_game(old, game)
 
-                        diagnostics[reason] += 1
-
-                        rejected.append({
-
-                            "event_id": event_id,
-
-                            "reason": reason,
-
-                            "teams": names,
-
-                            "scores": scores,
-
-                        })
-
-                        continue
-
-                    rows.append(game)
-
-                    matched.add(signature)
-
-                    existing_ids.add(event_id)
+                    games[event_id] = game
 
                     event_owners[event_id] = stem
 
-                    diagnostics[
-                        "recovered_games"
-                    ] += 1
+                    matched.add(signature)
 
-                    if offset != 0:
+                    if old:
 
                         diagnostics[
-                            "adjacent_date_recovery"
+                            "statistics_retried"
                         ] += 1
 
-            # Preserve existing games and
-            # prevent duplicate event IDs.
+                    else:
 
-            rows = list({
+                        diagnostics[
+                            "new_verified_games"
+                        ] += 1
 
-                str(game["id"]): game
+                    if not efficiency_complete(game):
 
-                for game in rows
+                        diagnostics[
+                            "missing_efficiency"
+                        ] += 1
 
-            }.values())
+                    if not statistics_complete(game):
+
+                        diagnostics[
+                            "incomplete_statistics"
+                        ] += 1
+
+                    # Save immediately after each
+                    # verified game to preserve progress.
+
+                    write_json(
+                        datafile,
+                        list(games.values()),
+                    )
 
             missing = expected - matched
+
+            incomplete_games = [
+
+                {
+
+                    "event_id": event_id,
+
+                    "teams": [
+                        row.get("Team")
+                        for row in game.get("rows", [])
+                    ],
+
+                    "missing_fields": {
+
+                        row.get("Team"): [
+
+                            key
+
+                            for key in METRIC_FIELDS
+
+                            if row.get(key) is None
+
+                        ]
+
+                        for row in game.get("rows", [])
+
+                    },
+
+                    "available_boxscore_keys":
+                        game.get(
+                            "available_boxscore_keys",
+                            {},
+                        ),
+
+                }
+
+                for event_id, game in games.items()
+
+                if not statistics_complete(game)
+
+            ]
 
             audit = {
 
@@ -1234,70 +1250,75 @@ def run(
 
                 "matched_games": len(matched),
 
-                "cached_games": len(rows),
-
-                "new_games": len(rows) - len(existing),
-
                 "unmatched_games": sorted(missing),
+
+                "cached_games": len(games),
+
+                "complete_efficiency_games": sum(
+
+                    efficiency_complete(game)
+
+                    for game in games.values()
+
+                ),
+
+                "complete_statistics_games": sum(
+
+                    statistics_complete(game)
+
+                    for game in games.values()
+
+                ),
+
+                "incomplete_statistics_games":
+                    len(incomplete_games),
 
                 "diagnostics": dict(diagnostics),
 
-                "rejected_events": rejected,
-
             }
 
-            if rows:
+            if games:
 
                 write_json(
                     datafile,
-                    rows,
+                    list(games.values()),
                 )
 
             if missing:
 
+                write_json(coverage, audit)
+
+            else:
+
+                coverage.unlink(missing_ok=True)
+
+            if incomplete_games:
+
                 write_json(
-                    coverage,
-                    audit,
-                )
 
-                print(
+                    statfile,
 
-                    sport,
+                    {
 
-                    day.date(),
+                        **audit,
 
-                    "coverage warning:",
+                        "games": incomplete_games,
 
-                    len(missing),
-
-                    "unmatched games;",
-
-                    len(rows) - len(existing),
-
-                    "new games recovered",
-
-                    flush=True,
+                    },
 
                 )
 
             else:
 
-                coverage.unlink(
-                    missing_ok=True
-                )
+                statfile.unlink(missing_ok=True)
 
-            if not rows and expected:
+            if not games and expected:
 
                 raise ValueError(
-
-                    "No verified matched boxscores; "
-                    "date retained for recovery"
-
+                    "No verified historical games"
                 )
 
-            failure.unlink(
-                missing_ok=True
-            )
+            failure.unlink(missing_ok=True)
 
             print(
 
@@ -1305,9 +1326,15 @@ def run(
 
                 day.date(),
 
-                len(rows),
+                "verified:", len(matched),
 
-                "cached boxscores",
+                "unmatched:", len(missing),
+
+                "missing statistics:",
+                    len(incomplete_games),
+
+                "new games:",
+                    len(games) - len(existing),
 
                 flush=True,
 
@@ -1315,25 +1342,26 @@ def run(
 
         except PermissionError as exc:
 
+            if games:
+
+                write_json(
+                    datafile,
+                    list(games.values()),
+                )
+
             atomic(
-
                 failure,
-
                 str(exc).encode(),
-
             )
 
             print(
-
                 sport,
-
                 "Provider access stopped:",
-
                 exc,
-
                 flush=True,
-
             )
+
+            blocked = True
 
             break
 
@@ -1351,26 +1379,17 @@ def run(
 
         ) as exc:
 
-            # Preserve games recovered before
-            # a temporary provider failure.
-
-            if rows:
-
-                rows = list({
-
-                    str(game["id"]): game
-
-                    for game in rows
-
-                }.values())
+            if games:
 
                 write_json(
-
                     datafile,
-
-                    rows,
-
+                    list(games.values()),
                 )
+
+            atomic(
+                failure,
+                str(exc).encode(),
+            )
 
             write_json(
 
@@ -1390,19 +1409,9 @@ def run(
 
                     "diagnostics": dict(diagnostics),
 
-                    "rejected_events": rejected,
-
                     "error": str(exc),
 
                 },
-
-            )
-
-            atomic(
-
-                failure,
-
-                str(exc).encode(),
 
             )
 
@@ -1412,7 +1421,7 @@ def run(
 
                 day.date(),
 
-                "FAILED; retained for retry:",
+                "FAILED; progress preserved:",
 
                 exc,
 
@@ -1423,26 +1432,25 @@ def run(
         time.sleep(0.25)
 
     # ========================================================
-    # REBUILD HISTORICAL STATISTICAL SNAPSHOTS
+    # REBUILD HISTORICAL SNAPSHOTS
     # ========================================================
 
-    games = {}
+    all_games = {}
 
     for path in sorted(cache.glob("*.json")):
 
         for game in read_json(path, []):
 
-            games.setdefault(
+            event_id = str(game["id"])
 
-                str(game["id"]),
-
+            all_games.setdefault(
+                event_id,
                 game,
-
             )
 
     frame = snapshots(
 
-        list(games.values()),
+        list(all_games.values()),
 
         dates,
 
@@ -1451,33 +1459,21 @@ def run(
     )
 
     output = (
-
         ROOT
-
         / f"{sport}_provider_stats_reconstructed.csv"
-
     )
 
     if not frame.empty:
 
         atomic(
-
             output,
-
-            frame.to_csv(
-                index=False
-            ).encode(),
-
+            frame.to_csv(index=False).encode(),
         )
 
     remaining = sum(
 
         not (
-
-            cache
-
-            / f"{day:%Y%m%d}.json"
-
+            cache / f"{day:%Y%m%d}.json"
         ).exists()
 
         for day in dates
@@ -1487,11 +1483,7 @@ def run(
     partial = sum(
 
         (
-
-            cache
-
-            / f"{day:%Y%m%d}.coverage"
-
+            cache / f"{day:%Y%m%d}.coverage"
         ).exists()
 
         for day in dates
@@ -1501,14 +1493,26 @@ def run(
     failed = sum(
 
         (
-
-            cache
-
-            / f"{day:%Y%m%d}.failed"
-
+            cache / f"{day:%Y%m%d}.failed"
         ).exists()
 
         for day in dates
+
+    )
+
+    complete_efficiency = sum(
+
+        efficiency_complete(game)
+
+        for game in all_games.values()
+
+    )
+
+    complete_statistics = sum(
+
+        statistics_complete(game)
+
+        for game in all_games.values()
 
     )
 
@@ -1516,7 +1520,7 @@ def run(
 
         "sport": sport,
 
-        "cached_games": len(games),
+        "cached_games": len(all_games),
 
         "snapshots": len(frame),
 
@@ -1526,16 +1530,58 @@ def run(
 
         "failed_dates": failed,
 
+        "complete_efficiency_games":
+            complete_efficiency,
+
+        "complete_statistics_games":
+            complete_statistics,
+
+        "incomplete_statistics_games":
+            len(all_games) - complete_statistics,
+
+        "efficiency_coverage_pct": (
+
+            round(
+                100 * complete_efficiency
+                / len(all_games),
+                2,
+            )
+
+            if all_games else 0
+
+        ),
+
+        "statistics_coverage_pct": (
+
+            round(
+                100 * complete_statistics
+                / len(all_games),
+                2,
+            )
+
+            if all_games else 0
+
+        ),
+
+        "snapshot_field_coverage": {
+
+            key: int(frame[key].notna().sum())
+
+            for key in FIELDS
+
+        },
+
         "repair_partial": repair_partial,
+
+        "repair_stats": repair_stats,
+
+        "provider_blocked": blocked,
 
     }
 
     write_json(
 
-        ROOT
-
-        / "automation_data"
-
+        ROOT / "automation_data"
         / f"{sport}_historical_coverage_report.json",
 
         report,
@@ -1543,17 +1589,13 @@ def run(
     )
 
     print(
-
-        json.dumps(
-            report,
-            indent=2,
-        ),
-
+        json.dumps(report, indent=2),
         flush=True,
-
     )
 
     get_scoreboard.cache_clear()
+
+    return blocked
 
 
 # ============================================================
@@ -1592,6 +1634,14 @@ if __name__ == "__main__":
 
     )
 
+    parser.add_argument(
+
+        "--repair-stats",
+
+        action="store_true",
+
+    )
+
     args = parser.parse_args()
 
     if args.days < 1:
@@ -1608,7 +1658,7 @@ if __name__ == "__main__":
                 f"Unsupported sport: {sport}"
             )
 
-        run(
+        blocked = run(
 
             sport,
 
@@ -1616,4 +1666,12 @@ if __name__ == "__main__":
 
             repair_partial=args.repair_partial,
 
+            repair_stats=args.repair_stats,
+
         )
+
+        if blocked:
+
+            raise SystemExit(
+                "Provider access stopped"
+            )

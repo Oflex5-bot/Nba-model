@@ -1,1 +1,67 @@
-{"malformed_events": 0, "expected_pairs": 3, "matched_pairs": 0, "unmatched_pairs": [["arizona", "valparaiso"], ["mississippi_state", "eastern_kentucky"], ["st._john's", "william_and_mary"]]}
+{
+  "date": "2011-11-07",
+  "expected_games": 3,
+  "matched_games": 0,
+  "unmatched_games": [
+    [
+      "arizona",
+      "valparaiso",
+      73.0,
+      64.0
+    ],
+    [
+      "mississippi_state",
+      "eastern_kentucky",
+      76.0,
+      66.0
+    ],
+    [
+      "st._john's",
+      "william_and_mary",
+      74.0,
+      59.0
+    ]
+  ],
+  "diagnostics": {
+    "missing_efficiency_statistics": 3
+  },
+  "rejected_events": [
+    {
+      "event_id": "313112599",
+      "reason": "missing_efficiency_statistics",
+      "teams": [
+        "st._john's",
+        "william_and_mary"
+      ],
+      "scores": [
+        74.0,
+        59.0
+      ]
+    },
+    {
+      "event_id": "313110344",
+      "reason": "missing_efficiency_statistics",
+      "teams": [
+        "mississippi_state",
+        "eastern_kentucky"
+      ],
+      "scores": [
+        76.0,
+        66.0
+      ]
+    },
+    {
+      "event_id": "313110012",
+      "reason": "missing_efficiency_statistics",
+      "teams": [
+        "arizona",
+        "valparaiso"
+      ],
+      "scores": [
+        73.0,
+        64.0
+      ]
+    }
+  ],
+  "error": "No verified matched boxscores; date retained for recovery"
+}
