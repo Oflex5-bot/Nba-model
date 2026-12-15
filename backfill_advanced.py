@@ -288,14 +288,16 @@ def college_scoreboard(day, expanded=False):
 # ============================================================
 
 @lru_cache(maxsize=128)
-def college_team_schedule(team_id, season, sport="ncaaf"):
+def college_team_schedule(team_id, season, sport):
+    if sport not in SPORTS:
+        raise ValueError(f"Unsupported schedule sport: {sport}")
     # Independent team schedule fallback for games omitted by conference boards.
     try:
         board = get(LEAGUES[sport], f"teams/{team_id}/schedule", season=season)
     except PermissionError:
         raise
     except (requests.RequestException, ValueError) as exc:
-        print(f"ncaaf schedule unavailable {team_id}/{season}: {exc}", flush=True)
+        print(f"{sport} schedule unavailable {team_id}/{season}: {exc}", flush=True)
         return []
     rows = board.get("events", [])
     return rows if isinstance(rows, list) else []
@@ -1190,10 +1192,14 @@ def run(
                             if pd.notna(stamp) and stamp.strftime("%Y%m%d") == search_day and event.get("id"):
                                 events_by_id[str(event["id"])] = event
                     events = list(events_by_id.values())
-                    print(f"ncaaf team schedule {search_day}: {len(events)} events", flush=True)
+                    print(f"{sport} team schedule {search_day}: {len(events)} events", flush=True)
                 else:
-                    events = (college_scoreboard(search_day, True) if expanded
-                              else get_scoreboard(sport, search_day)) if sport != "ncaab" or not expanded else basketball_expanded(search_day)
+                    if expanded is True and sport == "ncaaf":
+                        events = college_scoreboard(search_day, True)
+                    elif expanded is True and sport == "ncaab":
+                        events = basketball_expanded(search_day)
+                    else:
+                        events = get_scoreboard(sport, search_day)
                 diagnostics["scoreboard_events"] += len(events)
 
                 for event in events:
