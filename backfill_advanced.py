@@ -9,6 +9,8 @@ import argparse
 import json
 import time
 import random
+import zipfile
+import math
 
 from pathlib import Path
 from collections import defaultdict, Counter
@@ -286,10 +288,10 @@ def college_scoreboard(day, expanded=False):
 # ============================================================
 
 @lru_cache(maxsize=128)
-def college_team_schedule(team_id, season):
+def college_team_schedule(team_id, season, sport="ncaaf"):
     # Independent team schedule fallback for games omitted by conference boards.
     try:
-        board = get(LEAGUES["ncaaf"], f"teams/{team_id}/schedule", season=season)
+        board = get(LEAGUES[sport], f"teams/{team_id}/schedule", season=season)
     except PermissionError:
         raise
     except (requests.RequestException, ValueError) as exc:
@@ -297,6 +299,24 @@ def college_team_schedule(team_id, season):
         return []
     rows = board.get("events", [])
     return rows if isinstance(rows, list) else []
+
+
+@lru_cache(maxsize=16)
+def basketball_expanded(day):
+    events = {}
+    for group in (None, 50, 100, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32):
+        params = dict(dates=day, limit=1000)
+        if group is not None:
+            params["groups"] = group
+        try:
+            rows = get(LEAGUES["ncaab"], "scoreboard", **params).get("events", [])
+        except (requests.RequestException, ValueError) as exc:
+            print(f"NCAAB group {group} unavailable: {exc}", flush=True)
+            continue
+        for event in rows:
+            if parse_event(event) is not None:
+                events[str(event["id"])] = event
+    return list(events.values())
 
 
 def parse_event(event):
@@ -356,7 +376,7 @@ def parse_event(event):
     )
 
     scores = [
-        number(c.get("score"))
+        number(c.get("score", {}).get("value") if isinstance(c.get("score"), dict) else c.get("score"))
         for c in competitors
     ]
 
@@ -509,6 +529,13 @@ def collect_game(
     )
 
     boxes = extract_boxes(summary)
+    backup = ROOT / "automation_data" / "verified_boxscore_backups" / sport / (str(event["id"]) + ".json")
+    if backup.exists():
+        extra = read_json(backup, {})
+        header = extra.get("header", {})
+        if str(header.get("id")) == str(event["id"]):
+            for tid, stats in extract_boxes(extra).items():
+                boxes[tid] = {**stats, **boxes.get(tid, {})}
 
     values = [
         metrics(
@@ -624,8 +651,7 @@ def merge_game(old, new):
         for key in METRIC_FIELDS:
 
             if (
-                row.get(key) is None
-                and previous.get(key) is not None
+                previous.get(key) is not None
             ):
 
                 row[key] = previous[key]
@@ -999,7 +1025,7 @@ def run(
 
         for game in read_json(path, []):
 
-            if sport == "ncaaf":
+            if sport in SPORTS:
                 for row, team_id in zip(game.get("rows", []), game.get("team_ids") or []):
                     if row.get("Team") and team_id:
                         historical_team_ids[row["Team"]].add(str(team_id))
@@ -1127,11 +1153,11 @@ def run(
             # Search the original date and adjacent dates.
 
             searches = [(0, False), (0, True), (-1, False), (1, False), (-1, True), (1, True)]
-            if sport == "ncaaf":
-                searches += [(0, "schedule"), (-1, "schedule"), (1, "schedule")]
+            if sport in SPORTS:
+                searches = [(0, False), (0, "schedule"), (0, True), (-1, False), (1, False), (-1, "schedule"), (1, "schedule"), (-1, True), (1, True)]
             for offset, expanded in searches:
 
-                if expanded and sport != "ncaaf":
+                if expanded is True and sport not in ("ncaaf", "ncaab"):
                     continue
 
                 missing = expected - matched
@@ -1141,9 +1167,7 @@ def run(
                     for game in games.values()
                 )
 
-                if not missing and not (
-                    repair_stats and incomplete
-                ):
+                if not missing and (not repair_stats or not incomplete or all(g.get("team_ids") and g.get("scores") for g in games.values() if not statistics_complete(g))):
                     break
 
                 search_day = (
@@ -1158,10 +1182,10 @@ def run(
                             if len(candidates) == 1:
                                 team_ids.update(candidates)
                     search_date = day + pd.Timedelta(days=offset)
-                    season = search_date.year - int(search_date.month <= 2)
+                    season = (search_date.year - int(search_date.month <= 2) if sport in ("nfl", "ncaaf") else search_date.year + int(search_date.month >= 8) if sport in ("nba", "nhl", "ncaab") else search_date.year)
                     events_by_id = {}
                     for team_id in sorted(team_ids):
-                        for event in college_team_schedule(team_id, season):
+                        for event in college_team_schedule(team_id, season, sport):
                             stamp = pd.to_datetime(event.get("date"), utc=True, errors="coerce")
                             if pd.notna(stamp) and stamp.strftime("%Y%m%d") == search_day and event.get("id"):
                                 events_by_id[str(event["id"])] = event
@@ -1169,7 +1193,7 @@ def run(
                     print(f"ncaaf team schedule {search_day}: {len(events)} events", flush=True)
                 else:
                     events = (college_scoreboard(search_day, True) if expanded
-                              else get_scoreboard(sport, search_day))
+                              else get_scoreboard(sport, search_day)) if sport != "ncaab" or not expanded else basketball_expanded(search_day)
                 diagnostics["scoreboard_events"] += len(events)
 
                 for event in events:
@@ -1699,6 +1723,9 @@ def run(
 
         },
 
+        "all_expected_core_coverage_pct": round(100 * complete_statistics / max(1, sum(map(len, expected_by_day.values()))), 4),
+        "snapshot_duplicate_keys": int(frame.duplicated(["Team", "available_at"]).sum()),
+        "unresolved_games": [{"date": str(d.date()), "games": sorted(expected_by_day[d] - matched_by_day[d])} for d in dates if expected_by_day[d] - matched_by_day[d]],
         "repair_partial": repair_partial,
 
         "repair_stats": repair_stats,
@@ -1722,6 +1749,9 @@ def run(
     )
 
     get_scoreboard.cache_clear()
+    college_scoreboard.cache_clear()
+    college_team_schedule.cache_clear()
+    basketball_expanded.cache_clear()
 
     return blocked
 
@@ -1771,7 +1801,11 @@ if __name__ == "__main__":
     )
 
     parser.add_argument("--start-date", type=lambda x: pd.Timestamp(x).strftime("%Y-%m-%d"))
+    parser.add_argument("--comprehensive", action="store_true")
     args = parser.parse_args()
+    if args.comprehensive:
+        args.days = 100000
+        args.repair_partial = args.repair_stats = True
 
     if args.days < 1:
 
@@ -1779,29 +1813,31 @@ if __name__ == "__main__":
             "--days must be positive"
         )
 
-    for sport in args.sports:
-
-        if sport not in SPORTS:
-
-            parser.error(
-                f"Unsupported sport: {sport}"
-            )
-
-        blocked = run(
-
-            sport,
-
-            args.days,
-
-            repair_partial=args.repair_partial,
-
-            repair_stats=args.repair_stats,
-            start_date=args.start_date,
-
-        )
-
-        if blocked:
-
-            raise SystemExit(
-                "Provider access stopped"
-            )
+    failures = {}
+    try:
+        for sport in args.sports:
+            try:
+                blocked = run(sport, args.days, repair_partial=args.repair_partial,
+                              repair_stats=args.repair_stats, start_date=args.start_date)
+                if blocked:
+                    failures[sport] = "Provider access stopped; resume later"
+                    break
+            except Exception as exc:
+                failures[sport] = repr(exc)
+                print(f"{sport}: {exc}", flush=True)
+    finally:
+        if args.comprehensive:
+            target = ROOT / "phase4_comprehensive_report.zip"
+            with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
+                archive.writestr("run_status.json", json.dumps({"sports": args.sports, "errors": failures}, indent=2))
+                for sport in args.sports:
+                    report = ROOT / "automation_data" / f"{sport}_historical_coverage_report.json"
+                    if report.exists():
+                        archive.write(report, report.relative_to(ROOT))
+                    folder = ROOT / "automation_data" / "historical_boxscores" / sport
+                    for path in folder.iterdir() if folder.exists() else []:
+                        if path.suffix in (".coverage", ".failed", ".stats_missing"):
+                            archive.write(path, path.relative_to(ROOT))
+            print(f"Report: {target}", flush=True)
+    if failures:
+        raise SystemExit(1)
