@@ -2,67 +2,21 @@
   "sport": "ncaaf",
   "date": "2019-11-16",
   "expected_games": 103,
-  "matched_games": 97,
-  "unmatched_games": [
-    [
-      "alcorn_state",
-      "alabama_am",
-      34.0,
-      28.0
-    ],
-    [
-      "cal_poly_slo",
-      "e_washington",
-      41.0,
-      42.0
-    ],
-    [
-      "florida_am",
-      "howard",
-      39.0,
-      7.0
-    ],
-    [
-      "gardner_webb",
-      "north_alabama",
-      30.0,
-      34.0
-    ],
-    [
-      "idaho",
-      "sacramento",
-      7.0,
-      31.0
-    ],
-    [
-      "n_carolina_at",
-      "bethune_cookman",
-      47.0,
-      17.0
-    ]
-  ],
-  "cached_games": 97,
-  "complete_efficiency_games": 97,
-  "complete_statistics_games": 97,
-  "incomplete_statistics_games": 0,
+  "matched_games": 103,
+  "unmatched_games": [],
+  "cached_games": 103,
+  "complete_efficiency_games": 102,
+  "complete_statistics_games": 102,
+  "incomplete_statistics_games": 1,
   "diagnostics": {
-    "scoreboard_events": 401,
-    "unrelated_or_unmatched_event": 204,
-    "already_cached": 3
+    "scoreboard_events": 405,
+    "new_verified_games": 6,
+    "unrelated_or_unmatched_event": 193,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "already_cached": 6
   },
   "rejected_events": [
-    {
-      "event_id": "401126927",
-      "teams": [
-        "Idaho Vandals",
-        "Sacramento State Hornets"
-      ],
-      "scores": [
-        7.0,
-        31.0
-      ],
-      "search_day": "20191116"
-    },
     {
       "event_id": "401133706",
       "teams": [
@@ -71,18 +25,6 @@
       ],
       "scores": [
         7.0,
-        17.0
-      ],
-      "search_day": "20191116"
-    },
-    {
-      "event_id": "401127213",
-      "teams": [
-        "North Carolina A&T Aggies",
-        "Bethune-Cookman Wildcats"
-      ],
-      "scores": [
-        47.0,
         17.0
       ],
       "search_day": "20191116"
@@ -124,18 +66,6 @@
       "search_day": "20191116"
     },
     {
-      "event_id": "401127012",
-      "teams": [
-        "Gardner-Webb Runnin' Bulldogs",
-        "North Alabama Lions"
-      ],
-      "scores": [
-        30.0,
-        34.0
-      ],
-      "search_day": "20191116"
-    },
-    {
       "event_id": "401130904",
       "teams": [
         "Western New Mexico Mustangs",
@@ -172,18 +102,6 @@
       "search_day": "20191116"
     },
     {
-      "event_id": "401128442",
-      "teams": [
-        "Alcorn State Braves",
-        "Alabama A&M Bulldogs"
-      ],
-      "scores": [
-        34.0,
-        28.0
-      ],
-      "search_day": "20191116"
-    },
-    {
       "event_id": "401128485",
       "teams": [
         "Prairie View A&M Panthers",
@@ -204,18 +122,6 @@
       "scores": [
         35.0,
         10.0
-      ],
-      "search_day": "20191116"
-    },
-    {
-      "event_id": "401127222",
-      "teams": [
-        "Florida A&M Rattlers",
-        "Howard Bison"
-      ],
-      "scores": [
-        39.0,
-        7.0
       ],
       "search_day": "20191116"
     },
@@ -256,30 +162,6 @@
       "search_day": "20191116"
     },
     {
-      "event_id": "401126909",
-      "teams": [
-        "Cal Poly Mustangs",
-        "Eastern Washington Eagles"
-      ],
-      "scores": [
-        41.0,
-        42.0
-      ],
-      "search_day": "20191116"
-    },
-    {
-      "event_id": "401126927",
-      "teams": [
-        "Idaho Vandals",
-        "Sacramento State Hornets"
-      ],
-      "scores": [
-        7.0,
-        31.0
-      ],
-      "search_day": "20191116"
-    },
-    {
       "event_id": "401131088",
       "teams": [
         "Dixie State University Trailblazers",
@@ -292,18 +174,6 @@
       "search_day": "20191116"
     },
     {
-      "event_id": "401126909",
-      "teams": [
-        "Cal Poly Mustangs",
-        "Eastern Washington Eagles"
-      ],
-      "scores": [
-        41.0,
-        42.0
-      ],
-      "search_day": "20191116"
-    },
-    {
       "event_id": "401152635",
       "teams": [
         "Morgan State Bears",
@@ -312,18 +182,6 @@
       "scores": [
         59.0,
         26.0
-      ],
-      "search_day": "20191116"
-    },
-    {
-      "event_id": "401127222",
-      "teams": [
-        "Florida A&M Rattlers",
-        "Howard Bison"
-      ],
-      "scores": [
-        39.0,
-        7.0
       ],
       "search_day": "20191116"
     },
@@ -384,30 +242,6 @@
       "scores": [
         3.0,
         17.0
-      ],
-      "search_day": "20191116"
-    },
-    {
-      "event_id": "401127213",
-      "teams": [
-        "North Carolina A&T Aggies",
-        "Bethune-Cookman Wildcats"
-      ],
-      "scores": [
-        47.0,
-        17.0
-      ],
-      "search_day": "20191116"
-    },
-    {
-      "event_id": "401128442",
-      "teams": [
-        "Alcorn State Braves",
-        "Alabama A&M Bulldogs"
-      ],
-      "scores": [
-        34.0,
-        28.0
       ],
       "search_day": "20191116"
     },
@@ -2488,16 +2322,41 @@
       "search_day": "20191116"
     },
     {
-      "event_id": "401127012",
+      "event_id": "401165733",
       "teams": [
-        "Gardner-Webb Runnin' Bulldogs",
-        "North Alabama Lions"
+        "Elizabeth City State Vikings",
+        "Allen Yellow Jackets"
       ],
       "scores": [
-        30.0,
-        34.0
+        29.0,
+        32.0
       ],
-      "search_day": "20191116"
+      "search_day": "20191115"
+    }
+  ],
+  "games": [
+    {
+      "event_id": "401127213",
+      "teams": [
+        "n_carolina_at",
+        "bethune_cookman"
+      ],
+      "missing_fields": {
+        "n_carolina_at": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "bethune_cookman": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2065": [],
+        "2448": []
+      }
     }
   ]
 }

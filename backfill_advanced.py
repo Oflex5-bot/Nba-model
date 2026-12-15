@@ -285,6 +285,20 @@ def college_scoreboard(day, expanded=False):
 # EVENT VALIDATION
 # ============================================================
 
+@lru_cache(maxsize=128)
+def college_team_schedule(team_id, season):
+    # Independent team schedule fallback for games omitted by conference boards.
+    try:
+        board = get(LEAGUES["ncaaf"], f"teams/{team_id}/schedule", season=season)
+    except PermissionError:
+        raise
+    except (requests.RequestException, ValueError) as exc:
+        print(f"ncaaf schedule unavailable {team_id}/{season}: {exc}", flush=True)
+        return []
+    rows = board.get("events", [])
+    return rows if isinstance(rows, list) else []
+
+
 def parse_event(event):
 
     if not isinstance(event, dict):
@@ -391,6 +405,14 @@ def match_game(
         ]
     if sport == "ncaaf":
         groups += [['north dakota state', 'n dakota state', 'north dakota state bison'], ['bethune cookman', 'bethune cookman wildcats'], ['alabama am', 'alabama a m', 'alabama a m bulldogs'], ['florida am', 'florida a m', 'florida a m rattlers'], ['gardner webb', 'gardner webb runnin bulldogs', 'gardner webb bulldogs'], ['sacramento', 'sacramento state', 'sacramento state hornets'], ['e washington', 'eastern washington', 'eastern washington eagles'], ['n carolina a t', 'n carolina at', 'north carolina a t', 'north carolina a t aggies'], ['cal poly s l o', 'cal poly slo', 'cal poly', 'cal poly mustangs'], ['tarleton state', 'tarleton', 'tarleton texans'], ['texas a m commerce', 'texas am commerce', 'east texas a m', 'east texas a m lions', 'texas a m commerce lions'], ['st thomas minn', 'st thomas minnesota', 'st thomas minnesota tommies'], ['miss valley st', 'mississippi valley state', 'mississippi valley state delta devils'], ['s carolina st', 'south carolina state', 'south carolina state bulldogs'], ['n carolina cent', 'north carolina central', 'north carolina central eagles'], ['ark pine bluff', 'arkansas pine bluff', 'arkansas pine bluff golden lions'], ['charl southern', 'charleston southern', 'charleston southern buccaneers'], ['coast carolina', 'coastal carolina', 'coastal carolina chanticleers'], ['central florida', 'ucf', 'ucf knights'], ['prairie view am', 'prairie view a m', 'prairie view panthers'], ['appalachian st', 'appalachian state', 'app state', 'app state mountaineers'], ['cent arkansas', 'central arkansas', 'central arkansas bears'], ['mcneese state', 'mcneese', 'mcneese cowboys'], ['dixie state', 'utah tech', 'dixie state trailblazers', 'utah tech trailblazers']]
+    if sport == "ncaaf":
+        groups += [
+            {"morehouse college", "morehouse", "morehouse maroon tigers"},
+            {"thomas more college", "thomas more", "thomas more saints"},
+            {"central state oh", "central state", "central state marauders"},
+            {"dickinson pa", "dickinson", "dickinson red devils"},
+            {"texas am", "texas a m", "texas a m aggies"},
+        ]
     groups = [{clean(n) for n in group} for group in groups]
     def compatible(team, target):
         if resolve_team(team, teams, ids) == target:
@@ -413,7 +435,23 @@ def match_game(
             h, a, hs, aws = signature
             if (ss[0], ss[1]) != (hs, aws):
                 continue
-            if compatible(cs[0]["team"], h) and compatible(cs[1]["team"], a):
+            # Lafayette is ambiguous: allow Louisiana only for these documented
+            # opponent/score combinations, never as a global school alias.
+            louisiana_cases = {
+                ("lafayette", "san diego state", 32, 30),
+                ("texas am", "lafayette", 45, 21),
+                ("miami ohio", "lafayette", 17, 27),
+                ("marshall", "lafayette", 21, 36),
+            }
+            def side_ok(team, target):
+                if sport == "ncaaf" and clean(target) == "lafayette" and (
+                    clean(h), clean(a), hs, aws
+                ) in louisiana_cases:
+                    return clean(team.get("displayName", "")) in {
+                        "louisiana ragin cajuns", "louisiana lafayette ragin cajuns"
+                    }
+                return compatible(team, target)
+            if side_ok(cs[0]["team"], h) and side_ok(cs[1]["team"], a):
                 candidates.append((cs, [h, a], ss, signature))
     # Never select between ambiguous historical matchups.
     return candidates[0] if len(candidates) == 1 else None
@@ -955,11 +993,16 @@ def run(
     )
 
     event_owners = {}
+    historical_team_ids = defaultdict(set)
 
     for path in sorted(cache.glob("*.json")):
 
         for game in read_json(path, []):
 
+            if sport == "ncaaf":
+                for row, team_id in zip(game.get("rows", []), game.get("team_ids") or []):
+                    if row.get("Team") and team_id:
+                        historical_team_ids[row["Team"]].add(str(team_id))
             event_owners.setdefault(
                 str(game["id"]),
                 path.stem,
@@ -1083,7 +1126,10 @@ def run(
 
             # Search the original date and adjacent dates.
 
-            for offset, expanded in ((0, False), (0, True), (-1, False), (1, False), (-1, True), (1, True)):
+            searches = [(0, False), (0, True), (-1, False), (1, False), (-1, True), (1, True)]
+            if sport == "ncaaf":
+                searches += [(0, "schedule"), (-1, "schedule"), (1, "schedule")]
+            for offset, expanded in searches:
 
                 if expanded and sport != "ncaaf":
                     continue
@@ -1104,8 +1150,26 @@ def run(
                     day + pd.Timedelta(days=offset)
                 ).strftime("%Y%m%d")
 
-                events = (college_scoreboard(search_day, True) if expanded
-                          else get_scoreboard(sport, search_day))
+                if expanded == "schedule":
+                    team_ids = set()
+                    for h, a, _, _ in missing:
+                        for name in (h, a):
+                            candidates = historical_team_ids[name] | {k for k, v in ids.items() if v == name}
+                            if len(candidates) == 1:
+                                team_ids.update(candidates)
+                    search_date = day + pd.Timedelta(days=offset)
+                    season = search_date.year - int(search_date.month <= 2)
+                    events_by_id = {}
+                    for team_id in sorted(team_ids):
+                        for event in college_team_schedule(team_id, season):
+                            stamp = pd.to_datetime(event.get("date"), utc=True, errors="coerce")
+                            if pd.notna(stamp) and stamp.strftime("%Y%m%d") == search_day and event.get("id"):
+                                events_by_id[str(event["id"])] = event
+                    events = list(events_by_id.values())
+                    print(f"ncaaf team schedule {search_day}: {len(events)} events", flush=True)
+                else:
+                    events = (college_scoreboard(search_day, True) if expanded
+                              else get_scoreboard(sport, search_day))
                 diagnostics["scoreboard_events"] += len(events)
 
                 for event in events:
