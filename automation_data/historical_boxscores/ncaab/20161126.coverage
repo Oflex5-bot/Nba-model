@@ -1,1 +1,2378 @@
-{"malformed_events": 0, "expected_pairs": 45, "matched_pairs": 39, "unmatched_pairs": [["creighton", "loyola_md"], ["e_washington", "denver"], ["elon_college", "cal_poly_slo"], ["fordham", "tx_arlington"], ["hawaii", "troy"], ["marquette", "houston_baptist"]]}
+{
+  "sport": "ncaab",
+  "date": "2016-11-26",
+  "expected_games": 45,
+  "matched_games": 42,
+  "unmatched_games": [
+    [
+      "elon_college",
+      "cal_poly_slo",
+      72.0,
+      66.0
+    ],
+    [
+      "fordham",
+      "tx_arlington",
+      63.0,
+      67.0
+    ],
+    [
+      "marquette",
+      "houston_baptist",
+      101.0,
+      79.0
+    ]
+  ],
+  "cached_games": 42,
+  "complete_efficiency_games": 42,
+  "complete_statistics_games": 42,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 435,
+    "new_verified_games": 3,
+    "unrelated_or_unmatched_event": 195,
+    "already_cached": 155
+  },
+  "rejected_events": [
+    {
+      "event_id": "400915045",
+      "teams": [
+        "Michigan Wolverines",
+        "Mount St. Mary's Mountaineers"
+      ],
+      "scores": [
+        64.0,
+        47.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400926965",
+      "teams": [
+        "Grambling Tigers",
+        "Savannah State Tigers"
+      ],
+      "scores": [
+        110.0,
+        104.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918859",
+      "teams": [
+        "Stetson Hatters",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        98.0,
+        90.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917036",
+      "teams": [
+        "Bowling Green Falcons",
+        "Morgan State Bears"
+      ],
+      "scores": [
+        90.0,
+        58.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918759",
+      "teams": [
+        "Vermont Catamounts",
+        "Yale Bulldogs"
+      ],
+      "scores": [
+        67.0,
+        65.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917501",
+      "teams": [
+        "Monmouth Hawks",
+        "South Carolina State Bulldogs"
+      ],
+      "scores": [
+        86.0,
+        62.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916694",
+      "teams": [
+        "VMI Keydets",
+        "Campbell Fighting Camels"
+      ],
+      "scores": [
+        53.0,
+        67.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400926966",
+      "teams": [
+        "UT Rio Grande Valley Vaqueros",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        71.0,
+        61.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917890",
+      "teams": [
+        "Purdue Fort Wayne Mastodons",
+        "Mississippi Valley State Delta Devils"
+      ],
+      "scores": [
+        79.0,
+        54.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400922122",
+      "teams": [
+        "McNeese Cowboys",
+        "LSU Alexandria Bull Terriers"
+      ],
+      "scores": [
+        80.0,
+        78.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918994",
+      "teams": [
+        "Columbia Lions",
+        "Colgate Raiders"
+      ],
+      "scores": [
+        81.0,
+        78.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918993",
+      "teams": [
+        "Navy Midshipmen",
+        "Pennsylvania Quakers"
+      ],
+      "scores": [
+        70.0,
+        68.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918992",
+      "teams": [
+        "American University Eagles",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        62.0,
+        69.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918868",
+      "teams": [
+        "Elon Phoenix",
+        "Cal Poly Mustangs"
+      ],
+      "scores": [
+        72.0,
+        66.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918702",
+      "teams": [
+        "UMass Lowell River Hawks",
+        "Long Island University Sharks"
+      ],
+      "scores": [
+        78.0,
+        82.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918683",
+      "teams": [
+        "Maine Black Bears",
+        "Maine Presque Isle Owls"
+      ],
+      "scores": [
+        96.0,
+        45.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917499",
+      "teams": [
+        "Fairfield Stags",
+        "Army Black Knights"
+      ],
+      "scores": [
+        75.0,
+        74.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917040",
+      "teams": [
+        "Western Michigan Broncos",
+        "Central Arkansas Bears"
+      ],
+      "scores": [
+        80.0,
+        63.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916865",
+      "teams": [
+        "Kennesaw State Owls",
+        "Chattanooga Mocs"
+      ],
+      "scores": [
+        71.0,
+        88.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916503",
+      "teams": [
+        "Cincinnati Bearcats",
+        "Lipscomb Bisons"
+      ],
+      "scores": [
+        91.0,
+        68.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400915939",
+      "teams": [
+        "Radford Highlanders",
+        "Georgia Southern Eagles"
+      ],
+      "scores": [
+        64.0,
+        65.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400910743",
+      "teams": [
+        "Missouri Tigers",
+        "Northwestern State Demons"
+      ],
+      "scores": [
+        84.0,
+        60.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400915186",
+      "teams": [
+        "Purdue Boilermakers",
+        "NJIT Highlanders"
+      ],
+      "scores": [
+        79.0,
+        68.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400920531",
+      "teams": [
+        "North Carolina A&T Aggies",
+        "Jacksonville Dolphins"
+      ],
+      "scores": [
+        49.0,
+        66.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400919485",
+      "teams": [
+        "Incarnate Word Cardinals",
+        "Rice Owls"
+      ],
+      "scores": [
+        79.0,
+        87.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917496",
+      "teams": [
+        "Wagner Seahawks",
+        "Rider Broncs"
+      ],
+      "scores": [
+        67.0,
+        70.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916696",
+      "teams": [
+        "William & Mary Tribe",
+        "Liberty Flames"
+      ],
+      "scores": [
+        79.0,
+        70.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916302",
+      "teams": [
+        "Montana State Bobcats",
+        "Delaware State Hornets"
+      ],
+      "scores": [
+        91.0,
+        66.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400927010",
+      "teams": [
+        "Stony Brook Seawolves",
+        "Hampton Pirates"
+      ],
+      "scores": [
+        76.0,
+        66.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400915940",
+      "teams": [
+        "Fordham Rams",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        63.0,
+        67.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400915745",
+      "teams": [
+        "San Diego Toreros",
+        "New Mexico State Aggies"
+      ],
+      "scores": [
+        51.0,
+        56.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400915746",
+      "teams": [
+        "BYU Cougars",
+        "Utah Valley Wolverines"
+      ],
+      "scores": [
+        101.0,
+        114.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916303",
+      "teams": [
+        "Southern Utah Thunderbirds",
+        "Life Pacific Warriors"
+      ],
+      "scores": [
+        101.0,
+        56.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918566",
+      "teams": [
+        "Northern Kentucky Norse",
+        "North Carolina Central Eagles"
+      ],
+      "scores": [
+        74.0,
+        82.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917700",
+      "teams": [
+        "Eastern Kentucky Colonels",
+        "Berea Mountaineers"
+      ],
+      "scores": [
+        92.0,
+        64.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916862",
+      "teams": [
+        "Jackson State Tigers",
+        "Western Carolina Catamounts"
+      ],
+      "scores": [
+        47.0,
+        58.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400915272",
+      "teams": [
+        "Notre Dame Fighting Irish",
+        "Chicago State Cougars"
+      ],
+      "scores": [
+        91.0,
+        60.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400927011",
+      "teams": [
+        "Towson Tigers",
+        "Robert Morris Colonials"
+      ],
+      "scores": [
+        66.0,
+        67.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400919647",
+      "teams": [
+        "Marquette Golden Eagles",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        101.0,
+        79.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916695",
+      "teams": [
+        "Charleston Southern Buccaneers",
+        "Toccoa Falls Eagles"
+      ],
+      "scores": [
+        101.0,
+        54.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916502",
+      "teams": [
+        "UCF Knights",
+        "Seattle U Redhawks"
+      ],
+      "scores": [
+        67.0,
+        51.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917702",
+      "teams": [
+        "Tennessee State Tigers",
+        "Reinhardt Eagles"
+      ],
+      "scores": [
+        96.0,
+        64.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917701",
+      "teams": [
+        "Murray State Racers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        91.0,
+        54.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917699",
+      "teams": [
+        "Austin Peay Governors",
+        "Spalding Pelicans"
+      ],
+      "scores": [
+        82.0,
+        63.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916864",
+      "teams": [
+        "Samford Bulldogs",
+        "Bethune-Cookman Wildcats"
+      ],
+      "scores": [
+        93.0,
+        65.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400927027",
+      "teams": [
+        "Iona Gaels",
+        "Nevada Wolf Pack"
+      ],
+      "scores": [
+        75.0,
+        73.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918868",
+      "teams": [
+        "Elon Phoenix",
+        "Cal Poly Mustangs"
+      ],
+      "scores": [
+        72.0,
+        66.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400915940",
+      "teams": [
+        "Fordham Rams",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        63.0,
+        67.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400915045",
+      "teams": [
+        "Michigan Wolverines",
+        "Mount St. Mary's Mountaineers"
+      ],
+      "scores": [
+        64.0,
+        47.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400926965",
+      "teams": [
+        "Grambling Tigers",
+        "Savannah State Tigers"
+      ],
+      "scores": [
+        110.0,
+        104.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918859",
+      "teams": [
+        "Stetson Hatters",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        98.0,
+        90.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917036",
+      "teams": [
+        "Bowling Green Falcons",
+        "Morgan State Bears"
+      ],
+      "scores": [
+        90.0,
+        58.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918759",
+      "teams": [
+        "Vermont Catamounts",
+        "Yale Bulldogs"
+      ],
+      "scores": [
+        67.0,
+        65.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917501",
+      "teams": [
+        "Monmouth Hawks",
+        "South Carolina State Bulldogs"
+      ],
+      "scores": [
+        86.0,
+        62.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916694",
+      "teams": [
+        "VMI Keydets",
+        "Campbell Fighting Camels"
+      ],
+      "scores": [
+        53.0,
+        67.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400926966",
+      "teams": [
+        "UT Rio Grande Valley Vaqueros",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        71.0,
+        61.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917890",
+      "teams": [
+        "Purdue Fort Wayne Mastodons",
+        "Mississippi Valley State Delta Devils"
+      ],
+      "scores": [
+        79.0,
+        54.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400922122",
+      "teams": [
+        "McNeese Cowboys",
+        "LSU Alexandria Bull Terriers"
+      ],
+      "scores": [
+        80.0,
+        78.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918994",
+      "teams": [
+        "Columbia Lions",
+        "Colgate Raiders"
+      ],
+      "scores": [
+        81.0,
+        78.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918993",
+      "teams": [
+        "Navy Midshipmen",
+        "Pennsylvania Quakers"
+      ],
+      "scores": [
+        70.0,
+        68.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918992",
+      "teams": [
+        "American University Eagles",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        62.0,
+        69.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918868",
+      "teams": [
+        "Elon Phoenix",
+        "Cal Poly Mustangs"
+      ],
+      "scores": [
+        72.0,
+        66.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918702",
+      "teams": [
+        "UMass Lowell River Hawks",
+        "Long Island University Sharks"
+      ],
+      "scores": [
+        78.0,
+        82.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918683",
+      "teams": [
+        "Maine Black Bears",
+        "Maine Presque Isle Owls"
+      ],
+      "scores": [
+        96.0,
+        45.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917499",
+      "teams": [
+        "Fairfield Stags",
+        "Army Black Knights"
+      ],
+      "scores": [
+        75.0,
+        74.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917040",
+      "teams": [
+        "Western Michigan Broncos",
+        "Central Arkansas Bears"
+      ],
+      "scores": [
+        80.0,
+        63.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916865",
+      "teams": [
+        "Kennesaw State Owls",
+        "Chattanooga Mocs"
+      ],
+      "scores": [
+        71.0,
+        88.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916503",
+      "teams": [
+        "Cincinnati Bearcats",
+        "Lipscomb Bisons"
+      ],
+      "scores": [
+        91.0,
+        68.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400915939",
+      "teams": [
+        "Radford Highlanders",
+        "Georgia Southern Eagles"
+      ],
+      "scores": [
+        64.0,
+        65.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400910743",
+      "teams": [
+        "Missouri Tigers",
+        "Northwestern State Demons"
+      ],
+      "scores": [
+        84.0,
+        60.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400915186",
+      "teams": [
+        "Purdue Boilermakers",
+        "NJIT Highlanders"
+      ],
+      "scores": [
+        79.0,
+        68.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400920531",
+      "teams": [
+        "North Carolina A&T Aggies",
+        "Jacksonville Dolphins"
+      ],
+      "scores": [
+        49.0,
+        66.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400919485",
+      "teams": [
+        "Incarnate Word Cardinals",
+        "Rice Owls"
+      ],
+      "scores": [
+        79.0,
+        87.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917496",
+      "teams": [
+        "Wagner Seahawks",
+        "Rider Broncs"
+      ],
+      "scores": [
+        67.0,
+        70.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916696",
+      "teams": [
+        "William & Mary Tribe",
+        "Liberty Flames"
+      ],
+      "scores": [
+        79.0,
+        70.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916302",
+      "teams": [
+        "Montana State Bobcats",
+        "Delaware State Hornets"
+      ],
+      "scores": [
+        91.0,
+        66.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400927010",
+      "teams": [
+        "Stony Brook Seawolves",
+        "Hampton Pirates"
+      ],
+      "scores": [
+        76.0,
+        66.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400915940",
+      "teams": [
+        "Fordham Rams",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        63.0,
+        67.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400915745",
+      "teams": [
+        "San Diego Toreros",
+        "New Mexico State Aggies"
+      ],
+      "scores": [
+        51.0,
+        56.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400915746",
+      "teams": [
+        "BYU Cougars",
+        "Utah Valley Wolverines"
+      ],
+      "scores": [
+        101.0,
+        114.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916303",
+      "teams": [
+        "Southern Utah Thunderbirds",
+        "Life Pacific Warriors"
+      ],
+      "scores": [
+        101.0,
+        56.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400918566",
+      "teams": [
+        "Northern Kentucky Norse",
+        "North Carolina Central Eagles"
+      ],
+      "scores": [
+        74.0,
+        82.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917700",
+      "teams": [
+        "Eastern Kentucky Colonels",
+        "Berea Mountaineers"
+      ],
+      "scores": [
+        92.0,
+        64.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916862",
+      "teams": [
+        "Jackson State Tigers",
+        "Western Carolina Catamounts"
+      ],
+      "scores": [
+        47.0,
+        58.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400915272",
+      "teams": [
+        "Notre Dame Fighting Irish",
+        "Chicago State Cougars"
+      ],
+      "scores": [
+        91.0,
+        60.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400927011",
+      "teams": [
+        "Towson Tigers",
+        "Robert Morris Colonials"
+      ],
+      "scores": [
+        66.0,
+        67.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400919647",
+      "teams": [
+        "Marquette Golden Eagles",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        101.0,
+        79.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916695",
+      "teams": [
+        "Charleston Southern Buccaneers",
+        "Toccoa Falls Eagles"
+      ],
+      "scores": [
+        101.0,
+        54.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916502",
+      "teams": [
+        "UCF Knights",
+        "Seattle U Redhawks"
+      ],
+      "scores": [
+        67.0,
+        51.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917702",
+      "teams": [
+        "Tennessee State Tigers",
+        "Reinhardt Eagles"
+      ],
+      "scores": [
+        96.0,
+        64.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917701",
+      "teams": [
+        "Murray State Racers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        91.0,
+        54.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400917699",
+      "teams": [
+        "Austin Peay Governors",
+        "Spalding Pelicans"
+      ],
+      "scores": [
+        82.0,
+        63.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400916864",
+      "teams": [
+        "Samford Bulldogs",
+        "Bethune-Cookman Wildcats"
+      ],
+      "scores": [
+        93.0,
+        65.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400927027",
+      "teams": [
+        "Iona Gaels",
+        "Nevada Wolf Pack"
+      ],
+      "scores": [
+        75.0,
+        73.0
+      ],
+      "search_day": "20161126"
+    },
+    {
+      "event_id": "400919146",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Savannah State Tigers"
+      ],
+      "scores": [
+        97.0,
+        91.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400916693",
+      "teams": [
+        "Radford Highlanders",
+        "Stetson Hatters"
+      ],
+      "scores": [
+        80.0,
+        66.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400915200",
+      "teams": [
+        "Rutgers Scarlet Knights",
+        "Hartford Hawks"
+      ],
+      "scores": [
+        77.0,
+        75.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400918991",
+      "teams": [
+        "Holy Cross Crusaders",
+        "South Carolina State Bulldogs"
+      ],
+      "scores": [
+        73.0,
+        57.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400917032",
+      "teams": [
+        "Northern Illinois Huskies",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        80.0,
+        85.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400916860",
+      "teams": [
+        "UNC Greensboro Spartans",
+        "Belmont Abbey Crusaders"
+      ],
+      "scores": [
+        90.0,
+        54.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400915131",
+      "teams": [
+        "Northwestern Wildcats",
+        "Bryant Bulldogs"
+      ],
+      "scores": [
+        86.0,
+        66.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400926922",
+      "teams": [
+        "Norfolk State Spartans",
+        "Sacred Heart Pioneers"
+      ],
+      "scores": [
+        59.0,
+        61.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400917478",
+      "teams": [
+        "UT Rio Grande Valley Vaqueros",
+        "Grambling Tigers"
+      ],
+      "scores": [
+        101.0,
+        93.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400915936",
+      "teams": [
+        "Georgia Southern Eagles",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        83.0,
+        72.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400920362",
+      "teams": [
+        "Bethune-Cookman Wildcats",
+        "Nicholls Colonels"
+      ],
+      "scores": [
+        69.0,
+        76.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400916148",
+      "teams": [
+        "Oklahoma Sooners",
+        "Abilene Christian Wildcats"
+      ],
+      "scores": [
+        72.0,
+        64.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400919838",
+      "teams": [
+        "Colorado State Rams",
+        "SE Louisiana Lions"
+      ],
+      "scores": [
+        67.0,
+        59.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400919633",
+      "teams": [
+        "Hofstra Pride",
+        "Medaille College Mavericks"
+      ],
+      "scores": [
+        89.0,
+        56.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400926921",
+      "teams": [
+        "Bucknell Bison",
+        "Northern Colorado Bears"
+      ],
+      "scores": [
+        75.0,
+        63.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400926742",
+      "teams": [
+        "Virginia Tech Hokies",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        65.0,
+        68.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400922103",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Lamar Cardinals"
+      ],
+      "scores": [
+        83.0,
+        91.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400919337",
+      "teams": [
+        "Princeton Tigers",
+        "Rowan Profs"
+      ],
+      "scores": [
+        108.0,
+        46.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400918735",
+      "teams": [
+        "Towson Tigers",
+        "Stony Brook Seawolves"
+      ],
+      "scores": [
+        88.0,
+        63.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400916861",
+      "teams": [
+        "Furman Paladins",
+        "Hiwassee Tigers"
+      ],
+      "scores": [
+        98.0,
+        48.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400915267",
+      "teams": [
+        "Clemson Tigers",
+        "High Point Panthers"
+      ],
+      "scores": [
+        83.0,
+        74.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400910660",
+      "teams": [
+        "Georgia Bulldogs",
+        "Gardner-Webb Runnin' Bulldogs"
+      ],
+      "scores": [
+        77.0,
+        59.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400919147",
+      "teams": [
+        "Robert Morris Colonials",
+        "Hampton Pirates"
+      ],
+      "scores": [
+        62.0,
+        48.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400916300",
+      "teams": [
+        "Sam Houston Bearkats",
+        "Idaho Vandals"
+      ],
+      "scores": [
+        69.0,
+        62.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400922149",
+      "teams": [
+        "LSU New Orleans Privateers",
+        "Florida College FLORIDA COLLEGE"
+      ],
+      "scores": [
+        90.0,
+        63.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400918764",
+      "teams": [
+        "Florida Gulf Coast Eagles",
+        "Long Beach State Beach"
+      ],
+      "scores": [
+        68.0,
+        67.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400916149",
+      "teams": [
+        "Kansas Jayhawks",
+        "UNC Asheville Bulldogs"
+      ],
+      "scores": [
+        95.0,
+        57.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400910724",
+      "teams": [
+        "Mississippi State Bulldogs",
+        "Lehigh Mountain Hawks"
+      ],
+      "scores": [
+        73.0,
+        87.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400918001",
+      "teams": [
+        "Kansas City Roos",
+        "Arkansas Monticello Boll Weevils"
+      ],
+      "scores": [
+        97.0,
+        82.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400917480",
+      "teams": [
+        "Grand Canyon Lopes",
+        "Coppin State Eagles"
+      ],
+      "scores": [
+        70.0,
+        37.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400916692",
+      "teams": [
+        "Boise State Broncos",
+        "Presbyterian Blue Hose"
+      ],
+      "scores": [
+        82.0,
+        56.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400914924",
+      "teams": [
+        "Wisconsin Badgers",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        95.0,
+        50.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400917503",
+      "teams": [
+        "Holy Cross Crusaders",
+        "Monmouth Hawks"
+      ],
+      "scores": [
+        77.0,
+        80.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400919839",
+      "teams": [
+        "Colorado State Rams",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        80.0,
+        58.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400919582",
+      "teams": [
+        "Delaware Blue Hens",
+        "Bryn Athyn Lions"
+      ],
+      "scores": [
+        84.0,
+        51.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400918660",
+      "teams": [
+        "North Texas Mean Green",
+        "Hartford Hawks"
+      ],
+      "scores": [
+        81.0,
+        78.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400916697",
+      "teams": [
+        "Winthrop Eagles",
+        "New Hampshire Wildcats"
+      ],
+      "scores": [
+        60.0,
+        65.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400915942",
+      "teams": [
+        "Arkansas State Red Wolves",
+        "Lehigh Mountain Hawks"
+      ],
+      "scores": [
+        97.0,
+        89.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400918847",
+      "teams": [
+        "Charleston Cougars",
+        "South Carolina Upstate Spartans"
+      ],
+      "scores": [
+        72.0,
+        60.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400918222",
+      "teams": [
+        "Illinois State Redbirds",
+        "Ferris State Bulldogs"
+      ],
+      "scores": [
+        81.0,
+        67.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400915121",
+      "teams": [
+        "Indiana Hoosiers",
+        "Mississippi Valley State Delta Devils"
+      ],
+      "scores": [
+        85.0,
+        52.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400921967",
+      "teams": [
+        "Abilene Christian Wildcats",
+        "Howard Payne Yellow Jackets"
+      ],
+      "scores": [
+        71.0,
+        55.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400919405",
+      "teams": [
+        "Louisiana Tech Bulldogs",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        74.0,
+        53.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400915943",
+      "teams": [
+        "Louisiana Ragin' Cajuns",
+        "Texas Southern Tigers"
+      ],
+      "scores": [
+        84.0,
+        73.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400918636",
+      "teams": [
+        "Florida International Panthers",
+        "Binghamton Bearcats"
+      ],
+      "scores": [
+        74.0,
+        57.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400917502",
+      "teams": [
+        "UAlbany Great Danes",
+        "Siena Saints"
+      ],
+      "scores": [
+        81.0,
+        72.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400916866",
+      "teams": [
+        "Samford Bulldogs",
+        "Nicholls Colonels"
+      ],
+      "scores": [
+        103.0,
+        106.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400927029",
+      "teams": [
+        "UCLA Bruins",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        74.0,
+        67.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400915750",
+      "teams": [
+        "Eastern Washington Eagles",
+        "San Francisco Dons"
+      ],
+      "scores": [
+        96.0,
+        90.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400918926",
+      "teams": [
+        "Hawai'i Rainbow Warriors",
+        "Arkansas-Pine Bluff Golden Lions"
+      ],
+      "scores": [
+        64.0,
+        44.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400919647",
+      "teams": [
+        "Marquette Golden Eagles",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        101.0,
+        79.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400919146",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Savannah State Tigers"
+      ],
+      "scores": [
+        97.0,
+        91.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400916693",
+      "teams": [
+        "Radford Highlanders",
+        "Stetson Hatters"
+      ],
+      "scores": [
+        80.0,
+        66.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400915200",
+      "teams": [
+        "Rutgers Scarlet Knights",
+        "Hartford Hawks"
+      ],
+      "scores": [
+        77.0,
+        75.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400918991",
+      "teams": [
+        "Holy Cross Crusaders",
+        "South Carolina State Bulldogs"
+      ],
+      "scores": [
+        73.0,
+        57.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400917032",
+      "teams": [
+        "Northern Illinois Huskies",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        80.0,
+        85.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400916860",
+      "teams": [
+        "UNC Greensboro Spartans",
+        "Belmont Abbey Crusaders"
+      ],
+      "scores": [
+        90.0,
+        54.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400915131",
+      "teams": [
+        "Northwestern Wildcats",
+        "Bryant Bulldogs"
+      ],
+      "scores": [
+        86.0,
+        66.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400926922",
+      "teams": [
+        "Norfolk State Spartans",
+        "Sacred Heart Pioneers"
+      ],
+      "scores": [
+        59.0,
+        61.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400917478",
+      "teams": [
+        "UT Rio Grande Valley Vaqueros",
+        "Grambling Tigers"
+      ],
+      "scores": [
+        101.0,
+        93.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400915936",
+      "teams": [
+        "Georgia Southern Eagles",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        83.0,
+        72.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400920362",
+      "teams": [
+        "Bethune-Cookman Wildcats",
+        "Nicholls Colonels"
+      ],
+      "scores": [
+        69.0,
+        76.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400916148",
+      "teams": [
+        "Oklahoma Sooners",
+        "Abilene Christian Wildcats"
+      ],
+      "scores": [
+        72.0,
+        64.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400919838",
+      "teams": [
+        "Colorado State Rams",
+        "SE Louisiana Lions"
+      ],
+      "scores": [
+        67.0,
+        59.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400919633",
+      "teams": [
+        "Hofstra Pride",
+        "Medaille College Mavericks"
+      ],
+      "scores": [
+        89.0,
+        56.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400926921",
+      "teams": [
+        "Bucknell Bison",
+        "Northern Colorado Bears"
+      ],
+      "scores": [
+        75.0,
+        63.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400926742",
+      "teams": [
+        "Virginia Tech Hokies",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        65.0,
+        68.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400922103",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Lamar Cardinals"
+      ],
+      "scores": [
+        83.0,
+        91.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400919337",
+      "teams": [
+        "Princeton Tigers",
+        "Rowan Profs"
+      ],
+      "scores": [
+        108.0,
+        46.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400918735",
+      "teams": [
+        "Towson Tigers",
+        "Stony Brook Seawolves"
+      ],
+      "scores": [
+        88.0,
+        63.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400916861",
+      "teams": [
+        "Furman Paladins",
+        "Hiwassee Tigers"
+      ],
+      "scores": [
+        98.0,
+        48.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400915267",
+      "teams": [
+        "Clemson Tigers",
+        "High Point Panthers"
+      ],
+      "scores": [
+        83.0,
+        74.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400910660",
+      "teams": [
+        "Georgia Bulldogs",
+        "Gardner-Webb Runnin' Bulldogs"
+      ],
+      "scores": [
+        77.0,
+        59.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400919147",
+      "teams": [
+        "Robert Morris Colonials",
+        "Hampton Pirates"
+      ],
+      "scores": [
+        62.0,
+        48.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400916300",
+      "teams": [
+        "Sam Houston Bearkats",
+        "Idaho Vandals"
+      ],
+      "scores": [
+        69.0,
+        62.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400922149",
+      "teams": [
+        "LSU New Orleans Privateers",
+        "Florida College FLORIDA COLLEGE"
+      ],
+      "scores": [
+        90.0,
+        63.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400918764",
+      "teams": [
+        "Florida Gulf Coast Eagles",
+        "Long Beach State Beach"
+      ],
+      "scores": [
+        68.0,
+        67.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400916149",
+      "teams": [
+        "Kansas Jayhawks",
+        "UNC Asheville Bulldogs"
+      ],
+      "scores": [
+        95.0,
+        57.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400910724",
+      "teams": [
+        "Mississippi State Bulldogs",
+        "Lehigh Mountain Hawks"
+      ],
+      "scores": [
+        73.0,
+        87.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400918001",
+      "teams": [
+        "Kansas City Roos",
+        "Arkansas Monticello Boll Weevils"
+      ],
+      "scores": [
+        97.0,
+        82.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400917480",
+      "teams": [
+        "Grand Canyon Lopes",
+        "Coppin State Eagles"
+      ],
+      "scores": [
+        70.0,
+        37.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400916692",
+      "teams": [
+        "Boise State Broncos",
+        "Presbyterian Blue Hose"
+      ],
+      "scores": [
+        82.0,
+        56.0
+      ],
+      "search_day": "20161125"
+    },
+    {
+      "event_id": "400914924",
+      "teams": [
+        "Wisconsin Badgers",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        95.0,
+        50.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400917503",
+      "teams": [
+        "Holy Cross Crusaders",
+        "Monmouth Hawks"
+      ],
+      "scores": [
+        77.0,
+        80.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400919839",
+      "teams": [
+        "Colorado State Rams",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        80.0,
+        58.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400919582",
+      "teams": [
+        "Delaware Blue Hens",
+        "Bryn Athyn Lions"
+      ],
+      "scores": [
+        84.0,
+        51.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400918660",
+      "teams": [
+        "North Texas Mean Green",
+        "Hartford Hawks"
+      ],
+      "scores": [
+        81.0,
+        78.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400916697",
+      "teams": [
+        "Winthrop Eagles",
+        "New Hampshire Wildcats"
+      ],
+      "scores": [
+        60.0,
+        65.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400915942",
+      "teams": [
+        "Arkansas State Red Wolves",
+        "Lehigh Mountain Hawks"
+      ],
+      "scores": [
+        97.0,
+        89.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400918847",
+      "teams": [
+        "Charleston Cougars",
+        "South Carolina Upstate Spartans"
+      ],
+      "scores": [
+        72.0,
+        60.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400918222",
+      "teams": [
+        "Illinois State Redbirds",
+        "Ferris State Bulldogs"
+      ],
+      "scores": [
+        81.0,
+        67.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400915121",
+      "teams": [
+        "Indiana Hoosiers",
+        "Mississippi Valley State Delta Devils"
+      ],
+      "scores": [
+        85.0,
+        52.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400921967",
+      "teams": [
+        "Abilene Christian Wildcats",
+        "Howard Payne Yellow Jackets"
+      ],
+      "scores": [
+        71.0,
+        55.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400919405",
+      "teams": [
+        "Louisiana Tech Bulldogs",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        74.0,
+        53.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400915943",
+      "teams": [
+        "Louisiana Ragin' Cajuns",
+        "Texas Southern Tigers"
+      ],
+      "scores": [
+        84.0,
+        73.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400918636",
+      "teams": [
+        "Florida International Panthers",
+        "Binghamton Bearcats"
+      ],
+      "scores": [
+        74.0,
+        57.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400917502",
+      "teams": [
+        "UAlbany Great Danes",
+        "Siena Saints"
+      ],
+      "scores": [
+        81.0,
+        72.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400916866",
+      "teams": [
+        "Samford Bulldogs",
+        "Nicholls Colonels"
+      ],
+      "scores": [
+        103.0,
+        106.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400927029",
+      "teams": [
+        "UCLA Bruins",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        74.0,
+        67.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400915750",
+      "teams": [
+        "Eastern Washington Eagles",
+        "San Francisco Dons"
+      ],
+      "scores": [
+        96.0,
+        90.0
+      ],
+      "search_day": "20161127"
+    },
+    {
+      "event_id": "400918926",
+      "teams": [
+        "Hawai'i Rainbow Warriors",
+        "Arkansas-Pine Bluff Golden Lions"
+      ],
+      "scores": [
+        64.0,
+        44.0
+      ],
+      "search_day": "20161127"
+    }
+  ]
+}

@@ -1,1 +1,49 @@
-{"malformed_events": 0, "expected_pairs": 17, "matched_pairs": 16, "unmatched_pairs": [["texas_am", "utah_state"]]}
+{
+  "sport": "ncaab",
+  "date": "2010-03-19",
+  "expected_games": 17,
+  "matched_games": 16,
+  "unmatched_games": [
+    [
+      "texas_am",
+      "utah_state",
+      69.0,
+      53.0
+    ]
+  ],
+  "cached_games": 16,
+  "complete_efficiency_games": 16,
+  "complete_statistics_games": 16,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 90,
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 56
+  },
+  "rejected_events": [
+    {
+      "event_id": "300780245",
+      "teams": [
+        "Texas A&M Aggies",
+        "Utah State Aggies"
+      ],
+      "scores": [
+        69.0,
+        53.0
+      ],
+      "search_day": "20100319"
+    },
+    {
+      "event_id": "300780245",
+      "teams": [
+        "Texas A&M Aggies",
+        "Utah State Aggies"
+      ],
+      "scores": [
+        69.0,
+        53.0
+      ],
+      "search_day": "20100319"
+    }
+  ]
+}

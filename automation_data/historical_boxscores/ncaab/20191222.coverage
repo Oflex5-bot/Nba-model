@@ -1,1 +1,613 @@
-{"malformed_events": 0, "expected_pairs": 38, "matched_pairs": 33, "unmatched_pairs": [["new_mexico", "houston_baptist"], ["old_dominion", "md_e_shore"], ["seton_hall", "prairie_view_am"], ["st_francis_ny", "delaware_state"], ["william_and_mary", "st_francis_pa"]]}
+{
+  "sport": "ncaab",
+  "date": "2019-12-22",
+  "expected_games": 38,
+  "matched_games": 33,
+  "unmatched_games": [
+    [
+      "new_mexico",
+      "houston_baptist",
+      107.0,
+      88.0
+    ],
+    [
+      "old_dominion",
+      "md_e_shore",
+      76.0,
+      52.0
+    ],
+    [
+      "seton_hall",
+      "prairie_view_am",
+      75.0,
+      55.0
+    ],
+    [
+      "st_francis_ny",
+      "delaware_state",
+      81.0,
+      62.0
+    ],
+    [
+      "william_and_mary",
+      "st_francis_pa",
+      72.0,
+      78.0
+    ]
+  ],
+  "cached_games": 33,
+  "complete_efficiency_games": 33,
+  "complete_statistics_games": 33,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 341,
+    "unrelated_or_unmatched_event": 47,
+    "already_cached": 228
+  },
+  "rejected_events": [
+    {
+      "event_id": "401172456",
+      "teams": [
+        "William & Mary Tribe",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        72.0,
+        78.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401175771",
+      "teams": [
+        "Old Dominion Monarchs",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        76.0,
+        52.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401175711",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Delaware State Hornets"
+      ],
+      "scores": [
+        81.0,
+        62.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401170428",
+      "teams": [
+        "NJIT Highlanders",
+        "Kean Cougars"
+      ],
+      "scores": [
+        74.0,
+        46.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401173003",
+      "teams": [
+        "New Mexico Lobos",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        107.0,
+        88.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401168448",
+      "teams": [
+        "Seton Hall Pirates",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        75.0,
+        55.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401174417",
+      "teams": [
+        "Cal State Northridge Matadors",
+        "San Francisco State Gators"
+      ],
+      "scores": [
+        85.0,
+        50.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401173003",
+      "teams": [
+        "New Mexico Lobos",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        107.0,
+        88.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401175711",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Delaware State Hornets"
+      ],
+      "scores": [
+        81.0,
+        62.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401168448",
+      "teams": [
+        "Seton Hall Pirates",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        75.0,
+        55.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401172456",
+      "teams": [
+        "William & Mary Tribe",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        72.0,
+        78.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401175771",
+      "teams": [
+        "Old Dominion Monarchs",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        76.0,
+        52.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401172456",
+      "teams": [
+        "William & Mary Tribe",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        72.0,
+        78.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401175771",
+      "teams": [
+        "Old Dominion Monarchs",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        76.0,
+        52.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401175711",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Delaware State Hornets"
+      ],
+      "scores": [
+        81.0,
+        62.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401170428",
+      "teams": [
+        "NJIT Highlanders",
+        "Kean Cougars"
+      ],
+      "scores": [
+        74.0,
+        46.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401173003",
+      "teams": [
+        "New Mexico Lobos",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        107.0,
+        88.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401168448",
+      "teams": [
+        "Seton Hall Pirates",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        75.0,
+        55.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401174417",
+      "teams": [
+        "Cal State Northridge Matadors",
+        "San Francisco State Gators"
+      ],
+      "scores": [
+        85.0,
+        50.0
+      ],
+      "search_day": "20191222"
+    },
+    {
+      "event_id": "401174758",
+      "teams": [
+        "Georgia Southern Eagles",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        77.0,
+        74.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401173849",
+      "teams": [
+        "South Carolina Upstate Spartans",
+        "Bob Jones Bruins"
+      ],
+      "scores": [
+        92.0,
+        74.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401172330",
+      "teams": [
+        "Pennsylvania Quakers",
+        "Widener Pride"
+      ],
+      "scores": [
+        105.0,
+        57.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401171018",
+      "teams": [
+        "Campbell Fighting Camels",
+        "Johnson & Wales-Charlotte JOHNSON & WALES-CHARLOTTE"
+      ],
+      "scores": [
+        82.0,
+        59.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401180738",
+      "teams": [
+        "Loyola Maryland Greyhounds",
+        "Elizabethtown Blue Jays"
+      ],
+      "scores": [
+        72.0,
+        45.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401175056",
+      "teams": [
+        "Tennessee State Tigers",
+        "Blue Mountain Christian Toppers"
+      ],
+      "scores": [
+        86.0,
+        71.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401171556",
+      "teams": [
+        "Winthrop Eagles",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        85.0,
+        80.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401171473",
+      "teams": [
+        "High Point Panthers",
+        "Belmont Abbey Crusaders"
+      ],
+      "scores": [
+        92.0,
+        66.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401175990",
+      "teams": [
+        "Southern Miss Golden Eagles",
+        "Tougaloo Bulldogs"
+      ],
+      "scores": [
+        96.0,
+        77.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401173025",
+      "teams": [
+        "McNeese Cowboys",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        73.0,
+        81.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401175862",
+      "teams": [
+        "Louisiana Tech Bulldogs",
+        "Southern New Orleans Knights"
+      ],
+      "scores": [
+        87.0,
+        47.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401170427",
+      "teams": [
+        "Florida Gulf Coast Eagles",
+        "St. Thomas (FL) Bobcats"
+      ],
+      "scores": [
+        84.0,
+        62.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401169901",
+      "teams": [
+        "Texas A&M Aggies",
+        "Oregon State Beavers"
+      ],
+      "scores": [
+        64.0,
+        49.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401175642",
+      "teams": [
+        "Seattle U Redhawks",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        57.0,
+        71.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401174758",
+      "teams": [
+        "Georgia Southern Eagles",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        77.0,
+        74.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401173849",
+      "teams": [
+        "South Carolina Upstate Spartans",
+        "Bob Jones Bruins"
+      ],
+      "scores": [
+        92.0,
+        74.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401172330",
+      "teams": [
+        "Pennsylvania Quakers",
+        "Widener Pride"
+      ],
+      "scores": [
+        105.0,
+        57.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401171018",
+      "teams": [
+        "Campbell Fighting Camels",
+        "Johnson & Wales-Charlotte JOHNSON & WALES-CHARLOTTE"
+      ],
+      "scores": [
+        82.0,
+        59.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401180738",
+      "teams": [
+        "Loyola Maryland Greyhounds",
+        "Elizabethtown Blue Jays"
+      ],
+      "scores": [
+        72.0,
+        45.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401175056",
+      "teams": [
+        "Tennessee State Tigers",
+        "Blue Mountain Christian Toppers"
+      ],
+      "scores": [
+        86.0,
+        71.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401171556",
+      "teams": [
+        "Winthrop Eagles",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        85.0,
+        80.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401171473",
+      "teams": [
+        "High Point Panthers",
+        "Belmont Abbey Crusaders"
+      ],
+      "scores": [
+        92.0,
+        66.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401175990",
+      "teams": [
+        "Southern Miss Golden Eagles",
+        "Tougaloo Bulldogs"
+      ],
+      "scores": [
+        96.0,
+        77.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401173025",
+      "teams": [
+        "McNeese Cowboys",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        73.0,
+        81.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401175862",
+      "teams": [
+        "Louisiana Tech Bulldogs",
+        "Southern New Orleans Knights"
+      ],
+      "scores": [
+        87.0,
+        47.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401170427",
+      "teams": [
+        "Florida Gulf Coast Eagles",
+        "St. Thomas (FL) Bobcats"
+      ],
+      "scores": [
+        84.0,
+        62.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401169901",
+      "teams": [
+        "Texas A&M Aggies",
+        "Oregon State Beavers"
+      ],
+      "scores": [
+        64.0,
+        49.0
+      ],
+      "search_day": "20191221"
+    },
+    {
+      "event_id": "401175642",
+      "teams": [
+        "Seattle U Redhawks",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        57.0,
+        71.0
+      ],
+      "search_day": "20191221"
+    }
+  ]
+}

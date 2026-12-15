@@ -1,1 +1,681 @@
-{"malformed_events": 0, "expected_pairs": 24, "matched_pairs": 21, "unmatched_pairs": [["high_point", "appalachian_st"], ["temple", "st_francis_(pa)"], ["wake_forest", "queens_nc"]]}
+{
+  "sport": "ncaab",
+  "date": "2025-12-14",
+  "expected_games": 24,
+  "matched_games": 22,
+  "unmatched_games": [
+    [
+      "temple",
+      "st_francis_(pa)",
+      95.0,
+      67.0
+    ],
+    [
+      "wake_forest",
+      "queens_nc",
+      111.0,
+      73.0
+    ]
+  ],
+  "cached_games": 22,
+  "complete_efficiency_games": 22,
+  "complete_statistics_games": 22,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 297,
+    "unrelated_or_unmatched_event": 54,
+    "new_verified_games": 1,
+    "already_cached": 198,
+    "skipped_events": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "401812386",
+      "teams": [
+        "Temple Owls",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        95.0,
+        67.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401832162",
+      "teams": [
+        "Bradley Braves",
+        "North Central (IL) Cardinals"
+      ],
+      "scores": [
+        86.0,
+        53.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401829344",
+      "teams": [
+        "SIU Edwardsville Cougars",
+        "Eureka Red Devils"
+      ],
+      "scores": [
+        97.0,
+        54.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401827487",
+      "teams": [
+        "Cleveland State Vikings",
+        "Oakland City Mighty Oaks"
+      ],
+      "scores": [
+        96.0,
+        52.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401823005",
+      "teams": [
+        "Youngstown State Penguins",
+        "Thiel Tomcats"
+      ],
+      "scores": [
+        103.0,
+        52.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401829351",
+      "teams": [
+        "Southeast Missouri State Redhawks",
+        "Saint Xavier Cougars"
+      ],
+      "scores": [
+        88.0,
+        65.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401823812",
+      "teams": [
+        "Colorado State Rams",
+        "Northern New Mexico Eagles"
+      ],
+      "scores": [
+        104.0,
+        54.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401823570",
+      "teams": [
+        "Idaho Vandals",
+        "Evergreen State Geoducks"
+      ],
+      "scores": [
+        109.0,
+        55.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401817535",
+      "teams": [
+        "Wake Forest Demon Deacons",
+        "Queens University Royals"
+      ],
+      "scores": [
+        111.0,
+        73.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401829394",
+      "teams": [
+        "UT Martin Skyhawks",
+        "Champion Christian Tigers"
+      ],
+      "scores": [
+        96.0,
+        52.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401817535",
+      "teams": [
+        "Wake Forest Demon Deacons",
+        "Queens University Royals"
+      ],
+      "scores": [
+        111.0,
+        73.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401812386",
+      "teams": [
+        "Temple Owls",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        95.0,
+        67.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401812386",
+      "teams": [
+        "Temple Owls",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        95.0,
+        67.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401832162",
+      "teams": [
+        "Bradley Braves",
+        "North Central (IL) Cardinals"
+      ],
+      "scores": [
+        86.0,
+        53.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401829344",
+      "teams": [
+        "SIU Edwardsville Cougars",
+        "Eureka Red Devils"
+      ],
+      "scores": [
+        97.0,
+        54.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401827487",
+      "teams": [
+        "Cleveland State Vikings",
+        "Oakland City Mighty Oaks"
+      ],
+      "scores": [
+        96.0,
+        52.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401823005",
+      "teams": [
+        "Youngstown State Penguins",
+        "Thiel Tomcats"
+      ],
+      "scores": [
+        103.0,
+        52.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401829351",
+      "teams": [
+        "Southeast Missouri State Redhawks",
+        "Saint Xavier Cougars"
+      ],
+      "scores": [
+        88.0,
+        65.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401823812",
+      "teams": [
+        "Colorado State Rams",
+        "Northern New Mexico Eagles"
+      ],
+      "scores": [
+        104.0,
+        54.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401823570",
+      "teams": [
+        "Idaho Vandals",
+        "Evergreen State Geoducks"
+      ],
+      "scores": [
+        109.0,
+        55.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401817535",
+      "teams": [
+        "Wake Forest Demon Deacons",
+        "Queens University Royals"
+      ],
+      "scores": [
+        111.0,
+        73.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401829394",
+      "teams": [
+        "UT Martin Skyhawks",
+        "Champion Christian Tigers"
+      ],
+      "scores": [
+        96.0,
+        52.0
+      ],
+      "search_day": "20251214"
+    },
+    {
+      "event_id": "401828910",
+      "teams": [
+        "Drake Bulldogs",
+        "North Dakota State Bison"
+      ],
+      "scores": [
+        94.0,
+        99.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401826834",
+      "teams": [
+        "Tennessee Tech Golden Eagles",
+        "Bethel (TN) Wildcats"
+      ],
+      "scores": [
+        101.0,
+        69.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401827196",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Arkansas Baptist Buffaloes"
+      ],
+      "scores": [
+        67.0,
+        59.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401826925",
+      "teams": [
+        "Portland State Vikings",
+        "George Fox Bruins"
+      ],
+      "scores": [
+        94.0,
+        50.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401827072",
+      "teams": [
+        "Winthrop Eagles",
+        "Bob Jones Bruins"
+      ],
+      "scores": [
+        101.0,
+        55.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401824066",
+      "teams": [
+        "Pacific Tigers",
+        "Simpson (CA) Red Hawks"
+      ],
+      "scores": [
+        104.0,
+        50.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401829452",
+      "teams": [
+        "Kansas City Roos",
+        "Spurgeon Knights"
+      ],
+      "scores": [
+        102.0,
+        75.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401828528",
+      "teams": [
+        "Oral Roberts Golden Eagles",
+        "Ecclesia Royals"
+      ],
+      "scores": [
+        97.0,
+        52.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401824130",
+      "teams": [
+        "Seattle U Redhawks",
+        "Warner Pacific Knights"
+      ],
+      "scores": [
+        115.0,
+        60.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401824029",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Justice Lions"
+      ],
+      "scores": [
+        89.0,
+        48.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401829435",
+      "teams": [
+        "Samford Bulldogs",
+        "Bryan Lions"
+      ],
+      "scores": [
+        106.0,
+        51.0
+      ],
+      "search_day": "20251215"
+    },
+    {
+      "event_id": "401842404",
+      "teams": [
+        "Florida A&M Rattlers",
+        "Albany State Golden Rams"
+      ],
+      "scores": [
+        93.0,
+        77.0
+      ],
+      "search_day": "20251215"
+    },
+    {
+      "event_id": "401827134",
+      "teams": [
+        "Arkansas-Pine Bluff Golden Lions",
+        "Ecclesia Royals"
+      ],
+      "scores": [
+        114.0,
+        64.0
+      ],
+      "search_day": "20251215"
+    },
+    {
+      "event_id": "401825208",
+      "teams": [
+        "Stetson Hatters",
+        "Rhodes Lynx"
+      ],
+      "scores": [
+        95.0,
+        76.0
+      ],
+      "search_day": "20251215"
+    },
+    {
+      "event_id": "401823365",
+      "teams": [
+        "Western Kentucky Hilltoppers",
+        "Campbellsville Tigers"
+      ],
+      "scores": [
+        102.0,
+        59.0
+      ],
+      "search_day": "20251215"
+    },
+    {
+      "event_id": "401829464",
+      "teams": [
+        "North Dakota State Bison",
+        "Crookston (MN) Golden Eagles"
+      ],
+      "scores": [
+        101.0,
+        67.0
+      ],
+      "search_day": "20251215"
+    },
+    {
+      "event_id": "401828910",
+      "teams": [
+        "Drake Bulldogs",
+        "North Dakota State Bison"
+      ],
+      "scores": [
+        94.0,
+        99.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401826834",
+      "teams": [
+        "Tennessee Tech Golden Eagles",
+        "Bethel (TN) Wildcats"
+      ],
+      "scores": [
+        101.0,
+        69.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401827196",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Arkansas Baptist Buffaloes"
+      ],
+      "scores": [
+        67.0,
+        59.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401826925",
+      "teams": [
+        "Portland State Vikings",
+        "George Fox Bruins"
+      ],
+      "scores": [
+        94.0,
+        50.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401827072",
+      "teams": [
+        "Winthrop Eagles",
+        "Bob Jones Bruins"
+      ],
+      "scores": [
+        101.0,
+        55.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401824066",
+      "teams": [
+        "Pacific Tigers",
+        "Simpson (CA) Red Hawks"
+      ],
+      "scores": [
+        104.0,
+        50.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401829452",
+      "teams": [
+        "Kansas City Roos",
+        "Spurgeon Knights"
+      ],
+      "scores": [
+        102.0,
+        75.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401828528",
+      "teams": [
+        "Oral Roberts Golden Eagles",
+        "Ecclesia Royals"
+      ],
+      "scores": [
+        97.0,
+        52.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401824130",
+      "teams": [
+        "Seattle U Redhawks",
+        "Warner Pacific Knights"
+      ],
+      "scores": [
+        115.0,
+        60.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401824029",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Justice Lions"
+      ],
+      "scores": [
+        89.0,
+        48.0
+      ],
+      "search_day": "20251213"
+    },
+    {
+      "event_id": "401829435",
+      "teams": [
+        "Samford Bulldogs",
+        "Bryan Lions"
+      ],
+      "scores": [
+        106.0,
+        51.0
+      ],
+      "search_day": "20251215"
+    },
+    {
+      "event_id": "401842404",
+      "teams": [
+        "Florida A&M Rattlers",
+        "Albany State Golden Rams"
+      ],
+      "scores": [
+        93.0,
+        77.0
+      ],
+      "search_day": "20251215"
+    },
+    {
+      "event_id": "401827134",
+      "teams": [
+        "Arkansas-Pine Bluff Golden Lions",
+        "Ecclesia Royals"
+      ],
+      "scores": [
+        114.0,
+        64.0
+      ],
+      "search_day": "20251215"
+    },
+    {
+      "event_id": "401825208",
+      "teams": [
+        "Stetson Hatters",
+        "Rhodes Lynx"
+      ],
+      "scores": [
+        95.0,
+        76.0
+      ],
+      "search_day": "20251215"
+    },
+    {
+      "event_id": "401823365",
+      "teams": [
+        "Western Kentucky Hilltoppers",
+        "Campbellsville Tigers"
+      ],
+      "scores": [
+        102.0,
+        59.0
+      ],
+      "search_day": "20251215"
+    },
+    {
+      "event_id": "401829464",
+      "teams": [
+        "North Dakota State Bison",
+        "Crookston (MN) Golden Eagles"
+      ],
+      "scores": [
+        101.0,
+        67.0
+      ],
+      "search_day": "20251215"
+    }
+  ]
+}

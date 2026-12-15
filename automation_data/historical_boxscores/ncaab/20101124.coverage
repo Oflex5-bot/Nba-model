@@ -1,1 +1,1791 @@
-{"malformed_events": 0, "expected_pairs": 28, "matched_pairs": 26, "unmatched_pairs": [["boise_state", "e_washington"], ["lsu", "centenary"]]}
+{
+  "sport": "ncaab",
+  "date": "2010-11-24",
+  "expected_games": 28,
+  "matched_games": 27,
+  "unmatched_games": [
+    [
+      "lsu",
+      "centenary",
+      78.0,
+      36.0
+    ]
+  ],
+  "cached_games": 27,
+  "complete_efficiency_games": 27,
+  "complete_statistics_games": 27,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 290,
+    "unrelated_or_unmatched_event": 147,
+    "new_verified_games": 1,
+    "already_cached": 88,
+    "skipped_events": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "303282379",
+      "teams": [
+        "Maryland Eastern Shore Hawks",
+        "Northern Illinois Huskies"
+      ],
+      "scores": [
+        80.0,
+        86.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280326",
+      "teams": [
+        "Texas State Bobcats",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        126.0,
+        127.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282504",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Western Illinois Leathernecks"
+      ],
+      "scores": [
+        63.0,
+        69.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282803",
+      "teams": [
+        "Bryant Bulldogs",
+        "Harvard Crimson"
+      ],
+      "scores": [
+        66.0,
+        69.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282415",
+      "teams": [
+        "North Florida Ospreys",
+        "Morgan State Bears"
+      ],
+      "scores": [
+        59.0,
+        52.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280225",
+      "teams": [
+        "Brown Bears",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        67.0,
+        63.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282443",
+      "teams": [
+        "LSU New Orleans Privateers",
+        "Louisiana Christian Wildcats"
+      ],
+      "scores": [
+        80.0,
+        46.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282244",
+      "teams": [
+        "George Mason Patriots",
+        "Radford Highlanders"
+      ],
+      "scores": [
+        81.0,
+        55.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282168",
+      "teams": [
+        "Dayton Flyers",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        80.0,
+        60.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282132",
+      "teams": [
+        "Cincinnati Bearcats",
+        "Savannah State Tigers"
+      ],
+      "scores": [
+        54.0,
+        41.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280261",
+      "teams": [
+        "Vermont Catamounts",
+        "Loyola Maryland Greyhounds"
+      ],
+      "scores": [
+        51.0,
+        48.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280236",
+      "teams": [
+        "Chattanooga Mocs",
+        "Jackson State Tigers"
+      ],
+      "scores": [
+        75.0,
+        87.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280119",
+      "teams": [
+        "Towson Tigers",
+        "Navy Midshipmen"
+      ],
+      "scores": [
+        84.0,
+        89.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280113",
+      "teams": [
+        "Massachusetts Minutemen",
+        "American International Yellow Jackets"
+      ],
+      "scores": [
+        83.0,
+        56.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280042",
+      "teams": [
+        "Hartford Hawks",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        60.0,
+        55.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282390",
+      "teams": [
+        "Miami Hurricanes",
+        "McNeese Cowboys"
+      ],
+      "scores": [
+        79.0,
+        59.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280151",
+      "teams": [
+        "East Carolina Pirates",
+        "Lenoir Rhyne Bears"
+      ],
+      "scores": [
+        71.0,
+        48.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282567",
+      "teams": [
+        "SMU Mustangs",
+        "Wayland Baptist Pioneers"
+      ],
+      "scores": [
+        65.0,
+        32.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282535",
+      "teams": [
+        "Samford Bulldogs",
+        "Jacksonville Dolphins"
+      ],
+      "scores": [
+        49.0,
+        60.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280292",
+      "teams": [
+        "UT Rio Grande Valley Vaqueros",
+        "SUNY Cobleskill Fighting Tigers"
+      ],
+      "scores": [
+        95.0,
+        66.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280238",
+      "teams": [
+        "Vanderbilt Commodores",
+        "Grambling Tigers"
+      ],
+      "scores": [
+        92.0,
+        59.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280099",
+      "teams": [
+        "LSU Tigers",
+        "Centenary (LA) Ladies"
+      ],
+      "scores": [
+        78.0,
+        36.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280066",
+      "teams": [
+        "Iowa State Cyclones",
+        "Kennesaw State Owls"
+      ],
+      "scores": [
+        91.0,
+        51.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280140",
+      "teams": [
+        "Kansas City Roos",
+        "SIU Edwardsville Cougars"
+      ],
+      "scores": [
+        82.0,
+        64.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282172",
+      "teams": [
+        "Denver Pioneers",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        69.0,
+        51.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280167",
+      "teams": [
+        "New Mexico Lobos",
+        "Northwood Timberwolves"
+      ],
+      "scores": [
+        78.0,
+        56.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282934",
+      "teams": [
+        "Cal State Bakersfield Roadrunners",
+        "San Jos\u00e9 State Spartans"
+      ],
+      "scores": [
+        82.0,
+        77.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280062",
+      "teams": [
+        "Hawai'i Rainbow Warriors",
+        "Arkansas-Pine Bluff Golden Lions"
+      ],
+      "scores": [
+        70.0,
+        63.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303292599",
+      "teams": [
+        "St. John's Red Storm",
+        "Ball State Cardinals"
+      ],
+      "scores": [
+        78.0,
+        73.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282379",
+      "teams": [
+        "Maryland Eastern Shore Hawks",
+        "Northern Illinois Huskies"
+      ],
+      "scores": [
+        80.0,
+        86.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280326",
+      "teams": [
+        "Texas State Bobcats",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        126.0,
+        127.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282504",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Western Illinois Leathernecks"
+      ],
+      "scores": [
+        63.0,
+        69.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282803",
+      "teams": [
+        "Bryant Bulldogs",
+        "Harvard Crimson"
+      ],
+      "scores": [
+        66.0,
+        69.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282415",
+      "teams": [
+        "North Florida Ospreys",
+        "Morgan State Bears"
+      ],
+      "scores": [
+        59.0,
+        52.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280225",
+      "teams": [
+        "Brown Bears",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        67.0,
+        63.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282443",
+      "teams": [
+        "LSU New Orleans Privateers",
+        "Louisiana Christian Wildcats"
+      ],
+      "scores": [
+        80.0,
+        46.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282244",
+      "teams": [
+        "George Mason Patriots",
+        "Radford Highlanders"
+      ],
+      "scores": [
+        81.0,
+        55.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282168",
+      "teams": [
+        "Dayton Flyers",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        80.0,
+        60.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282132",
+      "teams": [
+        "Cincinnati Bearcats",
+        "Savannah State Tigers"
+      ],
+      "scores": [
+        54.0,
+        41.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280261",
+      "teams": [
+        "Vermont Catamounts",
+        "Loyola Maryland Greyhounds"
+      ],
+      "scores": [
+        51.0,
+        48.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280236",
+      "teams": [
+        "Chattanooga Mocs",
+        "Jackson State Tigers"
+      ],
+      "scores": [
+        75.0,
+        87.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280119",
+      "teams": [
+        "Towson Tigers",
+        "Navy Midshipmen"
+      ],
+      "scores": [
+        84.0,
+        89.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280113",
+      "teams": [
+        "Massachusetts Minutemen",
+        "American International Yellow Jackets"
+      ],
+      "scores": [
+        83.0,
+        56.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280042",
+      "teams": [
+        "Hartford Hawks",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        60.0,
+        55.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282390",
+      "teams": [
+        "Miami Hurricanes",
+        "McNeese Cowboys"
+      ],
+      "scores": [
+        79.0,
+        59.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280151",
+      "teams": [
+        "East Carolina Pirates",
+        "Lenoir Rhyne Bears"
+      ],
+      "scores": [
+        71.0,
+        48.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282567",
+      "teams": [
+        "SMU Mustangs",
+        "Wayland Baptist Pioneers"
+      ],
+      "scores": [
+        65.0,
+        32.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282535",
+      "teams": [
+        "Samford Bulldogs",
+        "Jacksonville Dolphins"
+      ],
+      "scores": [
+        49.0,
+        60.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280292",
+      "teams": [
+        "UT Rio Grande Valley Vaqueros",
+        "SUNY Cobleskill Fighting Tigers"
+      ],
+      "scores": [
+        95.0,
+        66.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280238",
+      "teams": [
+        "Vanderbilt Commodores",
+        "Grambling Tigers"
+      ],
+      "scores": [
+        92.0,
+        59.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280099",
+      "teams": [
+        "LSU Tigers",
+        "Centenary (LA) Ladies"
+      ],
+      "scores": [
+        78.0,
+        36.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280066",
+      "teams": [
+        "Iowa State Cyclones",
+        "Kennesaw State Owls"
+      ],
+      "scores": [
+        91.0,
+        51.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280140",
+      "teams": [
+        "Kansas City Roos",
+        "SIU Edwardsville Cougars"
+      ],
+      "scores": [
+        82.0,
+        64.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282172",
+      "teams": [
+        "Denver Pioneers",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        69.0,
+        51.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280167",
+      "teams": [
+        "New Mexico Lobos",
+        "Northwood Timberwolves"
+      ],
+      "scores": [
+        78.0,
+        56.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303282934",
+      "teams": [
+        "Cal State Bakersfield Roadrunners",
+        "San Jos\u00e9 State Spartans"
+      ],
+      "scores": [
+        82.0,
+        77.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303280062",
+      "teams": [
+        "Hawai'i Rainbow Warriors",
+        "Arkansas-Pine Bluff Golden Lions"
+      ],
+      "scores": [
+        70.0,
+        63.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303292599",
+      "teams": [
+        "St. John's Red Storm",
+        "Ball State Cardinals"
+      ],
+      "scores": [
+        78.0,
+        73.0
+      ],
+      "search_day": "20101124"
+    },
+    {
+      "event_id": "303270221",
+      "teams": [
+        "Pittsburgh Panthers",
+        "Robert Morris Colonials"
+      ],
+      "scores": [
+        74.0,
+        53.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272305",
+      "teams": [
+        "Kansas Jayhawks",
+        "Texas A&M-Corpus Christi Islanders"
+      ],
+      "scores": [
+        82.0,
+        41.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270251",
+      "teams": [
+        "Texas Longhorns",
+        "Sam Houston Bearkats"
+      ],
+      "scores": [
+        84.0,
+        50.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270252",
+      "teams": [
+        "BYU Cougars",
+        "Mississippi Valley State Delta Devils"
+      ],
+      "scores": [
+        86.0,
+        36.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270153",
+      "teams": [
+        "North Carolina Tar Heels",
+        "UNC Asheville Bulldogs"
+      ],
+      "scores": [
+        80.0,
+        69.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272454",
+      "teams": [
+        "North Florida Ospreys",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        84.0,
+        66.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270257",
+      "teams": [
+        "Richmond Spiders",
+        "Southern Jaguars"
+      ],
+      "scores": [
+        81.0,
+        40.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272415",
+      "teams": [
+        "Morgan State Bears",
+        "Western Illinois Leathernecks"
+      ],
+      "scores": [
+        72.0,
+        53.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272309",
+      "teams": [
+        "Kent State Golden Flashes",
+        "Urbana Blue Knights"
+      ],
+      "scores": [
+        94.0,
+        71.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272110",
+      "teams": [
+        "Central Arkansas Bears",
+        "Champion Christian Tigers"
+      ],
+      "scores": [
+        100.0,
+        29.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272678",
+      "teams": [
+        "VMI Keydets",
+        "Southern Virginia Knights"
+      ],
+      "scores": [
+        94.0,
+        78.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272643",
+      "teams": [
+        "The Citadel Bulldogs",
+        "High Point Panthers"
+      ],
+      "scores": [
+        71.0,
+        63.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272579",
+      "teams": [
+        "South Carolina Gamecocks",
+        "South Carolina Upstate Spartans"
+      ],
+      "scores": [
+        57.0,
+        41.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272529",
+      "teams": [
+        "Sacred Heart Pioneers",
+        "New Hampshire Wildcats"
+      ],
+      "scores": [
+        50.0,
+        42.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272448",
+      "teams": [
+        "North Carolina A&T Aggies",
+        "UNC Wilmington Seahawks"
+      ],
+      "scores": [
+        84.0,
+        79.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272247",
+      "teams": [
+        "Georgia State Panthers",
+        "Utah Valley Wolverines"
+      ],
+      "scores": [
+        69.0,
+        56.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272230",
+      "teams": [
+        "Fordham Rams",
+        "Long Island University Sharks"
+      ],
+      "scores": [
+        70.0,
+        82.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272198",
+      "teams": [
+        "Eastern Kentucky Colonels",
+        "Cincinnati Christian Eagles"
+      ],
+      "scores": [
+        91.0,
+        27.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270349",
+      "teams": [
+        "Army Black Knights",
+        "Binghamton Bearcats"
+      ],
+      "scores": [
+        72.0,
+        58.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270219",
+      "teams": [
+        "Pennsylvania Quakers",
+        "Lafayette Leopards"
+      ],
+      "scores": [
+        74.0,
+        65.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270171",
+      "teams": [
+        "Columbia Lions",
+        "Colgate Raiders"
+      ],
+      "scores": [
+        76.0,
+        63.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270159",
+      "teams": [
+        "Dartmouth Big Green",
+        "Quinnipiac Bobcats"
+      ],
+      "scores": [
+        52.0,
+        69.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270084",
+      "teams": [
+        "Indiana Hoosiers",
+        "North Carolina Central Eagles"
+      ],
+      "scores": [
+        72.0,
+        56.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270058",
+      "teams": [
+        "South Florida Bulls",
+        "Liberty Flames"
+      ],
+      "scores": [
+        60.0,
+        43.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270056",
+      "teams": [
+        "Stetson Hatters",
+        "UCF Knights"
+      ],
+      "scores": [
+        58.0,
+        85.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270052",
+      "teams": [
+        "Florida State Seminoles",
+        "Mercer Bears"
+      ],
+      "scores": [
+        79.0,
+        55.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270047",
+      "teams": [
+        "Howard Bison",
+        "American University Eagles"
+      ],
+      "scores": [
+        54.0,
+        66.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272569",
+      "teams": [
+        "South Carolina State Bulldogs",
+        "Furman Paladins"
+      ],
+      "scores": [
+        55.0,
+        59.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272154",
+      "teams": [
+        "Coppin State Eagles",
+        "UMBC Retrievers"
+      ],
+      "scores": [
+        71.0,
+        69.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270399",
+      "teams": [
+        "UAlbany Great Danes",
+        "Iona Gaels"
+      ],
+      "scores": [
+        65.0,
+        86.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270324",
+      "teams": [
+        "Coastal Carolina Chanticleers",
+        "North Carolina Wesleyan Battling Bishops"
+      ],
+      "scores": [
+        96.0,
+        56.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270164",
+      "teams": [
+        "Rutgers Scarlet Knights",
+        "Norfolk State Spartans"
+      ],
+      "scores": [
+        83.0,
+        59.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272571",
+      "teams": [
+        "South Dakota State Jackrabbits",
+        "Idaho State Bengals"
+      ],
+      "scores": [
+        79.0,
+        47.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272433",
+      "teams": [
+        "UL Monroe Warhawks",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        64.0,
+        65.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270292",
+      "teams": [
+        "UT Rio Grande Valley Vaqueros",
+        "Lamar Cardinals"
+      ],
+      "scores": [
+        82.0,
+        85.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270120",
+      "teams": [
+        "Maryland Terrapins",
+        "Delaware State Hornets"
+      ],
+      "scores": [
+        72.0,
+        54.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270079",
+      "teams": [
+        "Southern Illinois Salukis",
+        "Charleston Southern Buccaneers"
+      ],
+      "scores": [
+        85.0,
+        67.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270012",
+      "teams": [
+        "Arizona Wildcats",
+        "Bethune-Cookman Wildcats"
+      ],
+      "scores": [
+        78.0,
+        45.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270155",
+      "teams": [
+        "North Dakota Fighting Hawks",
+        "Purdue Fort Wayne Mastodons"
+      ],
+      "scores": [
+        61.0,
+        71.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270038",
+      "teams": [
+        "Colorado Buffaloes",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        91.0,
+        51.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272608",
+      "teams": [
+        "Saint Mary's Gaels",
+        "Chicago State Cougars"
+      ],
+      "scores": [
+        121.0,
+        52.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272483",
+      "teams": [
+        "Oregon Ducks",
+        "Texas Southern Tigers"
+      ],
+      "scores": [
+        75.0,
+        52.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303290245",
+      "teams": [
+        "Texas A&M Aggies",
+        "Boston College Eagles"
+      ],
+      "scores": [
+        65.0,
+        67.0
+      ],
+      "search_day": "20101125"
+    },
+    {
+      "event_id": "303290009",
+      "teams": [
+        "Arizona State Sun Devils",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        73.0,
+        55.0
+      ],
+      "search_day": "20101125"
+    },
+    {
+      "event_id": "303280099",
+      "teams": [
+        "LSU Tigers",
+        "Centenary (LA) Ladies"
+      ],
+      "scores": [
+        78.0,
+        36.0
+      ],
+      "search_day": "20101125"
+    },
+    {
+      "event_id": "303270221",
+      "teams": [
+        "Pittsburgh Panthers",
+        "Robert Morris Colonials"
+      ],
+      "scores": [
+        74.0,
+        53.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272305",
+      "teams": [
+        "Kansas Jayhawks",
+        "Texas A&M-Corpus Christi Islanders"
+      ],
+      "scores": [
+        82.0,
+        41.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270251",
+      "teams": [
+        "Texas Longhorns",
+        "Sam Houston Bearkats"
+      ],
+      "scores": [
+        84.0,
+        50.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270252",
+      "teams": [
+        "BYU Cougars",
+        "Mississippi Valley State Delta Devils"
+      ],
+      "scores": [
+        86.0,
+        36.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270153",
+      "teams": [
+        "North Carolina Tar Heels",
+        "UNC Asheville Bulldogs"
+      ],
+      "scores": [
+        80.0,
+        69.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272454",
+      "teams": [
+        "North Florida Ospreys",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        84.0,
+        66.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270257",
+      "teams": [
+        "Richmond Spiders",
+        "Southern Jaguars"
+      ],
+      "scores": [
+        81.0,
+        40.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272415",
+      "teams": [
+        "Morgan State Bears",
+        "Western Illinois Leathernecks"
+      ],
+      "scores": [
+        72.0,
+        53.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272309",
+      "teams": [
+        "Kent State Golden Flashes",
+        "Urbana Blue Knights"
+      ],
+      "scores": [
+        94.0,
+        71.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272110",
+      "teams": [
+        "Central Arkansas Bears",
+        "Champion Christian Tigers"
+      ],
+      "scores": [
+        100.0,
+        29.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272678",
+      "teams": [
+        "VMI Keydets",
+        "Southern Virginia Knights"
+      ],
+      "scores": [
+        94.0,
+        78.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272643",
+      "teams": [
+        "The Citadel Bulldogs",
+        "High Point Panthers"
+      ],
+      "scores": [
+        71.0,
+        63.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272579",
+      "teams": [
+        "South Carolina Gamecocks",
+        "South Carolina Upstate Spartans"
+      ],
+      "scores": [
+        57.0,
+        41.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272529",
+      "teams": [
+        "Sacred Heart Pioneers",
+        "New Hampshire Wildcats"
+      ],
+      "scores": [
+        50.0,
+        42.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272448",
+      "teams": [
+        "North Carolina A&T Aggies",
+        "UNC Wilmington Seahawks"
+      ],
+      "scores": [
+        84.0,
+        79.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272247",
+      "teams": [
+        "Georgia State Panthers",
+        "Utah Valley Wolverines"
+      ],
+      "scores": [
+        69.0,
+        56.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272230",
+      "teams": [
+        "Fordham Rams",
+        "Long Island University Sharks"
+      ],
+      "scores": [
+        70.0,
+        82.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272198",
+      "teams": [
+        "Eastern Kentucky Colonels",
+        "Cincinnati Christian Eagles"
+      ],
+      "scores": [
+        91.0,
+        27.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270349",
+      "teams": [
+        "Army Black Knights",
+        "Binghamton Bearcats"
+      ],
+      "scores": [
+        72.0,
+        58.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270219",
+      "teams": [
+        "Pennsylvania Quakers",
+        "Lafayette Leopards"
+      ],
+      "scores": [
+        74.0,
+        65.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270171",
+      "teams": [
+        "Columbia Lions",
+        "Colgate Raiders"
+      ],
+      "scores": [
+        76.0,
+        63.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270159",
+      "teams": [
+        "Dartmouth Big Green",
+        "Quinnipiac Bobcats"
+      ],
+      "scores": [
+        52.0,
+        69.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270084",
+      "teams": [
+        "Indiana Hoosiers",
+        "North Carolina Central Eagles"
+      ],
+      "scores": [
+        72.0,
+        56.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270058",
+      "teams": [
+        "South Florida Bulls",
+        "Liberty Flames"
+      ],
+      "scores": [
+        60.0,
+        43.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270056",
+      "teams": [
+        "Stetson Hatters",
+        "UCF Knights"
+      ],
+      "scores": [
+        58.0,
+        85.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270052",
+      "teams": [
+        "Florida State Seminoles",
+        "Mercer Bears"
+      ],
+      "scores": [
+        79.0,
+        55.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270047",
+      "teams": [
+        "Howard Bison",
+        "American University Eagles"
+      ],
+      "scores": [
+        54.0,
+        66.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272569",
+      "teams": [
+        "South Carolina State Bulldogs",
+        "Furman Paladins"
+      ],
+      "scores": [
+        55.0,
+        59.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272154",
+      "teams": [
+        "Coppin State Eagles",
+        "UMBC Retrievers"
+      ],
+      "scores": [
+        71.0,
+        69.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270399",
+      "teams": [
+        "UAlbany Great Danes",
+        "Iona Gaels"
+      ],
+      "scores": [
+        65.0,
+        86.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270324",
+      "teams": [
+        "Coastal Carolina Chanticleers",
+        "North Carolina Wesleyan Battling Bishops"
+      ],
+      "scores": [
+        96.0,
+        56.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270164",
+      "teams": [
+        "Rutgers Scarlet Knights",
+        "Norfolk State Spartans"
+      ],
+      "scores": [
+        83.0,
+        59.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272571",
+      "teams": [
+        "South Dakota State Jackrabbits",
+        "Idaho State Bengals"
+      ],
+      "scores": [
+        79.0,
+        47.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272433",
+      "teams": [
+        "UL Monroe Warhawks",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        64.0,
+        65.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270292",
+      "teams": [
+        "UT Rio Grande Valley Vaqueros",
+        "Lamar Cardinals"
+      ],
+      "scores": [
+        82.0,
+        85.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270120",
+      "teams": [
+        "Maryland Terrapins",
+        "Delaware State Hornets"
+      ],
+      "scores": [
+        72.0,
+        54.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270079",
+      "teams": [
+        "Southern Illinois Salukis",
+        "Charleston Southern Buccaneers"
+      ],
+      "scores": [
+        85.0,
+        67.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270012",
+      "teams": [
+        "Arizona Wildcats",
+        "Bethune-Cookman Wildcats"
+      ],
+      "scores": [
+        78.0,
+        45.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270155",
+      "teams": [
+        "North Dakota Fighting Hawks",
+        "Purdue Fort Wayne Mastodons"
+      ],
+      "scores": [
+        61.0,
+        71.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303270038",
+      "teams": [
+        "Colorado Buffaloes",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        91.0,
+        51.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272608",
+      "teams": [
+        "Saint Mary's Gaels",
+        "Chicago State Cougars"
+      ],
+      "scores": [
+        121.0,
+        52.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303272483",
+      "teams": [
+        "Oregon Ducks",
+        "Texas Southern Tigers"
+      ],
+      "scores": [
+        75.0,
+        52.0
+      ],
+      "search_day": "20101123"
+    },
+    {
+      "event_id": "303290245",
+      "teams": [
+        "Texas A&M Aggies",
+        "Boston College Eagles"
+      ],
+      "scores": [
+        65.0,
+        67.0
+      ],
+      "search_day": "20101125"
+    },
+    {
+      "event_id": "303290009",
+      "teams": [
+        "Arizona State Sun Devils",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        73.0,
+        55.0
+      ],
+      "search_day": "20101125"
+    }
+  ]
+}

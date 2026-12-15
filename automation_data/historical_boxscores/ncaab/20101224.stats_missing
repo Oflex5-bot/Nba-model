@@ -1,0 +1,43 @@
+{
+  "sport": "ncaab",
+  "date": "2010-12-24",
+  "expected_games": 5,
+  "matched_games": 5,
+  "unmatched_games": [],
+  "cached_games": 5,
+  "complete_efficiency_games": 4,
+  "complete_statistics_games": 4,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "scoreboard_events": 5,
+    "new_verified_games": 1,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "rejected_events": [],
+  "games": [
+    {
+      "event_id": "303580062",
+      "teams": [
+        "hawaii",
+        "utah"
+      ],
+      "missing_fields": {
+        "hawaii": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "utah": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "254": [],
+        "62": []
+      }
+    }
+  ]
+}

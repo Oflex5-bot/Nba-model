@@ -1,1 +1,717 @@
-{"malformed_events": 0, "expected_pairs": 49, "matched_pairs": 44, "unmatched_pairs": [["denver", "houston_baptist"], ["elon_college", "temple"], ["miami_florida", "florida_am"], ["siu_edwardsville", "st_thomas___minn"], ["uab", "alabama_am"]]}
+{
+  "sport": "ncaab",
+  "date": "2021-11-21",
+  "expected_games": 49,
+  "matched_games": 45,
+  "unmatched_games": [
+    [
+      "denver",
+      "houston_baptist",
+      74.0,
+      61.0
+    ],
+    [
+      "elon_college",
+      "temple",
+      58.0,
+      75.0
+    ],
+    [
+      "miami_florida",
+      "florida_am",
+      86.0,
+      59.0
+    ],
+    [
+      "uab",
+      "alabama_am",
+      86.0,
+      41.0
+    ]
+  ],
+  "cached_games": 45,
+  "complete_efficiency_games": 45,
+  "complete_statistics_games": 45,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 383,
+    "unrelated_or_unmatched_event": 56,
+    "new_verified_games": 1,
+    "already_cached": 236,
+    "skipped_events": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "401377057",
+      "teams": [
+        "Elon Phoenix",
+        "Temple Owls"
+      ],
+      "scores": [
+        58.0,
+        75.0
+      ],
+      "search_day": "20211121"
+    },
+    {
+      "event_id": "401372822",
+      "teams": [
+        "UAB Blazers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        86.0,
+        41.0
+      ],
+      "search_day": "20211121"
+    },
+    {
+      "event_id": "401365602",
+      "teams": [
+        "Denver Pioneers",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        74.0,
+        61.0
+      ],
+      "search_day": "20211121"
+    },
+    {
+      "event_id": "401385572",
+      "teams": [
+        "Florida Gulf Coast Eagles",
+        "Eckerd Tritons"
+      ],
+      "scores": [
+        99.0,
+        59.0
+      ],
+      "search_day": "20211121"
+    },
+    {
+      "event_id": "401370075",
+      "teams": [
+        "Miami Hurricanes",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        86.0,
+        59.0
+      ],
+      "search_day": "20211121"
+    },
+    {
+      "event_id": "401365602",
+      "teams": [
+        "Denver Pioneers",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        74.0,
+        61.0
+      ],
+      "search_day": "20211121"
+    },
+    {
+      "event_id": "401377057",
+      "teams": [
+        "Elon Phoenix",
+        "Temple Owls"
+      ],
+      "scores": [
+        58.0,
+        75.0
+      ],
+      "search_day": "20211121"
+    },
+    {
+      "event_id": "401372822",
+      "teams": [
+        "UAB Blazers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        86.0,
+        41.0
+      ],
+      "search_day": "20211121"
+    },
+    {
+      "event_id": "401377057",
+      "teams": [
+        "Elon Phoenix",
+        "Temple Owls"
+      ],
+      "scores": [
+        58.0,
+        75.0
+      ],
+      "search_day": "20211121"
+    },
+    {
+      "event_id": "401372822",
+      "teams": [
+        "UAB Blazers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        86.0,
+        41.0
+      ],
+      "search_day": "20211121"
+    },
+    {
+      "event_id": "401365602",
+      "teams": [
+        "Denver Pioneers",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        74.0,
+        61.0
+      ],
+      "search_day": "20211121"
+    },
+    {
+      "event_id": "401385572",
+      "teams": [
+        "Florida Gulf Coast Eagles",
+        "Eckerd Tritons"
+      ],
+      "scores": [
+        99.0,
+        59.0
+      ],
+      "search_day": "20211121"
+    },
+    {
+      "event_id": "401370075",
+      "teams": [
+        "Miami Hurricanes",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        86.0,
+        59.0
+      ],
+      "search_day": "20211121"
+    },
+    {
+      "event_id": "401386030",
+      "teams": [
+        "Miami (OH) RedHawks",
+        "Heidelberg Student Princes"
+      ],
+      "scores": [
+        90.0,
+        45.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401371094",
+      "teams": [
+        "Harvard Crimson",
+        "MIT Engineers"
+      ],
+      "scores": [
+        98.0,
+        52.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401371051",
+      "teams": [
+        "Columbia Lions",
+        "Mount Saint Vincent MOUNT SAINT VINCENT"
+      ],
+      "scores": [
+        87.0,
+        62.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401369161",
+      "teams": [
+        "North Florida Ospreys",
+        "Webber International Warriors"
+      ],
+      "scores": [
+        103.0,
+        43.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401384950",
+      "teams": [
+        "Cal State Northridge Matadors",
+        "Utah Tech Trailblazers"
+      ],
+      "scores": [
+        79.0,
+        73.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401372682",
+      "teams": [
+        "Charleston Southern Buccaneers",
+        "Bob Jones Bruins"
+      ],
+      "scores": [
+        119.0,
+        63.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401383796",
+      "teams": [
+        "South Alabama Jaguars",
+        "Mobile Rams"
+      ],
+      "scores": [
+        78.0,
+        45.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401372958",
+      "teams": [
+        "Gardner-Webb Runnin' Bulldogs",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        100.0,
+        38.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401373632",
+      "teams": [
+        "UC Riverside Highlanders",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        95.0,
+        57.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401371263",
+      "teams": [
+        "BYU Cougars",
+        "Central Methodist Eagles"
+      ],
+      "scores": [
+        97.0,
+        61.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401372471",
+      "teams": [
+        "San Diego State Aztecs",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        68.0,
+        62.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401371382",
+      "teams": [
+        "USC Trojans",
+        "Utah Tech Trailblazers"
+      ],
+      "scores": [
+        98.0,
+        71.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401369810",
+      "teams": [
+        "Wisconsin Badgers",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        69.0,
+        58.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401365242",
+      "teams": [
+        "Canisius Golden Griffins",
+        "SUNY Fredonia Blue Devils"
+      ],
+      "scores": [
+        106.0,
+        40.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401371605",
+      "teams": [
+        "McNeese Cowboys",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        98.0,
+        54.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401383797",
+      "teams": [
+        "South Alabama Jaguars",
+        "William Carey Crusaders"
+      ],
+      "scores": [
+        96.0,
+        53.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401377973",
+      "teams": [
+        "SE Louisiana Lions",
+        "Ecclesia Royals"
+      ],
+      "scores": [
+        121.0,
+        79.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401373298",
+      "teams": [
+        "Southeast Missouri State Redhawks",
+        "Missouri Baptist Spartans"
+      ],
+      "scores": [
+        71.0,
+        63.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401372405",
+      "teams": [
+        "New Mexico Lobos",
+        "Western New Mexico Mustangs"
+      ],
+      "scores": [
+        88.0,
+        63.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401386231",
+      "teams": [
+        "Cal State Bakersfield Roadrunners",
+        "Colorado College Tigers"
+      ],
+      "scores": [
+        99.0,
+        54.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401371265",
+      "teams": [
+        "Pepperdine Waves",
+        "Fresno State Bulldogs"
+      ],
+      "scores": [
+        63.0,
+        70.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401370075",
+      "teams": [
+        "Miami Hurricanes",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        86.0,
+        59.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401386030",
+      "teams": [
+        "Miami (OH) RedHawks",
+        "Heidelberg Student Princes"
+      ],
+      "scores": [
+        90.0,
+        45.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401371094",
+      "teams": [
+        "Harvard Crimson",
+        "MIT Engineers"
+      ],
+      "scores": [
+        98.0,
+        52.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401371051",
+      "teams": [
+        "Columbia Lions",
+        "Mount Saint Vincent MOUNT SAINT VINCENT"
+      ],
+      "scores": [
+        87.0,
+        62.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401369161",
+      "teams": [
+        "North Florida Ospreys",
+        "Webber International Warriors"
+      ],
+      "scores": [
+        103.0,
+        43.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401384950",
+      "teams": [
+        "Cal State Northridge Matadors",
+        "Utah Tech Trailblazers"
+      ],
+      "scores": [
+        79.0,
+        73.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401372682",
+      "teams": [
+        "Charleston Southern Buccaneers",
+        "Bob Jones Bruins"
+      ],
+      "scores": [
+        119.0,
+        63.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401383796",
+      "teams": [
+        "South Alabama Jaguars",
+        "Mobile Rams"
+      ],
+      "scores": [
+        78.0,
+        45.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401372958",
+      "teams": [
+        "Gardner-Webb Runnin' Bulldogs",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        100.0,
+        38.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401373632",
+      "teams": [
+        "UC Riverside Highlanders",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        95.0,
+        57.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401371263",
+      "teams": [
+        "BYU Cougars",
+        "Central Methodist Eagles"
+      ],
+      "scores": [
+        97.0,
+        61.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401372471",
+      "teams": [
+        "San Diego State Aztecs",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        68.0,
+        62.0
+      ],
+      "search_day": "20211120"
+    },
+    {
+      "event_id": "401371382",
+      "teams": [
+        "USC Trojans",
+        "Utah Tech Trailblazers"
+      ],
+      "scores": [
+        98.0,
+        71.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401369810",
+      "teams": [
+        "Wisconsin Badgers",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        69.0,
+        58.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401365242",
+      "teams": [
+        "Canisius Golden Griffins",
+        "SUNY Fredonia Blue Devils"
+      ],
+      "scores": [
+        106.0,
+        40.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401371605",
+      "teams": [
+        "McNeese Cowboys",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        98.0,
+        54.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401383797",
+      "teams": [
+        "South Alabama Jaguars",
+        "William Carey Crusaders"
+      ],
+      "scores": [
+        96.0,
+        53.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401377973",
+      "teams": [
+        "SE Louisiana Lions",
+        "Ecclesia Royals"
+      ],
+      "scores": [
+        121.0,
+        79.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401373298",
+      "teams": [
+        "Southeast Missouri State Redhawks",
+        "Missouri Baptist Spartans"
+      ],
+      "scores": [
+        71.0,
+        63.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401372405",
+      "teams": [
+        "New Mexico Lobos",
+        "Western New Mexico Mustangs"
+      ],
+      "scores": [
+        88.0,
+        63.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401386231",
+      "teams": [
+        "Cal State Bakersfield Roadrunners",
+        "Colorado College Tigers"
+      ],
+      "scores": [
+        99.0,
+        54.0
+      ],
+      "search_day": "20211122"
+    },
+    {
+      "event_id": "401371265",
+      "teams": [
+        "Pepperdine Waves",
+        "Fresno State Bulldogs"
+      ],
+      "scores": [
+        63.0,
+        70.0
+      ],
+      "search_day": "20211122"
+    }
+  ]
+}

@@ -1,1 +1,470 @@
-{"malformed_events": 0, "expected_pairs": 151, "matched_pairs": 137, "unmatched_pairs": [["bethune-cookman", "prairie_view_am"], ["elon_college", "charleston"], ["florida_am", "texas_southern"], ["houston_baptist", "se_louisiana"], ["howard", "md_e_shore"], ["loyola_md", "navy"], ["oral_roberts", "st_thomas___minn"], ["sf_austin", "dixie_state"], ["southern", "alabama_am"], ["southern_utah", "e_washington"], ["st_francis_ny", "sacred_heart"], ["st_francis_pa", "merrimack"], ["texas_am", "missouri"], ["tx_arlington", "appalachian_st"]]}
+{
+  "sport": "ncaab",
+  "date": "2022-02-05",
+  "expected_games": 151,
+  "matched_games": 140,
+  "unmatched_games": [
+    [
+      "bethune-cookman",
+      "prairie_view_am",
+      68.0,
+      67.0
+    ],
+    [
+      "elon_college",
+      "charleston",
+      64.0,
+      66.0
+    ],
+    [
+      "florida_am",
+      "texas_southern",
+      55.0,
+      67.0
+    ],
+    [
+      "houston_baptist",
+      "se_louisiana",
+      93.0,
+      80.0
+    ],
+    [
+      "howard",
+      "md_e_shore",
+      72.0,
+      64.0
+    ],
+    [
+      "sf_austin",
+      "dixie_state",
+      81.0,
+      52.0
+    ],
+    [
+      "southern",
+      "alabama_am",
+      73.0,
+      64.0
+    ],
+    [
+      "st_francis_ny",
+      "sacred_heart",
+      62.0,
+      66.0
+    ],
+    [
+      "st_francis_pa",
+      "merrimack",
+      64.0,
+      65.0
+    ],
+    [
+      "texas_am",
+      "missouri",
+      66.0,
+      70.0
+    ],
+    [
+      "tx_arlington",
+      "appalachian_st",
+      61.0,
+      70.0
+    ]
+  ],
+  "cached_games": 140,
+  "complete_efficiency_games": 140,
+  "complete_statistics_games": 140,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 388,
+    "unrelated_or_unmatched_event": 32,
+    "new_verified_games": 3,
+    "already_cached": 76
+  },
+  "rejected_events": [
+    {
+      "event_id": "401370888",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Merrimack Warriors"
+      ],
+      "scores": [
+        64.0,
+        65.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401371511",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Utah Tech Trailblazers"
+      ],
+      "scores": [
+        81.0,
+        52.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401401498",
+      "teams": [
+        "Howard Bison",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        72.0,
+        64.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401373182",
+      "teams": [
+        "Bethune-Cookman Wildcats",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        68.0,
+        67.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401370880",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Sacred Heart Pioneers"
+      ],
+      "scores": [
+        62.0,
+        66.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401365468",
+      "teams": [
+        "Elon Phoenix",
+        "Charleston Cougars"
+      ],
+      "scores": [
+        64.0,
+        66.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401364916",
+      "teams": [
+        "Texas A&M Aggies",
+        "Missouri Tigers"
+      ],
+      "scores": [
+        66.0,
+        70.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401373146",
+      "teams": [
+        "Florida A&M Rattlers",
+        "Texas Southern Tigers"
+      ],
+      "scores": [
+        55.0,
+        67.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401367488",
+      "teams": [
+        "UT Arlington Mavericks",
+        "App State Mountaineers"
+      ],
+      "scores": [
+        61.0,
+        70.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401380978",
+      "teams": [
+        "Southern Jaguars",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        73.0,
+        64.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401371661",
+      "teams": [
+        "Houston Christian Huskies",
+        "SE Louisiana Lions"
+      ],
+      "scores": [
+        93.0,
+        80.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401364916",
+      "teams": [
+        "Texas A&M Aggies",
+        "Missouri Tigers"
+      ],
+      "scores": [
+        66.0,
+        70.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401367488",
+      "teams": [
+        "UT Arlington Mavericks",
+        "App State Mountaineers"
+      ],
+      "scores": [
+        61.0,
+        70.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401373182",
+      "teams": [
+        "Bethune-Cookman Wildcats",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        68.0,
+        67.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401365468",
+      "teams": [
+        "Elon Phoenix",
+        "Charleston Cougars"
+      ],
+      "scores": [
+        64.0,
+        66.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401370880",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Sacred Heart Pioneers"
+      ],
+      "scores": [
+        62.0,
+        66.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401380978",
+      "teams": [
+        "Southern Jaguars",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        73.0,
+        64.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401373146",
+      "teams": [
+        "Florida A&M Rattlers",
+        "Texas Southern Tigers"
+      ],
+      "scores": [
+        55.0,
+        67.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401370888",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Merrimack Warriors"
+      ],
+      "scores": [
+        64.0,
+        65.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401401498",
+      "teams": [
+        "Howard Bison",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        72.0,
+        64.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401370888",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Merrimack Warriors"
+      ],
+      "scores": [
+        64.0,
+        65.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401371511",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Utah Tech Trailblazers"
+      ],
+      "scores": [
+        81.0,
+        52.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401401498",
+      "teams": [
+        "Howard Bison",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        72.0,
+        64.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401373182",
+      "teams": [
+        "Bethune-Cookman Wildcats",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        68.0,
+        67.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401370880",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Sacred Heart Pioneers"
+      ],
+      "scores": [
+        62.0,
+        66.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401365468",
+      "teams": [
+        "Elon Phoenix",
+        "Charleston Cougars"
+      ],
+      "scores": [
+        64.0,
+        66.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401364916",
+      "teams": [
+        "Texas A&M Aggies",
+        "Missouri Tigers"
+      ],
+      "scores": [
+        66.0,
+        70.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401373146",
+      "teams": [
+        "Florida A&M Rattlers",
+        "Texas Southern Tigers"
+      ],
+      "scores": [
+        55.0,
+        67.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401367488",
+      "teams": [
+        "UT Arlington Mavericks",
+        "App State Mountaineers"
+      ],
+      "scores": [
+        61.0,
+        70.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401380978",
+      "teams": [
+        "Southern Jaguars",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        73.0,
+        64.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401371661",
+      "teams": [
+        "Houston Christian Huskies",
+        "SE Louisiana Lions"
+      ],
+      "scores": [
+        93.0,
+        80.0
+      ],
+      "search_day": "20220205"
+    },
+    {
+      "event_id": "401371661",
+      "teams": [
+        "Houston Christian Huskies",
+        "SE Louisiana Lions"
+      ],
+      "scores": [
+        93.0,
+        80.0
+      ],
+      "search_day": "20220206"
+    }
+  ]
+}

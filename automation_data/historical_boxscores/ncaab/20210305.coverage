@@ -1,1 +1,489 @@
-{"malformed_events": 0, "expected_pairs": 47, "matched_pairs": 44, "unmatched_pairs": [["dixie_state", "new_mexico_st"], ["e_washington", "idaho_state"], ["tx_arlington", "troy"]]}
+{
+  "sport": "ncaab",
+  "date": "2021-03-05",
+  "expected_games": 47,
+  "matched_games": 45,
+  "unmatched_games": [
+    [
+      "dixie_state",
+      "new_mexico_st",
+      66.0,
+      76.0
+    ],
+    [
+      "tx_arlington",
+      "troy",
+      86.0,
+      91.0
+    ]
+  ],
+  "cached_games": 45,
+  "complete_efficiency_games": 45,
+  "complete_statistics_games": 45,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 347,
+    "unrelated_or_unmatched_event": 38,
+    "new_verified_games": 1,
+    "skipped_events": 7,
+    "already_cached": 212
+  },
+  "rejected_events": [
+    {
+      "event_id": "401310603",
+      "teams": [
+        "Rice Owls",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        80.0,
+        77.0
+      ],
+      "search_day": "20210305"
+    },
+    {
+      "event_id": "401310334",
+      "teams": [
+        "Montana Grizzlies",
+        "Warner Pacific Knights"
+      ],
+      "scores": [
+        92.0,
+        61.0
+      ],
+      "search_day": "20210305"
+    },
+    {
+      "event_id": "401309517",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "New Mexico State Aggies"
+      ],
+      "scores": [
+        66.0,
+        76.0
+      ],
+      "search_day": "20210305"
+    },
+    {
+      "event_id": "401287045",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Troy Trojans"
+      ],
+      "scores": [
+        86.0,
+        91.0
+      ],
+      "search_day": "20210305"
+    },
+    {
+      "event_id": "401310603",
+      "teams": [
+        "Rice Owls",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        80.0,
+        77.0
+      ],
+      "search_day": "20210305"
+    },
+    {
+      "event_id": "401310334",
+      "teams": [
+        "Montana Grizzlies",
+        "Warner Pacific Knights"
+      ],
+      "scores": [
+        92.0,
+        61.0
+      ],
+      "search_day": "20210305"
+    },
+    {
+      "event_id": "401309517",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "New Mexico State Aggies"
+      ],
+      "scores": [
+        66.0,
+        76.0
+      ],
+      "search_day": "20210305"
+    },
+    {
+      "event_id": "401287045",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Troy Trojans"
+      ],
+      "scores": [
+        86.0,
+        91.0
+      ],
+      "search_day": "20210305"
+    },
+    {
+      "event_id": "401309193",
+      "teams": [
+        "Tulsa Golden Hurricane",
+        "Northeastern State RiverHawks"
+      ],
+      "scores": [
+        107.0,
+        74.0
+      ],
+      "search_day": "20210304"
+    },
+    {
+      "event_id": "401310513",
+      "teams": [
+        "UTSA Roadrunners",
+        "Southwestern Adventist Knights"
+      ],
+      "scores": [
+        123.0,
+        43.0
+      ],
+      "search_day": "20210304"
+    },
+    {
+      "event_id": "401288753",
+      "teams": [
+        "North Carolina Central Eagles",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        74.0,
+        71.0
+      ],
+      "search_day": "20210304"
+    },
+    {
+      "event_id": "401253697",
+      "teams": [
+        "Jackson State Tigers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        50.0,
+        35.0
+      ],
+      "search_day": "20210304"
+    },
+    {
+      "event_id": "401253701",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Southern Jaguars"
+      ],
+      "scores": [
+        68.0,
+        61.0
+      ],
+      "search_day": "20210304"
+    },
+    {
+      "event_id": "401308018",
+      "teams": [
+        "Arkansas Razorbacks",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        87.0,
+        80.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401287129",
+      "teams": [
+        "Navy Midshipmen",
+        "Loyola Maryland Greyhounds"
+      ],
+      "scores": [
+        68.0,
+        76.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401301940",
+      "teams": [
+        "Elon Phoenix",
+        "Towson Tigers"
+      ],
+      "scores": [
+        69.0,
+        48.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401253704",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        81.0,
+        69.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401310335",
+      "teams": [
+        "Montana Grizzlies",
+        "Warner Pacific Knights"
+      ],
+      "scores": [
+        80.0,
+        62.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401257392",
+      "teams": [
+        "Houston Christian Huskies",
+        "Texas A&M-Corpus Christi Islanders"
+      ],
+      "scores": [
+        70.0,
+        94.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401257374",
+      "teams": [
+        "Sam Houston Bearkats",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        59.0,
+        64.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401309518",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "New Mexico State Aggies"
+      ],
+      "scores": [
+        56.0,
+        68.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401253702",
+      "teams": [
+        "Grambling Tigers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        80.0,
+        72.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401309517",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "New Mexico State Aggies"
+      ],
+      "scores": [
+        66.0,
+        76.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401287045",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Troy Trojans"
+      ],
+      "scores": [
+        86.0,
+        91.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401309193",
+      "teams": [
+        "Tulsa Golden Hurricane",
+        "Northeastern State RiverHawks"
+      ],
+      "scores": [
+        107.0,
+        74.0
+      ],
+      "search_day": "20210304"
+    },
+    {
+      "event_id": "401310513",
+      "teams": [
+        "UTSA Roadrunners",
+        "Southwestern Adventist Knights"
+      ],
+      "scores": [
+        123.0,
+        43.0
+      ],
+      "search_day": "20210304"
+    },
+    {
+      "event_id": "401288753",
+      "teams": [
+        "North Carolina Central Eagles",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        74.0,
+        71.0
+      ],
+      "search_day": "20210304"
+    },
+    {
+      "event_id": "401253697",
+      "teams": [
+        "Jackson State Tigers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        50.0,
+        35.0
+      ],
+      "search_day": "20210304"
+    },
+    {
+      "event_id": "401253701",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Southern Jaguars"
+      ],
+      "scores": [
+        68.0,
+        61.0
+      ],
+      "search_day": "20210304"
+    },
+    {
+      "event_id": "401308018",
+      "teams": [
+        "Arkansas Razorbacks",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        87.0,
+        80.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401287129",
+      "teams": [
+        "Navy Midshipmen",
+        "Loyola Maryland Greyhounds"
+      ],
+      "scores": [
+        68.0,
+        76.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401301940",
+      "teams": [
+        "Elon Phoenix",
+        "Towson Tigers"
+      ],
+      "scores": [
+        69.0,
+        48.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401253704",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        81.0,
+        69.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401310335",
+      "teams": [
+        "Montana Grizzlies",
+        "Warner Pacific Knights"
+      ],
+      "scores": [
+        80.0,
+        62.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401257392",
+      "teams": [
+        "Houston Christian Huskies",
+        "Texas A&M-Corpus Christi Islanders"
+      ],
+      "scores": [
+        70.0,
+        94.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401257374",
+      "teams": [
+        "Sam Houston Bearkats",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        59.0,
+        64.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401309518",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "New Mexico State Aggies"
+      ],
+      "scores": [
+        56.0,
+        68.0
+      ],
+      "search_day": "20210306"
+    },
+    {
+      "event_id": "401253702",
+      "teams": [
+        "Grambling Tigers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        80.0,
+        72.0
+      ],
+      "search_day": "20210306"
+    }
+  ]
+}

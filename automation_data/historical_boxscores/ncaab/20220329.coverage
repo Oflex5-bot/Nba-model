@@ -1,1 +1,49 @@
-{"malformed_events": 0, "expected_pairs": 2, "matched_pairs": 1, "unmatched_pairs": [["texas_am", "washington_state"]]}
+{
+  "sport": "ncaab",
+  "date": "2022-03-29",
+  "expected_games": 2,
+  "matched_games": 1,
+  "unmatched_games": [
+    [
+      "texas_am",
+      "washington_state",
+      72.0,
+      56.0
+    ]
+  ],
+  "cached_games": 1,
+  "complete_efficiency_games": 1,
+  "complete_statistics_games": 1,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 8,
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 4
+  },
+  "rejected_events": [
+    {
+      "event_id": "401411718",
+      "teams": [
+        "Texas A&M Aggies",
+        "Washington State Cougars"
+      ],
+      "scores": [
+        72.0,
+        56.0
+      ],
+      "search_day": "20220329"
+    },
+    {
+      "event_id": "401411718",
+      "teams": [
+        "Texas A&M Aggies",
+        "Washington State Cougars"
+      ],
+      "scores": [
+        72.0,
+        56.0
+      ],
+      "search_day": "20220329"
+    }
+  ]
+}

@@ -1,1 +1,73 @@
-{"malformed_events": 0, "expected_pairs": 9, "matched_pairs": 8, "unmatched_pairs": [["connecticut", "texas_am"]]}
+{
+  "sport": "ncaab",
+  "date": "2009-03-21",
+  "expected_games": 9,
+  "matched_games": 8,
+  "unmatched_games": [
+    [
+      "connecticut",
+      "texas_am",
+      92.0,
+      66.0
+    ]
+  ],
+  "cached_games": 8,
+  "complete_efficiency_games": 8,
+  "complete_statistics_games": 8,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 72,
+    "unrelated_or_unmatched_event": 4,
+    "already_cached": 52
+  },
+  "rejected_events": [
+    {
+      "event_id": "294000003",
+      "teams": [
+        "UConn Huskies",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        92.0,
+        66.0
+      ],
+      "search_day": "20090321"
+    },
+    {
+      "event_id": "294000003",
+      "teams": [
+        "UConn Huskies",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        92.0,
+        66.0
+      ],
+      "search_day": "20090321"
+    },
+    {
+      "event_id": "294000040",
+      "teams": [
+        "Syracuse Orange",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        59.0,
+        44.0
+      ],
+      "search_day": "20090320"
+    },
+    {
+      "event_id": "294000040",
+      "teams": [
+        "Syracuse Orange",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        59.0,
+        44.0
+      ],
+      "search_day": "20090320"
+    }
+  ]
+}

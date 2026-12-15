@@ -1,1 +1,79 @@
-{"malformed_events": 0, "expected_pairs": 5, "matched_pairs": 3, "unmatched_pairs": [["n.j.i.t.", "tx_arlington"], ["oklahoma", "texas_am"]]}
+{
+  "sport": "ncaab",
+  "date": "2016-03-24",
+  "expected_games": 5,
+  "matched_games": 3,
+  "unmatched_games": [
+    [
+      "n.j.i.t.",
+      "tx_arlington",
+      63.0,
+      60.0
+    ],
+    [
+      "oklahoma",
+      "texas_am",
+      77.0,
+      63.0
+    ]
+  ],
+  "cached_games": 3,
+  "complete_efficiency_games": 3,
+  "complete_statistics_games": 3,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 32,
+    "unrelated_or_unmatched_event": 4,
+    "already_cached": 22
+  },
+  "rejected_events": [
+    {
+      "event_id": "400872592",
+      "teams": [
+        "NJIT Highlanders",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        63.0,
+        60.0
+      ],
+      "search_day": "20160324"
+    },
+    {
+      "event_id": "400872390",
+      "teams": [
+        "Oklahoma Sooners",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        77.0,
+        63.0
+      ],
+      "search_day": "20160324"
+    },
+    {
+      "event_id": "400872390",
+      "teams": [
+        "Oklahoma Sooners",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        77.0,
+        63.0
+      ],
+      "search_day": "20160324"
+    },
+    {
+      "event_id": "400872592",
+      "teams": [
+        "NJIT Highlanders",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        63.0,
+        60.0
+      ],
+      "search_day": "20160324"
+    }
+  ]
+}

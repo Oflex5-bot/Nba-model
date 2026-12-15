@@ -1,0 +1,43 @@
+{
+  "sport": "nba",
+  "date": "2012-12-03",
+  "expected_games": 6,
+  "matched_games": 6,
+  "unmatched_games": [],
+  "cached_games": 6,
+  "complete_efficiency_games": 5,
+  "complete_statistics_games": 5,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "scoreboard_events": 6,
+    "new_verified_games": 2,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "rejected_events": [],
+  "games": [
+    {
+      "event_id": "400277967",
+      "teams": [
+        "new_orleans_pelicans",
+        "milwaukee_bucks"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "milwaukee_bucks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "15": [],
+        "3": []
+      }
+    }
+  ]
+}

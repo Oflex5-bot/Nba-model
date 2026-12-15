@@ -1,1 +1,734 @@
-{"malformed_events": 0, "expected_pairs": 7, "matched_pairs": 5, "unmatched_pairs": [["loyola_md", "canisius"], ["texas_am", "texas"]]}
+{
+  "sport": "ncaab",
+  "date": "2009-02-16",
+  "expected_games": 7,
+  "matched_games": 6,
+  "unmatched_games": [
+    [
+      "texas_am",
+      "texas",
+      81.0,
+      66.0
+    ]
+  ],
+  "cached_games": 6,
+  "complete_efficiency_games": 6,
+  "complete_statistics_games": 6,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 129,
+    "unrelated_or_unmatched_event": 59,
+    "new_verified_games": 1,
+    "already_cached": 58
+  },
+  "rejected_events": [
+    {
+      "event_id": "290472506",
+      "teams": [
+        "Presbyterian Blue Hose",
+        "VMI Keydets"
+      ],
+      "scores": [
+        63.0,
+        57.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472169",
+      "teams": [
+        "Delaware State Hornets",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        73.0,
+        74.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290470526",
+      "teams": [
+        "Florida Gulf Coast Eagles",
+        "Kennesaw State Owls"
+      ],
+      "scores": [
+        61.0,
+        57.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290470324",
+      "teams": [
+        "Coastal Carolina Chanticleers",
+        "Liberty Flames"
+      ],
+      "scores": [
+        82.0,
+        85.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290470056",
+      "teams": [
+        "Stetson Hatters",
+        "Mercer Bears"
+      ],
+      "scores": [
+        80.0,
+        88.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290470294",
+      "teams": [
+        "Jacksonville Dolphins",
+        "Campbell Fighting Camels"
+      ],
+      "scores": [
+        83.0,
+        89.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472736",
+      "teams": [
+        "Winston-Salem State Rams",
+        "Hampton Pirates"
+      ],
+      "scores": [
+        49.0,
+        67.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472569",
+      "teams": [
+        "South Carolina State Bulldogs",
+        "Howard Bison"
+      ],
+      "scores": [
+        73.0,
+        59.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472415",
+      "teams": [
+        "Morgan State Bears",
+        "Bethune-Cookman Wildcats"
+      ],
+      "scores": [
+        55.0,
+        44.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472379",
+      "teams": [
+        "Maryland Eastern Shore Hawks",
+        "Norfolk State Spartans"
+      ],
+      "scores": [
+        83.0,
+        81.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472154",
+      "teams": [
+        "Coppin State Eagles",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        65.0,
+        62.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472127",
+      "teams": [
+        "Charleston Southern Buccaneers",
+        "Radford Highlanders"
+      ],
+      "scores": [
+        71.0,
+        80.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472130",
+      "teams": [
+        "Chicago State Cougars",
+        "Longwood Lancers"
+      ],
+      "scores": [
+        94.0,
+        84.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472057",
+      "teams": [
+        "Belmont Bruins",
+        "South Carolina Upstate Spartans"
+      ],
+      "scores": [
+        76.0,
+        56.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472029",
+      "teams": [
+        "Arkansas-Pine Bluff Golden Lions",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        79.0,
+        69.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290470288",
+      "teams": [
+        "Lipscomb Bisons",
+        "East Tennessee State Buccaneers"
+      ],
+      "scores": [
+        96.0,
+        91.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290470155",
+      "teams": [
+        "North Dakota Fighting Hawks",
+        "Hamline Pipers"
+      ],
+      "scores": [
+        77.0,
+        60.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472400",
+      "teams": [
+        "Mississippi Valley State Delta Devils",
+        "Southern Jaguars"
+      ],
+      "scores": [
+        81.0,
+        73.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472296",
+      "teams": [
+        "Jackson State Tigers",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        62.0,
+        61.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290470245",
+      "teams": [
+        "Texas A&M Aggies",
+        "Texas Longhorns"
+      ],
+      "scores": [
+        81.0,
+        66.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472755",
+      "teams": [
+        "Grambling Tigers",
+        "Texas Southern Tigers"
+      ],
+      "scores": [
+        55.0,
+        64.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472934",
+      "teams": [
+        "Cal State Bakersfield Roadrunners",
+        "Seattle U Redhawks"
+      ],
+      "scores": [
+        54.0,
+        78.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472506",
+      "teams": [
+        "Presbyterian Blue Hose",
+        "VMI Keydets"
+      ],
+      "scores": [
+        63.0,
+        57.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472169",
+      "teams": [
+        "Delaware State Hornets",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        73.0,
+        74.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290470526",
+      "teams": [
+        "Florida Gulf Coast Eagles",
+        "Kennesaw State Owls"
+      ],
+      "scores": [
+        61.0,
+        57.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290470324",
+      "teams": [
+        "Coastal Carolina Chanticleers",
+        "Liberty Flames"
+      ],
+      "scores": [
+        82.0,
+        85.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290470056",
+      "teams": [
+        "Stetson Hatters",
+        "Mercer Bears"
+      ],
+      "scores": [
+        80.0,
+        88.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290470294",
+      "teams": [
+        "Jacksonville Dolphins",
+        "Campbell Fighting Camels"
+      ],
+      "scores": [
+        83.0,
+        89.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472736",
+      "teams": [
+        "Winston-Salem State Rams",
+        "Hampton Pirates"
+      ],
+      "scores": [
+        49.0,
+        67.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472569",
+      "teams": [
+        "South Carolina State Bulldogs",
+        "Howard Bison"
+      ],
+      "scores": [
+        73.0,
+        59.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472415",
+      "teams": [
+        "Morgan State Bears",
+        "Bethune-Cookman Wildcats"
+      ],
+      "scores": [
+        55.0,
+        44.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472379",
+      "teams": [
+        "Maryland Eastern Shore Hawks",
+        "Norfolk State Spartans"
+      ],
+      "scores": [
+        83.0,
+        81.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472154",
+      "teams": [
+        "Coppin State Eagles",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        65.0,
+        62.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472127",
+      "teams": [
+        "Charleston Southern Buccaneers",
+        "Radford Highlanders"
+      ],
+      "scores": [
+        71.0,
+        80.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472130",
+      "teams": [
+        "Chicago State Cougars",
+        "Longwood Lancers"
+      ],
+      "scores": [
+        94.0,
+        84.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472057",
+      "teams": [
+        "Belmont Bruins",
+        "South Carolina Upstate Spartans"
+      ],
+      "scores": [
+        76.0,
+        56.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472029",
+      "teams": [
+        "Arkansas-Pine Bluff Golden Lions",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        79.0,
+        69.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290470288",
+      "teams": [
+        "Lipscomb Bisons",
+        "East Tennessee State Buccaneers"
+      ],
+      "scores": [
+        96.0,
+        91.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290470155",
+      "teams": [
+        "North Dakota Fighting Hawks",
+        "Hamline Pipers"
+      ],
+      "scores": [
+        77.0,
+        60.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472400",
+      "teams": [
+        "Mississippi Valley State Delta Devils",
+        "Southern Jaguars"
+      ],
+      "scores": [
+        81.0,
+        73.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472296",
+      "teams": [
+        "Jackson State Tigers",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        62.0,
+        61.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290470245",
+      "teams": [
+        "Texas A&M Aggies",
+        "Texas Longhorns"
+      ],
+      "scores": [
+        81.0,
+        66.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472755",
+      "teams": [
+        "Grambling Tigers",
+        "Texas Southern Tigers"
+      ],
+      "scores": [
+        55.0,
+        64.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290472934",
+      "teams": [
+        "Cal State Bakersfield Roadrunners",
+        "Seattle U Redhawks"
+      ],
+      "scores": [
+        54.0,
+        78.0
+      ],
+      "search_day": "20090216"
+    },
+    {
+      "event_id": "290460261",
+      "teams": [
+        "Vermont Catamounts",
+        "Stony Brook Seawolves"
+      ],
+      "scores": [
+        69.0,
+        64.0
+      ],
+      "search_day": "20090215"
+    },
+    {
+      "event_id": "290460399",
+      "teams": [
+        "UAlbany Great Danes",
+        "New Hampshire Wildcats"
+      ],
+      "scores": [
+        59.0,
+        78.0
+      ],
+      "search_day": "20090215"
+    },
+    {
+      "event_id": "290482803",
+      "teams": [
+        "Bryant Bulldogs",
+        "NJIT Highlanders"
+      ],
+      "scores": [
+        70.0,
+        46.0
+      ],
+      "search_day": "20090217"
+    },
+    {
+      "event_id": "290482378",
+      "teams": [
+        "UMBC Retrievers",
+        "Vermont Catamounts"
+      ],
+      "scores": [
+        65.0,
+        77.0
+      ],
+      "search_day": "20090217"
+    },
+    {
+      "event_id": "290482449",
+      "teams": [
+        "North Dakota State Bison",
+        "South Dakota State Jackrabbits"
+      ],
+      "scores": [
+        96.0,
+        74.0
+      ],
+      "search_day": "20090217"
+    },
+    {
+      "event_id": "290482306",
+      "teams": [
+        "Kansas State Wildcats",
+        "North Carolina Central Eagles"
+      ],
+      "scores": [
+        95.0,
+        49.0
+      ],
+      "search_day": "20090217"
+    },
+    {
+      "event_id": "290480023",
+      "teams": [
+        "San Jos\u00e9 State Spartans",
+        "Utah Valley Wolverines"
+      ],
+      "scores": [
+        52.0,
+        47.0
+      ],
+      "search_day": "20090217"
+    },
+    {
+      "event_id": "290470245",
+      "teams": [
+        "Texas A&M Aggies",
+        "Texas Longhorns"
+      ],
+      "scores": [
+        81.0,
+        66.0
+      ],
+      "search_day": "20090217"
+    },
+    {
+      "event_id": "290460261",
+      "teams": [
+        "Vermont Catamounts",
+        "Stony Brook Seawolves"
+      ],
+      "scores": [
+        69.0,
+        64.0
+      ],
+      "search_day": "20090215"
+    },
+    {
+      "event_id": "290460399",
+      "teams": [
+        "UAlbany Great Danes",
+        "New Hampshire Wildcats"
+      ],
+      "scores": [
+        59.0,
+        78.0
+      ],
+      "search_day": "20090215"
+    },
+    {
+      "event_id": "290482803",
+      "teams": [
+        "Bryant Bulldogs",
+        "NJIT Highlanders"
+      ],
+      "scores": [
+        70.0,
+        46.0
+      ],
+      "search_day": "20090217"
+    },
+    {
+      "event_id": "290482378",
+      "teams": [
+        "UMBC Retrievers",
+        "Vermont Catamounts"
+      ],
+      "scores": [
+        65.0,
+        77.0
+      ],
+      "search_day": "20090217"
+    },
+    {
+      "event_id": "290482449",
+      "teams": [
+        "North Dakota State Bison",
+        "South Dakota State Jackrabbits"
+      ],
+      "scores": [
+        96.0,
+        74.0
+      ],
+      "search_day": "20090217"
+    },
+    {
+      "event_id": "290482306",
+      "teams": [
+        "Kansas State Wildcats",
+        "North Carolina Central Eagles"
+      ],
+      "scores": [
+        95.0,
+        49.0
+      ],
+      "search_day": "20090217"
+    },
+    {
+      "event_id": "290480023",
+      "teams": [
+        "San Jos\u00e9 State Spartans",
+        "Utah Valley Wolverines"
+      ],
+      "scores": [
+        52.0,
+        47.0
+      ],
+      "search_day": "20090217"
+    }
+  ]
+}

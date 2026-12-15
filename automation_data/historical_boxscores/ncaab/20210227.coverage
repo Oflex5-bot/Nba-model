@@ -1,1 +1,441 @@
-{"malformed_events": 0, "expected_pairs": 111, "matched_pairs": 104, "unmatched_pairs": [["alabama_am", "prairie_view_am"], ["lamar", "sf_austin"], ["loyola_md", "navy"], ["mcneese_state", "houston_baptist"], ["nc_wilmington", "elon_college"], ["s_carolina_st", "florida_am"], ["tx_arlington", "arkansas_state"]]}
+{
+  "sport": "ncaab",
+  "date": "2021-02-27",
+  "expected_games": 111,
+  "matched_games": 105,
+  "unmatched_games": [
+    [
+      "alabama_am",
+      "prairie_view_am",
+      54.0,
+      55.0
+    ],
+    [
+      "lamar",
+      "sf_austin",
+      88.0,
+      83.0
+    ],
+    [
+      "mcneese_state",
+      "houston_baptist",
+      85.0,
+      58.0
+    ],
+    [
+      "nc_wilmington",
+      "elon_college",
+      77.0,
+      80.0
+    ],
+    [
+      "s_carolina_st",
+      "florida_am",
+      63.0,
+      57.0
+    ],
+    [
+      "tx_arlington",
+      "arkansas_state",
+      64.0,
+      56.0
+    ]
+  ],
+  "cached_games": 105,
+  "complete_efficiency_games": 105,
+  "complete_statistics_games": 105,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 391,
+    "new_verified_games": 1,
+    "unrelated_or_unmatched_event": 32,
+    "skipped_events": 27,
+    "already_cached": 122
+  },
+  "rejected_events": [
+    {
+      "event_id": "401269820",
+      "teams": [
+        "South Carolina State Bulldogs",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        63.0,
+        57.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401307896",
+      "teams": [
+        "California Baptist Lancers",
+        "Vanguard Lions"
+      ],
+      "scores": [
+        78.0,
+        65.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401257312",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Arkansas State Red Wolves"
+      ],
+      "scores": [
+        64.0,
+        56.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401257049",
+      "teams": [
+        "Lamar Cardinals",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        88.0,
+        83.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401253688",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        54.0,
+        55.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401306413",
+      "teams": [
+        "UNC Wilmington Seahawks",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        77.0,
+        80.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401261481",
+      "teams": [
+        "McNeese Cowboys",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        85.0,
+        58.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401257176",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Arkansas State Red Wolves"
+      ],
+      "scores": [
+        73.0,
+        71.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401257312",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Arkansas State Red Wolves"
+      ],
+      "scores": [
+        64.0,
+        56.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401257049",
+      "teams": [
+        "Lamar Cardinals",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        88.0,
+        83.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401269820",
+      "teams": [
+        "South Carolina State Bulldogs",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        63.0,
+        57.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401306413",
+      "teams": [
+        "UNC Wilmington Seahawks",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        77.0,
+        80.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401269820",
+      "teams": [
+        "South Carolina State Bulldogs",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        63.0,
+        57.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401307896",
+      "teams": [
+        "California Baptist Lancers",
+        "Vanguard Lions"
+      ],
+      "scores": [
+        78.0,
+        65.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401257312",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Arkansas State Red Wolves"
+      ],
+      "scores": [
+        64.0,
+        56.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401257049",
+      "teams": [
+        "Lamar Cardinals",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        88.0,
+        83.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401253688",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        54.0,
+        55.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401306413",
+      "teams": [
+        "UNC Wilmington Seahawks",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        77.0,
+        80.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401261481",
+      "teams": [
+        "McNeese Cowboys",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        85.0,
+        58.0
+      ],
+      "search_day": "20210227"
+    },
+    {
+      "event_id": "401262250",
+      "teams": [
+        "Merrimack Warriors",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        75.0,
+        67.0
+      ],
+      "search_day": "20210226"
+    },
+    {
+      "event_id": "401257176",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Arkansas State Red Wolves"
+      ],
+      "scores": [
+        73.0,
+        71.0
+      ],
+      "search_day": "20210226"
+    },
+    {
+      "event_id": "401309093",
+      "teams": [
+        "Norfolk State Spartans",
+        "St. Mary's (MD) Seahawks"
+      ],
+      "scores": [
+        72.0,
+        51.0
+      ],
+      "search_day": "20210228"
+    },
+    {
+      "event_id": "401269766",
+      "teams": [
+        "South Carolina State Bulldogs",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        58.0,
+        63.0
+      ],
+      "search_day": "20210228"
+    },
+    {
+      "event_id": "401286854",
+      "teams": [
+        "Navy Midshipmen",
+        "Loyola Maryland Greyhounds"
+      ],
+      "scores": [
+        66.0,
+        58.0
+      ],
+      "search_day": "20210228"
+    },
+    {
+      "event_id": "401283394",
+      "teams": [
+        "South Carolina State Bulldogs",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        67.0,
+        75.0
+      ],
+      "search_day": "20210226"
+    },
+    {
+      "event_id": "401261481",
+      "teams": [
+        "McNeese Cowboys",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        85.0,
+        58.0
+      ],
+      "search_day": "20210228"
+    },
+    {
+      "event_id": "401269766",
+      "teams": [
+        "South Carolina State Bulldogs",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        58.0,
+        63.0
+      ],
+      "search_day": "20210228"
+    },
+    {
+      "event_id": "401262250",
+      "teams": [
+        "Merrimack Warriors",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        75.0,
+        67.0
+      ],
+      "search_day": "20210226"
+    },
+    {
+      "event_id": "401257176",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Arkansas State Red Wolves"
+      ],
+      "scores": [
+        73.0,
+        71.0
+      ],
+      "search_day": "20210226"
+    },
+    {
+      "event_id": "401309093",
+      "teams": [
+        "Norfolk State Spartans",
+        "St. Mary's (MD) Seahawks"
+      ],
+      "scores": [
+        72.0,
+        51.0
+      ],
+      "search_day": "20210228"
+    },
+    {
+      "event_id": "401269766",
+      "teams": [
+        "South Carolina State Bulldogs",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        58.0,
+        63.0
+      ],
+      "search_day": "20210228"
+    },
+    {
+      "event_id": "401286854",
+      "teams": [
+        "Navy Midshipmen",
+        "Loyola Maryland Greyhounds"
+      ],
+      "scores": [
+        66.0,
+        58.0
+      ],
+      "search_day": "20210228"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "sport": "ncaab",
+  "date": "2013-03-23",
+  "expected_games": 15,
+  "matched_games": 13,
+  "unmatched_games": [
+    [
+      "evansville",
+      "eastern_kentucky",
+      86.0,
+      72.0
+    ],
+    [
+      "northern_iowa",
+      "illinois_chicago",
+      63.0,
+      51.0
+    ]
+  ],
+  "cached_games": 13,
+  "complete_efficiency_games": 9,
+  "complete_statistics_games": 9,
+  "incomplete_statistics_games": 4,
+  "diagnostics": {
+    "scoreboard_events": 83,
+    "new_verified_games": 4,
+    "missing_efficiency": 4,
+    "incomplete_statistics": 4,
+    "unrelated_or_unmatched_event": 5,
+    "already_cached": 54
+  },
+  "rejected_events": [
+    {
+      "event_id": "330820339",
+      "teams": [
+        "Evansville Purple Aces",
+        "Eastern Kentucky Colonels"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20130323"
+    },
+    {
+      "event_id": "330820339",
+      "teams": [
+        "Evansville Purple Aces",
+        "Eastern Kentucky Colonels"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20130323"
+    },
+    {
+      "event_id": "330822460",
+      "teams": [
+        "Northern Iowa Panthers",
+        "UIC Flames"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20130323"
+    },
+    {
+      "event_id": "330822460",
+      "teams": [
+        "Northern Iowa Panthers",
+        "UIC Flames"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20130324"
+    },
+    {
+      "event_id": "330832352",
+      "teams": [
+        "Loyola Maryland Greyhounds",
+        "Kent State Golden Flashes"
+      ],
+      "scores": [
+        73.0,
+        59.0
+      ],
+      "search_day": "20130324"
+    }
+  ],
+  "games": [
+    {
+      "event_id": "330820151",
+      "teams": [
+        "east_carolina",
+        "rider"
+      ],
+      "missing_fields": {
+        "east_carolina": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "rider": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2520": [],
+        "151": []
+      }
+    },
+    {
+      "event_id": "330822754",
+      "teams": [
+        "youngstown_state",
+        "canisius"
+      ],
+      "missing_fields": {
+        "youngstown_state": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "canisius": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2099": [],
+        "2754": []
+      }
+    },
+    {
+      "event_id": "330822692",
+      "teams": [
+        "weber_state",
+        "air_force"
+      ],
+      "missing_fields": {
+        "weber_state": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "air_force": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2005": [],
+        "2692": []
+      }
+    },
+    {
+      "event_id": "330820071",
+      "teams": [
+        "bradley",
+        "tulane"
+      ],
+      "missing_fields": {
+        "bradley": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "tulane": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2655": [],
+        "71": []
+      }
+    }
+  ]
+}

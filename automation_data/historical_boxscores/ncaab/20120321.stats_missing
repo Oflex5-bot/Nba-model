@@ -1,0 +1,158 @@
+{
+  "sport": "ncaab",
+  "date": "2012-03-21",
+  "expected_games": 7,
+  "matched_games": 6,
+  "unmatched_games": [
+    [
+      "oregon_state",
+      "washington_state",
+      55.0,
+      72.0
+    ]
+  ],
+  "cached_games": 6,
+  "complete_efficiency_games": 2,
+  "complete_statistics_games": 2,
+  "incomplete_statistics_games": 4,
+  "diagnostics": {
+    "scoreboard_events": 27,
+    "new_verified_games": 4,
+    "missing_efficiency": 4,
+    "incomplete_statistics": 4,
+    "unrelated_or_unmatched_event": 3,
+    "already_cached": 14
+  },
+  "rejected_events": [
+    {
+      "event_id": "320810204",
+      "teams": [
+        "Oregon State Beavers",
+        "Washington State Cougars"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20120321"
+    },
+    {
+      "event_id": "320790204",
+      "teams": [
+        "Oregon State Beavers",
+        "TCU Horned Frogs"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20120320"
+    },
+    {
+      "event_id": "320810204",
+      "teams": [
+        "Oregon State Beavers",
+        "Washington State Cougars"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20120322"
+    }
+  ],
+  "games": [
+    {
+      "event_id": "320812217",
+      "teams": [
+        "fairfield",
+        "robert_morris"
+      ],
+      "missing_fields": {
+        "fairfield": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "robert_morris": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2523": [],
+        "2217": []
+      }
+    },
+    {
+      "event_id": "320810295",
+      "teams": [
+        "old_dominion",
+        "mercer"
+      ],
+      "missing_fields": {
+        "old_dominion": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "mercer": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2382": [],
+        "295": []
+      }
+    },
+    {
+      "event_id": "320812086",
+      "teams": [
+        "butler",
+        "pittsburgh"
+      ],
+      "missing_fields": {
+        "butler": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "pittsburgh": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "221": [],
+        "2086": []
+      }
+    },
+    {
+      "event_id": "320810328",
+      "teams": [
+        "utah_state",
+        "loyola_marymount"
+      ],
+      "missing_fields": {
+        "utah_state": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "loyola_marymount": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2351": [],
+        "328": []
+      }
+    }
+  ]
+}

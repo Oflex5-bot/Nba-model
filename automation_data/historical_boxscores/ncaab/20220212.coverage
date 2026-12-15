@@ -1,1 +1,507 @@
-{"malformed_events": 0, "expected_pairs": 150, "matched_pairs": 136, "unmatched_pairs": [["alabama_am", "miss_valley_st"], ["auburn", "texas_am"], ["central_connecticut_state", "st_francis_ny"], ["dixie_state", "grand_canyon"], ["e_washington", "idaho_state"], ["jackson_state", "florida_am"], ["loyola_md", "colgate"], ["norfolk_state", "md_e_shore"], ["prairie_view_am", "southern"], ["se_louisiana", "houston_baptist"], ["st_francis_pa", "mount_st_mary's"], ["st_thomas___minn", "n_dakota_state"], ["towson", "elon_college"], ["ul_lafayette", "tx_arlington"]]}
+{
+  "sport": "ncaab",
+  "date": "2022-02-12",
+  "expected_games": 150,
+  "matched_games": 139,
+  "unmatched_games": [
+    [
+      "alabama_am",
+      "miss_valley_st",
+      94.0,
+      92.0
+    ],
+    [
+      "auburn",
+      "texas_am",
+      75.0,
+      58.0
+    ],
+    [
+      "central_connecticut_state",
+      "st_francis_ny",
+      50.0,
+      67.0
+    ],
+    [
+      "dixie_state",
+      "grand_canyon",
+      61.0,
+      60.0
+    ],
+    [
+      "jackson_state",
+      "florida_am",
+      60.0,
+      56.0
+    ],
+    [
+      "norfolk_state",
+      "md_e_shore",
+      70.0,
+      63.0
+    ],
+    [
+      "prairie_view_am",
+      "southern",
+      84.0,
+      77.0
+    ],
+    [
+      "se_louisiana",
+      "houston_baptist",
+      89.0,
+      84.0
+    ],
+    [
+      "st_francis_pa",
+      "mount_st_mary's",
+      52.0,
+      54.0
+    ],
+    [
+      "towson",
+      "elon_college",
+      86.0,
+      50.0
+    ],
+    [
+      "ul_lafayette",
+      "tx_arlington",
+      77.0,
+      80.0
+    ]
+  ],
+  "cached_games": 139,
+  "complete_efficiency_games": 139,
+  "complete_statistics_games": 139,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 380,
+    "unrelated_or_unmatched_event": 35,
+    "new_verified_games": 3,
+    "skipped_events": 1,
+    "already_cached": 66
+  },
+  "rejected_events": [
+    {
+      "event_id": "401364925",
+      "teams": [
+        "Auburn Tigers",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        75.0,
+        58.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401370826",
+      "teams": [
+        "Central Connecticut Blue Devils",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        50.0,
+        67.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401365477",
+      "teams": [
+        "Towson Tigers",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        86.0,
+        50.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401367504",
+      "teams": [
+        "Louisiana Ragin' Cajuns",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        77.0,
+        80.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401370889",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Mount St. Mary's Mountaineers"
+      ],
+      "scores": [
+        52.0,
+        54.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401381761",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Mississippi Valley State Delta Devils"
+      ],
+      "scores": [
+        94.0,
+        92.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401371670",
+      "teams": [
+        "SE Louisiana Lions",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        89.0,
+        84.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401373078",
+      "teams": [
+        "Norfolk State Spartans",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        70.0,
+        63.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401373183",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Southern Jaguars"
+      ],
+      "scores": [
+        84.0,
+        77.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401373148",
+      "teams": [
+        "Jackson State Tigers",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        60.0,
+        56.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401371523",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Grand Canyon Lopes"
+      ],
+      "scores": [
+        61.0,
+        60.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401370889",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Mount St. Mary's Mountaineers"
+      ],
+      "scores": [
+        52.0,
+        54.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401365477",
+      "teams": [
+        "Towson Tigers",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        86.0,
+        50.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401364925",
+      "teams": [
+        "Auburn Tigers",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        75.0,
+        58.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401370826",
+      "teams": [
+        "Central Connecticut Blue Devils",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        50.0,
+        67.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401373148",
+      "teams": [
+        "Jackson State Tigers",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        60.0,
+        56.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401381761",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Mississippi Valley State Delta Devils"
+      ],
+      "scores": [
+        94.0,
+        92.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401373078",
+      "teams": [
+        "Norfolk State Spartans",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        70.0,
+        63.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401371670",
+      "teams": [
+        "SE Louisiana Lions",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        89.0,
+        84.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401373183",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Southern Jaguars"
+      ],
+      "scores": [
+        84.0,
+        77.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401367504",
+      "teams": [
+        "Louisiana Ragin' Cajuns",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        77.0,
+        80.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401364925",
+      "teams": [
+        "Auburn Tigers",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        75.0,
+        58.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401370826",
+      "teams": [
+        "Central Connecticut Blue Devils",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        50.0,
+        67.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401365477",
+      "teams": [
+        "Towson Tigers",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        86.0,
+        50.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401367504",
+      "teams": [
+        "Louisiana Ragin' Cajuns",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        77.0,
+        80.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401370889",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Mount St. Mary's Mountaineers"
+      ],
+      "scores": [
+        52.0,
+        54.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401381761",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Mississippi Valley State Delta Devils"
+      ],
+      "scores": [
+        94.0,
+        92.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401371670",
+      "teams": [
+        "SE Louisiana Lions",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        89.0,
+        84.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401373078",
+      "teams": [
+        "Norfolk State Spartans",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        70.0,
+        63.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401373183",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Southern Jaguars"
+      ],
+      "scores": [
+        84.0,
+        77.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401373148",
+      "teams": [
+        "Jackson State Tigers",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        60.0,
+        56.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401371523",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Grand Canyon Lopes"
+      ],
+      "scores": [
+        61.0,
+        60.0
+      ],
+      "search_day": "20220212"
+    },
+    {
+      "event_id": "401414070",
+      "teams": [
+        "New Mexico Lobos",
+        "Northern New Mexico Eagles"
+      ],
+      "scores": [
+        78.0,
+        46.0
+      ],
+      "search_day": "20220211"
+    },
+    {
+      "event_id": "401371523",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Grand Canyon Lopes"
+      ],
+      "scores": [
+        61.0,
+        60.0
+      ],
+      "search_day": "20220213"
+    },
+    {
+      "event_id": "401414070",
+      "teams": [
+        "New Mexico Lobos",
+        "Northern New Mexico Eagles"
+      ],
+      "scores": [
+        78.0,
+        46.0
+      ],
+      "search_day": "20220211"
+    }
+  ]
+}

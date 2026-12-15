@@ -1,0 +1,43 @@
+{
+  "sport": "nba",
+  "date": "2012-11-16",
+  "expected_games": 9,
+  "matched_games": 9,
+  "unmatched_games": [],
+  "cached_games": 9,
+  "complete_efficiency_games": 8,
+  "complete_statistics_games": 8,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "scoreboard_events": 9,
+    "new_verified_games": 1,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "rejected_events": [],
+  "games": [
+    {
+      "event_id": "400277845",
+      "teams": [
+        "new_orleans_pelicans",
+        "oklahoma_city_thunder"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "oklahoma_city_thunder": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "25": [],
+        "3": []
+      }
+    }
+  ]
+}

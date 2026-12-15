@@ -1,1 +1,73 @@
-{"malformed_events": 0, "expected_pairs": 11, "matched_pairs": 10, "unmatched_pairs": [["ucla", "sf_austin"]]}
+{
+  "sport": "ncaab",
+  "date": "2014-03-23",
+  "expected_games": 11,
+  "matched_games": 10,
+  "unmatched_games": [
+    [
+      "ucla",
+      "sf_austin",
+      77.0,
+      60.0
+    ]
+  ],
+  "cached_games": 10,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 68,
+    "unrelated_or_unmatched_event": 4,
+    "already_cached": 44
+  },
+  "rejected_events": [
+    {
+      "event_id": "400548713",
+      "teams": [
+        "UCLA Bruins",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        77.0,
+        60.0
+      ],
+      "search_day": "20140323"
+    },
+    {
+      "event_id": "400548713",
+      "teams": [
+        "UCLA Bruins",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        77.0,
+        60.0
+      ],
+      "search_day": "20140323"
+    },
+    {
+      "event_id": "400547497",
+      "teams": [
+        "Illinois State Redbirds",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        62.0,
+        55.0
+      ],
+      "search_day": "20140324"
+    },
+    {
+      "event_id": "400547497",
+      "teams": [
+        "Illinois State Redbirds",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        62.0,
+        55.0
+      ],
+      "search_day": "20140324"
+    }
+  ]
+}

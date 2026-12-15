@@ -1,1 +1,789 @@
-{"malformed_events": 0, "expected_pairs": 91, "matched_pairs": 85, "unmatched_pairs": [["elon_college", "high_point"], ["houston_baptist", "oral_roberts"], ["lehigh", "md_e_shore"], ["loyola_md", "mount_st_mary's"], ["nebraska_omaha", "e_washington"], ["ohio", "st_francis_pa"]]}
+{
+  "sport": "ncaab",
+  "date": "2021-12-04",
+  "expected_games": 91,
+  "matched_games": 87,
+  "unmatched_games": [
+    [
+      "elon_college",
+      "high_point",
+      77.0,
+      83.0
+    ],
+    [
+      "houston_baptist",
+      "oral_roberts",
+      67.0,
+      85.0
+    ],
+    [
+      "lehigh",
+      "md_e_shore",
+      75.0,
+      81.0
+    ],
+    [
+      "ohio",
+      "st_francis_pa",
+      78.0,
+      75.0
+    ]
+  ],
+  "cached_games": 87,
+  "complete_efficiency_games": 87,
+  "complete_statistics_games": 87,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 351,
+    "unrelated_or_unmatched_event": 62,
+    "new_verified_games": 2,
+    "already_cached": 113,
+    "skipped_events": 2
+  },
+  "rejected_events": [
+    {
+      "event_id": "401372023",
+      "teams": [
+        "Seton Hall Pirates",
+        "Alliance University Warriors"
+      ],
+      "scores": [
+        113.0,
+        67.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401372398",
+      "teams": [
+        "North Texas Mean Green",
+        "LSU Shreveport Pilots"
+      ],
+      "scores": [
+        73.0,
+        35.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401373299",
+      "teams": [
+        "Southeast Missouri State Redhawks",
+        "Webster Gorloks"
+      ],
+      "scores": [
+        76.0,
+        64.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401373215",
+      "teams": [
+        "Eastern Illinois Panthers",
+        "North Park Vikings"
+      ],
+      "scores": [
+        76.0,
+        71.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401372791",
+      "teams": [
+        "Rice Owls",
+        "Jarvis Christian Bulldogs"
+      ],
+      "scores": [
+        100.0,
+        62.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401371617",
+      "teams": [
+        "Texas A&M-Corpus Christi Islanders",
+        "Southwestern U Pirates"
+      ],
+      "scores": [
+        111.0,
+        60.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401372642",
+      "teams": [
+        "Ohio Bobcats",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        78.0,
+        75.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401373069",
+      "teams": [
+        "Lehigh Mountain Hawks",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        75.0,
+        81.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401373637",
+      "teams": [
+        "UC Davis Aggies",
+        "UC Merced Bobcats"
+      ],
+      "scores": [
+        81.0,
+        40.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401386090",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Wiley Wildcats"
+      ],
+      "scores": [
+        100.0,
+        76.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401372204",
+      "teams": [
+        "Elon Phoenix",
+        "High Point Panthers"
+      ],
+      "scores": [
+        77.0,
+        83.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401374420",
+      "teams": [
+        "East Tennessee State Buccaneers",
+        "Lenoir Rhyne Bears"
+      ],
+      "scores": [
+        90.0,
+        66.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401374305",
+      "teams": [
+        "Kansas City Roos",
+        "Calvary Warriors"
+      ],
+      "scores": [
+        94.0,
+        32.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401371616",
+      "teams": [
+        "Houston Christian Huskies",
+        "Oral Roberts Golden Eagles"
+      ],
+      "scores": [
+        67.0,
+        85.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401371408",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Saint Katherine SAINT KATHERINE"
+      ],
+      "scores": [
+        97.0,
+        65.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401372642",
+      "teams": [
+        "Ohio Bobcats",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        78.0,
+        75.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401373069",
+      "teams": [
+        "Lehigh Mountain Hawks",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        75.0,
+        81.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401372023",
+      "teams": [
+        "Seton Hall Pirates",
+        "Alliance University Warriors"
+      ],
+      "scores": [
+        113.0,
+        67.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401372398",
+      "teams": [
+        "North Texas Mean Green",
+        "LSU Shreveport Pilots"
+      ],
+      "scores": [
+        73.0,
+        35.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401373299",
+      "teams": [
+        "Southeast Missouri State Redhawks",
+        "Webster Gorloks"
+      ],
+      "scores": [
+        76.0,
+        64.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401373215",
+      "teams": [
+        "Eastern Illinois Panthers",
+        "North Park Vikings"
+      ],
+      "scores": [
+        76.0,
+        71.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401372791",
+      "teams": [
+        "Rice Owls",
+        "Jarvis Christian Bulldogs"
+      ],
+      "scores": [
+        100.0,
+        62.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401371617",
+      "teams": [
+        "Texas A&M-Corpus Christi Islanders",
+        "Southwestern U Pirates"
+      ],
+      "scores": [
+        111.0,
+        60.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401372642",
+      "teams": [
+        "Ohio Bobcats",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        78.0,
+        75.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401373069",
+      "teams": [
+        "Lehigh Mountain Hawks",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        75.0,
+        81.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401373637",
+      "teams": [
+        "UC Davis Aggies",
+        "UC Merced Bobcats"
+      ],
+      "scores": [
+        81.0,
+        40.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401386090",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Wiley Wildcats"
+      ],
+      "scores": [
+        100.0,
+        76.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401372204",
+      "teams": [
+        "Elon Phoenix",
+        "High Point Panthers"
+      ],
+      "scores": [
+        77.0,
+        83.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401374420",
+      "teams": [
+        "East Tennessee State Buccaneers",
+        "Lenoir Rhyne Bears"
+      ],
+      "scores": [
+        90.0,
+        66.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401374305",
+      "teams": [
+        "Kansas City Roos",
+        "Calvary Warriors"
+      ],
+      "scores": [
+        94.0,
+        32.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401371616",
+      "teams": [
+        "Houston Christian Huskies",
+        "Oral Roberts Golden Eagles"
+      ],
+      "scores": [
+        67.0,
+        85.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401371408",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Saint Katherine SAINT KATHERINE"
+      ],
+      "scores": [
+        97.0,
+        65.0
+      ],
+      "search_day": "20211204"
+    },
+    {
+      "event_id": "401372983",
+      "teams": [
+        "North Carolina A&T Aggies",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        97.0,
+        55.0
+      ],
+      "search_day": "20211203"
+    },
+    {
+      "event_id": "401372989",
+      "teams": [
+        "Presbyterian Blue Hose",
+        "Bob Jones Bruins"
+      ],
+      "scores": [
+        90.0,
+        61.0
+      ],
+      "search_day": "20211203"
+    },
+    {
+      "event_id": "401374301",
+      "teams": [
+        "South Dakota Coyotes",
+        "Waldorf Warriors"
+      ],
+      "scores": [
+        93.0,
+        37.0
+      ],
+      "search_day": "20211203"
+    },
+    {
+      "event_id": "401371752",
+      "teams": [
+        "South Dakota State Jackrabbits",
+        "Minnesota Morris Cougars"
+      ],
+      "scores": [
+        112.0,
+        47.0
+      ],
+      "search_day": "20211203"
+    },
+    {
+      "event_id": "401386950",
+      "teams": [
+        "UC Irvine Anteaters",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        86.0,
+        54.0
+      ],
+      "search_day": "20211203"
+    },
+    {
+      "event_id": "401374417",
+      "teams": [
+        "Cornell Big Red",
+        "Keuka Storm"
+      ],
+      "scores": [
+        122.0,
+        64.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401373785",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Hartford Hawks"
+      ],
+      "scores": [
+        55.0,
+        68.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401385794",
+      "teams": [
+        "Bellarmine Knights",
+        "Defiance Yellow Jackets"
+      ],
+      "scores": [
+        92.0,
+        43.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401385793",
+      "teams": [
+        "North Alabama Lions",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        103.0,
+        40.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401373193",
+      "teams": [
+        "Austin Peay Governors",
+        "Milligan Buffaloes"
+      ],
+      "scores": [
+        98.0,
+        55.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401371761",
+      "teams": [
+        "Drake Bulldogs",
+        "St. Thomas Tommies"
+      ],
+      "scores": [
+        74.0,
+        64.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401386341",
+      "teams": [
+        "UC Santa Barbara Gauchos",
+        "Cal Lutheran Kingsmen"
+      ],
+      "scores": [
+        87.0,
+        66.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401371409",
+      "teams": [
+        "Lamar Cardinals",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        67.0,
+        64.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401365051",
+      "teams": [
+        "Eastern Michigan Eagles",
+        "Northwood Timberwolves"
+      ],
+      "scores": [
+        79.0,
+        57.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401371616",
+      "teams": [
+        "Houston Christian Huskies",
+        "Oral Roberts Golden Eagles"
+      ],
+      "scores": [
+        67.0,
+        85.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401372204",
+      "teams": [
+        "Elon Phoenix",
+        "High Point Panthers"
+      ],
+      "scores": [
+        77.0,
+        83.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401372983",
+      "teams": [
+        "North Carolina A&T Aggies",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        97.0,
+        55.0
+      ],
+      "search_day": "20211203"
+    },
+    {
+      "event_id": "401372989",
+      "teams": [
+        "Presbyterian Blue Hose",
+        "Bob Jones Bruins"
+      ],
+      "scores": [
+        90.0,
+        61.0
+      ],
+      "search_day": "20211203"
+    },
+    {
+      "event_id": "401374301",
+      "teams": [
+        "South Dakota Coyotes",
+        "Waldorf Warriors"
+      ],
+      "scores": [
+        93.0,
+        37.0
+      ],
+      "search_day": "20211203"
+    },
+    {
+      "event_id": "401371752",
+      "teams": [
+        "South Dakota State Jackrabbits",
+        "Minnesota Morris Cougars"
+      ],
+      "scores": [
+        112.0,
+        47.0
+      ],
+      "search_day": "20211203"
+    },
+    {
+      "event_id": "401386950",
+      "teams": [
+        "UC Irvine Anteaters",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        86.0,
+        54.0
+      ],
+      "search_day": "20211203"
+    },
+    {
+      "event_id": "401374417",
+      "teams": [
+        "Cornell Big Red",
+        "Keuka Storm"
+      ],
+      "scores": [
+        122.0,
+        64.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401373785",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Hartford Hawks"
+      ],
+      "scores": [
+        55.0,
+        68.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401385794",
+      "teams": [
+        "Bellarmine Knights",
+        "Defiance Yellow Jackets"
+      ],
+      "scores": [
+        92.0,
+        43.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401385793",
+      "teams": [
+        "North Alabama Lions",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        103.0,
+        40.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401373193",
+      "teams": [
+        "Austin Peay Governors",
+        "Milligan Buffaloes"
+      ],
+      "scores": [
+        98.0,
+        55.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401371761",
+      "teams": [
+        "Drake Bulldogs",
+        "St. Thomas Tommies"
+      ],
+      "scores": [
+        74.0,
+        64.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401386341",
+      "teams": [
+        "UC Santa Barbara Gauchos",
+        "Cal Lutheran Kingsmen"
+      ],
+      "scores": [
+        87.0,
+        66.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401371409",
+      "teams": [
+        "Lamar Cardinals",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        67.0,
+        64.0
+      ],
+      "search_day": "20211205"
+    },
+    {
+      "event_id": "401365051",
+      "teams": [
+        "Eastern Michigan Eagles",
+        "Northwood Timberwolves"
+      ],
+      "scores": [
+        79.0,
+        57.0
+      ],
+      "search_day": "20211205"
+    }
+  ]
+}

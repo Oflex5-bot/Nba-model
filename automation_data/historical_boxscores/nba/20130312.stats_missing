@@ -1,0 +1,43 @@
+{
+  "sport": "nba",
+  "date": "2013-03-12",
+  "expected_games": 8,
+  "matched_games": 8,
+  "unmatched_games": [],
+  "cached_games": 8,
+  "complete_efficiency_games": 7,
+  "complete_statistics_games": 7,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "scoreboard_events": 8,
+    "new_verified_games": 2,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "rejected_events": [],
+  "games": [
+    {
+      "event_id": "400278671",
+      "teams": [
+        "brooklyn_nets",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "brooklyn_nets": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "17": []
+      }
+    }
+  ]
+}

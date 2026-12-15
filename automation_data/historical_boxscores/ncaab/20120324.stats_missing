@@ -1,0 +1,43 @@
+{
+  "sport": "ncaab",
+  "date": "2012-03-24",
+  "expected_games": 3,
+  "matched_games": 3,
+  "unmatched_games": [],
+  "cached_games": 3,
+  "complete_efficiency_games": 2,
+  "complete_statistics_games": 2,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "scoreboard_events": 3,
+    "new_verified_games": 1,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "rejected_events": [],
+  "games": [
+    {
+      "event_id": "320842217",
+      "teams": [
+        "fairfield",
+        "mercer"
+      ],
+      "missing_fields": {
+        "fairfield": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "mercer": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2382": [],
+        "2217": []
+      }
+    }
+  ]
+}

@@ -1,1 +1,878 @@
-{"malformed_events": 0, "expected_pairs": 26, "matched_pairs": 21, "unmatched_pairs": [["arizona_state", "houston_baptist"], ["georgia", "florida_am"], ["louisville", "prairie_view_am"], ["samford", "alabama_am"], ["texas_am", "new_orleans"]]}
+{
+  "sport": "ncaab",
+  "date": "2020-11-29",
+  "expected_games": 26,
+  "matched_games": 21,
+  "unmatched_games": [
+    [
+      "arizona_state",
+      "houston_baptist",
+      100.0,
+      77.0
+    ],
+    [
+      "georgia",
+      "florida_am",
+      85.0,
+      75.0
+    ],
+    [
+      "louisville",
+      "prairie_view_am",
+      86.0,
+      64.0
+    ],
+    [
+      "samford",
+      "alabama_am",
+      76.0,
+      78.0
+    ],
+    [
+      "texas_am",
+      "new_orleans",
+      82.0,
+      53.0
+    ]
+  ],
+  "cached_games": 21,
+  "complete_efficiency_games": 21,
+  "complete_statistics_games": 21,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 266,
+    "unrelated_or_unmatched_event": 69,
+    "skipped_events": 33,
+    "already_cached": 122
+  },
+  "rejected_events": [
+    {
+      "event_id": "401261448",
+      "teams": [
+        "Arizona State Sun Devils",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        100.0,
+        77.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401265461",
+      "teams": [
+        "Georgia Bulldogs",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        85.0,
+        75.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401261484",
+      "teams": [
+        "Incarnate Word Cardinals",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        84.0,
+        71.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401262917",
+      "teams": [
+        "Texas A&M Aggies",
+        "LSU New Orleans Privateers"
+      ],
+      "scores": [
+        82.0,
+        53.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401262439",
+      "teams": [
+        "Portland Pilots",
+        "Northwest University Eagles"
+      ],
+      "scores": [
+        74.0,
+        69.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401253489",
+      "teams": [
+        "Samford Bulldogs",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        76.0,
+        78.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401265735",
+      "teams": [
+        "Murray State Racers",
+        "Greenville Panthers"
+      ],
+      "scores": [
+        173.0,
+        95.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401257667",
+      "teams": [
+        "Louisville Cardinals",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        86.0,
+        64.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401264442",
+      "teams": [
+        "UC Santa Barbara Gauchos",
+        "Saint Katherine SAINT KATHERINE"
+      ],
+      "scores": [
+        92.0,
+        55.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401264544",
+      "teams": [
+        "Arizona Christian Firestorm",
+        "New Mexico State Aggies"
+      ],
+      "scores": [
+        77.0,
+        83.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401262917",
+      "teams": [
+        "Texas A&M Aggies",
+        "LSU New Orleans Privateers"
+      ],
+      "scores": [
+        82.0,
+        53.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401253489",
+      "teams": [
+        "Samford Bulldogs",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        76.0,
+        78.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401265461",
+      "teams": [
+        "Georgia Bulldogs",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        85.0,
+        75.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401261448",
+      "teams": [
+        "Arizona State Sun Devils",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        100.0,
+        77.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401257667",
+      "teams": [
+        "Louisville Cardinals",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        86.0,
+        64.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401261448",
+      "teams": [
+        "Arizona State Sun Devils",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        100.0,
+        77.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401265461",
+      "teams": [
+        "Georgia Bulldogs",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        85.0,
+        75.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401261484",
+      "teams": [
+        "Incarnate Word Cardinals",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        84.0,
+        71.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401262917",
+      "teams": [
+        "Texas A&M Aggies",
+        "LSU New Orleans Privateers"
+      ],
+      "scores": [
+        82.0,
+        53.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401262439",
+      "teams": [
+        "Portland Pilots",
+        "Northwest University Eagles"
+      ],
+      "scores": [
+        74.0,
+        69.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401253489",
+      "teams": [
+        "Samford Bulldogs",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        76.0,
+        78.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401265735",
+      "teams": [
+        "Murray State Racers",
+        "Greenville Panthers"
+      ],
+      "scores": [
+        173.0,
+        95.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401257667",
+      "teams": [
+        "Louisville Cardinals",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        86.0,
+        64.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401264442",
+      "teams": [
+        "UC Santa Barbara Gauchos",
+        "Saint Katherine SAINT KATHERINE"
+      ],
+      "scores": [
+        92.0,
+        55.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401264544",
+      "teams": [
+        "Arizona Christian Firestorm",
+        "New Mexico State Aggies"
+      ],
+      "scores": [
+        77.0,
+        83.0
+      ],
+      "search_day": "20201129"
+    },
+    {
+      "event_id": "401265706",
+      "teams": [
+        "Queens University Royals",
+        "Belmont Bruins"
+      ],
+      "scores": [
+        61.0,
+        73.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401259304",
+      "teams": [
+        "Charleston Cougars",
+        "Limestone Saints"
+      ],
+      "scores": [
+        99.0,
+        59.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401262865",
+      "teams": [
+        "Rice Owls",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        103.0,
+        64.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401262158",
+      "teams": [
+        "Florida Atlantic Owls",
+        "Mobile Rams"
+      ],
+      "scores": [
+        83.0,
+        41.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401257620",
+      "teams": [
+        "Wofford Terriers",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        111.0,
+        37.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401264537",
+      "teams": [
+        "Denver Pioneers",
+        "Regis University REGIS UNIVERSITY"
+      ],
+      "scores": [
+        82.0,
+        66.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401263087",
+      "teams": [
+        "Portland Pilots",
+        "Jessup Warriors"
+      ],
+      "scores": [
+        83.0,
+        73.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401262403",
+      "teams": [
+        "Southern Utah Thunderbirds",
+        "Saint Katherine SAINT KATHERINE"
+      ],
+      "scores": [
+        95.0,
+        47.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401262134",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "UMBC Retrievers"
+      ],
+      "scores": [
+        65.0,
+        80.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401264540",
+      "teams": [
+        "Coastal Carolina Chanticleers",
+        "North Carolina Wesleyan Battling Bishops"
+      ],
+      "scores": [
+        117.0,
+        68.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401262870",
+      "teams": [
+        "Georgia Southern Eagles",
+        "Coastal Georgia Mariner"
+      ],
+      "scores": [
+        91.0,
+        79.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401261715",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Northwestern State Demons"
+      ],
+      "scores": [
+        80.0,
+        71.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401260359",
+      "teams": [
+        "Elon Phoenix",
+        "High Point Panthers"
+      ],
+      "scores": [
+        76.0,
+        75.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401257451",
+      "teams": [
+        "Kennesaw State Owls",
+        "Toccoa Falls Eagles"
+      ],
+      "scores": [
+        106.0,
+        44.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401262486",
+      "teams": [
+        "Grand Canyon Lopes",
+        "Benedictine Mesa Redhawks"
+      ],
+      "scores": [
+        94.0,
+        63.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401261729",
+      "teams": [
+        "Oral Roberts Golden Eagles",
+        "Rogers State Hillcats"
+      ],
+      "scores": [
+        93.0,
+        63.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401264557",
+      "teams": [
+        "SIU Edwardsville Cougars",
+        "Health Sciences & Pharmacy Eutectics"
+      ],
+      "scores": [
+        80.0,
+        45.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401266626",
+      "teams": [
+        "UC Irvine Anteaters",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        135.0,
+        55.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401261737",
+      "teams": [
+        "Western Carolina Catamounts",
+        "Piedmont Lions"
+      ],
+      "scores": [
+        96.0,
+        58.0
+      ],
+      "search_day": "20201130"
+    },
+    {
+      "event_id": "401259548",
+      "teams": [
+        "Jacksonville State Gamecocks",
+        "Mobile Rams"
+      ],
+      "scores": [
+        85.0,
+        66.0
+      ],
+      "search_day": "20201130"
+    },
+    {
+      "event_id": "401264123",
+      "teams": [
+        "Campbell Fighting Camels",
+        "St. Andrews Knights"
+      ],
+      "scores": [
+        85.0,
+        51.0
+      ],
+      "search_day": "20201130"
+    },
+    {
+      "event_id": "401262868",
+      "teams": [
+        "Stetson Hatters",
+        "Emmanuel (MA) Lions"
+      ],
+      "scores": [
+        61.0,
+        64.0
+      ],
+      "search_day": "20201130"
+    },
+    {
+      "event_id": "401265706",
+      "teams": [
+        "Queens University Royals",
+        "Belmont Bruins"
+      ],
+      "scores": [
+        61.0,
+        73.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401259304",
+      "teams": [
+        "Charleston Cougars",
+        "Limestone Saints"
+      ],
+      "scores": [
+        99.0,
+        59.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401262865",
+      "teams": [
+        "Rice Owls",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        103.0,
+        64.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401262158",
+      "teams": [
+        "Florida Atlantic Owls",
+        "Mobile Rams"
+      ],
+      "scores": [
+        83.0,
+        41.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401257620",
+      "teams": [
+        "Wofford Terriers",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        111.0,
+        37.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401264537",
+      "teams": [
+        "Denver Pioneers",
+        "Regis University REGIS UNIVERSITY"
+      ],
+      "scores": [
+        82.0,
+        66.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401263087",
+      "teams": [
+        "Portland Pilots",
+        "Jessup Warriors"
+      ],
+      "scores": [
+        83.0,
+        73.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401262403",
+      "teams": [
+        "Southern Utah Thunderbirds",
+        "Saint Katherine SAINT KATHERINE"
+      ],
+      "scores": [
+        95.0,
+        47.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401262134",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "UMBC Retrievers"
+      ],
+      "scores": [
+        65.0,
+        80.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401264540",
+      "teams": [
+        "Coastal Carolina Chanticleers",
+        "North Carolina Wesleyan Battling Bishops"
+      ],
+      "scores": [
+        117.0,
+        68.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401262870",
+      "teams": [
+        "Georgia Southern Eagles",
+        "Coastal Georgia Mariner"
+      ],
+      "scores": [
+        91.0,
+        79.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401261715",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Northwestern State Demons"
+      ],
+      "scores": [
+        80.0,
+        71.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401260359",
+      "teams": [
+        "Elon Phoenix",
+        "High Point Panthers"
+      ],
+      "scores": [
+        76.0,
+        75.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401257451",
+      "teams": [
+        "Kennesaw State Owls",
+        "Toccoa Falls Eagles"
+      ],
+      "scores": [
+        106.0,
+        44.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401262486",
+      "teams": [
+        "Grand Canyon Lopes",
+        "Benedictine Mesa Redhawks"
+      ],
+      "scores": [
+        94.0,
+        63.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401261729",
+      "teams": [
+        "Oral Roberts Golden Eagles",
+        "Rogers State Hillcats"
+      ],
+      "scores": [
+        93.0,
+        63.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401264557",
+      "teams": [
+        "SIU Edwardsville Cougars",
+        "Health Sciences & Pharmacy Eutectics"
+      ],
+      "scores": [
+        80.0,
+        45.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401266626",
+      "teams": [
+        "UC Irvine Anteaters",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        135.0,
+        55.0
+      ],
+      "search_day": "20201128"
+    },
+    {
+      "event_id": "401261737",
+      "teams": [
+        "Western Carolina Catamounts",
+        "Piedmont Lions"
+      ],
+      "scores": [
+        96.0,
+        58.0
+      ],
+      "search_day": "20201130"
+    },
+    {
+      "event_id": "401259548",
+      "teams": [
+        "Jacksonville State Gamecocks",
+        "Mobile Rams"
+      ],
+      "scores": [
+        85.0,
+        66.0
+      ],
+      "search_day": "20201130"
+    },
+    {
+      "event_id": "401264123",
+      "teams": [
+        "Campbell Fighting Camels",
+        "St. Andrews Knights"
+      ],
+      "scores": [
+        85.0,
+        51.0
+      ],
+      "search_day": "20201130"
+    },
+    {
+      "event_id": "401262868",
+      "teams": [
+        "Stetson Hatters",
+        "Emmanuel (MA) Lions"
+      ],
+      "scores": [
+        61.0,
+        64.0
+      ],
+      "search_day": "20201130"
+    }
+  ]
+}

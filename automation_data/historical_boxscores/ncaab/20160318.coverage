@@ -1,1 +1,79 @@
-{"malformed_events": 0, "expected_pairs": 17, "matched_pairs": 15, "unmatched_pairs": [["texas_am", "wisc_green_bay"], ["west_virginia", "sf_austin"]]}
+{
+  "sport": "ncaab",
+  "date": "2016-03-18",
+  "expected_games": 17,
+  "matched_games": 15,
+  "unmatched_games": [
+    [
+      "texas_am",
+      "wisc_green_bay",
+      92.0,
+      65.0
+    ],
+    [
+      "west_virginia",
+      "sf_austin",
+      56.0,
+      70.0
+    ]
+  ],
+  "cached_games": 15,
+  "complete_efficiency_games": 15,
+  "complete_statistics_games": 15,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 92,
+    "unrelated_or_unmatched_event": 4,
+    "already_cached": 58
+  },
+  "rejected_events": [
+    {
+      "event_id": "400871261",
+      "teams": [
+        "West Virginia Mountaineers",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        56.0,
+        70.0
+      ],
+      "search_day": "20160318"
+    },
+    {
+      "event_id": "400871278",
+      "teams": [
+        "Texas A&M Aggies",
+        "Green Bay Phoenix"
+      ],
+      "scores": [
+        92.0,
+        65.0
+      ],
+      "search_day": "20160318"
+    },
+    {
+      "event_id": "400871261",
+      "teams": [
+        "West Virginia Mountaineers",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        56.0,
+        70.0
+      ],
+      "search_day": "20160318"
+    },
+    {
+      "event_id": "400871278",
+      "teams": [
+        "Texas A&M Aggies",
+        "Green Bay Phoenix"
+      ],
+      "scores": [
+        92.0,
+        65.0
+      ],
+      "search_day": "20160318"
+    }
+  ]
+}

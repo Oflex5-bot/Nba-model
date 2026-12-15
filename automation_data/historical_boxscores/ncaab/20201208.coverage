@@ -1,1 +1,884 @@
-{"malformed_events": 0, "expected_pairs": 34, "matched_pairs": 32, "unmatched_pairs": [["mount_st_mary's", "st_francis_pa"], ["st_francis_ny", "bryant"]]}
+{
+  "sport": "ncaab",
+  "date": "2020-12-08",
+  "expected_games": 34,
+  "matched_games": 32,
+  "unmatched_games": [
+    [
+      "mount_st_mary's",
+      "st_francis_pa",
+      75.0,
+      57.0
+    ],
+    [
+      "st_francis_ny",
+      "bryant",
+      82.0,
+      101.0
+    ]
+  ],
+  "cached_games": 32,
+  "complete_efficiency_games": 32,
+  "complete_statistics_games": 32,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 262,
+    "unrelated_or_unmatched_event": 71,
+    "skipped_events": 25,
+    "already_cached": 102
+  },
+  "rejected_events": [
+    {
+      "event_id": "401264558",
+      "teams": [
+        "Florida National Conquistadors",
+        "LSU New Orleans Privateers"
+      ],
+      "scores": [
+        57.0,
+        74.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401268087",
+      "teams": [
+        "La Salle Explorers",
+        "Lincoln (PA) Lions"
+      ],
+      "scores": [
+        80.0,
+        62.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401266617",
+      "teams": [
+        "Indiana State Sycamores",
+        "Truman State Bulldogs"
+      ],
+      "scores": [
+        80.0,
+        66.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401261745",
+      "teams": [
+        "VMI Keydets",
+        "Greensboro Pride"
+      ],
+      "scores": [
+        100.0,
+        65.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401268086",
+      "teams": [
+        "Charleston Southern Buccaneers",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        94.0,
+        59.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401263091",
+      "teams": [
+        "Louisiana Ragin' Cajuns",
+        "LSU Alexandria Bull Terriers"
+      ],
+      "scores": [
+        90.0,
+        75.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401262129",
+      "teams": [
+        "Mount St. Mary's Mountaineers",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        75.0,
+        57.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401262127",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Bryant Bulldogs"
+      ],
+      "scores": [
+        82.0,
+        101.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401261661",
+      "teams": [
+        "South Alabama Jaguars",
+        "William Carey Crusaders"
+      ],
+      "scores": [
+        80.0,
+        67.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401268036",
+      "teams": [
+        "Kansas State Wildcats",
+        "Fort Hays Tigers"
+      ],
+      "scores": [
+        68.0,
+        81.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401268497",
+      "teams": [
+        "Utah State Aggies",
+        "College of Idaho Yotes"
+      ],
+      "scores": [
+        90.0,
+        64.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401268230",
+      "teams": [
+        "Weber State Wildcats",
+        "Westminster (UT) Griffins"
+      ],
+      "scores": [
+        85.0,
+        73.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401265119",
+      "teams": [
+        "Portland State Vikings",
+        "Northwest University Eagles"
+      ],
+      "scores": [
+        88.0,
+        48.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401264558",
+      "teams": [
+        "Florida National Conquistadors",
+        "LSU New Orleans Privateers"
+      ],
+      "scores": [
+        57.0,
+        74.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401268087",
+      "teams": [
+        "La Salle Explorers",
+        "Lincoln (PA) Lions"
+      ],
+      "scores": [
+        80.0,
+        62.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401266617",
+      "teams": [
+        "Indiana State Sycamores",
+        "Truman State Bulldogs"
+      ],
+      "scores": [
+        80.0,
+        66.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401261745",
+      "teams": [
+        "VMI Keydets",
+        "Greensboro Pride"
+      ],
+      "scores": [
+        100.0,
+        65.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401268086",
+      "teams": [
+        "Charleston Southern Buccaneers",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        94.0,
+        59.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401263091",
+      "teams": [
+        "Louisiana Ragin' Cajuns",
+        "LSU Alexandria Bull Terriers"
+      ],
+      "scores": [
+        90.0,
+        75.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401262129",
+      "teams": [
+        "Mount St. Mary's Mountaineers",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        75.0,
+        57.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401262127",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Bryant Bulldogs"
+      ],
+      "scores": [
+        82.0,
+        101.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401261661",
+      "teams": [
+        "South Alabama Jaguars",
+        "William Carey Crusaders"
+      ],
+      "scores": [
+        80.0,
+        67.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401268036",
+      "teams": [
+        "Kansas State Wildcats",
+        "Fort Hays Tigers"
+      ],
+      "scores": [
+        68.0,
+        81.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401268497",
+      "teams": [
+        "Utah State Aggies",
+        "College of Idaho Yotes"
+      ],
+      "scores": [
+        90.0,
+        64.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401268230",
+      "teams": [
+        "Weber State Wildcats",
+        "Westminster (UT) Griffins"
+      ],
+      "scores": [
+        85.0,
+        73.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401265119",
+      "teams": [
+        "Portland State Vikings",
+        "Northwest University Eagles"
+      ],
+      "scores": [
+        88.0,
+        48.0
+      ],
+      "search_day": "20201208"
+    },
+    {
+      "event_id": "401268103",
+      "teams": [
+        "Nevada Wolf Pack",
+        "Jessup Warriors"
+      ],
+      "scores": [
+        86.0,
+        64.0
+      ],
+      "search_day": "20201207"
+    },
+    {
+      "event_id": "401266948",
+      "teams": [
+        "Western Michigan Broncos",
+        "Adrian Bulldogs"
+      ],
+      "scores": [
+        62.0,
+        42.0
+      ],
+      "search_day": "20201207"
+    },
+    {
+      "event_id": "401266621",
+      "teams": [
+        "Cal State Bakersfield Roadrunners",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        94.0,
+        43.0
+      ],
+      "search_day": "20201207"
+    },
+    {
+      "event_id": "401262088",
+      "teams": [
+        "The Citadel Bulldogs",
+        "Columbia International Rams"
+      ],
+      "scores": [
+        96.0,
+        57.0
+      ],
+      "search_day": "20201207"
+    },
+    {
+      "event_id": "401267734",
+      "teams": [
+        "Bradley Braves",
+        "Lewis Flyers"
+      ],
+      "scores": [
+        95.0,
+        62.0
+      ],
+      "search_day": "20201207"
+    },
+    {
+      "event_id": "401268085",
+      "teams": [
+        "Radford Highlanders",
+        "Mars Hill Mountain Lions"
+      ],
+      "scores": [
+        98.0,
+        50.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401262131",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Bryant Bulldogs"
+      ],
+      "scores": [
+        93.0,
+        91.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401262110",
+      "teams": [
+        "Morehead State Eagles",
+        "Transylvania Pioneers"
+      ],
+      "scores": [
+        77.0,
+        55.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401268225",
+      "teams": [
+        "Youngstown State Penguins",
+        "Point Park Pioneers"
+      ],
+      "scores": [
+        72.0,
+        52.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401264639",
+      "teams": [
+        "Eastern Michigan Eagles",
+        "Adrian Bulldogs"
+      ],
+      "scores": [
+        95.0,
+        35.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401264387",
+      "teams": [
+        "Jacksonville Dolphins",
+        "Florida National Conquistadors"
+      ],
+      "scores": [
+        78.0,
+        69.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401262155",
+      "teams": [
+        "UNC Wilmington Seahawks",
+        "St. Andrews Knights"
+      ],
+      "scores": [
+        116.0,
+        66.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401262089",
+      "teams": [
+        "The Citadel Bulldogs",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        102.0,
+        51.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401254700",
+      "teams": [
+        "UAB Blazers",
+        "Tuskegee Golden Tigers"
+      ],
+      "scores": [
+        89.0,
+        64.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401268591",
+      "teams": [
+        "Tarleton State Texans",
+        "Arlington Baptist Patriots"
+      ],
+      "scores": [
+        84.0,
+        43.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401268224",
+      "teams": [
+        "Baylor Bears",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        83.0,
+        52.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401268102",
+      "teams": [
+        "Arkansas Razorbacks",
+        "Southern Jaguars"
+      ],
+      "scores": [
+        79.0,
+        44.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401264526",
+      "teams": [
+        "San Jos\u00e9 State Spartans",
+        "Fresno Pacific Sunbirds"
+      ],
+      "scores": [
+        87.0,
+        79.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401264469",
+      "teams": [
+        "Drake Bulldogs",
+        "McKendree Bearcats"
+      ],
+      "scores": [
+        90.0,
+        66.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401268567",
+      "teams": [
+        "Northern Colorado Bears",
+        "Colorado Christian Cougars"
+      ],
+      "scores": [
+        87.0,
+        62.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401268062",
+      "teams": [
+        "Oregon Ducks",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        87.0,
+        66.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401262129",
+      "teams": [
+        "Mount St. Mary's Mountaineers",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        75.0,
+        57.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401262127",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Bryant Bulldogs"
+      ],
+      "scores": [
+        82.0,
+        101.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401262131",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Bryant Bulldogs"
+      ],
+      "scores": [
+        93.0,
+        91.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401268103",
+      "teams": [
+        "Nevada Wolf Pack",
+        "Jessup Warriors"
+      ],
+      "scores": [
+        86.0,
+        64.0
+      ],
+      "search_day": "20201207"
+    },
+    {
+      "event_id": "401266948",
+      "teams": [
+        "Western Michigan Broncos",
+        "Adrian Bulldogs"
+      ],
+      "scores": [
+        62.0,
+        42.0
+      ],
+      "search_day": "20201207"
+    },
+    {
+      "event_id": "401266621",
+      "teams": [
+        "Cal State Bakersfield Roadrunners",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        94.0,
+        43.0
+      ],
+      "search_day": "20201207"
+    },
+    {
+      "event_id": "401262088",
+      "teams": [
+        "The Citadel Bulldogs",
+        "Columbia International Rams"
+      ],
+      "scores": [
+        96.0,
+        57.0
+      ],
+      "search_day": "20201207"
+    },
+    {
+      "event_id": "401267734",
+      "teams": [
+        "Bradley Braves",
+        "Lewis Flyers"
+      ],
+      "scores": [
+        95.0,
+        62.0
+      ],
+      "search_day": "20201207"
+    },
+    {
+      "event_id": "401268085",
+      "teams": [
+        "Radford Highlanders",
+        "Mars Hill Mountain Lions"
+      ],
+      "scores": [
+        98.0,
+        50.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401262131",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Bryant Bulldogs"
+      ],
+      "scores": [
+        93.0,
+        91.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401262110",
+      "teams": [
+        "Morehead State Eagles",
+        "Transylvania Pioneers"
+      ],
+      "scores": [
+        77.0,
+        55.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401268225",
+      "teams": [
+        "Youngstown State Penguins",
+        "Point Park Pioneers"
+      ],
+      "scores": [
+        72.0,
+        52.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401264639",
+      "teams": [
+        "Eastern Michigan Eagles",
+        "Adrian Bulldogs"
+      ],
+      "scores": [
+        95.0,
+        35.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401264387",
+      "teams": [
+        "Jacksonville Dolphins",
+        "Florida National Conquistadors"
+      ],
+      "scores": [
+        78.0,
+        69.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401262155",
+      "teams": [
+        "UNC Wilmington Seahawks",
+        "St. Andrews Knights"
+      ],
+      "scores": [
+        116.0,
+        66.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401262089",
+      "teams": [
+        "The Citadel Bulldogs",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        102.0,
+        51.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401254700",
+      "teams": [
+        "UAB Blazers",
+        "Tuskegee Golden Tigers"
+      ],
+      "scores": [
+        89.0,
+        64.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401268591",
+      "teams": [
+        "Tarleton State Texans",
+        "Arlington Baptist Patriots"
+      ],
+      "scores": [
+        84.0,
+        43.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401268224",
+      "teams": [
+        "Baylor Bears",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        83.0,
+        52.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401268102",
+      "teams": [
+        "Arkansas Razorbacks",
+        "Southern Jaguars"
+      ],
+      "scores": [
+        79.0,
+        44.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401264526",
+      "teams": [
+        "San Jos\u00e9 State Spartans",
+        "Fresno Pacific Sunbirds"
+      ],
+      "scores": [
+        87.0,
+        79.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401264469",
+      "teams": [
+        "Drake Bulldogs",
+        "McKendree Bearcats"
+      ],
+      "scores": [
+        90.0,
+        66.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401268567",
+      "teams": [
+        "Northern Colorado Bears",
+        "Colorado Christian Cougars"
+      ],
+      "scores": [
+        87.0,
+        62.0
+      ],
+      "search_day": "20201209"
+    },
+    {
+      "event_id": "401268062",
+      "teams": [
+        "Oregon Ducks",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        87.0,
+        66.0
+      ],
+      "search_day": "20201209"
+    }
+  ]
+}

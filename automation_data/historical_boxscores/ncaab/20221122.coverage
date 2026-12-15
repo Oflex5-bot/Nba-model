@@ -1,1 +1,1196 @@
-{"malformed_events": 0, "expected_pairs": 52, "matched_pairs": 47, "unmatched_pairs": [["md_e_shore", "marist"], ["st_bonaventure", "southern_ind"], ["tex_san_antonio", "prairie_view"], ["tx_arlington", "northern_kentucky"], ["unlv", "so_illinois"]]}
+{
+  "sport": "ncaab",
+  "date": "2022-11-22",
+  "expected_games": 52,
+  "matched_games": 48,
+  "unmatched_games": [
+    [
+      "md_e_shore",
+      "marist",
+      70.0,
+      59.0
+    ],
+    [
+      "st_bonaventure",
+      "southern_ind",
+      80.0,
+      66.0
+    ],
+    [
+      "tex_san_antonio",
+      "prairie_view",
+      82.0,
+      75.0
+    ],
+    [
+      "tx_arlington",
+      "northern_kentucky",
+      60.0,
+      56.0
+    ]
+  ],
+  "cached_games": 48,
+  "complete_efficiency_games": 48,
+  "complete_statistics_games": 48,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 413,
+    "unrelated_or_unmatched_event": 96,
+    "new_verified_games": 1,
+    "already_cached": 220
+  },
+  "rejected_events": [
+    {
+      "event_id": "401491667",
+      "teams": [
+        "Sacred Heart Pioneers",
+        "NJIT Highlanders"
+      ],
+      "scores": [
+        75.0,
+        85.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401486683",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Northern Kentucky Norse"
+      ],
+      "scores": [
+        60.0,
+        56.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401499592",
+      "teams": [
+        "Hartford Hawks",
+        "FDU Florham Devils"
+      ],
+      "scores": [
+        82.0,
+        45.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401491838",
+      "teams": [
+        "North Carolina A&T Aggies",
+        "St. Andrews Knights"
+      ],
+      "scores": [
+        109.0,
+        57.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401501191",
+      "teams": [
+        "Troy Trojans",
+        "Southern New Orleans Knights"
+      ],
+      "scores": [
+        118.0,
+        61.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401492302",
+      "teams": [
+        "Tennessee Tech Golden Eagles",
+        "Truett McConnell Bears"
+      ],
+      "scores": [
+        84.0,
+        48.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401486293",
+      "teams": [
+        "St. Bonaventure Bonnies",
+        "Southern Indiana Screaming Eagles"
+      ],
+      "scores": [
+        80.0,
+        66.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401485473",
+      "teams": [
+        "Norfolk State Spartans",
+        "St. Mary's (MD) Seahawks"
+      ],
+      "scores": [
+        91.0,
+        41.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401483415",
+      "teams": [
+        "Rutgers Scarlet Knights",
+        "Rider Broncs"
+      ],
+      "scores": [
+        76.0,
+        46.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401491896",
+      "teams": [
+        "Morehead State Eagles",
+        "Kentucky State Thorobreds"
+      ],
+      "scores": [
+        114.0,
+        49.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401493815",
+      "teams": [
+        "Southeast Missouri State Redhawks",
+        "William Woods Owls"
+      ],
+      "scores": [
+        87.0,
+        49.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401489602",
+      "teams": [
+        "Incarnate Word Cardinals",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        85.0,
+        76.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401501671",
+      "teams": [
+        "North Texas Mean Green",
+        "Paul Quinn Tigers"
+      ],
+      "scores": [
+        76.0,
+        46.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401499130",
+      "teams": [
+        "Nicholls Colonels",
+        "Jarvis Christian Bulldogs"
+      ],
+      "scores": [
+        97.0,
+        52.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401494480",
+      "teams": [
+        "Arkansas-Pine Bluff Golden Lions",
+        "Crowley's Ridge Pioneers"
+      ],
+      "scores": [
+        70.0,
+        56.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401493494",
+      "teams": [
+        "Northern Colorado Bears",
+        "Colorado Christian Cougars"
+      ],
+      "scores": [
+        69.0,
+        70.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401492350",
+      "teams": [
+        "Maryland Eastern Shore Hawks",
+        "Marist Red Foxes"
+      ],
+      "scores": [
+        70.0,
+        59.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401489579",
+      "teams": [
+        "North Dakota Fighting Hawks",
+        "Wisconsin Stout Blue Devils"
+      ],
+      "scores": [
+        92.0,
+        61.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401487300",
+      "teams": [
+        "UTSA Roadrunners",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        82.0,
+        75.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401482969",
+      "teams": [
+        "Pittsburgh Panthers",
+        "Fairleigh Dickinson Knights"
+      ],
+      "scores": [
+        83.0,
+        61.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401491684",
+      "teams": [
+        "Montana Grizzlies",
+        "Montana State-Northern Lights"
+      ],
+      "scores": [
+        63.0,
+        51.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401491800",
+      "teams": [
+        "Cal State Fullerton Titans",
+        "Westcliff Warriors"
+      ],
+      "scores": [
+        78.0,
+        57.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401486683",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Northern Kentucky Norse"
+      ],
+      "scores": [
+        60.0,
+        56.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401491667",
+      "teams": [
+        "Sacred Heart Pioneers",
+        "NJIT Highlanders"
+      ],
+      "scores": [
+        75.0,
+        85.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401486683",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Northern Kentucky Norse"
+      ],
+      "scores": [
+        60.0,
+        56.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401499592",
+      "teams": [
+        "Hartford Hawks",
+        "FDU Florham Devils"
+      ],
+      "scores": [
+        82.0,
+        45.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401491838",
+      "teams": [
+        "North Carolina A&T Aggies",
+        "St. Andrews Knights"
+      ],
+      "scores": [
+        109.0,
+        57.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401501191",
+      "teams": [
+        "Troy Trojans",
+        "Southern New Orleans Knights"
+      ],
+      "scores": [
+        118.0,
+        61.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401492302",
+      "teams": [
+        "Tennessee Tech Golden Eagles",
+        "Truett McConnell Bears"
+      ],
+      "scores": [
+        84.0,
+        48.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401486293",
+      "teams": [
+        "St. Bonaventure Bonnies",
+        "Southern Indiana Screaming Eagles"
+      ],
+      "scores": [
+        80.0,
+        66.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401485473",
+      "teams": [
+        "Norfolk State Spartans",
+        "St. Mary's (MD) Seahawks"
+      ],
+      "scores": [
+        91.0,
+        41.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401483415",
+      "teams": [
+        "Rutgers Scarlet Knights",
+        "Rider Broncs"
+      ],
+      "scores": [
+        76.0,
+        46.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401491896",
+      "teams": [
+        "Morehead State Eagles",
+        "Kentucky State Thorobreds"
+      ],
+      "scores": [
+        114.0,
+        49.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401493815",
+      "teams": [
+        "Southeast Missouri State Redhawks",
+        "William Woods Owls"
+      ],
+      "scores": [
+        87.0,
+        49.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401489602",
+      "teams": [
+        "Incarnate Word Cardinals",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        85.0,
+        76.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401501671",
+      "teams": [
+        "North Texas Mean Green",
+        "Paul Quinn Tigers"
+      ],
+      "scores": [
+        76.0,
+        46.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401499130",
+      "teams": [
+        "Nicholls Colonels",
+        "Jarvis Christian Bulldogs"
+      ],
+      "scores": [
+        97.0,
+        52.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401494480",
+      "teams": [
+        "Arkansas-Pine Bluff Golden Lions",
+        "Crowley's Ridge Pioneers"
+      ],
+      "scores": [
+        70.0,
+        56.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401493494",
+      "teams": [
+        "Northern Colorado Bears",
+        "Colorado Christian Cougars"
+      ],
+      "scores": [
+        69.0,
+        70.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401492350",
+      "teams": [
+        "Maryland Eastern Shore Hawks",
+        "Marist Red Foxes"
+      ],
+      "scores": [
+        70.0,
+        59.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401489579",
+      "teams": [
+        "North Dakota Fighting Hawks",
+        "Wisconsin Stout Blue Devils"
+      ],
+      "scores": [
+        92.0,
+        61.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401487300",
+      "teams": [
+        "UTSA Roadrunners",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        82.0,
+        75.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401482969",
+      "teams": [
+        "Pittsburgh Panthers",
+        "Fairleigh Dickinson Knights"
+      ],
+      "scores": [
+        83.0,
+        61.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401491684",
+      "teams": [
+        "Montana Grizzlies",
+        "Montana State-Northern Lights"
+      ],
+      "scores": [
+        63.0,
+        51.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401491800",
+      "teams": [
+        "Cal State Fullerton Titans",
+        "Westcliff Warriors"
+      ],
+      "scores": [
+        78.0,
+        57.0
+      ],
+      "search_day": "20221122"
+    },
+    {
+      "event_id": "401493792",
+      "teams": [
+        "Eastern Illinois Panthers",
+        "Saint Mary of the Woods Pomeroys"
+      ],
+      "scores": [
+        102.0,
+        40.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401486679",
+      "teams": [
+        "Drexel Dragons",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        59.0,
+        38.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401501930",
+      "teams": [
+        "Florida A&M Rattlers",
+        "Albany State Golden Rams"
+      ],
+      "scores": [
+        70.0,
+        65.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401493786",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Lehigh Mountain Hawks"
+      ],
+      "scores": [
+        76.0,
+        82.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401491861",
+      "teams": [
+        "UNC Wilmington Seahawks",
+        "Mount Olive Trojans"
+      ],
+      "scores": [
+        94.0,
+        47.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401485011",
+      "teams": [
+        "Colgate Raiders",
+        "Monmouth Hawks"
+      ],
+      "scores": [
+        85.0,
+        66.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401487108",
+      "teams": [
+        "Rice Owls",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        76.0,
+        67.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401485311",
+      "teams": [
+        "Lipscomb Bisons",
+        "Covenant Fighting Scots"
+      ],
+      "scores": [
+        86.0,
+        61.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401498750",
+      "teams": [
+        "San Diego Toreros",
+        "San Diego Christian Hawks"
+      ],
+      "scores": [
+        98.0,
+        69.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401488194",
+      "teams": [
+        "UC Irvine Anteaters",
+        "Life Pacific Warriors"
+      ],
+      "scores": [
+        116.0,
+        54.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401499110",
+      "teams": [
+        "Saint Peter's Peacocks",
+        "Old Westbury Panthers"
+      ],
+      "scores": [
+        98.0,
+        51.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401489703",
+      "teams": [
+        "Wofford Terriers",
+        "North Greenville Trailblazers"
+      ],
+      "scores": [
+        70.0,
+        59.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401486685",
+      "teams": [
+        "East Carolina Pirates",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        79.0,
+        65.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401492436",
+      "teams": [
+        "Niagara Purple Eagles",
+        "D'Youville Saints"
+      ],
+      "scores": [
+        91.0,
+        53.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401489557",
+      "teams": [
+        "Milwaukee Panthers",
+        "St. Thomas Tommies"
+      ],
+      "scores": [
+        72.0,
+        76.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401499436",
+      "teams": [
+        "Eastern Kentucky Colonels",
+        "Brescia Bearcats"
+      ],
+      "scores": [
+        122.0,
+        84.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401485313",
+      "teams": [
+        "Queens University Royals",
+        "Lynchburg Hornets"
+      ],
+      "scores": [
+        107.0,
+        72.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401482933",
+      "teams": [
+        "Miami Hurricanes",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        79.0,
+        56.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401493958",
+      "teams": [
+        "Santa Clara Broncos",
+        "Menlo Oaks"
+      ],
+      "scores": [
+        64.0,
+        51.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401493787",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Franciscan Barons"
+      ],
+      "scores": [
+        120.0,
+        53.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401494407",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Louisiana Tech Bulldogs"
+      ],
+      "scores": [
+        75.0,
+        80.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401487683",
+      "teams": [
+        "Saint Louis Billikens",
+        "Paul Quinn Tigers"
+      ],
+      "scores": [
+        96.0,
+        53.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401489102",
+      "teams": [
+        "Seattle U Redhawks",
+        "Pacific Lutheran Lutes"
+      ],
+      "scores": [
+        89.0,
+        53.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401486702",
+      "teams": [
+        "Southern Illinois Salukis",
+        "California Baptist Lancers"
+      ],
+      "scores": [
+        64.0,
+        61.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401486293",
+      "teams": [
+        "St. Bonaventure Bonnies",
+        "Southern Indiana Screaming Eagles"
+      ],
+      "scores": [
+        80.0,
+        66.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401492350",
+      "teams": [
+        "Maryland Eastern Shore Hawks",
+        "Marist Red Foxes"
+      ],
+      "scores": [
+        70.0,
+        59.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401487300",
+      "teams": [
+        "UTSA Roadrunners",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        82.0,
+        75.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401493792",
+      "teams": [
+        "Eastern Illinois Panthers",
+        "Saint Mary of the Woods Pomeroys"
+      ],
+      "scores": [
+        102.0,
+        40.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401486679",
+      "teams": [
+        "Drexel Dragons",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        59.0,
+        38.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401501930",
+      "teams": [
+        "Florida A&M Rattlers",
+        "Albany State Golden Rams"
+      ],
+      "scores": [
+        70.0,
+        65.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401493786",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Lehigh Mountain Hawks"
+      ],
+      "scores": [
+        76.0,
+        82.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401491861",
+      "teams": [
+        "UNC Wilmington Seahawks",
+        "Mount Olive Trojans"
+      ],
+      "scores": [
+        94.0,
+        47.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401485011",
+      "teams": [
+        "Colgate Raiders",
+        "Monmouth Hawks"
+      ],
+      "scores": [
+        85.0,
+        66.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401487108",
+      "teams": [
+        "Rice Owls",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        76.0,
+        67.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401485311",
+      "teams": [
+        "Lipscomb Bisons",
+        "Covenant Fighting Scots"
+      ],
+      "scores": [
+        86.0,
+        61.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401498750",
+      "teams": [
+        "San Diego Toreros",
+        "San Diego Christian Hawks"
+      ],
+      "scores": [
+        98.0,
+        69.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401488194",
+      "teams": [
+        "UC Irvine Anteaters",
+        "Life Pacific Warriors"
+      ],
+      "scores": [
+        116.0,
+        54.0
+      ],
+      "search_day": "20221121"
+    },
+    {
+      "event_id": "401499110",
+      "teams": [
+        "Saint Peter's Peacocks",
+        "Old Westbury Panthers"
+      ],
+      "scores": [
+        98.0,
+        51.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401489703",
+      "teams": [
+        "Wofford Terriers",
+        "North Greenville Trailblazers"
+      ],
+      "scores": [
+        70.0,
+        59.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401486685",
+      "teams": [
+        "East Carolina Pirates",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        79.0,
+        65.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401492436",
+      "teams": [
+        "Niagara Purple Eagles",
+        "D'Youville Saints"
+      ],
+      "scores": [
+        91.0,
+        53.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401489557",
+      "teams": [
+        "Milwaukee Panthers",
+        "St. Thomas Tommies"
+      ],
+      "scores": [
+        72.0,
+        76.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401499436",
+      "teams": [
+        "Eastern Kentucky Colonels",
+        "Brescia Bearcats"
+      ],
+      "scores": [
+        122.0,
+        84.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401485313",
+      "teams": [
+        "Queens University Royals",
+        "Lynchburg Hornets"
+      ],
+      "scores": [
+        107.0,
+        72.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401482933",
+      "teams": [
+        "Miami Hurricanes",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        79.0,
+        56.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401493958",
+      "teams": [
+        "Santa Clara Broncos",
+        "Menlo Oaks"
+      ],
+      "scores": [
+        64.0,
+        51.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401493787",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Franciscan Barons"
+      ],
+      "scores": [
+        120.0,
+        53.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401494407",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Louisiana Tech Bulldogs"
+      ],
+      "scores": [
+        75.0,
+        80.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401487683",
+      "teams": [
+        "Saint Louis Billikens",
+        "Paul Quinn Tigers"
+      ],
+      "scores": [
+        96.0,
+        53.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401489102",
+      "teams": [
+        "Seattle U Redhawks",
+        "Pacific Lutheran Lutes"
+      ],
+      "scores": [
+        89.0,
+        53.0
+      ],
+      "search_day": "20221123"
+    },
+    {
+      "event_id": "401486702",
+      "teams": [
+        "Southern Illinois Salukis",
+        "California Baptist Lancers"
+      ],
+      "scores": [
+        64.0,
+        61.0
+      ],
+      "search_day": "20221123"
+    }
+  ]
+}

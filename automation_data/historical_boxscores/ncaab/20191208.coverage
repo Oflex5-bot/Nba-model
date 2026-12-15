@@ -1,1 +1,536 @@
-{"malformed_events": 0, "expected_pairs": 32, "matched_pairs": 27, "unmatched_pairs": [["e_washington", "north_dakota"], ["eastern_kentucky", "northern_kentucky"], ["marshall", "toledo"], ["texas", "texas_am"], ["usc_upstate", "furman"]]}
+{
+  "sport": "ncaab",
+  "date": "2019-12-08",
+  "expected_games": 32,
+  "matched_games": 28,
+  "unmatched_games": [
+    [
+      "eastern_kentucky",
+      "northern_kentucky",
+      76.0,
+      74.0
+    ],
+    [
+      "marshall",
+      "toledo",
+      74.0,
+      75.0
+    ],
+    [
+      "texas",
+      "texas_am",
+      60.0,
+      50.0
+    ],
+    [
+      "usc_upstate",
+      "furman",
+      60.0,
+      74.0
+    ]
+  ],
+  "cached_games": 28,
+  "complete_efficiency_games": 28,
+  "complete_statistics_games": 28,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 294,
+    "unrelated_or_unmatched_event": 41,
+    "new_verified_games": 1,
+    "already_cached": 194
+  },
+  "rejected_events": [
+    {
+      "event_id": "401175353",
+      "teams": [
+        "Chattanooga Mocs",
+        "Tennessee Wesleyan Bulldogs"
+      ],
+      "scores": [
+        99.0,
+        51.0
+      ],
+      "search_day": "20191208"
+    },
+    {
+      "event_id": "401171690",
+      "teams": [
+        "Charleston Cougars",
+        "Coker Cobras"
+      ],
+      "scores": [
+        76.0,
+        50.0
+      ],
+      "search_day": "20191208"
+    },
+    {
+      "event_id": "401174946",
+      "teams": [
+        "Oral Roberts Golden Eagles",
+        "Haskell Jayhawks"
+      ],
+      "scores": [
+        95.0,
+        55.0
+      ],
+      "search_day": "20191208"
+    },
+    {
+      "event_id": "401170408",
+      "teams": [
+        "North Alabama Lions",
+        "Birmingham Southern Panthers"
+      ],
+      "scores": [
+        78.0,
+        50.0
+      ],
+      "search_day": "20191208"
+    },
+    {
+      "event_id": "401169648",
+      "teams": [
+        "Texas Longhorns",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        60.0,
+        50.0
+      ],
+      "search_day": "20191208"
+    },
+    {
+      "event_id": "401175769",
+      "teams": [
+        "Maryland Eastern Shore Hawks",
+        "Clarks Summit Defenders"
+      ],
+      "scores": [
+        85.0,
+        39.0
+      ],
+      "search_day": "20191208"
+    },
+    {
+      "event_id": "401170409",
+      "teams": [
+        "Lipscomb Bisons",
+        "Trevecca Nazarene Trojans"
+      ],
+      "scores": [
+        96.0,
+        72.0
+      ],
+      "search_day": "20191208"
+    },
+    {
+      "event_id": "401169648",
+      "teams": [
+        "Texas Longhorns",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        60.0,
+        50.0
+      ],
+      "search_day": "20191208"
+    },
+    {
+      "event_id": "401175353",
+      "teams": [
+        "Chattanooga Mocs",
+        "Tennessee Wesleyan Bulldogs"
+      ],
+      "scores": [
+        99.0,
+        51.0
+      ],
+      "search_day": "20191208"
+    },
+    {
+      "event_id": "401171690",
+      "teams": [
+        "Charleston Cougars",
+        "Coker Cobras"
+      ],
+      "scores": [
+        76.0,
+        50.0
+      ],
+      "search_day": "20191208"
+    },
+    {
+      "event_id": "401174946",
+      "teams": [
+        "Oral Roberts Golden Eagles",
+        "Haskell Jayhawks"
+      ],
+      "scores": [
+        95.0,
+        55.0
+      ],
+      "search_day": "20191208"
+    },
+    {
+      "event_id": "401170408",
+      "teams": [
+        "North Alabama Lions",
+        "Birmingham Southern Panthers"
+      ],
+      "scores": [
+        78.0,
+        50.0
+      ],
+      "search_day": "20191208"
+    },
+    {
+      "event_id": "401169648",
+      "teams": [
+        "Texas Longhorns",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        60.0,
+        50.0
+      ],
+      "search_day": "20191208"
+    },
+    {
+      "event_id": "401175769",
+      "teams": [
+        "Maryland Eastern Shore Hawks",
+        "Clarks Summit Defenders"
+      ],
+      "scores": [
+        85.0,
+        39.0
+      ],
+      "search_day": "20191208"
+    },
+    {
+      "event_id": "401170409",
+      "teams": [
+        "Lipscomb Bisons",
+        "Trevecca Nazarene Trojans"
+      ],
+      "scores": [
+        96.0,
+        72.0
+      ],
+      "search_day": "20191208"
+    },
+    {
+      "event_id": "401176434",
+      "teams": [
+        "UMBC Retrievers",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        60.0,
+        63.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401175437",
+      "teams": [
+        "The Citadel Bulldogs",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        108.0,
+        40.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401170935",
+      "teams": [
+        "UMass Lowell River Hawks",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        94.0,
+        63.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401173596",
+      "teams": [
+        "Loyola Chicago Ramblers",
+        "Quincy Hawks"
+      ],
+      "scores": [
+        90.0,
+        59.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401171676",
+      "teams": [
+        "UT Arlington Mavericks",
+        "UC Santa Barbara Gauchos"
+      ],
+      "scores": [
+        68.0,
+        72.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401176363",
+      "teams": [
+        "Texas Southern Tigers",
+        "Concordia (TX) Tornados"
+      ],
+      "scores": [
+        85.0,
+        47.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401176405",
+      "teams": [
+        "Texas A&M-Corpus Christi Islanders",
+        "St. Mary's (TX) Rattlers"
+      ],
+      "scores": [
+        81.0,
+        53.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401174163",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Jacksonville State Gamecocks"
+      ],
+      "scores": [
+        67.0,
+        62.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401176404",
+      "teams": [
+        "Incarnate Word Cardinals",
+        "Trinity (TX) Tigers"
+      ],
+      "scores": [
+        101.0,
+        65.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401173000",
+      "teams": [
+        "Houston Christian Huskies",
+        "Samford Bulldogs"
+      ],
+      "scores": [
+        90.0,
+        113.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401172939",
+      "teams": [
+        "Abilene Christian Wildcats",
+        "Dallas Christian Crusaders"
+      ],
+      "scores": [
+        102.0,
+        34.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401166478",
+      "teams": [
+        "Weber State Wildcats",
+        "Westcliff Warriors"
+      ],
+      "scores": [
+        86.0,
+        46.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401176182",
+      "teams": [
+        "Alcorn State Braves",
+        "Rust Bearcats"
+      ],
+      "scores": [
+        108.0,
+        62.0
+      ],
+      "search_day": "20191209"
+    },
+    {
+      "event_id": "401176434",
+      "teams": [
+        "UMBC Retrievers",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        60.0,
+        63.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401175437",
+      "teams": [
+        "The Citadel Bulldogs",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        108.0,
+        40.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401170935",
+      "teams": [
+        "UMass Lowell River Hawks",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        94.0,
+        63.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401173596",
+      "teams": [
+        "Loyola Chicago Ramblers",
+        "Quincy Hawks"
+      ],
+      "scores": [
+        90.0,
+        59.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401171676",
+      "teams": [
+        "UT Arlington Mavericks",
+        "UC Santa Barbara Gauchos"
+      ],
+      "scores": [
+        68.0,
+        72.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401176363",
+      "teams": [
+        "Texas Southern Tigers",
+        "Concordia (TX) Tornados"
+      ],
+      "scores": [
+        85.0,
+        47.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401176405",
+      "teams": [
+        "Texas A&M-Corpus Christi Islanders",
+        "St. Mary's (TX) Rattlers"
+      ],
+      "scores": [
+        81.0,
+        53.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401174163",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Jacksonville State Gamecocks"
+      ],
+      "scores": [
+        67.0,
+        62.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401176404",
+      "teams": [
+        "Incarnate Word Cardinals",
+        "Trinity (TX) Tigers"
+      ],
+      "scores": [
+        101.0,
+        65.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401173000",
+      "teams": [
+        "Houston Christian Huskies",
+        "Samford Bulldogs"
+      ],
+      "scores": [
+        90.0,
+        113.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401172939",
+      "teams": [
+        "Abilene Christian Wildcats",
+        "Dallas Christian Crusaders"
+      ],
+      "scores": [
+        102.0,
+        34.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401166478",
+      "teams": [
+        "Weber State Wildcats",
+        "Westcliff Warriors"
+      ],
+      "scores": [
+        86.0,
+        46.0
+      ],
+      "search_day": "20191207"
+    },
+    {
+      "event_id": "401176182",
+      "teams": [
+        "Alcorn State Braves",
+        "Rust Bearcats"
+      ],
+      "scores": [
+        108.0,
+        62.0
+      ],
+      "search_day": "20191209"
+    }
+  ]
+}

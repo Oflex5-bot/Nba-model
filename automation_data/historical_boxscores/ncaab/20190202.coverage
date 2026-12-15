@@ -1,1 +1,428 @@
-{"malformed_events": 0, "expected_pairs": 149, "matched_pairs": 137, "unmatched_pairs": [["e_washington", "southern_utah"], ["elon_college", "drexel"], ["florida_am", "n_carolina_at"], ["houston_baptist", "texas_a&m_corpus_christi"], ["md_e_shore", "s_carolina_st"], ["mount_st_mary's", "st_francis_pa"], ["navy", "loyola_md"], ["prairie_view_am", "alabama_am"], ["sacred_heart", "st_francis_ny"], ["sam_houston", "sf_austin"], ["texas_am", "tennessee"], ["texas_state", "tx_arlington"]]}
+{
+  "sport": "ncaab",
+  "date": "2019-02-02",
+  "expected_games": 149,
+  "matched_games": 139,
+  "unmatched_games": [
+    [
+      "elon_college",
+      "drexel",
+      63.0,
+      67.0
+    ],
+    [
+      "florida_am",
+      "n_carolina_at",
+      63.0,
+      39.0
+    ],
+    [
+      "houston_baptist",
+      "texas_a&m_corpus_christi",
+      73.0,
+      72.0
+    ],
+    [
+      "md_e_shore",
+      "s_carolina_st",
+      63.0,
+      61.0
+    ],
+    [
+      "mount_st_mary's",
+      "st_francis_pa",
+      63.0,
+      72.0
+    ],
+    [
+      "prairie_view_am",
+      "alabama_am",
+      81.0,
+      65.0
+    ],
+    [
+      "sacred_heart",
+      "st_francis_ny",
+      71.0,
+      62.0
+    ],
+    [
+      "sam_houston",
+      "sf_austin",
+      94.0,
+      72.0
+    ],
+    [
+      "texas_am",
+      "tennessee",
+      76.0,
+      93.0
+    ],
+    [
+      "texas_state",
+      "tx_arlington",
+      77.0,
+      84.0
+    ]
+  ],
+  "cached_games": 139,
+  "complete_efficiency_games": 139,
+  "complete_statistics_games": 139,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 359,
+    "unrelated_or_unmatched_event": 29,
+    "new_verified_games": 2,
+    "already_cached": 52
+  },
+  "rejected_events": [
+    {
+      "event_id": "401082988",
+      "teams": [
+        "Texas A&M Aggies",
+        "Tennessee Volunteers"
+      ],
+      "scores": [
+        76.0,
+        93.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401087529",
+      "teams": [
+        "Sacred Heart Pioneers",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        71.0,
+        62.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401090352",
+      "teams": [
+        "Florida A&M Rattlers",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        63.0,
+        39.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401090263",
+      "teams": [
+        "Maryland Eastern Shore Hawks",
+        "South Carolina State Bulldogs"
+      ],
+      "scores": [
+        63.0,
+        61.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401089356",
+      "teams": [
+        "Mount St. Mary's Mountaineers",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        63.0,
+        72.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401087914",
+      "teams": [
+        "Texas State Bobcats",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        77.0,
+        84.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401088596",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        81.0,
+        65.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401083953",
+      "teams": [
+        "Elon Phoenix",
+        "Drexel Dragons"
+      ],
+      "scores": [
+        63.0,
+        67.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401089147",
+      "teams": [
+        "Sam Houston Bearkats",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        94.0,
+        72.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401089125",
+      "teams": [
+        "Houston Christian Huskies",
+        "Texas A&M-Corpus Christi Islanders"
+      ],
+      "scores": [
+        73.0,
+        72.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401089356",
+      "teams": [
+        "Mount St. Mary's Mountaineers",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        63.0,
+        72.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401090352",
+      "teams": [
+        "Florida A&M Rattlers",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        63.0,
+        39.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401087529",
+      "teams": [
+        "Sacred Heart Pioneers",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        71.0,
+        62.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401090263",
+      "teams": [
+        "Maryland Eastern Shore Hawks",
+        "South Carolina State Bulldogs"
+      ],
+      "scores": [
+        63.0,
+        61.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401087914",
+      "teams": [
+        "Texas State Bobcats",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        77.0,
+        84.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401082988",
+      "teams": [
+        "Texas A&M Aggies",
+        "Tennessee Volunteers"
+      ],
+      "scores": [
+        76.0,
+        93.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401087529",
+      "teams": [
+        "Sacred Heart Pioneers",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        71.0,
+        62.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401090352",
+      "teams": [
+        "Florida A&M Rattlers",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        63.0,
+        39.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401090263",
+      "teams": [
+        "Maryland Eastern Shore Hawks",
+        "South Carolina State Bulldogs"
+      ],
+      "scores": [
+        63.0,
+        61.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401089356",
+      "teams": [
+        "Mount St. Mary's Mountaineers",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        63.0,
+        72.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401087914",
+      "teams": [
+        "Texas State Bobcats",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        77.0,
+        84.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401088596",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        81.0,
+        65.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401083953",
+      "teams": [
+        "Elon Phoenix",
+        "Drexel Dragons"
+      ],
+      "scores": [
+        63.0,
+        67.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401089147",
+      "teams": [
+        "Sam Houston Bearkats",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        94.0,
+        72.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401089125",
+      "teams": [
+        "Houston Christian Huskies",
+        "Texas A&M-Corpus Christi Islanders"
+      ],
+      "scores": [
+        73.0,
+        72.0
+      ],
+      "search_day": "20190202"
+    },
+    {
+      "event_id": "401083953",
+      "teams": [
+        "Elon Phoenix",
+        "Drexel Dragons"
+      ],
+      "scores": [
+        63.0,
+        67.0
+      ],
+      "search_day": "20190203"
+    },
+    {
+      "event_id": "401089147",
+      "teams": [
+        "Sam Houston Bearkats",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        94.0,
+        72.0
+      ],
+      "search_day": "20190203"
+    },
+    {
+      "event_id": "401082988",
+      "teams": [
+        "Texas A&M Aggies",
+        "Tennessee Volunteers"
+      ],
+      "scores": [
+        76.0,
+        93.0
+      ],
+      "search_day": "20190203"
+    },
+    {
+      "event_id": "401089125",
+      "teams": [
+        "Houston Christian Huskies",
+        "Texas A&M-Corpus Christi Islanders"
+      ],
+      "scores": [
+        73.0,
+        72.0
+      ],
+      "search_day": "20190203"
+    }
+  ]
+}

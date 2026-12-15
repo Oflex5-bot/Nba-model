@@ -1,0 +1,43 @@
+{
+  "sport": "nba",
+  "date": "2013-03-20",
+  "expected_games": 11,
+  "matched_games": 11,
+  "unmatched_games": [],
+  "cached_games": 11,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "scoreboard_events": 11,
+    "new_verified_games": 2,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "rejected_events": [],
+  "games": [
+    {
+      "event_id": "400278733",
+      "teams": [
+        "new_orleans_pelicans",
+        "boston_celtics"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "boston_celtics": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2": [],
+        "3": []
+      }
+    }
+  ]
+}

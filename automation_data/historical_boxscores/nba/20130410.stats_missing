@@ -1,0 +1,43 @@
+{
+  "sport": "nba",
+  "date": "2013-04-10",
+  "expected_games": 10,
+  "matched_games": 10,
+  "unmatched_games": [],
+  "cached_games": 10,
+  "complete_efficiency_games": 9,
+  "complete_statistics_games": 9,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "scoreboard_events": 10,
+    "new_verified_games": 1,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "rejected_events": [],
+  "games": [
+    {
+      "event_id": "400278890",
+      "teams": [
+        "sacramento_kings",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "sacramento_kings": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "23": []
+      }
+    }
+  ]
+}

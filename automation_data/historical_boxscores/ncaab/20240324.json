@@ -1,1 +1,946 @@
-[{"id": "401638628", "date": "2024-03-24T18:47Z", "rows": [{"Team": "purdue", "offensive_efficiency": 143.0113329735564, "defensive_efficiency": 93.00388672959465, "pace": 74.12, "team_rating": 39.0}, {"Team": "utah_state", "offensive_efficiency": 93.00388672959465, "defensive_efficiency": 143.0113329735564, "pace": 72.04, "team_rating": -39.0}]}, {"id": "401638630", "date": "2024-03-24T23:45Z", "rows": [{"Team": "connecticut", "offensive_efficiency": 115.74074074074075, "defensive_efficiency": 91.4826498422713, "pace": 64.8, "team_rating": 17.0}, {"Team": "northwestern", "offensive_efficiency": 91.4826498422713, "defensive_efficiency": 115.74074074074075, "pace": 63.4, "team_rating": -17.0}]}, {"id": "401638626", "date": "2024-03-25T00:40Z", "rows": [{"Team": "houston", "offensive_efficiency": 127.8772378516624, "defensive_efficiency": 119.04761904761905, "pace": 78.2, "team_rating": 5.0}, {"Team": "texas_a&m", "offensive_efficiency": 119.04761904761905, "defensive_efficiency": 127.8772378516624, "pace": 79.8, "team_rating": -5.0}]}, {"id": "401638625", "date": "2024-03-24T16:10Z", "rows": [{"Team": "marquette", "offensive_efficiency": 119.9644549763033, "defensive_efficiency": 111.46496815286625, "pace": 67.52000000000001, "team_rating": 4.0}, {"Team": "colorado", "offensive_efficiency": 111.46496815286625, "defensive_efficiency": 119.9644549763033, "pace": 69.08, "team_rating": -4.0}]}, {"id": "401638624", "date": "2024-03-24T22:10Z", "rows": [{"Team": "baylor", "offensive_efficiency": 99.31719428926134, "defensive_efficiency": 109.82306284319706, "pace": 64.44, "team_rating": -8.0}, {"Team": "clemson", "offensive_efficiency": 109.82306284319706, "defensive_efficiency": 99.31719428926134, "pace": 65.56, "team_rating": 8.0}]}, {"id": "401638627", "date": "2024-03-24T21:15Z", "rows": [{"Team": "duke", "offensive_efficiency": 143.2532347504621, "defensive_efficiency": 88.53831294269156, "pace": 64.92, "team_rating": 38.0}, {"Team": "james_madison", "offensive_efficiency": 88.53831294269156, "defensive_efficiency": 143.2532347504621, "pace": 62.12, "team_rating": -38.0}]}, {"id": "401638623", "date": "2024-03-24T23:10Z", "rows": [{"Team": "alabama", "offensive_efficiency": 104.834012813046, "defensive_efficiency": 85.57800224466891, "pace": 68.68, "team_rating": 11.0}, {"Team": "grand_canyon", "offensive_efficiency": 85.57800224466891, "defensive_efficiency": 104.834012813046, "pace": 71.28, "team_rating": -11.0}]}, {"id": "401638629", "date": "2024-03-25T02:12Z", "rows": [{"Team": "san_diego_state", "offensive_efficiency": 125.96324836988737, "defensive_efficiency": 84.87194758784992, "pace": 67.48, "team_rating": 28.0}, {"Team": "yale", "offensive_efficiency": 84.87194758784992, "defensive_efficiency": 125.96324836988737, "pace": 67.16, "team_rating": -28.0}]}, {"id": "401641110", "date": "2024-03-24T18:00Z", "rows": [{"Team": "indiana_state", "offensive_efficiency": 110.27278003482299, "defensive_efficiency": 94.67455621301777, "pace": 68.92, "team_rating": 12.0}, {"Team": "minnesota", "offensive_efficiency": 94.67455621301777, "defensive_efficiency": 110.27278003482299, "pace": 67.6, "team_rating": -12.0}]}, {"id": "401641117", "date": "2024-03-24T20:00Z", "rows": [{"Team": "wake_forest", "offensive_efficiency": 96.3785046728972, "defensive_efficiency": 103.62694300518135, "pace": 68.48, "team_rating": -6.0}, {"Team": "georgia", "offensive_efficiency": 103.62694300518135, "defensive_efficiency": 96.3785046728972, "pace": 69.48, "team_rating": 6.0}]}, {"id": "401641116", "date": "2024-03-24T23:30Z", "rows": [{"Team": "south_florida", "offensive_efficiency": 105.51948051948052, "defensive_efficiency": 114.45389143230871, "pace": 61.599999999999994, "team_rating": -5.0}, {"Team": "va_commonwealth", "offensive_efficiency": 114.45389143230871, "defensive_efficiency": 105.51948051948052, "pace": 61.16, "team_rating": 5.0}]}, {"id": "401641115", "date": "2024-03-25T01:00Z", "rows": [{"Team": "utah", "offensive_efficiency": 121.33333333333333, "defensive_efficiency": 107.66806722689076, "pace": 75.0, "team_rating": 9.0}, {"Team": "iowa", "offensive_efficiency": 107.66806722689076, "defensive_efficiency": 121.33333333333333, "pace": 76.16, "team_rating": -9.0}]}, {"id": "401641114", "date": "2024-03-25T01:30Z", "rows": [{"Team": "unlv", "offensive_efficiency": 124.21383647798743, "defensive_efficiency": 109.23845193508114, "pace": 63.599999999999994, "team_rating": 9.0}, {"Team": "boston_college", "offensive_efficiency": 109.23845193508114, "defensive_efficiency": 124.21383647798743, "pace": 64.08, "team_rating": -9.0}]}]
+[
+  {
+    "id": "401638628",
+    "date": "2024-03-24T18:47Z",
+    "rows": [
+      {
+        "Team": "purdue",
+        "offensive_efficiency": 143.0113329735564,
+        "defensive_efficiency": 93.00388672959465,
+        "pace": 74.12,
+        "team_rating": 39.0
+      },
+      {
+        "Team": "utah_state",
+        "offensive_efficiency": 93.00388672959465,
+        "defensive_efficiency": 143.0113329735564,
+        "pace": 72.04,
+        "team_rating": -39.0
+      }
+    ]
+  },
+  {
+    "id": "401638630",
+    "date": "2024-03-24T23:45Z",
+    "rows": [
+      {
+        "Team": "connecticut",
+        "offensive_efficiency": 115.74074074074075,
+        "defensive_efficiency": 91.4826498422713,
+        "pace": 64.8,
+        "team_rating": 17.0
+      },
+      {
+        "Team": "northwestern",
+        "offensive_efficiency": 91.4826498422713,
+        "defensive_efficiency": 115.74074074074075,
+        "pace": 63.4,
+        "team_rating": -17.0
+      }
+    ]
+  },
+  {
+    "id": "401638626",
+    "date": "2024-03-25T00:40Z",
+    "rows": [
+      {
+        "Team": "houston",
+        "offensive_efficiency": 127.8772378516624,
+        "defensive_efficiency": 119.04761904761905,
+        "pace": 78.2,
+        "team_rating": 5.0
+      },
+      {
+        "Team": "texas_a&m",
+        "offensive_efficiency": 119.04761904761905,
+        "defensive_efficiency": 127.8772378516624,
+        "pace": 79.8,
+        "team_rating": -5.0
+      }
+    ]
+  },
+  {
+    "id": "401638625",
+    "date": "2024-03-24T16:10Z",
+    "rows": [
+      {
+        "Team": "marquette",
+        "offensive_efficiency": 119.9644549763033,
+        "defensive_efficiency": 111.46496815286625,
+        "pace": 67.52000000000001,
+        "team_rating": 4.0
+      },
+      {
+        "Team": "colorado",
+        "offensive_efficiency": 111.46496815286625,
+        "defensive_efficiency": 119.9644549763033,
+        "pace": 69.08,
+        "team_rating": -4.0
+      }
+    ]
+  },
+  {
+    "id": "401638624",
+    "date": "2024-03-24T22:10Z",
+    "rows": [
+      {
+        "Team": "baylor",
+        "offensive_efficiency": 99.31719428926134,
+        "defensive_efficiency": 109.82306284319706,
+        "pace": 64.44,
+        "team_rating": -8.0
+      },
+      {
+        "Team": "clemson",
+        "offensive_efficiency": 109.82306284319706,
+        "defensive_efficiency": 99.31719428926134,
+        "pace": 65.56,
+        "team_rating": 8.0
+      }
+    ]
+  },
+  {
+    "id": "401638627",
+    "date": "2024-03-24T21:15Z",
+    "rows": [
+      {
+        "Team": "duke",
+        "offensive_efficiency": 143.2532347504621,
+        "defensive_efficiency": 88.53831294269156,
+        "pace": 64.92,
+        "team_rating": 38.0
+      },
+      {
+        "Team": "james_madison",
+        "offensive_efficiency": 88.53831294269156,
+        "defensive_efficiency": 143.2532347504621,
+        "pace": 62.12,
+        "team_rating": -38.0
+      }
+    ]
+  },
+  {
+    "id": "401638623",
+    "date": "2024-03-24T23:10Z",
+    "rows": [
+      {
+        "Team": "alabama",
+        "offensive_efficiency": 104.834012813046,
+        "defensive_efficiency": 85.57800224466891,
+        "pace": 68.68,
+        "team_rating": 11.0
+      },
+      {
+        "Team": "grand_canyon",
+        "offensive_efficiency": 85.57800224466891,
+        "defensive_efficiency": 104.834012813046,
+        "pace": 71.28,
+        "team_rating": -11.0
+      }
+    ]
+  },
+  {
+    "id": "401638629",
+    "date": "2024-03-25T02:12Z",
+    "rows": [
+      {
+        "Team": "san_diego_state",
+        "offensive_efficiency": 125.96324836988737,
+        "defensive_efficiency": 84.87194758784992,
+        "pace": 67.48,
+        "team_rating": 28.0
+      },
+      {
+        "Team": "yale",
+        "offensive_efficiency": 84.87194758784992,
+        "defensive_efficiency": 125.96324836988737,
+        "pace": 67.16,
+        "team_rating": -28.0
+      }
+    ]
+  },
+  {
+    "id": "401641110",
+    "date": "2024-03-24T18:00Z",
+    "rows": [
+      {
+        "Team": "indiana_state",
+        "offensive_efficiency": 110.27278003482299,
+        "defensive_efficiency": 94.67455621301777,
+        "pace": 68.92,
+        "team_rating": 12.0
+      },
+      {
+        "Team": "minnesota",
+        "offensive_efficiency": 94.67455621301777,
+        "defensive_efficiency": 110.27278003482299,
+        "pace": 67.6,
+        "team_rating": -12.0
+      }
+    ]
+  },
+  {
+    "id": "401641117",
+    "date": "2024-03-24T20:00Z",
+    "rows": [
+      {
+        "Team": "wake_forest",
+        "offensive_efficiency": 96.3785046728972,
+        "defensive_efficiency": 103.62694300518135,
+        "pace": 68.48,
+        "team_rating": -6.0
+      },
+      {
+        "Team": "georgia",
+        "offensive_efficiency": 103.62694300518135,
+        "defensive_efficiency": 96.3785046728972,
+        "pace": 69.48,
+        "team_rating": 6.0
+      }
+    ]
+  },
+  {
+    "id": "401641116",
+    "date": "2024-03-24T23:30Z",
+    "rows": [
+      {
+        "Team": "south_florida",
+        "offensive_efficiency": 105.51948051948052,
+        "defensive_efficiency": 114.45389143230871,
+        "pace": 61.599999999999994,
+        "team_rating": -5.0
+      },
+      {
+        "Team": "va_commonwealth",
+        "offensive_efficiency": 114.45389143230871,
+        "defensive_efficiency": 105.51948051948052,
+        "pace": 61.16,
+        "team_rating": 5.0
+      }
+    ]
+  },
+  {
+    "id": "401641115",
+    "date": "2024-03-25T01:00Z",
+    "rows": [
+      {
+        "Team": "utah",
+        "offensive_efficiency": 121.33333333333333,
+        "defensive_efficiency": 107.66806722689076,
+        "pace": 75.0,
+        "team_rating": 9.0
+      },
+      {
+        "Team": "iowa",
+        "offensive_efficiency": 107.66806722689076,
+        "defensive_efficiency": 121.33333333333333,
+        "pace": 76.16,
+        "team_rating": -9.0
+      }
+    ]
+  },
+  {
+    "id": "401641114",
+    "date": "2024-03-25T01:30Z",
+    "rows": [
+      {
+        "Team": "unlv",
+        "offensive_efficiency": 124.21383647798743,
+        "defensive_efficiency": 109.23845193508114,
+        "pace": 63.599999999999994,
+        "team_rating": 9.0
+      },
+      {
+        "Team": "boston_college",
+        "offensive_efficiency": 109.23845193508114,
+        "defensive_efficiency": 124.21383647798743,
+        "pace": 64.08,
+        "team_rating": -9.0
+      }
+    ]
+  },
+  {
+    "id": "401641080",
+    "date": "2024-03-24T15:00Z",
+    "scores": [
+      49.0,
+      51.0
+    ],
+    "team_ids": [
+      "2458",
+      "325"
+    ],
+    "rows": [
+      {
+        "Team": "northern_colorado",
+        "offensive_efficiency": 72.82996432818074,
+        "defensive_efficiency": 74.21420256111757,
+        "pace": 67.28,
+        "team_rating": -2.0
+      },
+      {
+        "Team": "cleveland_state",
+        "offensive_efficiency": 74.21420256111757,
+        "defensive_efficiency": 72.82996432818074,
+        "pace": 68.72,
+        "team_rating": 2.0
+      }
+    ],
+    "verified_match": true,
+    "efficiency_complete": true,
+    "statistics_complete": true,
+    "missing_fields": {
+      "northern_colorado": [],
+      "cleveland_state": []
+    },
+    "available_boxscore_keys": {
+      "2458": [
+        "3P%",
+        "3PT",
+        "AST",
+        "Assists",
+        "BLK",
+        "Blocks",
+        "DR",
+        "Defensive Rebounds",
+        "FBPs",
+        "FG",
+        "FG%",
+        "FLAG",
+        "FT",
+        "FT%",
+        "Fast Break Points",
+        "Field Goal %",
+        "Flagrant Fouls",
+        "Fouls",
+        "Free Throw %",
+        "LL",
+        "Largest Lead",
+        "OR",
+        "Offensive Rebounds",
+        "PF",
+        "PIP",
+        "PTS OFF TO",
+        "Points Off Turnovers",
+        "Points in Paint",
+        "REB",
+        "Rebounds",
+        "STL",
+        "Steals",
+        "TECH",
+        "TO",
+        "TTO",
+        "Team Turnovers",
+        "Technical Fouls",
+        "Three Point %",
+        "ToTO",
+        "Total Technical Fouls",
+        "Total Turnovers",
+        "Turnovers",
+        "assists",
+        "blocks",
+        "defensiveRebounds",
+        "fastBreakPoints",
+        "fieldGoalPct",
+        "fieldGoalsMade-fieldGoalsAttempted",
+        "flagrantFouls",
+        "fouls",
+        "freeThrowPct",
+        "freeThrowsMade-freeThrowsAttempted",
+        "largestLead",
+        "offensiveRebounds",
+        "pointsInPaint",
+        "steals",
+        "teamTurnovers",
+        "technicalFouls",
+        "threePointFieldGoalPct",
+        "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+        "totalRebounds",
+        "totalTechnicalFouls",
+        "totalTurnovers",
+        "turnoverPoints",
+        "turnovers"
+      ],
+      "325": [
+        "3P%",
+        "3PT",
+        "AST",
+        "Assists",
+        "BLK",
+        "Blocks",
+        "DR",
+        "Defensive Rebounds",
+        "FBPs",
+        "FG",
+        "FG%",
+        "FLAG",
+        "FT",
+        "FT%",
+        "Fast Break Points",
+        "Field Goal %",
+        "Flagrant Fouls",
+        "Fouls",
+        "Free Throw %",
+        "LL",
+        "Largest Lead",
+        "OR",
+        "Offensive Rebounds",
+        "PF",
+        "PIP",
+        "PTS OFF TO",
+        "Points Off Turnovers",
+        "Points in Paint",
+        "REB",
+        "Rebounds",
+        "STL",
+        "Steals",
+        "TECH",
+        "TO",
+        "TTO",
+        "Team Turnovers",
+        "Technical Fouls",
+        "Three Point %",
+        "ToTO",
+        "Total Technical Fouls",
+        "Total Turnovers",
+        "Turnovers",
+        "assists",
+        "blocks",
+        "defensiveRebounds",
+        "fastBreakPoints",
+        "fieldGoalPct",
+        "fieldGoalsMade-fieldGoalsAttempted",
+        "flagrantFouls",
+        "fouls",
+        "freeThrowPct",
+        "freeThrowsMade-freeThrowsAttempted",
+        "largestLead",
+        "offensiveRebounds",
+        "pointsInPaint",
+        "steals",
+        "teamTurnovers",
+        "technicalFouls",
+        "threePointFieldGoalPct",
+        "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+        "totalRebounds",
+        "totalTechnicalFouls",
+        "totalTurnovers",
+        "turnoverPoints",
+        "turnovers"
+      ]
+    }
+  },
+  {
+    "id": "401641082",
+    "date": "2024-03-24T17:10Z",
+    "scores": [
+      82.0,
+      79.0
+    ],
+    "team_ids": [
+      "149",
+      "2506"
+    ],
+    "rows": [
+      {
+        "Team": "montana",
+        "offensive_efficiency": 108.75331564986736,
+        "defensive_efficiency": 103.4573074908329,
+        "pace": 75.4,
+        "team_rating": 3.0
+      },
+      {
+        "Team": "presbyterian",
+        "offensive_efficiency": 103.4573074908329,
+        "defensive_efficiency": 108.75331564986736,
+        "pace": 76.36,
+        "team_rating": -3.0
+      }
+    ],
+    "verified_match": true,
+    "efficiency_complete": true,
+    "statistics_complete": true,
+    "missing_fields": {
+      "montana": [],
+      "presbyterian": []
+    },
+    "available_boxscore_keys": {
+      "149": [
+        "3P%",
+        "3PT",
+        "AST",
+        "Assists",
+        "BLK",
+        "Blocks",
+        "DR",
+        "Defensive Rebounds",
+        "FBPs",
+        "FG",
+        "FG%",
+        "FLAG",
+        "FT",
+        "FT%",
+        "Fast Break Points",
+        "Field Goal %",
+        "Flagrant Fouls",
+        "Fouls",
+        "Free Throw %",
+        "LL",
+        "Largest Lead",
+        "OR",
+        "Offensive Rebounds",
+        "PF",
+        "PIP",
+        "PTS OFF TO",
+        "Points Off Turnovers",
+        "Points in Paint",
+        "REB",
+        "Rebounds",
+        "STL",
+        "Steals",
+        "TECH",
+        "TO",
+        "TTO",
+        "Team Turnovers",
+        "Technical Fouls",
+        "Three Point %",
+        "ToTO",
+        "Total Technical Fouls",
+        "Total Turnovers",
+        "Turnovers",
+        "assists",
+        "blocks",
+        "defensiveRebounds",
+        "fastBreakPoints",
+        "fieldGoalPct",
+        "fieldGoalsMade-fieldGoalsAttempted",
+        "flagrantFouls",
+        "fouls",
+        "freeThrowPct",
+        "freeThrowsMade-freeThrowsAttempted",
+        "largestLead",
+        "offensiveRebounds",
+        "pointsInPaint",
+        "steals",
+        "teamTurnovers",
+        "technicalFouls",
+        "threePointFieldGoalPct",
+        "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+        "totalRebounds",
+        "totalTechnicalFouls",
+        "totalTurnovers",
+        "turnoverPoints",
+        "turnovers"
+      ],
+      "2506": [
+        "3P%",
+        "3PT",
+        "AST",
+        "Assists",
+        "BLK",
+        "Blocks",
+        "DR",
+        "Defensive Rebounds",
+        "FBPs",
+        "FG",
+        "FG%",
+        "FLAG",
+        "FT",
+        "FT%",
+        "Fast Break Points",
+        "Field Goal %",
+        "Flagrant Fouls",
+        "Fouls",
+        "Free Throw %",
+        "LL",
+        "Largest Lead",
+        "OR",
+        "Offensive Rebounds",
+        "PF",
+        "PIP",
+        "PTS OFF TO",
+        "Points Off Turnovers",
+        "Points in Paint",
+        "REB",
+        "Rebounds",
+        "STL",
+        "Steals",
+        "TECH",
+        "TO",
+        "TTO",
+        "Team Turnovers",
+        "Technical Fouls",
+        "Three Point %",
+        "ToTO",
+        "Total Technical Fouls",
+        "Total Turnovers",
+        "Turnovers",
+        "assists",
+        "blocks",
+        "defensiveRebounds",
+        "fastBreakPoints",
+        "fieldGoalPct",
+        "fieldGoalsMade-fieldGoalsAttempted",
+        "flagrantFouls",
+        "fouls",
+        "freeThrowPct",
+        "freeThrowsMade-freeThrowsAttempted",
+        "largestLead",
+        "offensiveRebounds",
+        "pointsInPaint",
+        "steals",
+        "teamTurnovers",
+        "technicalFouls",
+        "threePointFieldGoalPct",
+        "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+        "totalRebounds",
+        "totalTechnicalFouls",
+        "totalTurnovers",
+        "turnoverPoints",
+        "turnovers"
+      ]
+    }
+  },
+  {
+    "id": "401641084",
+    "date": "2024-03-24T19:45Z",
+    "scores": [
+      82.0,
+      75.0
+    ],
+    "team_ids": [
+      "2217",
+      "2031"
+    ],
+    "rows": [
+      {
+        "Team": "fairfield",
+        "offensive_efficiency": 116.21315192743764,
+        "defensive_efficiency": 104.05105438401776,
+        "pace": 70.56,
+        "team_rating": 7.0
+      },
+      {
+        "Team": "arkansas_lr",
+        "offensive_efficiency": 104.05105438401776,
+        "defensive_efficiency": 116.21315192743764,
+        "pace": 72.08,
+        "team_rating": -7.0
+      }
+    ],
+    "verified_match": true,
+    "efficiency_complete": true,
+    "statistics_complete": true,
+    "missing_fields": {
+      "fairfield": [],
+      "arkansas_lr": []
+    },
+    "available_boxscore_keys": {
+      "2217": [
+        "3P%",
+        "3PT",
+        "AST",
+        "Assists",
+        "BLK",
+        "Blocks",
+        "DR",
+        "Defensive Rebounds",
+        "FBPs",
+        "FG",
+        "FG%",
+        "FLAG",
+        "FT",
+        "FT%",
+        "Fast Break Points",
+        "Field Goal %",
+        "Flagrant Fouls",
+        "Fouls",
+        "Free Throw %",
+        "LL",
+        "Largest Lead",
+        "OR",
+        "Offensive Rebounds",
+        "PF",
+        "PIP",
+        "PTS OFF TO",
+        "Points Off Turnovers",
+        "Points in Paint",
+        "REB",
+        "Rebounds",
+        "STL",
+        "Steals",
+        "TECH",
+        "TO",
+        "TTO",
+        "Team Turnovers",
+        "Technical Fouls",
+        "Three Point %",
+        "ToTO",
+        "Total Technical Fouls",
+        "Total Turnovers",
+        "Turnovers",
+        "assists",
+        "blocks",
+        "defensiveRebounds",
+        "fastBreakPoints",
+        "fieldGoalPct",
+        "fieldGoalsMade-fieldGoalsAttempted",
+        "flagrantFouls",
+        "fouls",
+        "freeThrowPct",
+        "freeThrowsMade-freeThrowsAttempted",
+        "largestLead",
+        "offensiveRebounds",
+        "pointsInPaint",
+        "steals",
+        "teamTurnovers",
+        "technicalFouls",
+        "threePointFieldGoalPct",
+        "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+        "totalRebounds",
+        "totalTechnicalFouls",
+        "totalTurnovers",
+        "turnoverPoints",
+        "turnovers"
+      ],
+      "2031": [
+        "3P%",
+        "3PT",
+        "AST",
+        "Assists",
+        "BLK",
+        "Blocks",
+        "DR",
+        "Defensive Rebounds",
+        "FBPs",
+        "FG",
+        "FG%",
+        "FLAG",
+        "FT",
+        "FT%",
+        "Fast Break Points",
+        "Field Goal %",
+        "Flagrant Fouls",
+        "Fouls",
+        "Free Throw %",
+        "LL",
+        "Largest Lead",
+        "OR",
+        "Offensive Rebounds",
+        "PF",
+        "PIP",
+        "PTS OFF TO",
+        "Points Off Turnovers",
+        "Points in Paint",
+        "REB",
+        "Rebounds",
+        "STL",
+        "Steals",
+        "TECH",
+        "TO",
+        "TTO",
+        "Team Turnovers",
+        "Technical Fouls",
+        "Three Point %",
+        "ToTO",
+        "Total Technical Fouls",
+        "Total Turnovers",
+        "Turnovers",
+        "assists",
+        "blocks",
+        "defensiveRebounds",
+        "fastBreakPoints",
+        "fieldGoalPct",
+        "fieldGoalsMade-fieldGoalsAttempted",
+        "flagrantFouls",
+        "fouls",
+        "freeThrowPct",
+        "freeThrowsMade-freeThrowsAttempted",
+        "largestLead",
+        "offensiveRebounds",
+        "pointsInPaint",
+        "steals",
+        "teamTurnovers",
+        "technicalFouls",
+        "threePointFieldGoalPct",
+        "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+        "totalRebounds",
+        "totalTechnicalFouls",
+        "totalTurnovers",
+        "turnoverPoints",
+        "turnovers"
+      ]
+    }
+  },
+  {
+    "id": "401641086",
+    "date": "2024-03-24T21:50Z",
+    "scores": [
+      63.0,
+      64.0
+    ],
+    "team_ids": [
+      "2514",
+      "339"
+    ],
+    "rows": [
+      {
+        "Team": "quinnipiac",
+        "offensive_efficiency": 88.53288364249579,
+        "defensive_efficiency": 91.90120620333141,
+        "pace": 71.16,
+        "team_rating": -1.0
+      },
+      {
+        "Team": "evansville",
+        "offensive_efficiency": 91.90120620333141,
+        "defensive_efficiency": 88.53288364249579,
+        "pace": 69.64,
+        "team_rating": 1.0
+      }
+    ],
+    "verified_match": true,
+    "efficiency_complete": true,
+    "statistics_complete": true,
+    "missing_fields": {
+      "quinnipiac": [],
+      "evansville": []
+    },
+    "available_boxscore_keys": {
+      "2514": [
+        "3P%",
+        "3PT",
+        "AST",
+        "Assists",
+        "BLK",
+        "Blocks",
+        "DR",
+        "Defensive Rebounds",
+        "FBPs",
+        "FG",
+        "FG%",
+        "FLAG",
+        "FT",
+        "FT%",
+        "Fast Break Points",
+        "Field Goal %",
+        "Flagrant Fouls",
+        "Fouls",
+        "Free Throw %",
+        "LL",
+        "Largest Lead",
+        "OR",
+        "Offensive Rebounds",
+        "PF",
+        "PIP",
+        "PTS OFF TO",
+        "Points Off Turnovers",
+        "Points in Paint",
+        "REB",
+        "Rebounds",
+        "STL",
+        "Steals",
+        "TECH",
+        "TO",
+        "TTO",
+        "Team Turnovers",
+        "Technical Fouls",
+        "Three Point %",
+        "ToTO",
+        "Total Technical Fouls",
+        "Total Turnovers",
+        "Turnovers",
+        "assists",
+        "blocks",
+        "defensiveRebounds",
+        "fastBreakPoints",
+        "fieldGoalPct",
+        "fieldGoalsMade-fieldGoalsAttempted",
+        "flagrantFouls",
+        "fouls",
+        "freeThrowPct",
+        "freeThrowsMade-freeThrowsAttempted",
+        "largestLead",
+        "offensiveRebounds",
+        "pointsInPaint",
+        "steals",
+        "teamTurnovers",
+        "technicalFouls",
+        "threePointFieldGoalPct",
+        "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+        "totalRebounds",
+        "totalTechnicalFouls",
+        "totalTurnovers",
+        "turnoverPoints",
+        "turnovers"
+      ],
+      "339": [
+        "3P%",
+        "3PT",
+        "AST",
+        "Assists",
+        "BLK",
+        "Blocks",
+        "DR",
+        "Defensive Rebounds",
+        "FBPs",
+        "FG",
+        "FG%",
+        "FLAG",
+        "FT",
+        "FT%",
+        "Fast Break Points",
+        "Field Goal %",
+        "Flagrant Fouls",
+        "Fouls",
+        "Free Throw %",
+        "LL",
+        "Largest Lead",
+        "OR",
+        "Offensive Rebounds",
+        "PF",
+        "PIP",
+        "PTS OFF TO",
+        "Points Off Turnovers",
+        "Points in Paint",
+        "REB",
+        "Rebounds",
+        "STL",
+        "Steals",
+        "TECH",
+        "TO",
+        "TTO",
+        "Team Turnovers",
+        "Technical Fouls",
+        "Three Point %",
+        "ToTO",
+        "Total Technical Fouls",
+        "Total Turnovers",
+        "Turnovers",
+        "assists",
+        "blocks",
+        "defensiveRebounds",
+        "fastBreakPoints",
+        "fieldGoalPct",
+        "fieldGoalsMade-fieldGoalsAttempted",
+        "flagrantFouls",
+        "fouls",
+        "freeThrowPct",
+        "freeThrowsMade-freeThrowsAttempted",
+        "largestLead",
+        "offensiveRebounds",
+        "pointsInPaint",
+        "steals",
+        "teamTurnovers",
+        "technicalFouls",
+        "threePointFieldGoalPct",
+        "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+        "totalRebounds",
+        "totalTechnicalFouls",
+        "totalTurnovers",
+        "turnoverPoints",
+        "turnovers"
+      ]
+    }
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "sport": "ncaab",
+  "date": "2012-03-26",
+  "expected_games": 1,
+  "matched_games": 1,
+  "unmatched_games": [],
+  "cached_games": 1,
+  "complete_efficiency_games": 0,
+  "complete_statistics_games": 0,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "scoreboard_events": 1,
+    "new_verified_games": 1,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "rejected_events": [],
+  "games": [
+    {
+      "event_id": "320860265",
+      "teams": [
+        "washington_state",
+        "pittsburgh"
+      ],
+      "missing_fields": {
+        "washington_state": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "pittsburgh": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "221": [],
+        "265": []
+      }
+    }
+  ]
+}

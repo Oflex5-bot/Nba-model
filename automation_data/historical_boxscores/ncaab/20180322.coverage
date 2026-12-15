@@ -1,1 +1,49 @@
-{"malformed_events": 0, "expected_pairs": 6, "matched_pairs": 5, "unmatched_pairs": [["michigan", "texas_am"]]}
+{
+  "sport": "ncaab",
+  "date": "2018-03-22",
+  "expected_games": 6,
+  "matched_games": 5,
+  "unmatched_games": [
+    [
+      "michigan",
+      "texas_am",
+      99.0,
+      72.0
+    ]
+  ],
+  "cached_games": 5,
+  "complete_efficiency_games": 5,
+  "complete_statistics_games": 5,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 30,
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 18
+  },
+  "rejected_events": [
+    {
+      "event_id": "401025875",
+      "teams": [
+        "Michigan Wolverines",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        99.0,
+        72.0
+      ],
+      "search_day": "20180322"
+    },
+    {
+      "event_id": "401025875",
+      "teams": [
+        "Michigan Wolverines",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        99.0,
+        72.0
+      ],
+      "search_day": "20180322"
+    }
+  ]
+}

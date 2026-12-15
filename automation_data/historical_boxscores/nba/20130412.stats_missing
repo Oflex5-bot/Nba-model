@@ -2,32 +2,20 @@
   "sport": "nba",
   "date": "2013-04-12",
   "expected_games": 14,
-  "matched_games": 12,
-  "unmatched_games": [
-    [
-      "detroit_pistons",
-      "charlotte_hornets",
-      113.0,
-      93.0
-    ],
-    [
-      "new_orleans_pelicans",
-      "los_angeles_clippers",
-      93.0,
-      96.0
-    ]
-  ],
-  "cached_games": 12,
-  "complete_efficiency_games": 11,
-  "complete_statistics_games": 11,
-  "incomplete_statistics_games": 1,
+  "matched_games": 14,
+  "unmatched_games": [],
+  "cached_games": 14,
+  "complete_efficiency_games": 12,
+  "complete_statistics_games": 12,
+  "incomplete_statistics_games": 2,
   "diagnostics": {
-    "new_verified_games": 12,
+    "statistics_retried": 1,
+    "scoreboard_events": 14,
+    "new_verified_games": 2,
     "missing_efficiency": 1,
-    "incomplete_statistics": 1,
-    "unrelated_or_unmatched_event": 6,
-    "already_cached": 2
+    "incomplete_statistics": 1
   },
+  "rejected_events": [],
   "games": [
     {
       "event_id": "400278896",
@@ -50,6 +38,29 @@
       "available_boxscore_keys": {
         "4": [],
         "28": []
+      }
+    },
+    {
+      "event_id": "400278903",
+      "teams": [
+        "new_orleans_pelicans",
+        "los_angeles_clippers"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "los_angeles_clippers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "12": [],
+        "3": []
       }
     }
   ]

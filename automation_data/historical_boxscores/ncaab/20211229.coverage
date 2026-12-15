@@ -1,1 +1,692 @@
-{"malformed_events": 0, "expected_pairs": 32, "matched_pairs": 28, "unmatched_pairs": [["elon_college", "northeastern"], ["merrimack", "st_francis_ny"], ["st_francis_pa", "wagner"], ["texas_am", "cent_arkansas"]]}
+{
+  "sport": "ncaab",
+  "date": "2021-12-29",
+  "expected_games": 32,
+  "matched_games": 28,
+  "unmatched_games": [
+    [
+      "elon_college",
+      "northeastern",
+      79.0,
+      62.0
+    ],
+    [
+      "merrimack",
+      "st_francis_ny",
+      74.0,
+      64.0
+    ],
+    [
+      "st_francis_pa",
+      "wagner",
+      64.0,
+      72.0
+    ],
+    [
+      "texas_am",
+      "cent_arkansas",
+      85.0,
+      59.0
+    ]
+  ],
+  "cached_games": 28,
+  "complete_efficiency_games": 28,
+  "complete_statistics_games": 28,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 267,
+    "unrelated_or_unmatched_event": 54,
+    "skipped_events": 79,
+    "already_cached": 78
+  },
+  "rejected_events": [
+    {
+      "event_id": "401369224",
+      "teams": [
+        "Jacksonville Dolphins",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        98.0,
+        45.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401398970",
+      "teams": [
+        "Youngstown State Penguins",
+        "Defiance Yellow Jackets"
+      ],
+      "scores": [
+        96.0,
+        56.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401370994",
+      "teams": [
+        "Stony Brook Seawolves",
+        "Farmingdale State Rams"
+      ],
+      "scores": [
+        87.0,
+        57.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401396730",
+      "teams": [
+        "Indiana State Sycamores",
+        "Midway Eagles"
+      ],
+      "scores": [
+        107.0,
+        51.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401376557",
+      "teams": [
+        "Lehigh Mountain Hawks",
+        "Eastern Eagles"
+      ],
+      "scores": [
+        70.0,
+        63.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401370883",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Wagner Seahawks"
+      ],
+      "scores": [
+        64.0,
+        72.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401370856",
+      "teams": [
+        "Mount St. Mary's Mountaineers",
+        "Fairleigh Dickinson Knights"
+      ],
+      "scores": [
+        0.0,
+        2.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401370847",
+      "teams": [
+        "Merrimack Warriors",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        74.0,
+        64.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401365407",
+      "teams": [
+        "Elon Phoenix",
+        "Northeastern Huskies"
+      ],
+      "scores": [
+        79.0,
+        62.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401374303",
+      "teams": [
+        "St. Thomas Tommies",
+        "North Central (MN) Rams"
+      ],
+      "scores": [
+        97.0,
+        45.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401369225",
+      "teams": [
+        "Texas A&M Aggies",
+        "Central Arkansas Bears"
+      ],
+      "scores": [
+        85.0,
+        59.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401371305",
+      "teams": [
+        "BYU Cougars",
+        "Westminster (UT) Griffins"
+      ],
+      "scores": [
+        65.0,
+        53.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401369224",
+      "teams": [
+        "Jacksonville Dolphins",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        98.0,
+        45.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401398970",
+      "teams": [
+        "Youngstown State Penguins",
+        "Defiance Yellow Jackets"
+      ],
+      "scores": [
+        96.0,
+        56.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401370994",
+      "teams": [
+        "Stony Brook Seawolves",
+        "Farmingdale State Rams"
+      ],
+      "scores": [
+        87.0,
+        57.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401396730",
+      "teams": [
+        "Indiana State Sycamores",
+        "Midway Eagles"
+      ],
+      "scores": [
+        107.0,
+        51.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401376557",
+      "teams": [
+        "Lehigh Mountain Hawks",
+        "Eastern Eagles"
+      ],
+      "scores": [
+        70.0,
+        63.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401370883",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Wagner Seahawks"
+      ],
+      "scores": [
+        64.0,
+        72.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401370856",
+      "teams": [
+        "Mount St. Mary's Mountaineers",
+        "Fairleigh Dickinson Knights"
+      ],
+      "scores": [
+        0.0,
+        2.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401370847",
+      "teams": [
+        "Merrimack Warriors",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        74.0,
+        64.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401365407",
+      "teams": [
+        "Elon Phoenix",
+        "Northeastern Huskies"
+      ],
+      "scores": [
+        79.0,
+        62.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401374303",
+      "teams": [
+        "St. Thomas Tommies",
+        "North Central (MN) Rams"
+      ],
+      "scores": [
+        97.0,
+        45.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401369225",
+      "teams": [
+        "Texas A&M Aggies",
+        "Central Arkansas Bears"
+      ],
+      "scores": [
+        85.0,
+        59.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401371305",
+      "teams": [
+        "BYU Cougars",
+        "Westminster (UT) Griffins"
+      ],
+      "scores": [
+        65.0,
+        53.0
+      ],
+      "search_day": "20211229"
+    },
+    {
+      "event_id": "401369222",
+      "teams": [
+        "Jacksonville State Gamecocks",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        123.0,
+        59.0
+      ],
+      "search_day": "20211228"
+    },
+    {
+      "event_id": "401372278",
+      "teams": [
+        "Drake Bulldogs",
+        "Mount Marty Lancers"
+      ],
+      "scores": [
+        82.0,
+        53.0
+      ],
+      "search_day": "20211228"
+    },
+    {
+      "event_id": "401371176",
+      "teams": [
+        "San Francisco Dons",
+        "Academy of Art Urban Knights"
+      ],
+      "scores": [
+        111.0,
+        78.0
+      ],
+      "search_day": "20211228"
+    },
+    {
+      "event_id": "401397837",
+      "teams": [
+        "California Baptist Lancers",
+        "La Verne Leopards"
+      ],
+      "scores": [
+        96.0,
+        41.0
+      ],
+      "search_day": "20211228"
+    },
+    {
+      "event_id": "401371636",
+      "teams": [
+        "McNeese Cowboys",
+        "Ecclesia Royals"
+      ],
+      "scores": [
+        115.0,
+        66.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401372331",
+      "teams": [
+        "Missouri State Bears",
+        "Evangel Crusaders"
+      ],
+      "scores": [
+        103.0,
+        56.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401385924",
+      "teams": [
+        "Stetson Hatters",
+        "Point Skyhawks"
+      ],
+      "scores": [
+        77.0,
+        65.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401372993",
+      "teams": [
+        "Presbyterian Blue Hose",
+        "Truett McConnell Bears"
+      ],
+      "scores": [
+        91.0,
+        49.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401369227",
+      "teams": [
+        "Kennesaw State Owls",
+        "Toccoa Falls Eagles"
+      ],
+      "scores": [
+        108.0,
+        51.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401381756",
+      "teams": [
+        "Lipscomb Bisons",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        66.0,
+        63.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401367426",
+      "teams": [
+        "UT Arlington Mavericks",
+        "South Alabama Jaguars"
+      ],
+      "scores": [
+        89.0,
+        87.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401371448",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Tarleton State Texans"
+      ],
+      "scores": [
+        69.0,
+        83.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401372416",
+      "teams": [
+        "Portland State Vikings",
+        "Eastern Washington Eagles"
+      ],
+      "scores": [
+        58.0,
+        63.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401365407",
+      "teams": [
+        "Elon Phoenix",
+        "Northeastern Huskies"
+      ],
+      "scores": [
+        79.0,
+        62.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401369225",
+      "teams": [
+        "Texas A&M Aggies",
+        "Central Arkansas Bears"
+      ],
+      "scores": [
+        85.0,
+        59.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401370883",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Wagner Seahawks"
+      ],
+      "scores": [
+        64.0,
+        72.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401370847",
+      "teams": [
+        "Merrimack Warriors",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        74.0,
+        64.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401369222",
+      "teams": [
+        "Jacksonville State Gamecocks",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        123.0,
+        59.0
+      ],
+      "search_day": "20211228"
+    },
+    {
+      "event_id": "401372278",
+      "teams": [
+        "Drake Bulldogs",
+        "Mount Marty Lancers"
+      ],
+      "scores": [
+        82.0,
+        53.0
+      ],
+      "search_day": "20211228"
+    },
+    {
+      "event_id": "401371176",
+      "teams": [
+        "San Francisco Dons",
+        "Academy of Art Urban Knights"
+      ],
+      "scores": [
+        111.0,
+        78.0
+      ],
+      "search_day": "20211228"
+    },
+    {
+      "event_id": "401397837",
+      "teams": [
+        "California Baptist Lancers",
+        "La Verne Leopards"
+      ],
+      "scores": [
+        96.0,
+        41.0
+      ],
+      "search_day": "20211228"
+    },
+    {
+      "event_id": "401371636",
+      "teams": [
+        "McNeese Cowboys",
+        "Ecclesia Royals"
+      ],
+      "scores": [
+        115.0,
+        66.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401372331",
+      "teams": [
+        "Missouri State Bears",
+        "Evangel Crusaders"
+      ],
+      "scores": [
+        103.0,
+        56.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401385924",
+      "teams": [
+        "Stetson Hatters",
+        "Point Skyhawks"
+      ],
+      "scores": [
+        77.0,
+        65.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401372993",
+      "teams": [
+        "Presbyterian Blue Hose",
+        "Truett McConnell Bears"
+      ],
+      "scores": [
+        91.0,
+        49.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401369227",
+      "teams": [
+        "Kennesaw State Owls",
+        "Toccoa Falls Eagles"
+      ],
+      "scores": [
+        108.0,
+        51.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401381756",
+      "teams": [
+        "Lipscomb Bisons",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        66.0,
+        63.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401367426",
+      "teams": [
+        "UT Arlington Mavericks",
+        "South Alabama Jaguars"
+      ],
+      "scores": [
+        89.0,
+        87.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401371448",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Tarleton State Texans"
+      ],
+      "scores": [
+        69.0,
+        83.0
+      ],
+      "search_day": "20211230"
+    },
+    {
+      "event_id": "401372416",
+      "teams": [
+        "Portland State Vikings",
+        "Eastern Washington Eagles"
+      ],
+      "scores": [
+        58.0,
+        63.0
+      ],
+      "search_day": "20211230"
+    }
+  ]
+}

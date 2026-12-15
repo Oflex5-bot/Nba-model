@@ -1,1 +1,529 @@
-{"malformed_events": 0, "expected_pairs": 24, "matched_pairs": 19, "unmatched_pairs": [["charlotte_u", "md_e_shore"], ["colorado", "prairie_view_am"], ["georgia_state", "tx_arlington"], ["north_carolina_state", "auburn"], ["washington_state", "florida_am"]]}
+{
+  "sport": "ncaab",
+  "date": "2019-12-19",
+  "expected_games": 24,
+  "matched_games": 19,
+  "unmatched_games": [
+    [
+      "charlotte_u",
+      "md_e_shore",
+      66.0,
+      44.0
+    ],
+    [
+      "colorado",
+      "prairie_view_am",
+      83.0,
+      64.0
+    ],
+    [
+      "georgia_state",
+      "tx_arlington",
+      83.0,
+      77.0
+    ],
+    [
+      "north_carolina_state",
+      "auburn",
+      78.0,
+      71.0
+    ],
+    [
+      "washington_state",
+      "florida_am",
+      87.0,
+      73.0
+    ]
+  ],
+  "cached_games": 19,
+  "complete_efficiency_games": 19,
+  "complete_statistics_games": 19,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 225,
+    "unrelated_or_unmatched_event": 40,
+    "already_cached": 146
+  },
+  "rejected_events": [
+    {
+      "event_id": "401171429",
+      "teams": [
+        "Gardner-Webb Runnin' Bulldogs",
+        "Bob Jones Bruins"
+      ],
+      "scores": [
+        94.0,
+        70.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401175978",
+      "teams": [
+        "Rice Owls",
+        "St. Thomas (TX) Celts"
+      ],
+      "scores": [
+        103.0,
+        70.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401176059",
+      "teams": [
+        "Florida International Panthers",
+        "Florida Memorial Lions"
+      ],
+      "scores": [
+        99.0,
+        74.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401175899",
+      "teams": [
+        "Florida Atlantic Owls",
+        "Tampa Spartans"
+      ],
+      "scores": [
+        84.0,
+        35.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401175770",
+      "teams": [
+        "Charlotte 49ers",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        66.0,
+        44.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401174754",
+      "teams": [
+        "Georgia State Panthers",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        83.0,
+        77.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401172838",
+      "teams": [
+        "Lafayette Leopards",
+        "Widener Pride"
+      ],
+      "scores": [
+        96.0,
+        56.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401177961",
+      "teams": [
+        "Western Illinois Leathernecks",
+        "Holy Family Tigers"
+      ],
+      "scores": [
+        91.0,
+        64.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401170633",
+      "teams": [
+        "Colorado Buffaloes",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        83.0,
+        64.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401170634",
+      "teams": [
+        "Washington State Cougars",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        87.0,
+        73.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401171429",
+      "teams": [
+        "Gardner-Webb Runnin' Bulldogs",
+        "Bob Jones Bruins"
+      ],
+      "scores": [
+        94.0,
+        70.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401175978",
+      "teams": [
+        "Rice Owls",
+        "St. Thomas (TX) Celts"
+      ],
+      "scores": [
+        103.0,
+        70.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401176059",
+      "teams": [
+        "Florida International Panthers",
+        "Florida Memorial Lions"
+      ],
+      "scores": [
+        99.0,
+        74.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401175899",
+      "teams": [
+        "Florida Atlantic Owls",
+        "Tampa Spartans"
+      ],
+      "scores": [
+        84.0,
+        35.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401175770",
+      "teams": [
+        "Charlotte 49ers",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        66.0,
+        44.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401174754",
+      "teams": [
+        "Georgia State Panthers",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        83.0,
+        77.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401172838",
+      "teams": [
+        "Lafayette Leopards",
+        "Widener Pride"
+      ],
+      "scores": [
+        96.0,
+        56.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401177961",
+      "teams": [
+        "Western Illinois Leathernecks",
+        "Holy Family Tigers"
+      ],
+      "scores": [
+        91.0,
+        64.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401170633",
+      "teams": [
+        "Colorado Buffaloes",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        83.0,
+        64.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401170634",
+      "teams": [
+        "Washington State Cougars",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        87.0,
+        73.0
+      ],
+      "search_day": "20191219"
+    },
+    {
+      "event_id": "401182455",
+      "teams": [
+        "San Diego State Aztecs",
+        "San Diego Christian Hawks"
+      ],
+      "scores": [
+        92.0,
+        48.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401175756",
+      "teams": [
+        "Howard Bison",
+        "Regent Royals"
+      ],
+      "scores": [
+        105.0,
+        47.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401172621",
+      "teams": [
+        "Western Michigan Broncos",
+        "Aquinas Saints"
+      ],
+      "scores": [
+        84.0,
+        61.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401173002",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        96.0,
+        68.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401172515",
+      "teams": [
+        "Green Bay Phoenix",
+        "Concordia Chicago Cougars"
+      ],
+      "scores": [
+        126.0,
+        64.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401173024",
+      "teams": [
+        "McNeese Cowboys",
+        "Paul Quinn Tigers"
+      ],
+      "scores": [
+        109.0,
+        67.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401176183",
+      "teams": [
+        "Alcorn State Braves",
+        "Ecclesia Royals"
+      ],
+      "scores": [
+        122.0,
+        71.0
+      ],
+      "search_day": "20191220"
+    },
+    {
+      "event_id": "401170424",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "North Alabama Lions"
+      ],
+      "scores": [
+        92.0,
+        80.0
+      ],
+      "search_day": "20191220"
+    },
+    {
+      "event_id": "401174754",
+      "teams": [
+        "Georgia State Panthers",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        83.0,
+        77.0
+      ],
+      "search_day": "20191220"
+    },
+    {
+      "event_id": "401175770",
+      "teams": [
+        "Charlotte 49ers",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        66.0,
+        44.0
+      ],
+      "search_day": "20191220"
+    },
+    {
+      "event_id": "401170634",
+      "teams": [
+        "Washington State Cougars",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        87.0,
+        73.0
+      ],
+      "search_day": "20191220"
+    },
+    {
+      "event_id": "401170633",
+      "teams": [
+        "Colorado Buffaloes",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        83.0,
+        64.0
+      ],
+      "search_day": "20191220"
+    },
+    {
+      "event_id": "401182455",
+      "teams": [
+        "San Diego State Aztecs",
+        "San Diego Christian Hawks"
+      ],
+      "scores": [
+        92.0,
+        48.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401175756",
+      "teams": [
+        "Howard Bison",
+        "Regent Royals"
+      ],
+      "scores": [
+        105.0,
+        47.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401172621",
+      "teams": [
+        "Western Michigan Broncos",
+        "Aquinas Saints"
+      ],
+      "scores": [
+        84.0,
+        61.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401173002",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        96.0,
+        68.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401172515",
+      "teams": [
+        "Green Bay Phoenix",
+        "Concordia Chicago Cougars"
+      ],
+      "scores": [
+        126.0,
+        64.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401173024",
+      "teams": [
+        "McNeese Cowboys",
+        "Paul Quinn Tigers"
+      ],
+      "scores": [
+        109.0,
+        67.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401176183",
+      "teams": [
+        "Alcorn State Braves",
+        "Ecclesia Royals"
+      ],
+      "scores": [
+        122.0,
+        71.0
+      ],
+      "search_day": "20191220"
+    },
+    {
+      "event_id": "401170424",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "North Alabama Lions"
+      ],
+      "scores": [
+        92.0,
+        80.0
+      ],
+      "search_day": "20191220"
+    }
+  ]
+}

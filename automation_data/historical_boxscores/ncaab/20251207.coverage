@@ -1,1 +1,769 @@
-{"malformed_events": 0, "expected_pairs": 39, "matched_pairs": 36, "unmatched_pairs": [["radford", "st_francis_(pa)"], ["sf_austin", "ul_monroe"], ["ut-rio_grande", "austin_peay"]]}
+{
+  "sport": "ncaab",
+  "date": "2025-12-07",
+  "expected_games": 39,
+  "matched_games": 36,
+  "unmatched_games": [
+    [
+      "radford",
+      "st_francis_(pa)",
+      89.0,
+      56.0
+    ],
+    [
+      "sf_austin",
+      "ul_monroe",
+      96.0,
+      76.0
+    ],
+    [
+      "ut-rio_grande",
+      "austin_peay",
+      63.0,
+      50.0
+    ]
+  ],
+  "cached_games": 36,
+  "complete_efficiency_games": 36,
+  "complete_statistics_games": 36,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 345,
+    "unrelated_or_unmatched_event": 61,
+    "already_cached": 212
+  },
+  "rejected_events": [
+    {
+      "event_id": "401826816",
+      "teams": [
+        "Army Black Knights",
+        "Gallaudet Bison"
+      ],
+      "scores": [
+        111.0,
+        53.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401830122",
+      "teams": [
+        "UT Rio Grande Valley Vaqueros",
+        "Austin Peay Governors"
+      ],
+      "scores": [
+        63.0,
+        50.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401824892",
+      "teams": [
+        "East Tennessee State Buccaneers",
+        "Tusculum Pioneers"
+      ],
+      "scores": [
+        78.0,
+        62.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401823490",
+      "teams": [
+        "Mercer Bears",
+        "Oglethorpe Stormy Petrels"
+      ],
+      "scores": [
+        100.0,
+        50.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401820214",
+      "teams": [
+        "Mercyhurst Lakers",
+        "Bethany (WV) Bison"
+      ],
+      "scores": [
+        80.0,
+        51.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401812385",
+      "teams": [
+        "Radford Highlanders",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        89.0,
+        56.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401829449",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        96.0,
+        76.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401826902",
+      "teams": [
+        "Louisiana Tech Bulldogs",
+        "Ecclesia Royals"
+      ],
+      "scores": [
+        89.0,
+        37.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401828298",
+      "teams": [
+        "Campbell Fighting Camels",
+        "Virginia Lynchburg Dragons"
+      ],
+      "scores": [
+        149.0,
+        62.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401823423",
+      "teams": [
+        "Bowling Green Falcons",
+        "Aquinas Saints"
+      ],
+      "scores": [
+        131.0,
+        50.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401828312",
+      "teams": [
+        "Jacksonville State Gamecocks",
+        "Auburn Montgomery Senators"
+      ],
+      "scores": [
+        66.0,
+        39.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401827000",
+      "teams": [
+        "Tarleton State Texans",
+        "Cameron Aggies"
+      ],
+      "scores": [
+        93.0,
+        63.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401830122",
+      "teams": [
+        "UT Rio Grande Valley Vaqueros",
+        "Austin Peay Governors"
+      ],
+      "scores": [
+        63.0,
+        50.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401829449",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        96.0,
+        76.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401812385",
+      "teams": [
+        "Radford Highlanders",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        89.0,
+        56.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401826816",
+      "teams": [
+        "Army Black Knights",
+        "Gallaudet Bison"
+      ],
+      "scores": [
+        111.0,
+        53.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401830122",
+      "teams": [
+        "UT Rio Grande Valley Vaqueros",
+        "Austin Peay Governors"
+      ],
+      "scores": [
+        63.0,
+        50.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401824892",
+      "teams": [
+        "East Tennessee State Buccaneers",
+        "Tusculum Pioneers"
+      ],
+      "scores": [
+        78.0,
+        62.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401823490",
+      "teams": [
+        "Mercer Bears",
+        "Oglethorpe Stormy Petrels"
+      ],
+      "scores": [
+        100.0,
+        50.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401820214",
+      "teams": [
+        "Mercyhurst Lakers",
+        "Bethany (WV) Bison"
+      ],
+      "scores": [
+        80.0,
+        51.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401812385",
+      "teams": [
+        "Radford Highlanders",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        89.0,
+        56.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401829449",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        96.0,
+        76.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401826902",
+      "teams": [
+        "Louisiana Tech Bulldogs",
+        "Ecclesia Royals"
+      ],
+      "scores": [
+        89.0,
+        37.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401828298",
+      "teams": [
+        "Campbell Fighting Camels",
+        "Virginia Lynchburg Dragons"
+      ],
+      "scores": [
+        149.0,
+        62.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401823423",
+      "teams": [
+        "Bowling Green Falcons",
+        "Aquinas Saints"
+      ],
+      "scores": [
+        131.0,
+        50.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401828312",
+      "teams": [
+        "Jacksonville State Gamecocks",
+        "Auburn Montgomery Senators"
+      ],
+      "scores": [
+        66.0,
+        39.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401827000",
+      "teams": [
+        "Tarleton State Texans",
+        "Cameron Aggies"
+      ],
+      "scores": [
+        93.0,
+        63.0
+      ],
+      "search_day": "20251207"
+    },
+    {
+      "event_id": "401831529",
+      "teams": [
+        "Wagner Seahawks",
+        "Bryant & Stratton-Albany Bobcats"
+      ],
+      "scores": [
+        92.0,
+        36.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401830634",
+      "teams": [
+        "Western Illinois Leathernecks",
+        "Hannibal LaGrange Trojans"
+      ],
+      "scores": [
+        78.0,
+        47.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401829405",
+      "teams": [
+        "Colgate Raiders",
+        "St. John Fisher Cardinals"
+      ],
+      "scores": [
+        94.0,
+        50.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401817508",
+      "teams": [
+        "IU Indianapolis Jaguars",
+        "Youngstown State Penguins"
+      ],
+      "scores": [
+        55.0,
+        78.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401822336",
+      "teams": [
+        "Valparaiso Beacons",
+        "Calumet St. Joseph Crimson Wave"
+      ],
+      "scores": [
+        98.0,
+        58.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401828546",
+      "teams": [
+        "Eastern Kentucky Colonels",
+        "IU East IU EAST"
+      ],
+      "scores": [
+        122.0,
+        67.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401827528",
+      "teams": [
+        "North Carolina Central Eagles",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        54.0,
+        69.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401827043",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Champion Christian Tigers"
+      ],
+      "scores": [
+        124.0,
+        62.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401823017",
+      "teams": [
+        "Kent State Golden Flashes",
+        "Roberts Wesleyan Redhawks"
+      ],
+      "scores": [
+        111.0,
+        68.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401827211",
+      "teams": [
+        "Troy Trojans",
+        "LaGrange Panthers"
+      ],
+      "scores": [
+        101.0,
+        47.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401818555",
+      "teams": [
+        "Brown Bears",
+        "Elms Blazers"
+      ],
+      "scores": [
+        115.0,
+        34.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401831242",
+      "teams": [
+        "Florida A&M Rattlers",
+        "Florida Memorial Lions"
+      ],
+      "scores": [
+        60.0,
+        58.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401830238",
+      "teams": [
+        "Howard Bison",
+        "Bowie State Bulldogs"
+      ],
+      "scores": [
+        85.0,
+        69.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401809154",
+      "teams": [
+        "Cal Poly Mustangs",
+        "UC Riverside Highlanders"
+      ],
+      "scores": [
+        84.0,
+        88.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401825593",
+      "teams": [
+        "North Dakota State Bison",
+        "Northern Arizona Lumberjacks"
+      ],
+      "scores": [
+        69.0,
+        68.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401828342",
+      "teams": [
+        "Kennesaw State Owls",
+        "Southern Wesleyan Warriors"
+      ],
+      "scores": [
+        121.0,
+        66.0
+      ],
+      "search_day": "20251208"
+    },
+    {
+      "event_id": "401820846",
+      "teams": [
+        "Charleston Southern Buccaneers",
+        "South Carolina State Bulldogs"
+      ],
+      "scores": [
+        84.0,
+        44.0
+      ],
+      "search_day": "20251208"
+    },
+    {
+      "event_id": "401831529",
+      "teams": [
+        "Wagner Seahawks",
+        "Bryant & Stratton-Albany Bobcats"
+      ],
+      "scores": [
+        92.0,
+        36.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401830634",
+      "teams": [
+        "Western Illinois Leathernecks",
+        "Hannibal LaGrange Trojans"
+      ],
+      "scores": [
+        78.0,
+        47.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401829405",
+      "teams": [
+        "Colgate Raiders",
+        "St. John Fisher Cardinals"
+      ],
+      "scores": [
+        94.0,
+        50.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401817508",
+      "teams": [
+        "IU Indianapolis Jaguars",
+        "Youngstown State Penguins"
+      ],
+      "scores": [
+        55.0,
+        78.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401822336",
+      "teams": [
+        "Valparaiso Beacons",
+        "Calumet St. Joseph Crimson Wave"
+      ],
+      "scores": [
+        98.0,
+        58.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401828546",
+      "teams": [
+        "Eastern Kentucky Colonels",
+        "IU East IU EAST"
+      ],
+      "scores": [
+        122.0,
+        67.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401827528",
+      "teams": [
+        "North Carolina Central Eagles",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        54.0,
+        69.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401827043",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Champion Christian Tigers"
+      ],
+      "scores": [
+        124.0,
+        62.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401823017",
+      "teams": [
+        "Kent State Golden Flashes",
+        "Roberts Wesleyan Redhawks"
+      ],
+      "scores": [
+        111.0,
+        68.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401827211",
+      "teams": [
+        "Troy Trojans",
+        "LaGrange Panthers"
+      ],
+      "scores": [
+        101.0,
+        47.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401818555",
+      "teams": [
+        "Brown Bears",
+        "Elms Blazers"
+      ],
+      "scores": [
+        115.0,
+        34.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401831242",
+      "teams": [
+        "Florida A&M Rattlers",
+        "Florida Memorial Lions"
+      ],
+      "scores": [
+        60.0,
+        58.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401830238",
+      "teams": [
+        "Howard Bison",
+        "Bowie State Bulldogs"
+      ],
+      "scores": [
+        85.0,
+        69.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401809154",
+      "teams": [
+        "Cal Poly Mustangs",
+        "UC Riverside Highlanders"
+      ],
+      "scores": [
+        84.0,
+        88.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401825593",
+      "teams": [
+        "North Dakota State Bison",
+        "Northern Arizona Lumberjacks"
+      ],
+      "scores": [
+        69.0,
+        68.0
+      ],
+      "search_day": "20251206"
+    },
+    {
+      "event_id": "401828342",
+      "teams": [
+        "Kennesaw State Owls",
+        "Southern Wesleyan Warriors"
+      ],
+      "scores": [
+        121.0,
+        66.0
+      ],
+      "search_day": "20251208"
+    },
+    {
+      "event_id": "401820846",
+      "teams": [
+        "Charleston Southern Buccaneers",
+        "South Carolina State Bulldogs"
+      ],
+      "scores": [
+        84.0,
+        44.0
+      ],
+      "search_day": "20251208"
+    }
+  ]
+}

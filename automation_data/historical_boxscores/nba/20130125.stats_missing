@@ -2,26 +2,20 @@
   "sport": "nba",
   "date": "2013-01-25",
   "expected_games": 10,
-  "matched_games": 9,
-  "unmatched_games": [
-    [
-      "new_orleans_pelicans",
-      "houston_rockets",
-      82.0,
-      100.0
-    ]
-  ],
-  "cached_games": 9,
+  "matched_games": 10,
+  "unmatched_games": [],
+  "cached_games": 10,
   "complete_efficiency_games": 8,
   "complete_statistics_games": 8,
-  "incomplete_statistics_games": 1,
+  "incomplete_statistics_games": 2,
   "diagnostics": {
-    "new_verified_games": 9,
+    "statistics_retried": 1,
+    "scoreboard_events": 10,
+    "new_verified_games": 1,
     "missing_efficiency": 1,
-    "incomplete_statistics": 1,
-    "unrelated_or_unmatched_event": 11,
-    "already_cached": 3
+    "incomplete_statistics": 1
   },
+  "rejected_events": [],
   "games": [
     {
       "event_id": "400278356",
@@ -44,6 +38,29 @@
       "available_boxscore_keys": {
         "9": [],
         "4": []
+      }
+    },
+    {
+      "event_id": "400278358",
+      "teams": [
+        "new_orleans_pelicans",
+        "houston_rockets"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "houston_rockets": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "10": [],
+        "3": []
       }
     }
   ]

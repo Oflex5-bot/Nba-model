@@ -1,0 +1,43 @@
+{
+  "sport": "ncaab",
+  "date": "2013-03-21",
+  "expected_games": 18,
+  "matched_games": 18,
+  "unmatched_games": [],
+  "cached_games": 18,
+  "complete_efficiency_games": 17,
+  "complete_statistics_games": 17,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "scoreboard_events": 18,
+    "new_verified_games": 1,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "rejected_events": [],
+  "games": [
+    {
+      "event_id": "400451754",
+      "teams": [
+        "hawaii",
+        "air_force"
+      ],
+      "missing_fields": {
+        "hawaii": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "air_force": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2005": [],
+        "62": []
+      }
+    }
+  ]
+}

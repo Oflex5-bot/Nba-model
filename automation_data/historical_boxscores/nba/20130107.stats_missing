@@ -2,26 +2,20 @@
   "sport": "nba",
   "date": "2013-01-07",
   "expected_games": 7,
-  "matched_games": 6,
-  "unmatched_games": [
-    [
-      "new_orleans_pelicans",
-      "san_antonio_spurs",
-      95.0,
-      88.0
-    ]
-  ],
-  "cached_games": 6,
+  "matched_games": 7,
+  "unmatched_games": [],
+  "cached_games": 7,
   "complete_efficiency_games": 5,
   "complete_statistics_games": 5,
-  "incomplete_statistics_games": 1,
+  "incomplete_statistics_games": 2,
   "diagnostics": {
-    "new_verified_games": 6,
+    "statistics_retried": 1,
+    "scoreboard_events": 7,
+    "new_verified_games": 1,
     "missing_efficiency": 1,
-    "incomplete_statistics": 1,
-    "unrelated_or_unmatched_event": 7,
-    "already_cached": 4
+    "incomplete_statistics": 1
   },
+  "rejected_events": [],
   "games": [
     {
       "event_id": "400278226",
@@ -44,6 +38,29 @@
       "available_boxscore_keys": {
         "5": [],
         "4": []
+      }
+    },
+    {
+      "event_id": "400278227",
+      "teams": [
+        "new_orleans_pelicans",
+        "san_antonio_spurs"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "san_antonio_spurs": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "24": [],
+        "3": []
       }
     }
   ]

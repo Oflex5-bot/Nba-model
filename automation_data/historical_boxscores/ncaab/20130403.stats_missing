@@ -1,0 +1,43 @@
+{
+  "sport": "ncaab",
+  "date": "2013-04-03",
+  "expected_games": 1,
+  "matched_games": 1,
+  "unmatched_games": [],
+  "cached_games": 1,
+  "complete_efficiency_games": 0,
+  "complete_statistics_games": 0,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "scoreboard_events": 1,
+    "new_verified_games": 1,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "rejected_events": [],
+  "games": [
+    {
+      "event_id": "330932244",
+      "teams": [
+        "george_mason",
+        "santa_clara"
+      ],
+      "missing_fields": {
+        "george_mason": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "santa_clara": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2541": [],
+        "2244": []
+      }
+    }
+  ]
+}

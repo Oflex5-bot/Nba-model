@@ -1,1 +1,142 @@
-{"malformed_events": 0, "expected_pairs": 23, "matched_pairs": 9, "unmatched_pairs": [["albany", "manhattan"], ["american_u", "buffalo"], ["butler", "delaware"], ["drake", "north_dakota"], ["fairfield", "yale"], ["idaho", "cal_santa_barbara"], ["loyola_marymount", "cs_fullerton"], ["oakland", "bowling_green"], ["oregon_state", "western_illinois"], ["pennsylvania", "quinnipiac"], ["pittsburgh", "wofford"], ["ul_lafayette", "rice"], ["utah_state", "csu_bakersfield"], ["wyoming", "n_dakota_state"]]}
+{
+  "sport": "ncaab",
+  "date": "2012-03-14",
+  "expected_games": 23,
+  "matched_games": 21,
+  "unmatched_games": [
+    [
+      "american_u",
+      "buffalo",
+      61.0,
+      78.0
+    ],
+    [
+      "oregon_state",
+      "western_illinois",
+      80.0,
+      59.0
+    ]
+  ],
+  "cached_games": 21,
+  "complete_efficiency_games": 9,
+  "complete_statistics_games": 9,
+  "incomplete_statistics_games": 12,
+  "diagnostics": {
+    "scoreboard_events": 103,
+    "new_verified_games": 12,
+    "missing_efficiency": 12,
+    "incomplete_statistics": 12,
+    "unrelated_or_unmatched_event": 9,
+    "already_cached": 59
+  },
+  "rejected_events": [
+    {
+      "event_id": "320740044",
+      "teams": [
+        "American University Eagles",
+        "Buffalo Bulls"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20120314"
+    },
+    {
+      "event_id": "320740044",
+      "teams": [
+        "American University Eagles",
+        "Buffalo Bulls"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20120314"
+    },
+    {
+      "event_id": "320740204",
+      "teams": [
+        "Oregon State Beavers",
+        "Western Illinois Leathernecks"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20120314"
+    },
+    {
+      "event_id": "320730264",
+      "teams": [
+        "Washington Huskies",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        82.0,
+        72.0
+      ],
+      "search_day": "20120313"
+    },
+    {
+      "event_id": "320750194",
+      "teams": [
+        "Ohio State Buckeyes",
+        "Loyola Maryland Greyhounds"
+      ],
+      "scores": [
+        78.0,
+        59.0
+      ],
+      "search_day": "20120315"
+    },
+    {
+      "event_id": "320740204",
+      "teams": [
+        "Oregon State Beavers",
+        "Western Illinois Leathernecks"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20120315"
+    },
+    {
+      "event_id": "320730264",
+      "teams": [
+        "Washington Huskies",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        82.0,
+        72.0
+      ],
+      "search_day": "20120313"
+    },
+    {
+      "event_id": "320750194",
+      "teams": [
+        "Ohio State Buckeyes",
+        "Loyola Maryland Greyhounds"
+      ],
+      "scores": [
+        78.0,
+        59.0
+      ],
+      "search_day": "20120315"
+    },
+    {
+      "event_id": "320752908",
+      "teams": [
+        "South Carolina Upstate Spartans",
+        "Kent State Golden Flashes"
+      ],
+      "scores": [
+        73.0,
+        58.0
+      ],
+      "search_day": "20120315"
+    }
+  ]
+}

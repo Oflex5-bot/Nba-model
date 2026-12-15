@@ -1,1 +1,566 @@
-{"malformed_events": 0, "expected_pairs": 31, "matched_pairs": 26, "unmatched_pairs": [["drexel", "quinnipiac"], ["elon_college", "canisius"], ["oklahoma_state", "nebraska"], ["tulsa", "dayton"], ["west_virginia", "rhode_island"]]}
+{
+  "sport": "ncaab",
+  "date": "2018-12-16",
+  "expected_games": 31,
+  "matched_games": 30,
+  "unmatched_games": [
+    [
+      "elon_college",
+      "canisius",
+      91.0,
+      92.0
+    ]
+  ],
+  "cached_games": 30,
+  "complete_efficiency_games": 30,
+  "complete_statistics_games": 30,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 301,
+    "new_verified_games": 4,
+    "unrelated_or_unmatched_event": 45,
+    "already_cached": 196
+  },
+  "rejected_events": [
+    {
+      "event_id": "401088526",
+      "teams": [
+        "Winthrop Eagles",
+        "Hiwassee Tigers"
+      ],
+      "scores": [
+        109.0,
+        66.0
+      ],
+      "search_day": "20181216"
+    },
+    {
+      "event_id": "401085902",
+      "teams": [
+        "Elon Phoenix",
+        "Canisius Golden Griffins"
+      ],
+      "scores": [
+        91.0,
+        92.0
+      ],
+      "search_day": "20181216"
+    },
+    {
+      "event_id": "401088400",
+      "teams": [
+        "Bowling Green Falcons",
+        "Findlay Oilers"
+      ],
+      "scores": [
+        82.0,
+        57.0
+      ],
+      "search_day": "20181216"
+    },
+    {
+      "event_id": "401085891",
+      "teams": [
+        "William & Mary Tribe",
+        "William Peace Pacers"
+      ],
+      "scores": [
+        106.0,
+        89.0
+      ],
+      "search_day": "20181216"
+    },
+    {
+      "event_id": "401089921",
+      "teams": [
+        "Milwaukee Panthers",
+        "Wisconsin Lutheran Warriors"
+      ],
+      "scores": [
+        87.0,
+        64.0
+      ],
+      "search_day": "20181216"
+    },
+    {
+      "event_id": "401087281",
+      "teams": [
+        "UC Davis Aggies",
+        "Jessup Warriors"
+      ],
+      "scores": [
+        83.0,
+        65.0
+      ],
+      "search_day": "20181216"
+    },
+    {
+      "event_id": "401085902",
+      "teams": [
+        "Elon Phoenix",
+        "Canisius Golden Griffins"
+      ],
+      "scores": [
+        91.0,
+        92.0
+      ],
+      "search_day": "20181216"
+    },
+    {
+      "event_id": "401088526",
+      "teams": [
+        "Winthrop Eagles",
+        "Hiwassee Tigers"
+      ],
+      "scores": [
+        109.0,
+        66.0
+      ],
+      "search_day": "20181216"
+    },
+    {
+      "event_id": "401085902",
+      "teams": [
+        "Elon Phoenix",
+        "Canisius Golden Griffins"
+      ],
+      "scores": [
+        91.0,
+        92.0
+      ],
+      "search_day": "20181216"
+    },
+    {
+      "event_id": "401088400",
+      "teams": [
+        "Bowling Green Falcons",
+        "Findlay Oilers"
+      ],
+      "scores": [
+        82.0,
+        57.0
+      ],
+      "search_day": "20181216"
+    },
+    {
+      "event_id": "401085891",
+      "teams": [
+        "William & Mary Tribe",
+        "William Peace Pacers"
+      ],
+      "scores": [
+        106.0,
+        89.0
+      ],
+      "search_day": "20181216"
+    },
+    {
+      "event_id": "401089921",
+      "teams": [
+        "Milwaukee Panthers",
+        "Wisconsin Lutheran Warriors"
+      ],
+      "scores": [
+        87.0,
+        64.0
+      ],
+      "search_day": "20181216"
+    },
+    {
+      "event_id": "401087281",
+      "teams": [
+        "UC Davis Aggies",
+        "Jessup Warriors"
+      ],
+      "scores": [
+        83.0,
+        65.0
+      ],
+      "search_day": "20181216"
+    },
+    {
+      "event_id": "401088258",
+      "teams": [
+        "Presbyterian Blue Hose",
+        "Trinity College of Jacksonville Eagles"
+      ],
+      "scores": [
+        87.0,
+        44.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401086712",
+      "teams": [
+        "Liberty Flames",
+        "Kentucky Christian Knights"
+      ],
+      "scores": [
+        96.0,
+        55.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401082809",
+      "teams": [
+        "Pittsburgh Panthers",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        78.0,
+        43.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401087985",
+      "teams": [
+        "UL Monroe Warhawks",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        74.0,
+        58.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401089721",
+      "teams": [
+        "Mount St. Mary's Mountaineers",
+        "Wilson Phoenix"
+      ],
+      "scores": [
+        74.0,
+        59.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401086063",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Saint Peter's Peacocks"
+      ],
+      "scores": [
+        56.0,
+        53.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401086788",
+      "teams": [
+        "North Florida Ospreys",
+        "Charleston Southern Buccaneers"
+      ],
+      "scores": [
+        68.0,
+        61.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401088256",
+      "teams": [
+        "Hampton Pirates",
+        "Saint Leo Monarchs"
+      ],
+      "scores": [
+        72.0,
+        60.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401090239",
+      "teams": [
+        "UT Martin Skyhawks",
+        "Brescia Bearcats"
+      ],
+      "scores": [
+        108.0,
+        79.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401083793",
+      "teams": [
+        "Oregon State Beavers",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        64.0,
+        67.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401090280",
+      "teams": [
+        "Morgan State Bears",
+        "Wilmington (DE) Wildcats"
+      ],
+      "scores": [
+        85.0,
+        78.0
+      ],
+      "search_day": "20181217"
+    },
+    {
+      "event_id": "401088261",
+      "teams": [
+        "High Point Panthers",
+        "North Carolina Wesleyan Battling Bishops"
+      ],
+      "scores": [
+        90.0,
+        85.0
+      ],
+      "search_day": "20181217"
+    },
+    {
+      "event_id": "401088800",
+      "teams": [
+        "Samford Bulldogs",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        85.0,
+        61.0
+      ],
+      "search_day": "20181217"
+    },
+    {
+      "event_id": "401086734",
+      "teams": [
+        "Lipscomb Bisons",
+        "Covenant Fighting Scots"
+      ],
+      "scores": [
+        119.0,
+        48.0
+      ],
+      "search_day": "20181217"
+    },
+    {
+      "event_id": "401090315",
+      "teams": [
+        "UTSA Roadrunners",
+        "Bethany (KS) BETHANY (KS)"
+      ],
+      "scores": [
+        101.0,
+        77.0
+      ],
+      "search_day": "20181217"
+    },
+    {
+      "event_id": "401087171",
+      "teams": [
+        "Utah Utes",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        93.0,
+        64.0
+      ],
+      "search_day": "20181217"
+    },
+    {
+      "event_id": "401088258",
+      "teams": [
+        "Presbyterian Blue Hose",
+        "Trinity College of Jacksonville Eagles"
+      ],
+      "scores": [
+        87.0,
+        44.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401086712",
+      "teams": [
+        "Liberty Flames",
+        "Kentucky Christian Knights"
+      ],
+      "scores": [
+        96.0,
+        55.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401082809",
+      "teams": [
+        "Pittsburgh Panthers",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        78.0,
+        43.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401087985",
+      "teams": [
+        "UL Monroe Warhawks",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        74.0,
+        58.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401089721",
+      "teams": [
+        "Mount St. Mary's Mountaineers",
+        "Wilson Phoenix"
+      ],
+      "scores": [
+        74.0,
+        59.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401086063",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Saint Peter's Peacocks"
+      ],
+      "scores": [
+        56.0,
+        53.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401086788",
+      "teams": [
+        "North Florida Ospreys",
+        "Charleston Southern Buccaneers"
+      ],
+      "scores": [
+        68.0,
+        61.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401088256",
+      "teams": [
+        "Hampton Pirates",
+        "Saint Leo Monarchs"
+      ],
+      "scores": [
+        72.0,
+        60.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401090239",
+      "teams": [
+        "UT Martin Skyhawks",
+        "Brescia Bearcats"
+      ],
+      "scores": [
+        108.0,
+        79.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401083793",
+      "teams": [
+        "Oregon State Beavers",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        64.0,
+        67.0
+      ],
+      "search_day": "20181215"
+    },
+    {
+      "event_id": "401090280",
+      "teams": [
+        "Morgan State Bears",
+        "Wilmington (DE) Wildcats"
+      ],
+      "scores": [
+        85.0,
+        78.0
+      ],
+      "search_day": "20181217"
+    },
+    {
+      "event_id": "401088261",
+      "teams": [
+        "High Point Panthers",
+        "North Carolina Wesleyan Battling Bishops"
+      ],
+      "scores": [
+        90.0,
+        85.0
+      ],
+      "search_day": "20181217"
+    },
+    {
+      "event_id": "401088800",
+      "teams": [
+        "Samford Bulldogs",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        85.0,
+        61.0
+      ],
+      "search_day": "20181217"
+    },
+    {
+      "event_id": "401086734",
+      "teams": [
+        "Lipscomb Bisons",
+        "Covenant Fighting Scots"
+      ],
+      "scores": [
+        119.0,
+        48.0
+      ],
+      "search_day": "20181217"
+    },
+    {
+      "event_id": "401090315",
+      "teams": [
+        "UTSA Roadrunners",
+        "Bethany (KS) BETHANY (KS)"
+      ],
+      "scores": [
+        101.0,
+        77.0
+      ],
+      "search_day": "20181217"
+    },
+    {
+      "event_id": "401087171",
+      "teams": [
+        "Utah Utes",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        93.0,
+        64.0
+      ],
+      "search_day": "20181217"
+    }
+  ]
+}

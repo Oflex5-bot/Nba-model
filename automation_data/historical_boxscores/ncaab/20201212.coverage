@@ -1,1 +1,932 @@
-{"malformed_events": 0, "expected_pairs": 53, "matched_pairs": 49, "unmatched_pairs": [["denver", "dixie_state"], ["oklahoma", "florida_am"], ["tcu", "texas_am"], ["ul_monroe", "sf_austin"]]}
+{
+  "sport": "ncaab",
+  "date": "2020-12-12",
+  "expected_games": 53,
+  "matched_games": 49,
+  "unmatched_games": [
+    [
+      "denver",
+      "dixie_state",
+      70.0,
+      73.0
+    ],
+    [
+      "oklahoma",
+      "florida_am",
+      85.0,
+      54.0
+    ],
+    [
+      "tcu",
+      "texas_am",
+      73.0,
+      55.0
+    ],
+    [
+      "ul_monroe",
+      "sf_austin",
+      66.0,
+      55.0
+    ]
+  ],
+  "cached_games": 49,
+  "complete_efficiency_games": 49,
+  "complete_statistics_games": 49,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 323,
+    "unrelated_or_unmatched_event": 74,
+    "skipped_events": 47,
+    "already_cached": 104
+  },
+  "rejected_events": [
+    {
+      "event_id": "401269113",
+      "teams": [
+        "Florida Atlantic Owls",
+        "Florida Memorial Lions"
+      ],
+      "scores": [
+        112.0,
+        49.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401269074",
+      "teams": [
+        "Liberty Flames",
+        "Columbia International Rams"
+      ],
+      "scores": [
+        73.0,
+        26.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401269133",
+      "teams": [
+        "Idaho State Bengals",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        87.0,
+        48.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401268849",
+      "teams": [
+        "Akron Zips",
+        "Cedarville Yellow Jackets"
+      ],
+      "scores": [
+        97.0,
+        49.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401266779",
+      "teams": [
+        "Chattanooga Mocs",
+        "North Georgia Saints"
+      ],
+      "scores": [
+        81.0,
+        63.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401262410",
+      "teams": [
+        "Kennesaw State Owls",
+        "Dalton State Roadrunners"
+      ],
+      "scores": [
+        72.0,
+        62.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401262082",
+      "teams": [
+        "Furman Paladins",
+        "Flagler Saints"
+      ],
+      "scores": [
+        86.0,
+        61.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401261440",
+      "teams": [
+        "Abilene Christian Wildcats",
+        "McMurry War Hawks"
+      ],
+      "scores": [
+        83.0,
+        46.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401253912",
+      "teams": [
+        "TCU Horned Frogs",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        73.0,
+        55.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401269135",
+      "teams": [
+        "Oral Roberts Golden Eagles",
+        "Southwestern Christian U Eagles"
+      ],
+      "scores": [
+        111.0,
+        58.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401255764",
+      "teams": [
+        "Denver Pioneers",
+        "Utah Tech Trailblazers"
+      ],
+      "scores": [
+        70.0,
+        73.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401269136",
+      "teams": [
+        "Montana Grizzlies",
+        "Yellowstone Christian College Centurions"
+      ],
+      "scores": [
+        102.0,
+        42.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401269062",
+      "teams": [
+        "Colorado State Rams",
+        "CSU Pueblo Thunderwolves"
+      ],
+      "scores": [
+        89.0,
+        77.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401266671",
+      "teams": [
+        "Eastern Kentucky Colonels",
+        "Transylvania Pioneers"
+      ],
+      "scores": [
+        81.0,
+        60.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401264542",
+      "teams": [
+        "Coastal Carolina Chanticleers",
+        "Greensboro Pride"
+      ],
+      "scores": [
+        103.0,
+        45.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401261734",
+      "teams": [
+        "Northwestern State Demons",
+        "Champion Christian Tigers"
+      ],
+      "scores": [
+        77.0,
+        44.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401260963",
+      "teams": [
+        "Texas State Bobcats",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        58.0,
+        61.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401259051",
+      "teams": [
+        "Middle Tennessee Blue Raiders",
+        "Covenant Fighting Scots"
+      ],
+      "scores": [
+        76.0,
+        57.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401257074",
+      "teams": [
+        "UL Monroe Warhawks",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        66.0,
+        55.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401254062",
+      "teams": [
+        "Oklahoma Sooners",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        85.0,
+        54.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401268802",
+      "teams": [
+        "California Baptist Lancers",
+        "Fresno Pacific Sunbirds"
+      ],
+      "scores": [
+        110.0,
+        71.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401268237",
+      "teams": [
+        "McNeese Cowboys",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        96.0,
+        53.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401254062",
+      "teams": [
+        "Oklahoma Sooners",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        85.0,
+        54.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401255764",
+      "teams": [
+        "Denver Pioneers",
+        "Utah Tech Trailblazers"
+      ],
+      "scores": [
+        70.0,
+        73.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401257074",
+      "teams": [
+        "UL Monroe Warhawks",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        66.0,
+        55.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401253912",
+      "teams": [
+        "TCU Horned Frogs",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        73.0,
+        55.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401269113",
+      "teams": [
+        "Florida Atlantic Owls",
+        "Florida Memorial Lions"
+      ],
+      "scores": [
+        112.0,
+        49.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401269074",
+      "teams": [
+        "Liberty Flames",
+        "Columbia International Rams"
+      ],
+      "scores": [
+        73.0,
+        26.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401269133",
+      "teams": [
+        "Idaho State Bengals",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        87.0,
+        48.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401268849",
+      "teams": [
+        "Akron Zips",
+        "Cedarville Yellow Jackets"
+      ],
+      "scores": [
+        97.0,
+        49.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401266779",
+      "teams": [
+        "Chattanooga Mocs",
+        "North Georgia Saints"
+      ],
+      "scores": [
+        81.0,
+        63.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401262410",
+      "teams": [
+        "Kennesaw State Owls",
+        "Dalton State Roadrunners"
+      ],
+      "scores": [
+        72.0,
+        62.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401262082",
+      "teams": [
+        "Furman Paladins",
+        "Flagler Saints"
+      ],
+      "scores": [
+        86.0,
+        61.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401261440",
+      "teams": [
+        "Abilene Christian Wildcats",
+        "McMurry War Hawks"
+      ],
+      "scores": [
+        83.0,
+        46.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401253912",
+      "teams": [
+        "TCU Horned Frogs",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        73.0,
+        55.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401269135",
+      "teams": [
+        "Oral Roberts Golden Eagles",
+        "Southwestern Christian U Eagles"
+      ],
+      "scores": [
+        111.0,
+        58.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401255764",
+      "teams": [
+        "Denver Pioneers",
+        "Utah Tech Trailblazers"
+      ],
+      "scores": [
+        70.0,
+        73.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401269136",
+      "teams": [
+        "Montana Grizzlies",
+        "Yellowstone Christian College Centurions"
+      ],
+      "scores": [
+        102.0,
+        42.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401269062",
+      "teams": [
+        "Colorado State Rams",
+        "CSU Pueblo Thunderwolves"
+      ],
+      "scores": [
+        89.0,
+        77.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401266671",
+      "teams": [
+        "Eastern Kentucky Colonels",
+        "Transylvania Pioneers"
+      ],
+      "scores": [
+        81.0,
+        60.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401264542",
+      "teams": [
+        "Coastal Carolina Chanticleers",
+        "Greensboro Pride"
+      ],
+      "scores": [
+        103.0,
+        45.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401261734",
+      "teams": [
+        "Northwestern State Demons",
+        "Champion Christian Tigers"
+      ],
+      "scores": [
+        77.0,
+        44.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401260963",
+      "teams": [
+        "Texas State Bobcats",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        58.0,
+        61.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401259051",
+      "teams": [
+        "Middle Tennessee Blue Raiders",
+        "Covenant Fighting Scots"
+      ],
+      "scores": [
+        76.0,
+        57.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401257074",
+      "teams": [
+        "UL Monroe Warhawks",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        66.0,
+        55.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401254062",
+      "teams": [
+        "Oklahoma Sooners",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        85.0,
+        54.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401268802",
+      "teams": [
+        "California Baptist Lancers",
+        "Fresno Pacific Sunbirds"
+      ],
+      "scores": [
+        110.0,
+        71.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401268237",
+      "teams": [
+        "McNeese Cowboys",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        96.0,
+        53.0
+      ],
+      "search_day": "20201212"
+    },
+    {
+      "event_id": "401268642",
+      "teams": [
+        "Eastern Washington Eagles",
+        "College of Idaho Yotes"
+      ],
+      "scores": [
+        80.0,
+        56.0
+      ],
+      "search_day": "20201211"
+    },
+    {
+      "event_id": "401266896",
+      "teams": [
+        "Miami (OH) RedHawks",
+        "Mount St Joseph Lions"
+      ],
+      "scores": [
+        79.0,
+        64.0
+      ],
+      "search_day": "20201211"
+    },
+    {
+      "event_id": "401268836",
+      "teams": [
+        "Texas Southern Tigers",
+        "LeTourneau Yellow Jackets"
+      ],
+      "scores": [
+        103.0,
+        60.0
+      ],
+      "search_day": "20201211"
+    },
+    {
+      "event_id": "401261716",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Hardin Simmons Cowboys"
+      ],
+      "scores": [
+        91.0,
+        66.0
+      ],
+      "search_day": "20201211"
+    },
+    {
+      "event_id": "401261451",
+      "teams": [
+        "Houston Christian Huskies",
+        "Champion Christian Tigers"
+      ],
+      "scores": [
+        93.0,
+        60.0
+      ],
+      "search_day": "20201211"
+    },
+    {
+      "event_id": "401268835",
+      "teams": [
+        "Northern Colorado Bears",
+        "Regis University REGIS UNIVERSITY"
+      ],
+      "scores": [
+        83.0,
+        58.0
+      ],
+      "search_day": "20201211"
+    },
+    {
+      "event_id": "401258892",
+      "teams": [
+        "Arkansas State Red Wolves",
+        "Central Baptist Mustangs"
+      ],
+      "scores": [
+        81.0,
+        69.0
+      ],
+      "search_day": "20201211"
+    },
+    {
+      "event_id": "401268803",
+      "teams": [
+        "Hawai'i Rainbow Warriors",
+        "Hawai\u02bbi Pacific Sea Warriors"
+      ],
+      "scores": [
+        83.0,
+        50.0
+      ],
+      "search_day": "20201211"
+    },
+    {
+      "event_id": "401268994",
+      "teams": [
+        "UNC Asheville Bulldogs",
+        "High Point Panthers"
+      ],
+      "scores": [
+        90.0,
+        84.0
+      ],
+      "search_day": "20201213"
+    },
+    {
+      "event_id": "401268853",
+      "teams": [
+        "Troy Trojans",
+        "Central Baptist Mustangs"
+      ],
+      "scores": [
+        61.0,
+        44.0
+      ],
+      "search_day": "20201213"
+    },
+    {
+      "event_id": "401268589",
+      "teams": [
+        "Montana State Bobcats",
+        "Yellowstone Christian College Centurions"
+      ],
+      "scores": [
+        114.0,
+        74.0
+      ],
+      "search_day": "20201213"
+    },
+    {
+      "event_id": "401269313",
+      "teams": [
+        "Cal State Fullerton Titans",
+        "San Diego Christian Hawks"
+      ],
+      "scores": [
+        94.0,
+        70.0
+      ],
+      "search_day": "20201213"
+    },
+    {
+      "event_id": "401259581",
+      "teams": [
+        "Seattle U Redhawks",
+        "Northwest University Eagles"
+      ],
+      "scores": [
+        89.0,
+        40.0
+      ],
+      "search_day": "20201213"
+    },
+    {
+      "event_id": "401268642",
+      "teams": [
+        "Eastern Washington Eagles",
+        "College of Idaho Yotes"
+      ],
+      "scores": [
+        80.0,
+        56.0
+      ],
+      "search_day": "20201211"
+    },
+    {
+      "event_id": "401266896",
+      "teams": [
+        "Miami (OH) RedHawks",
+        "Mount St Joseph Lions"
+      ],
+      "scores": [
+        79.0,
+        64.0
+      ],
+      "search_day": "20201211"
+    },
+    {
+      "event_id": "401268836",
+      "teams": [
+        "Texas Southern Tigers",
+        "LeTourneau Yellow Jackets"
+      ],
+      "scores": [
+        103.0,
+        60.0
+      ],
+      "search_day": "20201211"
+    },
+    {
+      "event_id": "401261716",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Hardin Simmons Cowboys"
+      ],
+      "scores": [
+        91.0,
+        66.0
+      ],
+      "search_day": "20201211"
+    },
+    {
+      "event_id": "401261451",
+      "teams": [
+        "Houston Christian Huskies",
+        "Champion Christian Tigers"
+      ],
+      "scores": [
+        93.0,
+        60.0
+      ],
+      "search_day": "20201211"
+    },
+    {
+      "event_id": "401268835",
+      "teams": [
+        "Northern Colorado Bears",
+        "Regis University REGIS UNIVERSITY"
+      ],
+      "scores": [
+        83.0,
+        58.0
+      ],
+      "search_day": "20201211"
+    },
+    {
+      "event_id": "401258892",
+      "teams": [
+        "Arkansas State Red Wolves",
+        "Central Baptist Mustangs"
+      ],
+      "scores": [
+        81.0,
+        69.0
+      ],
+      "search_day": "20201211"
+    },
+    {
+      "event_id": "401268803",
+      "teams": [
+        "Hawai'i Rainbow Warriors",
+        "Hawai\u02bbi Pacific Sea Warriors"
+      ],
+      "scores": [
+        83.0,
+        50.0
+      ],
+      "search_day": "20201211"
+    },
+    {
+      "event_id": "401268994",
+      "teams": [
+        "UNC Asheville Bulldogs",
+        "High Point Panthers"
+      ],
+      "scores": [
+        90.0,
+        84.0
+      ],
+      "search_day": "20201213"
+    },
+    {
+      "event_id": "401268853",
+      "teams": [
+        "Troy Trojans",
+        "Central Baptist Mustangs"
+      ],
+      "scores": [
+        61.0,
+        44.0
+      ],
+      "search_day": "20201213"
+    },
+    {
+      "event_id": "401268589",
+      "teams": [
+        "Montana State Bobcats",
+        "Yellowstone Christian College Centurions"
+      ],
+      "scores": [
+        114.0,
+        74.0
+      ],
+      "search_day": "20201213"
+    },
+    {
+      "event_id": "401269313",
+      "teams": [
+        "Cal State Fullerton Titans",
+        "San Diego Christian Hawks"
+      ],
+      "scores": [
+        94.0,
+        70.0
+      ],
+      "search_day": "20201213"
+    },
+    {
+      "event_id": "401259581",
+      "teams": [
+        "Seattle U Redhawks",
+        "Northwest University Eagles"
+      ],
+      "scores": [
+        89.0,
+        40.0
+      ],
+      "search_day": "20201213"
+    }
+  ]
+}

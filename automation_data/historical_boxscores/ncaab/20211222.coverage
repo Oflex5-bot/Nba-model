@@ -1,1 +1,627 @@
-{"malformed_events": 0, "expected_pairs": 59, "matched_pairs": 54, "unmatched_pairs": [["denver", "st_thomas___minn"], ["southern_utah", "dixie_state"], ["st_francis_pa", "robert_morris"], ["texas_tech", "e_washington"], ["wichita_state", "prairie_view_am"]]}
+{
+  "sport": "ncaab",
+  "date": "2021-12-22",
+  "expected_games": 59,
+  "matched_games": 56,
+  "unmatched_games": [
+    [
+      "southern_utah",
+      "dixie_state",
+      87.0,
+      59.0
+    ],
+    [
+      "st_francis_pa",
+      "robert_morris",
+      67.0,
+      75.0
+    ],
+    [
+      "wichita_state",
+      "prairie_view_am",
+      102.0,
+      66.0
+    ]
+  ],
+  "cached_games": 56,
+  "complete_efficiency_games": 56,
+  "complete_statistics_games": 56,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 313,
+    "new_verified_games": 2,
+    "unrelated_or_unmatched_event": 49,
+    "skipped_events": 48,
+    "already_cached": 104
+  },
+  "rejected_events": [
+    {
+      "event_id": "401396268",
+      "teams": [
+        "Davidson Wildcats",
+        "Johnson & Wales-Charlotte JOHNSON & WALES-CHARLOTTE"
+      ],
+      "scores": [
+        106.0,
+        64.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401385923",
+      "teams": [
+        "Stetson Hatters",
+        "Piedmont Lions"
+      ],
+      "scores": [
+        97.0,
+        53.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401384954",
+      "teams": [
+        "Cal State Northridge Matadors",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        80.0,
+        82.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401383809",
+      "teams": [
+        "Louisiana Tech Bulldogs",
+        "Crowley's Ridge Pioneers"
+      ],
+      "scores": [
+        99.0,
+        56.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401378832",
+      "teams": [
+        "Seattle U Redhawks",
+        "Northwest University Eagles"
+      ],
+      "scores": [
+        100.0,
+        68.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401373382",
+      "teams": [
+        "Lafayette Leopards",
+        "Gwynedd Mercy Griffins"
+      ],
+      "scores": [
+        87.0,
+        66.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401372645",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Robert Morris Colonials"
+      ],
+      "scores": [
+        67.0,
+        75.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401371958",
+      "teams": [
+        "Wichita State Shockers",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        102.0,
+        66.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401373839",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Howard Payne Yellow Jackets"
+      ],
+      "scores": [
+        95.0,
+        46.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401372533",
+      "teams": [
+        "Montana State Bobcats",
+        "Nelson Lions"
+      ],
+      "scores": [
+        124.0,
+        73.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401371442",
+      "teams": [
+        "Southern Utah Thunderbirds",
+        "Utah Tech Trailblazers"
+      ],
+      "scores": [
+        87.0,
+        59.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401396268",
+      "teams": [
+        "Davidson Wildcats",
+        "Johnson & Wales-Charlotte JOHNSON & WALES-CHARLOTTE"
+      ],
+      "scores": [
+        106.0,
+        64.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401385923",
+      "teams": [
+        "Stetson Hatters",
+        "Piedmont Lions"
+      ],
+      "scores": [
+        97.0,
+        53.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401384954",
+      "teams": [
+        "Cal State Northridge Matadors",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        80.0,
+        82.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401383809",
+      "teams": [
+        "Louisiana Tech Bulldogs",
+        "Crowley's Ridge Pioneers"
+      ],
+      "scores": [
+        99.0,
+        56.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401378832",
+      "teams": [
+        "Seattle U Redhawks",
+        "Northwest University Eagles"
+      ],
+      "scores": [
+        100.0,
+        68.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401373382",
+      "teams": [
+        "Lafayette Leopards",
+        "Gwynedd Mercy Griffins"
+      ],
+      "scores": [
+        87.0,
+        66.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401372645",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Robert Morris Colonials"
+      ],
+      "scores": [
+        67.0,
+        75.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401371958",
+      "teams": [
+        "Wichita State Shockers",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        102.0,
+        66.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401373839",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Howard Payne Yellow Jackets"
+      ],
+      "scores": [
+        95.0,
+        46.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401372533",
+      "teams": [
+        "Montana State Bobcats",
+        "Nelson Lions"
+      ],
+      "scores": [
+        124.0,
+        73.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401371442",
+      "teams": [
+        "Southern Utah Thunderbirds",
+        "Utah Tech Trailblazers"
+      ],
+      "scores": [
+        87.0,
+        59.0
+      ],
+      "search_day": "20211222"
+    },
+    {
+      "event_id": "401386916",
+      "teams": [
+        "Bowling Green Falcons",
+        "Carlow Celtics"
+      ],
+      "scores": [
+        129.0,
+        50.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401381712",
+      "teams": [
+        "Tennessee State Tigers",
+        "Campbellsville (HB) Pioneers"
+      ],
+      "scores": [
+        108.0,
+        66.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401386031",
+      "teams": [
+        "Miami (OH) RedHawks",
+        "Spalding Pelicans"
+      ],
+      "scores": [
+        80.0,
+        56.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401373817",
+      "teams": [
+        "Arkansas State Red Wolves",
+        "Lyon Scots"
+      ],
+      "scores": [
+        88.0,
+        66.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401372986",
+      "teams": [
+        "North Carolina A&T Aggies",
+        "Mid Atlantic Christian Mustangs"
+      ],
+      "scores": [
+        88.0,
+        63.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401371632",
+      "teams": [
+        "Texas A&M Aggies",
+        "Northwestern State Demons"
+      ],
+      "scores": [
+        80.0,
+        61.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401386370",
+      "teams": [
+        "UNC Asheville Bulldogs",
+        "Milligan Buffaloes"
+      ],
+      "scores": [
+        114.0,
+        54.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401373774",
+      "teams": [
+        "Princeton Tigers",
+        "Kean Cougars"
+      ],
+      "scores": [
+        100.0,
+        59.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401371831",
+      "teams": [
+        "Arkansas Razorbacks",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        81.0,
+        55.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401372592",
+      "teams": [
+        "Northern Colorado Bears",
+        "Northern New Mexico Eagles"
+      ],
+      "scores": [
+        90.0,
+        54.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401373029",
+      "teams": [
+        "Milwaukee Panthers",
+        "Saint Xavier Cougars"
+      ],
+      "scores": [
+        74.0,
+        52.0
+      ],
+      "search_day": "20211223"
+    },
+    {
+      "event_id": "401371303",
+      "teams": [
+        "Pepperdine Waves",
+        "Westmont Warriors"
+      ],
+      "scores": [
+        96.0,
+        69.0
+      ],
+      "search_day": "20211223"
+    },
+    {
+      "event_id": "401372645",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Robert Morris Colonials"
+      ],
+      "scores": [
+        67.0,
+        75.0
+      ],
+      "search_day": "20211223"
+    },
+    {
+      "event_id": "401371442",
+      "teams": [
+        "Southern Utah Thunderbirds",
+        "Utah Tech Trailblazers"
+      ],
+      "scores": [
+        87.0,
+        59.0
+      ],
+      "search_day": "20211223"
+    },
+    {
+      "event_id": "401371958",
+      "teams": [
+        "Wichita State Shockers",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        102.0,
+        66.0
+      ],
+      "search_day": "20211223"
+    },
+    {
+      "event_id": "401386916",
+      "teams": [
+        "Bowling Green Falcons",
+        "Carlow Celtics"
+      ],
+      "scores": [
+        129.0,
+        50.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401381712",
+      "teams": [
+        "Tennessee State Tigers",
+        "Campbellsville (HB) Pioneers"
+      ],
+      "scores": [
+        108.0,
+        66.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401386031",
+      "teams": [
+        "Miami (OH) RedHawks",
+        "Spalding Pelicans"
+      ],
+      "scores": [
+        80.0,
+        56.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401373817",
+      "teams": [
+        "Arkansas State Red Wolves",
+        "Lyon Scots"
+      ],
+      "scores": [
+        88.0,
+        66.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401372986",
+      "teams": [
+        "North Carolina A&T Aggies",
+        "Mid Atlantic Christian Mustangs"
+      ],
+      "scores": [
+        88.0,
+        63.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401371632",
+      "teams": [
+        "Texas A&M Aggies",
+        "Northwestern State Demons"
+      ],
+      "scores": [
+        80.0,
+        61.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401386370",
+      "teams": [
+        "UNC Asheville Bulldogs",
+        "Milligan Buffaloes"
+      ],
+      "scores": [
+        114.0,
+        54.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401373774",
+      "teams": [
+        "Princeton Tigers",
+        "Kean Cougars"
+      ],
+      "scores": [
+        100.0,
+        59.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401371831",
+      "teams": [
+        "Arkansas Razorbacks",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        81.0,
+        55.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401372592",
+      "teams": [
+        "Northern Colorado Bears",
+        "Northern New Mexico Eagles"
+      ],
+      "scores": [
+        90.0,
+        54.0
+      ],
+      "search_day": "20211221"
+    },
+    {
+      "event_id": "401373029",
+      "teams": [
+        "Milwaukee Panthers",
+        "Saint Xavier Cougars"
+      ],
+      "scores": [
+        74.0,
+        52.0
+      ],
+      "search_day": "20211223"
+    },
+    {
+      "event_id": "401371303",
+      "teams": [
+        "Pepperdine Waves",
+        "Westmont Warriors"
+      ],
+      "scores": [
+        96.0,
+        69.0
+      ],
+      "search_day": "20211223"
+    }
+  ]
+}

@@ -1,1 +1,847 @@
-{"malformed_events": 0, "expected_pairs": 57, "matched_pairs": 55, "unmatched_pairs": [["michigan", "houston_baptist"], ["prairie_view_am", "georgia_state"]]}
+{
+  "sport": "ncaab",
+  "date": "2019-11-22",
+  "expected_games": 57,
+  "matched_games": 55,
+  "unmatched_games": [
+    [
+      "michigan",
+      "houston_baptist",
+      111.0,
+      68.0
+    ],
+    [
+      "prairie_view_am",
+      "georgia_state",
+      74.0,
+      83.0
+    ]
+  ],
+  "cached_games": 55,
+  "complete_efficiency_games": 55,
+  "complete_statistics_games": 55,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 362,
+    "unrelated_or_unmatched_event": 68,
+    "already_cached": 184
+  },
+  "rejected_events": [
+    {
+      "event_id": "401174039",
+      "teams": [
+        "Eastern Illinois Panthers",
+        "St. Francis (IL) Fighting Saints"
+      ],
+      "scores": [
+        87.0,
+        47.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401176431",
+      "teams": [
+        "Merrimack Warriors",
+        "Lesley Lynx"
+      ],
+      "scores": [
+        110.0,
+        16.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401175568",
+      "teams": [
+        "Furman Paladins",
+        "Columbia International Rams"
+      ],
+      "scores": [
+        90.0,
+        45.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401166090",
+      "teams": [
+        "Michigan Wolverines",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        111.0,
+        68.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401175045",
+      "teams": [
+        "Southeast Missouri State Redhawks",
+        "Missouri S&T Miners"
+      ],
+      "scores": [
+        72.0,
+        71.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401174723",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Georgia State Panthers"
+      ],
+      "scores": [
+        74.0,
+        83.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401185793",
+      "teams": [
+        "Jackson State Tigers",
+        "Southern New Orleans Knights"
+      ],
+      "scores": [
+        72.0,
+        53.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401176008",
+      "teams": [
+        "UTSA Roadrunners",
+        "Wiley Wildcats"
+      ],
+      "scores": [
+        90.0,
+        68.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401171611",
+      "teams": [
+        "Long Beach State Beach",
+        "Fresno Pacific Sunbirds"
+      ],
+      "scores": [
+        93.0,
+        62.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401174039",
+      "teams": [
+        "Eastern Illinois Panthers",
+        "St. Francis (IL) Fighting Saints"
+      ],
+      "scores": [
+        87.0,
+        47.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401176431",
+      "teams": [
+        "Merrimack Warriors",
+        "Lesley Lynx"
+      ],
+      "scores": [
+        110.0,
+        16.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401175568",
+      "teams": [
+        "Furman Paladins",
+        "Columbia International Rams"
+      ],
+      "scores": [
+        90.0,
+        45.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401166090",
+      "teams": [
+        "Michigan Wolverines",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        111.0,
+        68.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401175045",
+      "teams": [
+        "Southeast Missouri State Redhawks",
+        "Missouri S&T Miners"
+      ],
+      "scores": [
+        72.0,
+        71.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401174723",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Georgia State Panthers"
+      ],
+      "scores": [
+        74.0,
+        83.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401185793",
+      "teams": [
+        "Jackson State Tigers",
+        "Southern New Orleans Knights"
+      ],
+      "scores": [
+        72.0,
+        53.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401176008",
+      "teams": [
+        "UTSA Roadrunners",
+        "Wiley Wildcats"
+      ],
+      "scores": [
+        90.0,
+        68.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401171611",
+      "teams": [
+        "Long Beach State Beach",
+        "Fresno Pacific Sunbirds"
+      ],
+      "scores": [
+        93.0,
+        62.0
+      ],
+      "search_day": "20191122"
+    },
+    {
+      "event_id": "401170862",
+      "teams": [
+        "Hartford Hawks",
+        "Emerson Lions"
+      ],
+      "scores": [
+        78.0,
+        63.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401172936",
+      "teams": [
+        "Abilene Christian Wildcats",
+        "Champion Christian Tigers"
+      ],
+      "scores": [
+        90.0,
+        58.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401172588",
+      "teams": [
+        "Kent State Golden Flashes",
+        "Concord Mountain Lions"
+      ],
+      "scores": [
+        89.0,
+        59.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401171507",
+      "teams": [
+        "UNC Asheville Bulldogs",
+        "St. Andrews Knights"
+      ],
+      "scores": [
+        105.0,
+        69.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401176181",
+      "teams": [
+        "Alcorn State Braves",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        92.0,
+        56.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401176430",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Medgar Evers Cougars"
+      ],
+      "scores": [
+        122.0,
+        58.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401175833",
+      "teams": [
+        "North Carolina Central Eagles",
+        "Bluefield State Big Blue"
+      ],
+      "scores": [
+        68.0,
+        44.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401174436",
+      "teams": [
+        "UC Riverside Highlanders",
+        "Redlands Bulldogs"
+      ],
+      "scores": [
+        76.0,
+        44.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401173924",
+      "teams": [
+        "Clemson Tigers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        87.0,
+        51.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401172822",
+      "teams": [
+        "Colgate Raiders",
+        "SUNY Cortland Red Dragons"
+      ],
+      "scores": [
+        89.0,
+        50.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401171446",
+      "teams": [
+        "Hampton Pirates",
+        "Regent Royals"
+      ],
+      "scores": [
+        93.0,
+        50.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401169625",
+      "teams": [
+        "Oklahoma Sooners",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        91.0,
+        64.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401168444",
+      "teams": [
+        "Seton Hall Pirates",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        87.0,
+        51.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401176399",
+      "teams": [
+        "Incarnate Word Cardinals",
+        "St. Francis (IL) Fighting Saints"
+      ],
+      "scores": [
+        68.0,
+        44.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401172593",
+      "teams": [
+        "Toledo Rockets",
+        "Northwestern Ohio Racers"
+      ],
+      "scores": [
+        100.0,
+        41.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401172591",
+      "teams": [
+        "Central Michigan Chippewas",
+        "Trinity Christian Trolls"
+      ],
+      "scores": [
+        106.0,
+        60.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401168210",
+      "teams": [
+        "Florida State Seminoles",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        80.0,
+        65.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401166444",
+      "teams": [
+        "High Point Panthers",
+        "Eastern Washington Eagles"
+      ],
+      "scores": [
+        74.0,
+        90.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401171830",
+      "teams": [
+        "Elon Phoenix",
+        "Manhattan Jaspers"
+      ],
+      "scores": [
+        64.0,
+        69.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401171673",
+      "teams": [
+        "UC Santa Barbara Gauchos",
+        "Menlo Oaks"
+      ],
+      "scores": [
+        88.0,
+        69.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401176400",
+      "teams": [
+        "Texas A&M-Corpus Christi Islanders",
+        "St. Thomas (TX) Celts"
+      ],
+      "scores": [
+        69.0,
+        59.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401185839",
+      "teams": [
+        "Central Arkansas Bears",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        72.0,
+        78.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401177969",
+      "teams": [
+        "Western Illinois Leathernecks",
+        "Central Christian Tigers"
+      ],
+      "scores": [
+        113.0,
+        62.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401175434",
+      "teams": [
+        "Idaho Vandals",
+        "Walla Walla Wolves"
+      ],
+      "scores": [
+        100.0,
+        50.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401166090",
+      "teams": [
+        "Michigan Wolverines",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        111.0,
+        68.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401174723",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Georgia State Panthers"
+      ],
+      "scores": [
+        74.0,
+        83.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401170862",
+      "teams": [
+        "Hartford Hawks",
+        "Emerson Lions"
+      ],
+      "scores": [
+        78.0,
+        63.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401172936",
+      "teams": [
+        "Abilene Christian Wildcats",
+        "Champion Christian Tigers"
+      ],
+      "scores": [
+        90.0,
+        58.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401172588",
+      "teams": [
+        "Kent State Golden Flashes",
+        "Concord Mountain Lions"
+      ],
+      "scores": [
+        89.0,
+        59.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401171507",
+      "teams": [
+        "UNC Asheville Bulldogs",
+        "St. Andrews Knights"
+      ],
+      "scores": [
+        105.0,
+        69.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401176181",
+      "teams": [
+        "Alcorn State Braves",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        92.0,
+        56.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401176430",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Medgar Evers Cougars"
+      ],
+      "scores": [
+        122.0,
+        58.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401175833",
+      "teams": [
+        "North Carolina Central Eagles",
+        "Bluefield State Big Blue"
+      ],
+      "scores": [
+        68.0,
+        44.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401174436",
+      "teams": [
+        "UC Riverside Highlanders",
+        "Redlands Bulldogs"
+      ],
+      "scores": [
+        76.0,
+        44.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401173924",
+      "teams": [
+        "Clemson Tigers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        87.0,
+        51.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401172822",
+      "teams": [
+        "Colgate Raiders",
+        "SUNY Cortland Red Dragons"
+      ],
+      "scores": [
+        89.0,
+        50.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401171446",
+      "teams": [
+        "Hampton Pirates",
+        "Regent Royals"
+      ],
+      "scores": [
+        93.0,
+        50.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401169625",
+      "teams": [
+        "Oklahoma Sooners",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        91.0,
+        64.0
+      ],
+      "search_day": "20191121"
+    },
+    {
+      "event_id": "401168444",
+      "teams": [
+        "Seton Hall Pirates",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        87.0,
+        51.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401176399",
+      "teams": [
+        "Incarnate Word Cardinals",
+        "St. Francis (IL) Fighting Saints"
+      ],
+      "scores": [
+        68.0,
+        44.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401172593",
+      "teams": [
+        "Toledo Rockets",
+        "Northwestern Ohio Racers"
+      ],
+      "scores": [
+        100.0,
+        41.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401172591",
+      "teams": [
+        "Central Michigan Chippewas",
+        "Trinity Christian Trolls"
+      ],
+      "scores": [
+        106.0,
+        60.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401168210",
+      "teams": [
+        "Florida State Seminoles",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        80.0,
+        65.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401166444",
+      "teams": [
+        "High Point Panthers",
+        "Eastern Washington Eagles"
+      ],
+      "scores": [
+        74.0,
+        90.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401171830",
+      "teams": [
+        "Elon Phoenix",
+        "Manhattan Jaspers"
+      ],
+      "scores": [
+        64.0,
+        69.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401171673",
+      "teams": [
+        "UC Santa Barbara Gauchos",
+        "Menlo Oaks"
+      ],
+      "scores": [
+        88.0,
+        69.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401176400",
+      "teams": [
+        "Texas A&M-Corpus Christi Islanders",
+        "St. Thomas (TX) Celts"
+      ],
+      "scores": [
+        69.0,
+        59.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401185839",
+      "teams": [
+        "Central Arkansas Bears",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        72.0,
+        78.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401177969",
+      "teams": [
+        "Western Illinois Leathernecks",
+        "Central Christian Tigers"
+      ],
+      "scores": [
+        113.0,
+        62.0
+      ],
+      "search_day": "20191123"
+    },
+    {
+      "event_id": "401175434",
+      "teams": [
+        "Idaho Vandals",
+        "Walla Walla Wolves"
+      ],
+      "scores": [
+        100.0,
+        50.0
+      ],
+      "search_day": "20191123"
+    }
+  ]
+}

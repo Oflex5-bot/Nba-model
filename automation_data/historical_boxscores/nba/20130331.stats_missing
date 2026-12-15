@@ -2,26 +2,20 @@
   "sport": "nba",
   "date": "2013-03-31",
   "expected_games": 5,
-  "matched_games": 4,
-  "unmatched_games": [
-    [
-      "new_orleans_pelicans",
-      "cleveland_cavaliers",
-      112.0,
-      92.0
-    ]
-  ],
-  "cached_games": 4,
+  "matched_games": 5,
+  "unmatched_games": [],
+  "cached_games": 5,
   "complete_efficiency_games": 3,
   "complete_statistics_games": 3,
-  "incomplete_statistics_games": 1,
+  "incomplete_statistics_games": 2,
   "diagnostics": {
-    "new_verified_games": 4,
-    "unrelated_or_unmatched_event": 10,
+    "statistics_retried": 1,
+    "scoreboard_events": 5,
+    "new_verified_games": 1,
     "missing_efficiency": 1,
-    "incomplete_statistics": 1,
-    "already_cached": 9
+    "incomplete_statistics": 1
   },
+  "rejected_events": [],
   "games": [
     {
       "event_id": "400278817",
@@ -44,6 +38,29 @@
       "available_boxscore_keys": {
         "8": [],
         "4": []
+      }
+    },
+    {
+      "event_id": "400278816",
+      "teams": [
+        "new_orleans_pelicans",
+        "cleveland_cavaliers"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "cleveland_cavaliers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "5": [],
+        "3": []
       }
     }
   ]

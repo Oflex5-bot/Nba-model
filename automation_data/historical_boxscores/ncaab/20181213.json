@@ -1,1 +1,347 @@
-[{"id": "401082608", "date": "2018-12-14T01:00Z", "rows": [{"Team": "wisconsin", "offensive_efficiency": 146.03817235396184, "defensive_efficiency": 84.65011286681717, "pace": 69.16, "team_rating": 41.0}, {"Team": "savannah_state", "offensive_efficiency": 84.65011286681717, "defensive_efficiency": 146.03817235396184, "pace": 70.88, "team_rating": -41.0}]}, {"id": "401088052", "date": "2018-12-14T00:00Z", "rows": [{"Team": "dartmouth", "offensive_efficiency": 120.89274643521387, "defensive_efficiency": 106.11735330836454, "pace": 64.52000000000001, "team_rating": 10.0}, {"Team": "boston", "offensive_efficiency": 106.11735330836454, "defensive_efficiency": 120.89274643521387, "pace": 64.08, "team_rating": -10.0}]}, {"id": "401086787", "date": "2018-12-14T00:00Z", "rows": [{"Team": "florida_intl", "offensive_efficiency": 120.96774193548389, "defensive_efficiency": 107.48792270531402, "pace": 84.32, "team_rating": 13.0}, {"Team": "north_florida", "offensive_efficiency": 107.48792270531402, "defensive_efficiency": 120.96774193548389, "pace": 82.8, "team_rating": -13.0}]}, {"id": "401086132", "date": "2018-12-14T00:00Z", "rows": [{"Team": "umkc", "offensive_efficiency": 98.38998211091234, "defensive_efficiency": 104.9908703590992, "pace": 67.08, "team_rating": -3.0}, {"Team": "wisc_milwaukee", "offensive_efficiency": 104.9908703590992, "defensive_efficiency": 98.38998211091234, "pace": 65.72, "team_rating": 3.0}]}, {"id": "401089472", "date": "2018-12-14T00:30Z", "rows": [{"Team": "mcneese_state", "offensive_efficiency": 111.98371146015127, "defensive_efficiency": 89.75868157739846, "pace": 68.75999999999999, "team_rating": 16.0}, {"Team": "n_carolina_cent", "offensive_efficiency": 89.75868157739846, "defensive_efficiency": 111.98371146015127, "pace": 67.96000000000001, "team_rating": -16.0}]}, {"id": "401088799", "date": "2018-12-14T00:30Z", "rows": [{"Team": "samford", "offensive_efficiency": 103.2725321888412, "defensive_efficiency": 93.99477806788512, "pace": 74.56, "team_rating": 5.0}, {"Team": "morehead_state", "offensive_efficiency": 93.99477806788512, "defensive_efficiency": 103.2725321888412, "pace": 76.6, "team_rating": -5.0}]}, {"id": "401084721", "date": "2018-12-14T01:00Z", "rows": [{"Team": "tulsa", "offensive_efficiency": 103.67298578199053, "defensive_efficiency": 81.65487207403375, "pace": 67.52, "team_rating": 10.0}, {"Team": "new_orleans", "offensive_efficiency": 81.65487207403375, "defensive_efficiency": 103.67298578199053, "pace": 73.48, "team_rating": -10.0}]}, {"id": "401086133", "date": "2018-12-14T03:00Z", "rows": [{"Team": "csu_bakersfield", "offensive_efficiency": 118.98173768677366, "defensive_efficiency": 90.07760532150776, "pace": 72.28, "team_rating": 21.0}, {"Team": "lamar", "offensive_efficiency": 90.07760532150776, "defensive_efficiency": 118.98173768677366, "pace": 72.16, "team_rating": -21.0}]}, {"id": "401083773", "date": "2018-12-14T03:00Z", "rows": [{"Team": "santa_clara", "offensive_efficiency": 125.61274509803921, "defensive_efficiency": 84.42776735459663, "pace": 65.28, "team_rating": 28.0}, {"Team": "miss_valley_st", "offensive_efficiency": 84.42776735459663, "defensive_efficiency": 125.61274509803921, "pace": 63.96, "team_rating": -28.0}]}]
+[
+  {
+    "id": "401082608",
+    "date": "2018-12-14T01:00Z",
+    "rows": [
+      {
+        "Team": "wisconsin",
+        "offensive_efficiency": 146.03817235396184,
+        "defensive_efficiency": 84.65011286681717,
+        "pace": 69.16,
+        "team_rating": 41.0
+      },
+      {
+        "Team": "savannah_state",
+        "offensive_efficiency": 84.65011286681717,
+        "defensive_efficiency": 146.03817235396184,
+        "pace": 70.88,
+        "team_rating": -41.0
+      }
+    ]
+  },
+  {
+    "id": "401088052",
+    "date": "2018-12-14T00:00Z",
+    "rows": [
+      {
+        "Team": "dartmouth",
+        "offensive_efficiency": 120.89274643521387,
+        "defensive_efficiency": 106.11735330836454,
+        "pace": 64.52000000000001,
+        "team_rating": 10.0
+      },
+      {
+        "Team": "boston",
+        "offensive_efficiency": 106.11735330836454,
+        "defensive_efficiency": 120.89274643521387,
+        "pace": 64.08,
+        "team_rating": -10.0
+      }
+    ]
+  },
+  {
+    "id": "401086787",
+    "date": "2018-12-14T00:00Z",
+    "rows": [
+      {
+        "Team": "florida_intl",
+        "offensive_efficiency": 120.96774193548389,
+        "defensive_efficiency": 107.48792270531402,
+        "pace": 84.32,
+        "team_rating": 13.0
+      },
+      {
+        "Team": "north_florida",
+        "offensive_efficiency": 107.48792270531402,
+        "defensive_efficiency": 120.96774193548389,
+        "pace": 82.8,
+        "team_rating": -13.0
+      }
+    ]
+  },
+  {
+    "id": "401086132",
+    "date": "2018-12-14T00:00Z",
+    "rows": [
+      {
+        "Team": "umkc",
+        "offensive_efficiency": 98.38998211091234,
+        "defensive_efficiency": 104.9908703590992,
+        "pace": 67.08,
+        "team_rating": -3.0
+      },
+      {
+        "Team": "wisc_milwaukee",
+        "offensive_efficiency": 104.9908703590992,
+        "defensive_efficiency": 98.38998211091234,
+        "pace": 65.72,
+        "team_rating": 3.0
+      }
+    ]
+  },
+  {
+    "id": "401089472",
+    "date": "2018-12-14T00:30Z",
+    "rows": [
+      {
+        "Team": "mcneese_state",
+        "offensive_efficiency": 111.98371146015127,
+        "defensive_efficiency": 89.75868157739846,
+        "pace": 68.75999999999999,
+        "team_rating": 16.0
+      },
+      {
+        "Team": "n_carolina_cent",
+        "offensive_efficiency": 89.75868157739846,
+        "defensive_efficiency": 111.98371146015127,
+        "pace": 67.96000000000001,
+        "team_rating": -16.0
+      }
+    ]
+  },
+  {
+    "id": "401088799",
+    "date": "2018-12-14T00:30Z",
+    "rows": [
+      {
+        "Team": "samford",
+        "offensive_efficiency": 103.2725321888412,
+        "defensive_efficiency": 93.99477806788512,
+        "pace": 74.56,
+        "team_rating": 5.0
+      },
+      {
+        "Team": "morehead_state",
+        "offensive_efficiency": 93.99477806788512,
+        "defensive_efficiency": 103.2725321888412,
+        "pace": 76.6,
+        "team_rating": -5.0
+      }
+    ]
+  },
+  {
+    "id": "401084721",
+    "date": "2018-12-14T01:00Z",
+    "rows": [
+      {
+        "Team": "tulsa",
+        "offensive_efficiency": 103.67298578199053,
+        "defensive_efficiency": 81.65487207403375,
+        "pace": 67.52,
+        "team_rating": 10.0
+      },
+      {
+        "Team": "new_orleans",
+        "offensive_efficiency": 81.65487207403375,
+        "defensive_efficiency": 103.67298578199053,
+        "pace": 73.48,
+        "team_rating": -10.0
+      }
+    ]
+  },
+  {
+    "id": "401086133",
+    "date": "2018-12-14T03:00Z",
+    "rows": [
+      {
+        "Team": "csu_bakersfield",
+        "offensive_efficiency": 118.98173768677366,
+        "defensive_efficiency": 90.07760532150776,
+        "pace": 72.28,
+        "team_rating": 21.0
+      },
+      {
+        "Team": "lamar",
+        "offensive_efficiency": 90.07760532150776,
+        "defensive_efficiency": 118.98173768677366,
+        "pace": 72.16,
+        "team_rating": -21.0
+      }
+    ]
+  },
+  {
+    "id": "401083773",
+    "date": "2018-12-14T03:00Z",
+    "rows": [
+      {
+        "Team": "santa_clara",
+        "offensive_efficiency": 125.61274509803921,
+        "defensive_efficiency": 84.42776735459663,
+        "pace": 65.28,
+        "team_rating": 28.0
+      },
+      {
+        "Team": "miss_valley_st",
+        "offensive_efficiency": 84.42776735459663,
+        "defensive_efficiency": 125.61274509803921,
+        "pace": 63.96,
+        "team_rating": -28.0
+      }
+    ]
+  },
+  {
+    "id": "401083754",
+    "date": "2018-12-14T03:00Z",
+    "scores": [
+      85.0,
+      63.0
+    ],
+    "team_ids": [
+      "2539",
+      "331"
+    ],
+    "rows": [
+      {
+        "Team": "san_francisco",
+        "offensive_efficiency": 129.81062919975565,
+        "defensive_efficiency": 91.35730858468676,
+        "pace": 65.48,
+        "team_rating": 22.0
+      },
+      {
+        "Team": "e_washington",
+        "offensive_efficiency": 91.35730858468676,
+        "defensive_efficiency": 129.81062919975565,
+        "pace": 68.96000000000001,
+        "team_rating": -22.0
+      }
+    ],
+    "verified_match": true,
+    "efficiency_complete": true,
+    "statistics_complete": true,
+    "missing_fields": {
+      "san_francisco": [],
+      "e_washington": []
+    },
+    "available_boxscore_keys": {
+      "331": [
+        "3P%",
+        "3PT",
+        "AST",
+        "Assists",
+        "BLK",
+        "Blocks",
+        "DR",
+        "Defensive Rebounds",
+        "FBPs",
+        "FG",
+        "FG%",
+        "FLAG",
+        "FT",
+        "FT%",
+        "Fast Break Points",
+        "Field Goal %",
+        "Flagrant Fouls",
+        "Fouls",
+        "Free Throw %",
+        "OR",
+        "Offensive Rebounds",
+        "PF",
+        "PIP",
+        "PTS OFF TO",
+        "Points Off Turnovers",
+        "Points in Paint",
+        "REB",
+        "Rebounds",
+        "STL",
+        "Steals",
+        "TECH",
+        "TO",
+        "TTO",
+        "Team Turnovers",
+        "Technical Fouls",
+        "Three Point %",
+        "ToTO",
+        "Total Technical Fouls",
+        "Total Turnovers",
+        "Turnovers",
+        "assists",
+        "blocks",
+        "defensiveRebounds",
+        "fastBreakPoints",
+        "fieldGoalPct",
+        "fieldGoalsMade-fieldGoalsAttempted",
+        "flagrantFouls",
+        "fouls",
+        "freeThrowPct",
+        "freeThrowsMade-freeThrowsAttempted",
+        "offensiveRebounds",
+        "pointsInPaint",
+        "steals",
+        "teamTurnovers",
+        "technicalFouls",
+        "threePointFieldGoalPct",
+        "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+        "totalRebounds",
+        "totalTechnicalFouls",
+        "totalTurnovers",
+        "turnoverPoints",
+        "turnovers"
+      ],
+      "2539": [
+        "3P%",
+        "3PT",
+        "AST",
+        "Assists",
+        "BLK",
+        "Blocks",
+        "DR",
+        "Defensive Rebounds",
+        "FBPs",
+        "FG",
+        "FG%",
+        "FLAG",
+        "FT",
+        "FT%",
+        "Fast Break Points",
+        "Field Goal %",
+        "Flagrant Fouls",
+        "Fouls",
+        "Free Throw %",
+        "OR",
+        "Offensive Rebounds",
+        "PF",
+        "PIP",
+        "PTS OFF TO",
+        "Points Off Turnovers",
+        "Points in Paint",
+        "REB",
+        "Rebounds",
+        "STL",
+        "Steals",
+        "TECH",
+        "TO",
+        "TTO",
+        "Team Turnovers",
+        "Technical Fouls",
+        "Three Point %",
+        "ToTO",
+        "Total Technical Fouls",
+        "Total Turnovers",
+        "Turnovers",
+        "assists",
+        "blocks",
+        "defensiveRebounds",
+        "fastBreakPoints",
+        "fieldGoalPct",
+        "fieldGoalsMade-fieldGoalsAttempted",
+        "flagrantFouls",
+        "fouls",
+        "freeThrowPct",
+        "freeThrowsMade-freeThrowsAttempted",
+        "offensiveRebounds",
+        "pointsInPaint",
+        "steals",
+        "teamTurnovers",
+        "technicalFouls",
+        "threePointFieldGoalPct",
+        "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+        "totalRebounds",
+        "totalTechnicalFouls",
+        "totalTurnovers",
+        "turnoverPoints",
+        "turnovers"
+      ]
+    }
+  }
+]

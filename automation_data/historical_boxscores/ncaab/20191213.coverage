@@ -1,1 +1,523 @@
-{"malformed_events": 0, "expected_pairs": 6, "matched_pairs": 4, "unmatched_pairs": [["gardner-webb", "kennesaw_state"], ["loyola_marymount", "prairie_view_am"]]}
+{
+  "sport": "ncaab",
+  "date": "2019-12-13",
+  "expected_games": 6,
+  "matched_games": 4,
+  "unmatched_games": [
+    [
+      "gardner-webb",
+      "kennesaw_state",
+      81.0,
+      77.0
+    ],
+    [
+      "loyola_marymount",
+      "prairie_view_am",
+      79.0,
+      76.0
+    ]
+  ],
+  "cached_games": 4,
+  "complete_efficiency_games": 4,
+  "complete_statistics_games": 4,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 198,
+    "unrelated_or_unmatched_event": 41,
+    "already_cached": 148
+  },
+  "rejected_events": [
+    {
+      "event_id": "401176133",
+      "teams": [
+        "Wofford Terriers",
+        "North Greenville Trailblazers"
+      ],
+      "scores": [
+        112.0,
+        66.0
+      ],
+      "search_day": "20191213"
+    },
+    {
+      "event_id": "401177960",
+      "teams": [
+        "South Dakota State Jackrabbits",
+        "Nebraska Kearney Lopers"
+      ],
+      "scores": [
+        66.0,
+        53.0
+      ],
+      "search_day": "20191213"
+    },
+    {
+      "event_id": "401166482",
+      "teams": [
+        "Eastern Washington Eagles",
+        "Multnomah Lions"
+      ],
+      "scores": [
+        146.0,
+        89.0
+      ],
+      "search_day": "20191213"
+    },
+    {
+      "event_id": "401175223",
+      "teams": [
+        "Loyola Marymount Lions",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        79.0,
+        76.0
+      ],
+      "search_day": "20191213"
+    },
+    {
+      "event_id": "401170077",
+      "teams": [
+        "Portland Pilots",
+        "Evergreen State Geoducks"
+      ],
+      "scores": [
+        77.0,
+        55.0
+      ],
+      "search_day": "20191213"
+    },
+    {
+      "event_id": "401176133",
+      "teams": [
+        "Wofford Terriers",
+        "North Greenville Trailblazers"
+      ],
+      "scores": [
+        112.0,
+        66.0
+      ],
+      "search_day": "20191213"
+    },
+    {
+      "event_id": "401177960",
+      "teams": [
+        "South Dakota State Jackrabbits",
+        "Nebraska Kearney Lopers"
+      ],
+      "scores": [
+        66.0,
+        53.0
+      ],
+      "search_day": "20191213"
+    },
+    {
+      "event_id": "401166482",
+      "teams": [
+        "Eastern Washington Eagles",
+        "Multnomah Lions"
+      ],
+      "scores": [
+        146.0,
+        89.0
+      ],
+      "search_day": "20191213"
+    },
+    {
+      "event_id": "401175223",
+      "teams": [
+        "Loyola Marymount Lions",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        79.0,
+        76.0
+      ],
+      "search_day": "20191213"
+    },
+    {
+      "event_id": "401170077",
+      "teams": [
+        "Portland Pilots",
+        "Evergreen State Geoducks"
+      ],
+      "scores": [
+        77.0,
+        55.0
+      ],
+      "search_day": "20191213"
+    },
+    {
+      "event_id": "401172940",
+      "teams": [
+        "Abilene Christian Wildcats",
+        "Howard Payne Yellow Jackets"
+      ],
+      "scores": [
+        105.0,
+        36.0
+      ],
+      "search_day": "20191212"
+    },
+    {
+      "event_id": "401166481",
+      "teams": [
+        "Portland State Vikings",
+        "Portland Bible PORTLAND BIBLE"
+      ],
+      "scores": [
+        101.0,
+        48.0
+      ],
+      "search_day": "20191212"
+    },
+    {
+      "event_id": "401189256",
+      "teams": [
+        "Elon Phoenix",
+        "North Carolina Wesleyan Battling Bishops"
+      ],
+      "scores": [
+        91.0,
+        60.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401170414",
+      "teams": [
+        "Jacksonville Dolphins",
+        "Middle Georgia Knights"
+      ],
+      "scores": [
+        93.0,
+        79.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401170413",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "NJIT Highlanders"
+      ],
+      "scores": [
+        73.0,
+        71.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401168251",
+      "teams": [
+        "Miami Hurricanes",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        88.0,
+        74.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401170174",
+      "teams": [
+        "St. Bonaventure Bonnies",
+        "Gannon Golden Knights"
+      ],
+      "scores": [
+        75.0,
+        50.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401177957",
+      "teams": [
+        "South Dakota Coyotes",
+        "Mayville State Comets"
+      ],
+      "scores": [
+        96.0,
+        60.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401176406",
+      "teams": [
+        "LSU New Orleans Privateers",
+        "Williams Baptist Eagles"
+      ],
+      "scores": [
+        103.0,
+        59.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401176224",
+      "teams": [
+        "Grambling Tigers",
+        "Rust Bearcats"
+      ],
+      "scores": [
+        82.0,
+        54.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401174948",
+      "teams": [
+        "Oral Roberts Golden Eagles",
+        "Central Oklahoma Bronchos"
+      ],
+      "scores": [
+        69.0,
+        57.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401173001",
+      "teams": [
+        "Rice Owls",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        96.0,
+        84.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401176041",
+      "teams": [
+        "UAB Blazers",
+        "Montevallo Falcons"
+      ],
+      "scores": [
+        75.0,
+        63.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401173233",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        66.0,
+        59.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401171658",
+      "teams": [
+        "UC Irvine Anteaters",
+        "Pacific Union Pioneers"
+      ],
+      "scores": [
+        120.0,
+        63.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401175223",
+      "teams": [
+        "Loyola Marymount Lions",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        79.0,
+        76.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401172940",
+      "teams": [
+        "Abilene Christian Wildcats",
+        "Howard Payne Yellow Jackets"
+      ],
+      "scores": [
+        105.0,
+        36.0
+      ],
+      "search_day": "20191212"
+    },
+    {
+      "event_id": "401166481",
+      "teams": [
+        "Portland State Vikings",
+        "Portland Bible PORTLAND BIBLE"
+      ],
+      "scores": [
+        101.0,
+        48.0
+      ],
+      "search_day": "20191212"
+    },
+    {
+      "event_id": "401189256",
+      "teams": [
+        "Elon Phoenix",
+        "North Carolina Wesleyan Battling Bishops"
+      ],
+      "scores": [
+        91.0,
+        60.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401170414",
+      "teams": [
+        "Jacksonville Dolphins",
+        "Middle Georgia Knights"
+      ],
+      "scores": [
+        93.0,
+        79.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401170413",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "NJIT Highlanders"
+      ],
+      "scores": [
+        73.0,
+        71.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401168251",
+      "teams": [
+        "Miami Hurricanes",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        88.0,
+        74.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401170174",
+      "teams": [
+        "St. Bonaventure Bonnies",
+        "Gannon Golden Knights"
+      ],
+      "scores": [
+        75.0,
+        50.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401177957",
+      "teams": [
+        "South Dakota Coyotes",
+        "Mayville State Comets"
+      ],
+      "scores": [
+        96.0,
+        60.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401176406",
+      "teams": [
+        "LSU New Orleans Privateers",
+        "Williams Baptist Eagles"
+      ],
+      "scores": [
+        103.0,
+        59.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401176224",
+      "teams": [
+        "Grambling Tigers",
+        "Rust Bearcats"
+      ],
+      "scores": [
+        82.0,
+        54.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401174948",
+      "teams": [
+        "Oral Roberts Golden Eagles",
+        "Central Oklahoma Bronchos"
+      ],
+      "scores": [
+        69.0,
+        57.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401173001",
+      "teams": [
+        "Rice Owls",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        96.0,
+        84.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401176041",
+      "teams": [
+        "UAB Blazers",
+        "Montevallo Falcons"
+      ],
+      "scores": [
+        75.0,
+        63.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401173233",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        66.0,
+        59.0
+      ],
+      "search_day": "20191214"
+    },
+    {
+      "event_id": "401171658",
+      "teams": [
+        "UC Irvine Anteaters",
+        "Pacific Union Pioneers"
+      ],
+      "scores": [
+        120.0,
+        63.0
+      ],
+      "search_day": "20191214"
+    }
+  ]
+}

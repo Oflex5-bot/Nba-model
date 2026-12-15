@@ -2,32 +2,20 @@
   "sport": "nba",
   "date": "2012-12-07",
   "expected_games": 12,
-  "matched_games": 10,
-  "unmatched_games": [
-    [
-      "milwaukee_bucks",
-      "charlotte_hornets",
-      108.0,
-      93.0
-    ],
-    [
-      "new_orleans_pelicans",
-      "memphis_grizzlies",
-      89.0,
-      96.0
-    ]
-  ],
-  "cached_games": 10,
-  "complete_efficiency_games": 9,
-  "complete_statistics_games": 9,
-  "incomplete_statistics_games": 1,
+  "matched_games": 12,
+  "unmatched_games": [],
+  "cached_games": 12,
+  "complete_efficiency_games": 10,
+  "complete_statistics_games": 10,
+  "incomplete_statistics_games": 2,
   "diagnostics": {
-    "new_verified_games": 10,
+    "statistics_retried": 1,
+    "scoreboard_events": 12,
+    "new_verified_games": 2,
     "missing_efficiency": 1,
-    "incomplete_statistics": 1,
-    "unrelated_or_unmatched_event": 12,
-    "already_cached": 2
+    "incomplete_statistics": 1
   },
+  "rejected_events": [],
   "games": [
     {
       "event_id": "400277994",
@@ -50,6 +38,29 @@
       "available_boxscore_keys": {
         "4": [],
         "8": []
+      }
+    },
+    {
+      "event_id": "400277995",
+      "teams": [
+        "new_orleans_pelicans",
+        "memphis_grizzlies"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "memphis_grizzlies": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "29": [],
+        "3": []
       }
     }
   ]

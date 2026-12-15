@@ -1,0 +1,43 @@
+{
+  "sport": "ncaab",
+  "date": "2013-03-25",
+  "expected_games": 8,
+  "matched_games": 8,
+  "unmatched_games": [],
+  "cached_games": 8,
+  "complete_efficiency_games": 7,
+  "complete_statistics_games": 7,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "scoreboard_events": 15,
+    "new_verified_games": 1,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "rejected_events": [],
+  "games": [
+    {
+      "event_id": "330840198",
+      "teams": [
+        "oral_roberts",
+        "cal_irvine"
+      ],
+      "missing_fields": {
+        "oral_roberts": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "cal_irvine": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "300": [],
+        "198": []
+      }
+    }
+  ]
+}

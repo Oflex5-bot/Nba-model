@@ -2,26 +2,20 @@
   "sport": "nba",
   "date": "2013-04-14",
   "expected_games": 8,
-  "matched_games": 7,
-  "unmatched_games": [
-    [
-      "new_orleans_pelicans",
-      "dallas_mavericks",
-      89.0,
-      107.0
-    ]
-  ],
-  "cached_games": 7,
+  "matched_games": 8,
+  "unmatched_games": [],
+  "cached_games": 8,
   "complete_efficiency_games": 6,
   "complete_statistics_games": 6,
-  "incomplete_statistics_games": 1,
+  "incomplete_statistics_games": 2,
   "diagnostics": {
-    "new_verified_games": 7,
+    "statistics_retried": 1,
+    "scoreboard_events": 8,
+    "new_verified_games": 1,
     "missing_efficiency": 1,
-    "incomplete_statistics": 1,
-    "unrelated_or_unmatched_event": 13,
-    "already_cached": 3
+    "incomplete_statistics": 1
   },
+  "rejected_events": [],
   "games": [
     {
       "event_id": "400278914",
@@ -44,6 +38,29 @@
       "available_boxscore_keys": {
         "4": [],
         "14": []
+      }
+    },
+    {
+      "event_id": "400278919",
+      "teams": [
+        "new_orleans_pelicans",
+        "dallas_mavericks"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "dallas_mavericks": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "6": [],
+        "3": []
       }
     }
   ]

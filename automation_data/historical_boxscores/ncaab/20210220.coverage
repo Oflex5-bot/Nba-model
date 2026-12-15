@@ -1,1 +1,519 @@
-{"malformed_events": 0, "expected_pairs": 97, "matched_pairs": 90, "unmatched_pairs": [["dixie_state", "tarleton"], ["florida_am", "n_carolina_at"], ["lehigh", "loyola_md"], ["montana", "e_washington"], ["st_francis_ny", "sacred_heart"], ["wagner", "st_francis_pa"], ["william_and_mary", "elon_college"]]}
+{
+  "sport": "ncaab",
+  "date": "2021-02-20",
+  "expected_games": 97,
+  "matched_games": 92,
+  "unmatched_games": [
+    [
+      "dixie_state",
+      "tarleton",
+      64.0,
+      48.0
+    ],
+    [
+      "florida_am",
+      "n_carolina_at",
+      71.0,
+      57.0
+    ],
+    [
+      "st_francis_ny",
+      "sacred_heart",
+      88.0,
+      76.0
+    ],
+    [
+      "wagner",
+      "st_francis_pa",
+      67.0,
+      52.0
+    ],
+    [
+      "william_and_mary",
+      "elon_college",
+      54.0,
+      75.0
+    ]
+  ],
+  "cached_games": 92,
+  "complete_efficiency_games": 92,
+  "complete_statistics_games": 92,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 398,
+    "unrelated_or_unmatched_event": 39,
+    "new_verified_games": 2,
+    "skipped_events": 57,
+    "already_cached": 118
+  },
+  "rejected_events": [
+    {
+      "event_id": "401302352",
+      "teams": [
+        "Charleston Cougars",
+        "Columbus State Cougars"
+      ],
+      "scores": [
+        86.0,
+        83.0
+      ],
+      "search_day": "20210220"
+    },
+    {
+      "event_id": "401269757",
+      "teams": [
+        "Florida A&M Rattlers",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        71.0,
+        57.0
+      ],
+      "search_day": "20210220"
+    },
+    {
+      "event_id": "401252873",
+      "teams": [
+        "William & Mary Tribe",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        54.0,
+        75.0
+      ],
+      "search_day": "20210220"
+    },
+    {
+      "event_id": "401262237",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Sacred Heart Pioneers"
+      ],
+      "scores": [
+        88.0,
+        76.0
+      ],
+      "search_day": "20210220"
+    },
+    {
+      "event_id": "401262240",
+      "teams": [
+        "Wagner Seahawks",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        67.0,
+        52.0
+      ],
+      "search_day": "20210220"
+    },
+    {
+      "event_id": "401253976",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Tarleton State Texans"
+      ],
+      "scores": [
+        64.0,
+        48.0
+      ],
+      "search_day": "20210220"
+    },
+    {
+      "event_id": "401269757",
+      "teams": [
+        "Florida A&M Rattlers",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        71.0,
+        57.0
+      ],
+      "search_day": "20210220"
+    },
+    {
+      "event_id": "401262237",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Sacred Heart Pioneers"
+      ],
+      "scores": [
+        88.0,
+        76.0
+      ],
+      "search_day": "20210220"
+    },
+    {
+      "event_id": "401253972",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Tarleton State Texans"
+      ],
+      "scores": [
+        59.0,
+        77.0
+      ],
+      "search_day": "20210220"
+    },
+    {
+      "event_id": "401252873",
+      "teams": [
+        "William & Mary Tribe",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        54.0,
+        75.0
+      ],
+      "search_day": "20210220"
+    },
+    {
+      "event_id": "401302352",
+      "teams": [
+        "Charleston Cougars",
+        "Columbus State Cougars"
+      ],
+      "scores": [
+        86.0,
+        83.0
+      ],
+      "search_day": "20210220"
+    },
+    {
+      "event_id": "401269757",
+      "teams": [
+        "Florida A&M Rattlers",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        71.0,
+        57.0
+      ],
+      "search_day": "20210220"
+    },
+    {
+      "event_id": "401252873",
+      "teams": [
+        "William & Mary Tribe",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        54.0,
+        75.0
+      ],
+      "search_day": "20210220"
+    },
+    {
+      "event_id": "401262237",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Sacred Heart Pioneers"
+      ],
+      "scores": [
+        88.0,
+        76.0
+      ],
+      "search_day": "20210220"
+    },
+    {
+      "event_id": "401262240",
+      "teams": [
+        "Wagner Seahawks",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        67.0,
+        52.0
+      ],
+      "search_day": "20210220"
+    },
+    {
+      "event_id": "401253976",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Tarleton State Texans"
+      ],
+      "scores": [
+        64.0,
+        48.0
+      ],
+      "search_day": "20210220"
+    },
+    {
+      "event_id": "401301833",
+      "teams": [
+        "Davidson Wildcats",
+        "Southern Virginia Knights"
+      ],
+      "scores": [
+        101.0,
+        51.0
+      ],
+      "search_day": "20210219"
+    },
+    {
+      "event_id": "401253972",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Tarleton State Texans"
+      ],
+      "scores": [
+        59.0,
+        77.0
+      ],
+      "search_day": "20210219"
+    },
+    {
+      "event_id": "401302787",
+      "teams": [
+        "Delaware State Hornets",
+        "St. Mary's (MD) Seahawks"
+      ],
+      "scores": [
+        75.0,
+        58.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401262243",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Sacred Heart Pioneers"
+      ],
+      "scores": [
+        82.0,
+        88.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401269761",
+      "teams": [
+        "Florida A&M Rattlers",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        63.0,
+        70.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401262241",
+      "teams": [
+        "Wagner Seahawks",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        70.0,
+        68.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401302788",
+      "teams": [
+        "Texas Southern Tigers",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        75.0,
+        77.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401286843",
+      "teams": [
+        "Loyola Maryland Greyhounds",
+        "Lehigh Mountain Hawks"
+      ],
+      "scores": [
+        72.0,
+        76.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401303613",
+      "teams": [
+        "UT Rio Grande Valley Vaqueros",
+        "Dallas Christian Crusaders"
+      ],
+      "scores": [
+        116.0,
+        51.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401269761",
+      "teams": [
+        "Florida A&M Rattlers",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        63.0,
+        70.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401262243",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Sacred Heart Pioneers"
+      ],
+      "scores": [
+        82.0,
+        88.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401253976",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Tarleton State Texans"
+      ],
+      "scores": [
+        64.0,
+        48.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401262240",
+      "teams": [
+        "Wagner Seahawks",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        67.0,
+        52.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401262241",
+      "teams": [
+        "Wagner Seahawks",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        70.0,
+        68.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401301833",
+      "teams": [
+        "Davidson Wildcats",
+        "Southern Virginia Knights"
+      ],
+      "scores": [
+        101.0,
+        51.0
+      ],
+      "search_day": "20210219"
+    },
+    {
+      "event_id": "401253972",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Tarleton State Texans"
+      ],
+      "scores": [
+        59.0,
+        77.0
+      ],
+      "search_day": "20210219"
+    },
+    {
+      "event_id": "401302787",
+      "teams": [
+        "Delaware State Hornets",
+        "St. Mary's (MD) Seahawks"
+      ],
+      "scores": [
+        75.0,
+        58.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401262243",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Sacred Heart Pioneers"
+      ],
+      "scores": [
+        82.0,
+        88.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401269761",
+      "teams": [
+        "Florida A&M Rattlers",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        63.0,
+        70.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401262241",
+      "teams": [
+        "Wagner Seahawks",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        70.0,
+        68.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401302788",
+      "teams": [
+        "Texas Southern Tigers",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        75.0,
+        77.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401286843",
+      "teams": [
+        "Loyola Maryland Greyhounds",
+        "Lehigh Mountain Hawks"
+      ],
+      "scores": [
+        72.0,
+        76.0
+      ],
+      "search_day": "20210221"
+    },
+    {
+      "event_id": "401303613",
+      "teams": [
+        "UT Rio Grande Valley Vaqueros",
+        "Dallas Christian Crusaders"
+      ],
+      "scores": [
+        116.0,
+        51.0
+      ],
+      "search_day": "20210221"
+    }
+  ]
+}

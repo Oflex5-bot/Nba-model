@@ -1,1 +1,950 @@
-{"malformed_events": 0, "expected_pairs": 51, "matched_pairs": 44, "unmatched_pairs": [["csu_bakersfield", "northeastern"], ["east_tenn_st", "queens_nc"], ["florida_state", "massachusetts"], ["lsu", "central_florida"], ["nebraska_omaha", "lamar"], ["wisconsin", "pittsburgh"], ["wofford", "portland_state"]]}
+{
+  "sport": "ncaab",
+  "date": "2024-11-24",
+  "expected_games": 51,
+  "matched_games": 50,
+  "unmatched_games": [
+    [
+      "east_tenn_st",
+      "queens_nc",
+      82.0,
+      67.0
+    ]
+  ],
+  "cached_games": 50,
+  "complete_efficiency_games": 50,
+  "complete_statistics_games": 50,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 336,
+    "new_verified_games": 6,
+    "unrelated_or_unmatched_event": 77,
+    "already_cached": 159
+  },
+  "rejected_events": [
+    {
+      "event_id": "401727352",
+      "teams": [
+        "Lafayette Leopards",
+        "Rosemont Ravens"
+      ],
+      "scores": [
+        91.0,
+        45.0
+      ],
+      "search_day": "20241124"
+    },
+    {
+      "event_id": "401732302",
+      "teams": [
+        "Puerto Rico-Rio Piedras PR-RIO PIEDRAS",
+        "Kansas City Roos"
+      ],
+      "scores": [
+        55.0,
+        88.0
+      ],
+      "search_day": "20241124"
+    },
+    {
+      "event_id": "401721174",
+      "teams": [
+        "Air Force Falcons",
+        "Mercyhurst Lakers"
+      ],
+      "scores": [
+        82.0,
+        48.0
+      ],
+      "search_day": "20241124"
+    },
+    {
+      "event_id": "401711707",
+      "teams": [
+        "East Tennessee State Buccaneers",
+        "Queens University Royals"
+      ],
+      "scores": [
+        82.0,
+        67.0
+      ],
+      "search_day": "20241124"
+    },
+    {
+      "event_id": "401711707",
+      "teams": [
+        "East Tennessee State Buccaneers",
+        "Queens University Royals"
+      ],
+      "scores": [
+        82.0,
+        67.0
+      ],
+      "search_day": "20241124"
+    },
+    {
+      "event_id": "401727352",
+      "teams": [
+        "Lafayette Leopards",
+        "Rosemont Ravens"
+      ],
+      "scores": [
+        91.0,
+        45.0
+      ],
+      "search_day": "20241124"
+    },
+    {
+      "event_id": "401732302",
+      "teams": [
+        "Puerto Rico-Rio Piedras PR-RIO PIEDRAS",
+        "Kansas City Roos"
+      ],
+      "scores": [
+        55.0,
+        88.0
+      ],
+      "search_day": "20241124"
+    },
+    {
+      "event_id": "401721174",
+      "teams": [
+        "Air Force Falcons",
+        "Mercyhurst Lakers"
+      ],
+      "scores": [
+        82.0,
+        48.0
+      ],
+      "search_day": "20241124"
+    },
+    {
+      "event_id": "401711707",
+      "teams": [
+        "East Tennessee State Buccaneers",
+        "Queens University Royals"
+      ],
+      "scores": [
+        82.0,
+        67.0
+      ],
+      "search_day": "20241124"
+    },
+    {
+      "event_id": "401721982",
+      "teams": [
+        "Georgia Southern Eagles",
+        "West Georgia Wolves"
+      ],
+      "scores": [
+        64.0,
+        54.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401715470",
+      "teams": [
+        "Georgetown Hoyas",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        82.0,
+        65.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401727538",
+      "teams": [
+        "Northern Kentucky Norse",
+        "Kentucky State Thorobreds"
+      ],
+      "scores": [
+        85.0,
+        59.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401719650",
+      "teams": [
+        "Portland State Vikings",
+        "St. Thomas Tommies"
+      ],
+      "scores": [
+        65.0,
+        91.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401727498",
+      "teams": [
+        "IU Indianapolis Jaguars",
+        "South Carolina State Bulldogs"
+      ],
+      "scores": [
+        62.0,
+        72.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401720449",
+      "teams": [
+        "Charleston Southern Buccaneers",
+        "Furman Paladins"
+      ],
+      "scores": [
+        46.0,
+        67.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401716880",
+      "teams": [
+        "George Mason Patriots",
+        "Ferrum Panthers"
+      ],
+      "scores": [
+        100.0,
+        55.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401722024",
+      "teams": [
+        "Wagner Seahawks",
+        "Springfield Pride"
+      ],
+      "scores": [
+        81.0,
+        46.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401721929",
+      "teams": [
+        "Puerto Rico-Bayamon Pirates",
+        "American University Eagles"
+      ],
+      "scores": [
+        56.0,
+        73.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401711706",
+      "teams": [
+        "Queens University Royals",
+        "South Carolina Upstate Spartans"
+      ],
+      "scores": [
+        98.0,
+        74.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401727836",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Youngstown State Penguins"
+      ],
+      "scores": [
+        64.0,
+        57.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401727326",
+      "teams": [
+        "SIU Edwardsville Cougars",
+        "St. Ambrose Fighting Bees"
+      ],
+      "scores": [
+        83.0,
+        49.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401725352",
+      "teams": [
+        "Saint Mary's Gaels",
+        "Cal Poly Mustangs"
+      ],
+      "scores": [
+        80.0,
+        66.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401715330",
+      "teams": [
+        "South Carolina Gamecocks",
+        "Xavier Musketeers"
+      ],
+      "scores": [
+        66.0,
+        75.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401729772",
+      "teams": [
+        "Duquesne Dukes",
+        "Hampton Pirates"
+      ],
+      "scores": [
+        59.0,
+        64.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401706169",
+      "teams": [
+        "Miami (OH) RedHawks",
+        "Siena Saints"
+      ],
+      "scores": [
+        70.0,
+        58.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401732167",
+      "teams": [
+        "Ball State Cardinals",
+        "Eastern Kentucky Colonels"
+      ],
+      "scores": [
+        63.0,
+        61.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401722137",
+      "teams": [
+        "Southern Jaguars",
+        "Champion Christian Tigers"
+      ],
+      "scores": [
+        121.0,
+        58.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401721231",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "IU Indianapolis Jaguars"
+      ],
+      "scores": [
+        83.0,
+        88.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401715947",
+      "teams": [
+        "Jacksonville Dolphins",
+        "Mercer Bears"
+      ],
+      "scores": [
+        89.0,
+        90.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401727091",
+      "teams": [
+        "Cal State Northridge Matadors",
+        "Denver Pioneers"
+      ],
+      "scores": [
+        89.0,
+        60.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401732169",
+      "teams": [
+        "Richmond Spiders",
+        "Florida Tech Panthers"
+      ],
+      "scores": [
+        67.0,
+        57.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401727122",
+      "teams": [
+        "North Carolina Central Eagles",
+        "Carolina University Bruins"
+      ],
+      "scores": [
+        91.0,
+        36.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401722012",
+      "teams": [
+        "Stonehill Skyhawks",
+        "East Texas A&M Lions"
+      ],
+      "scores": [
+        67.0,
+        65.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401721805",
+      "teams": [
+        "Navy Midshipmen",
+        "Washington Maryland Shoremen"
+      ],
+      "scores": [
+        94.0,
+        43.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401721014",
+      "teams": [
+        "Buffalo Bulls",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        82.0,
+        81.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401726443",
+      "teams": [
+        "Nicholls Colonels",
+        "Mississippi Christian Choctaws"
+      ],
+      "scores": [
+        79.0,
+        35.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401721154",
+      "teams": [
+        "UT Rio Grande Valley Vaqueros",
+        "Le Moyne Dolphins"
+      ],
+      "scores": [
+        97.0,
+        77.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401726026",
+      "teams": [
+        "South Dakota Coyotes",
+        "Randall Saints"
+      ],
+      "scores": [
+        112.0,
+        50.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401727112",
+      "teams": [
+        "Oral Roberts Golden Eagles",
+        "Rogers State Hillcats"
+      ],
+      "scores": [
+        68.0,
+        69.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401722366",
+      "teams": [
+        "San Jos\u00e9 State Spartans",
+        "UTEP Miners"
+      ],
+      "scores": [
+        71.0,
+        65.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401720890",
+      "teams": [
+        "Idaho State Bengals",
+        "Embry Riddle (AZ) Eagles"
+      ],
+      "scores": [
+        97.0,
+        46.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401720517",
+      "teams": [
+        "Weber State Wildcats",
+        "Justice Lions"
+      ],
+      "scores": [
+        93.0,
+        45.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401709973",
+      "teams": [
+        "Long Beach State Beach",
+        "UNC Greensboro Spartans"
+      ],
+      "scores": [
+        48.0,
+        71.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401721982",
+      "teams": [
+        "Georgia Southern Eagles",
+        "West Georgia Wolves"
+      ],
+      "scores": [
+        64.0,
+        54.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401715470",
+      "teams": [
+        "Georgetown Hoyas",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        82.0,
+        65.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401727538",
+      "teams": [
+        "Northern Kentucky Norse",
+        "Kentucky State Thorobreds"
+      ],
+      "scores": [
+        85.0,
+        59.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401719650",
+      "teams": [
+        "Portland State Vikings",
+        "St. Thomas Tommies"
+      ],
+      "scores": [
+        65.0,
+        91.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401727498",
+      "teams": [
+        "IU Indianapolis Jaguars",
+        "South Carolina State Bulldogs"
+      ],
+      "scores": [
+        62.0,
+        72.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401720449",
+      "teams": [
+        "Charleston Southern Buccaneers",
+        "Furman Paladins"
+      ],
+      "scores": [
+        46.0,
+        67.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401716880",
+      "teams": [
+        "George Mason Patriots",
+        "Ferrum Panthers"
+      ],
+      "scores": [
+        100.0,
+        55.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401722024",
+      "teams": [
+        "Wagner Seahawks",
+        "Springfield Pride"
+      ],
+      "scores": [
+        81.0,
+        46.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401721929",
+      "teams": [
+        "Puerto Rico-Bayamon Pirates",
+        "American University Eagles"
+      ],
+      "scores": [
+        56.0,
+        73.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401711706",
+      "teams": [
+        "Queens University Royals",
+        "South Carolina Upstate Spartans"
+      ],
+      "scores": [
+        98.0,
+        74.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401727836",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Youngstown State Penguins"
+      ],
+      "scores": [
+        64.0,
+        57.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401727326",
+      "teams": [
+        "SIU Edwardsville Cougars",
+        "St. Ambrose Fighting Bees"
+      ],
+      "scores": [
+        83.0,
+        49.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401725352",
+      "teams": [
+        "Saint Mary's Gaels",
+        "Cal Poly Mustangs"
+      ],
+      "scores": [
+        80.0,
+        66.0
+      ],
+      "search_day": "20241123"
+    },
+    {
+      "event_id": "401715330",
+      "teams": [
+        "South Carolina Gamecocks",
+        "Xavier Musketeers"
+      ],
+      "scores": [
+        66.0,
+        75.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401729772",
+      "teams": [
+        "Duquesne Dukes",
+        "Hampton Pirates"
+      ],
+      "scores": [
+        59.0,
+        64.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401706169",
+      "teams": [
+        "Miami (OH) RedHawks",
+        "Siena Saints"
+      ],
+      "scores": [
+        70.0,
+        58.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401732167",
+      "teams": [
+        "Ball State Cardinals",
+        "Eastern Kentucky Colonels"
+      ],
+      "scores": [
+        63.0,
+        61.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401722137",
+      "teams": [
+        "Southern Jaguars",
+        "Champion Christian Tigers"
+      ],
+      "scores": [
+        121.0,
+        58.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401721231",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "IU Indianapolis Jaguars"
+      ],
+      "scores": [
+        83.0,
+        88.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401715947",
+      "teams": [
+        "Jacksonville Dolphins",
+        "Mercer Bears"
+      ],
+      "scores": [
+        89.0,
+        90.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401727091",
+      "teams": [
+        "Cal State Northridge Matadors",
+        "Denver Pioneers"
+      ],
+      "scores": [
+        89.0,
+        60.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401732169",
+      "teams": [
+        "Richmond Spiders",
+        "Florida Tech Panthers"
+      ],
+      "scores": [
+        67.0,
+        57.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401727122",
+      "teams": [
+        "North Carolina Central Eagles",
+        "Carolina University Bruins"
+      ],
+      "scores": [
+        91.0,
+        36.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401722012",
+      "teams": [
+        "Stonehill Skyhawks",
+        "East Texas A&M Lions"
+      ],
+      "scores": [
+        67.0,
+        65.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401721805",
+      "teams": [
+        "Navy Midshipmen",
+        "Washington Maryland Shoremen"
+      ],
+      "scores": [
+        94.0,
+        43.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401721014",
+      "teams": [
+        "Buffalo Bulls",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        82.0,
+        81.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401726443",
+      "teams": [
+        "Nicholls Colonels",
+        "Mississippi Christian Choctaws"
+      ],
+      "scores": [
+        79.0,
+        35.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401721154",
+      "teams": [
+        "UT Rio Grande Valley Vaqueros",
+        "Le Moyne Dolphins"
+      ],
+      "scores": [
+        97.0,
+        77.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401726026",
+      "teams": [
+        "South Dakota Coyotes",
+        "Randall Saints"
+      ],
+      "scores": [
+        112.0,
+        50.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401727112",
+      "teams": [
+        "Oral Roberts Golden Eagles",
+        "Rogers State Hillcats"
+      ],
+      "scores": [
+        68.0,
+        69.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401722366",
+      "teams": [
+        "San Jos\u00e9 State Spartans",
+        "UTEP Miners"
+      ],
+      "scores": [
+        71.0,
+        65.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401720890",
+      "teams": [
+        "Idaho State Bengals",
+        "Embry Riddle (AZ) Eagles"
+      ],
+      "scores": [
+        97.0,
+        46.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401720517",
+      "teams": [
+        "Weber State Wildcats",
+        "Justice Lions"
+      ],
+      "scores": [
+        93.0,
+        45.0
+      ],
+      "search_day": "20241125"
+    },
+    {
+      "event_id": "401709973",
+      "teams": [
+        "Long Beach State Beach",
+        "UNC Greensboro Spartans"
+      ],
+      "scores": [
+        48.0,
+        71.0
+      ],
+      "search_day": "20241125"
+    }
+  ]
+}

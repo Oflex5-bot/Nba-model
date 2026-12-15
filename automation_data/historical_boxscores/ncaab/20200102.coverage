@@ -1,1 +1,392 @@
-{"malformed_events": 0, "expected_pairs": 73, "matched_pairs": 66, "unmatched_pairs": [["arkansas_state", "tx_arlington"], ["bryant", "st_francis_pa"], ["houston_baptist", "cent_arkansas"], ["loyola_md", "holy_cross"], ["northeastern", "elon_college"], ["se_louisiana", "sf_austin"], ["st_francis_ny", "fair_dickinson"]]}
+{
+  "sport": "ncaab",
+  "date": "2020-01-02",
+  "expected_games": 73,
+  "matched_games": 67,
+  "unmatched_games": [
+    [
+      "arkansas_state",
+      "tx_arlington",
+      52.0,
+      73.0
+    ],
+    [
+      "bryant",
+      "st_francis_pa",
+      67.0,
+      63.0
+    ],
+    [
+      "houston_baptist",
+      "cent_arkansas",
+      111.0,
+      107.0
+    ],
+    [
+      "northeastern",
+      "elon_college",
+      77.0,
+      68.0
+    ],
+    [
+      "se_louisiana",
+      "sf_austin",
+      71.0,
+      82.0
+    ],
+    [
+      "st_francis_ny",
+      "fair_dickinson",
+      79.0,
+      63.0
+    ]
+  ],
+  "cached_games": 67,
+  "complete_efficiency_games": 67,
+  "complete_statistics_games": 67,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 224,
+    "unrelated_or_unmatched_event": 28,
+    "new_verified_games": 1,
+    "already_cached": 62
+  },
+  "rejected_events": [
+    {
+      "event_id": "401173219",
+      "teams": [
+        "SE Louisiana Lions",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        71.0,
+        82.0
+      ],
+      "search_day": "20200102"
+    },
+    {
+      "event_id": "401176094",
+      "teams": [
+        "Bryant Bulldogs",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        67.0,
+        63.0
+      ],
+      "search_day": "20200102"
+    },
+    {
+      "event_id": "401171854",
+      "teams": [
+        "Northeastern Huskies",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        77.0,
+        68.0
+      ],
+      "search_day": "20200102"
+    },
+    {
+      "event_id": "401176439",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Fairleigh Dickinson Knights"
+      ],
+      "scores": [
+        79.0,
+        63.0
+      ],
+      "search_day": "20200102"
+    },
+    {
+      "event_id": "401174768",
+      "teams": [
+        "Arkansas State Red Wolves",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        52.0,
+        73.0
+      ],
+      "search_day": "20200102"
+    },
+    {
+      "event_id": "401173004",
+      "teams": [
+        "Houston Christian Huskies",
+        "Central Arkansas Bears"
+      ],
+      "scores": [
+        111.0,
+        107.0
+      ],
+      "search_day": "20200102"
+    },
+    {
+      "event_id": "401171680",
+      "teams": [
+        "UC Santa Barbara Gauchos",
+        "Westmont Warriors"
+      ],
+      "scores": [
+        87.0,
+        66.0
+      ],
+      "search_day": "20200102"
+    },
+    {
+      "event_id": "401173219",
+      "teams": [
+        "SE Louisiana Lions",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        71.0,
+        82.0
+      ],
+      "search_day": "20200102"
+    },
+    {
+      "event_id": "401176094",
+      "teams": [
+        "Bryant Bulldogs",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        67.0,
+        63.0
+      ],
+      "search_day": "20200102"
+    },
+    {
+      "event_id": "401173219",
+      "teams": [
+        "SE Louisiana Lions",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        71.0,
+        82.0
+      ],
+      "search_day": "20200102"
+    },
+    {
+      "event_id": "401176094",
+      "teams": [
+        "Bryant Bulldogs",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        67.0,
+        63.0
+      ],
+      "search_day": "20200102"
+    },
+    {
+      "event_id": "401171854",
+      "teams": [
+        "Northeastern Huskies",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        77.0,
+        68.0
+      ],
+      "search_day": "20200102"
+    },
+    {
+      "event_id": "401176439",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Fairleigh Dickinson Knights"
+      ],
+      "scores": [
+        79.0,
+        63.0
+      ],
+      "search_day": "20200102"
+    },
+    {
+      "event_id": "401174768",
+      "teams": [
+        "Arkansas State Red Wolves",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        52.0,
+        73.0
+      ],
+      "search_day": "20200102"
+    },
+    {
+      "event_id": "401173004",
+      "teams": [
+        "Houston Christian Huskies",
+        "Central Arkansas Bears"
+      ],
+      "scores": [
+        111.0,
+        107.0
+      ],
+      "search_day": "20200102"
+    },
+    {
+      "event_id": "401171680",
+      "teams": [
+        "UC Santa Barbara Gauchos",
+        "Westmont Warriors"
+      ],
+      "scores": [
+        87.0,
+        66.0
+      ],
+      "search_day": "20200102"
+    },
+    {
+      "event_id": "401175807",
+      "teams": [
+        "North Carolina A&T Aggies",
+        "Mid Atlantic Christian Mustangs"
+      ],
+      "scores": [
+        123.0,
+        61.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401171639",
+      "teams": [
+        "UC Davis Aggies",
+        "Holy Names University Hawks"
+      ],
+      "scores": [
+        101.0,
+        41.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401171594",
+      "teams": [
+        "Cal State Fullerton Titans",
+        "Saint Katherine SAINT KATHERINE"
+      ],
+      "scores": [
+        103.0,
+        52.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401171567",
+      "teams": [
+        "Cal Poly Mustangs",
+        "Vanguard Lions"
+      ],
+      "scores": [
+        85.0,
+        82.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401171854",
+      "teams": [
+        "Northeastern Huskies",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        77.0,
+        68.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401176439",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Fairleigh Dickinson Knights"
+      ],
+      "scores": [
+        79.0,
+        63.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401174768",
+      "teams": [
+        "Arkansas State Red Wolves",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        52.0,
+        73.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401173004",
+      "teams": [
+        "Houston Christian Huskies",
+        "Central Arkansas Bears"
+      ],
+      "scores": [
+        111.0,
+        107.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401175807",
+      "teams": [
+        "North Carolina A&T Aggies",
+        "Mid Atlantic Christian Mustangs"
+      ],
+      "scores": [
+        123.0,
+        61.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401171639",
+      "teams": [
+        "UC Davis Aggies",
+        "Holy Names University Hawks"
+      ],
+      "scores": [
+        101.0,
+        41.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401171594",
+      "teams": [
+        "Cal State Fullerton Titans",
+        "Saint Katherine SAINT KATHERINE"
+      ],
+      "scores": [
+        103.0,
+        52.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401171567",
+      "teams": [
+        "Cal Poly Mustangs",
+        "Vanguard Lions"
+      ],
+      "scores": [
+        85.0,
+        82.0
+      ],
+      "search_day": "20200103"
+    }
+  ]
+}

@@ -1,1 +1,398 @@
-{"malformed_events": 0, "expected_pairs": 79, "matched_pairs": 71, "unmatched_pairs": [["e_washington", "portland_state"], ["loyola_md", "army"], ["morehead_state", "southern_ind"], ["se_louisiana", "houston_baptist"], ["st_francis_ny", "fair_dickinson"], ["st_thomas___minn", "denver"], ["texas_am_commerce", "nicholls_state"], ["tx_arlington", "utah_valley"]]}
+{
+  "sport": "ncaab",
+  "date": "2023-01-05",
+  "expected_games": 79,
+  "matched_games": 74,
+  "unmatched_games": [
+    [
+      "morehead_state",
+      "southern_ind",
+      84.0,
+      80.0
+    ],
+    [
+      "se_louisiana",
+      "houston_baptist",
+      71.0,
+      59.0
+    ],
+    [
+      "st_francis_ny",
+      "fair_dickinson",
+      57.0,
+      76.0
+    ],
+    [
+      "texas_am_commerce",
+      "nicholls_state",
+      63.0,
+      66.0
+    ],
+    [
+      "tx_arlington",
+      "utah_valley",
+      64.0,
+      72.0
+    ]
+  ],
+  "cached_games": 74,
+  "complete_efficiency_games": 74,
+  "complete_statistics_games": 74,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 295,
+    "unrelated_or_unmatched_event": 29,
+    "new_verified_games": 3,
+    "already_cached": 118
+  },
+  "rejected_events": [
+    {
+      "event_id": "401471001",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Fairleigh Dickinson Knights"
+      ],
+      "scores": [
+        57.0,
+        76.0
+      ],
+      "search_day": "20230105"
+    },
+    {
+      "event_id": "401481065",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Utah Valley Wolverines"
+      ],
+      "scores": [
+        64.0,
+        72.0
+      ],
+      "search_day": "20230105"
+    },
+    {
+      "event_id": "401470096",
+      "teams": [
+        "Morehead State Eagles",
+        "Southern Indiana Screaming Eagles"
+      ],
+      "scores": [
+        84.0,
+        80.0
+      ],
+      "search_day": "20230105"
+    },
+    {
+      "event_id": "401485359",
+      "teams": [
+        "SE Louisiana Lions",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        71.0,
+        59.0
+      ],
+      "search_day": "20230105"
+    },
+    {
+      "event_id": "401485361",
+      "teams": [
+        "East Texas A&M Lions",
+        "Nicholls Colonels"
+      ],
+      "scores": [
+        63.0,
+        66.0
+      ],
+      "search_day": "20230105"
+    },
+    {
+      "event_id": "401471001",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Fairleigh Dickinson Knights"
+      ],
+      "scores": [
+        57.0,
+        76.0
+      ],
+      "search_day": "20230105"
+    },
+    {
+      "event_id": "401471001",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Fairleigh Dickinson Knights"
+      ],
+      "scores": [
+        57.0,
+        76.0
+      ],
+      "search_day": "20230105"
+    },
+    {
+      "event_id": "401481065",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Utah Valley Wolverines"
+      ],
+      "scores": [
+        64.0,
+        72.0
+      ],
+      "search_day": "20230105"
+    },
+    {
+      "event_id": "401470096",
+      "teams": [
+        "Morehead State Eagles",
+        "Southern Indiana Screaming Eagles"
+      ],
+      "scores": [
+        84.0,
+        80.0
+      ],
+      "search_day": "20230105"
+    },
+    {
+      "event_id": "401485359",
+      "teams": [
+        "SE Louisiana Lions",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        71.0,
+        59.0
+      ],
+      "search_day": "20230105"
+    },
+    {
+      "event_id": "401485361",
+      "teams": [
+        "East Texas A&M Lions",
+        "Nicholls Colonels"
+      ],
+      "scores": [
+        63.0,
+        66.0
+      ],
+      "search_day": "20230105"
+    },
+    {
+      "event_id": "401496891",
+      "teams": [
+        "Morgan State Bears",
+        "Goucher Gophers"
+      ],
+      "scores": [
+        89.0,
+        52.0
+      ],
+      "search_day": "20230104"
+    },
+    {
+      "event_id": "401485481",
+      "teams": [
+        "Norfolk State Spartans",
+        "Penn State Wilkes-Barre Mountain Lions"
+      ],
+      "scores": [
+        85.0,
+        60.0
+      ],
+      "search_day": "20230104"
+    },
+    {
+      "event_id": "401484539",
+      "teams": [
+        "Florida Gators",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        63.0,
+        66.0
+      ],
+      "search_day": "20230104"
+    },
+    {
+      "event_id": "401469869",
+      "teams": [
+        "Elon Phoenix",
+        "UNC Wilmington Seahawks"
+      ],
+      "scores": [
+        66.0,
+        81.0
+      ],
+      "search_day": "20230104"
+    },
+    {
+      "event_id": "401481062",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "New Mexico State Aggies"
+      ],
+      "scores": [
+        69.0,
+        60.0
+      ],
+      "search_day": "20230104"
+    },
+    {
+      "event_id": "401493723",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Mississippi Valley State Delta Devils"
+      ],
+      "scores": [
+        75.0,
+        68.0
+      ],
+      "search_day": "20230104"
+    },
+    {
+      "event_id": "401493840",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Southern Jaguars"
+      ],
+      "scores": [
+        62.0,
+        66.0
+      ],
+      "search_day": "20230104"
+    },
+    {
+      "event_id": "401470096",
+      "teams": [
+        "Morehead State Eagles",
+        "Southern Indiana Screaming Eagles"
+      ],
+      "scores": [
+        84.0,
+        80.0
+      ],
+      "search_day": "20230106"
+    },
+    {
+      "event_id": "401485361",
+      "teams": [
+        "East Texas A&M Lions",
+        "Nicholls Colonels"
+      ],
+      "scores": [
+        63.0,
+        66.0
+      ],
+      "search_day": "20230106"
+    },
+    {
+      "event_id": "401485359",
+      "teams": [
+        "SE Louisiana Lions",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        71.0,
+        59.0
+      ],
+      "search_day": "20230106"
+    },
+    {
+      "event_id": "401481065",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Utah Valley Wolverines"
+      ],
+      "scores": [
+        64.0,
+        72.0
+      ],
+      "search_day": "20230106"
+    },
+    {
+      "event_id": "401496891",
+      "teams": [
+        "Morgan State Bears",
+        "Goucher Gophers"
+      ],
+      "scores": [
+        89.0,
+        52.0
+      ],
+      "search_day": "20230104"
+    },
+    {
+      "event_id": "401485481",
+      "teams": [
+        "Norfolk State Spartans",
+        "Penn State Wilkes-Barre Mountain Lions"
+      ],
+      "scores": [
+        85.0,
+        60.0
+      ],
+      "search_day": "20230104"
+    },
+    {
+      "event_id": "401484539",
+      "teams": [
+        "Florida Gators",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        63.0,
+        66.0
+      ],
+      "search_day": "20230104"
+    },
+    {
+      "event_id": "401469869",
+      "teams": [
+        "Elon Phoenix",
+        "UNC Wilmington Seahawks"
+      ],
+      "scores": [
+        66.0,
+        81.0
+      ],
+      "search_day": "20230104"
+    },
+    {
+      "event_id": "401481062",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "New Mexico State Aggies"
+      ],
+      "scores": [
+        69.0,
+        60.0
+      ],
+      "search_day": "20230104"
+    },
+    {
+      "event_id": "401493723",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Mississippi Valley State Delta Devils"
+      ],
+      "scores": [
+        75.0,
+        68.0
+      ],
+      "search_day": "20230104"
+    },
+    {
+      "event_id": "401493840",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Southern Jaguars"
+      ],
+      "scores": [
+        62.0,
+        66.0
+      ],
+      "search_day": "20230104"
+    }
+  ]
+}

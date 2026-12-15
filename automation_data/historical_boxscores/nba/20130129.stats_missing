@@ -2,26 +2,20 @@
   "sport": "nba",
   "date": "2013-01-29",
   "expected_games": 4,
-  "matched_games": 3,
-  "unmatched_games": [
-    [
-      "los_angeles_lakers",
-      "new_orleans_pelicans",
-      111.0,
-      106.0
-    ]
-  ],
-  "cached_games": 3,
+  "matched_games": 4,
+  "unmatched_games": [],
+  "cached_games": 4,
   "complete_efficiency_games": 0,
   "complete_statistics_games": 0,
-  "incomplete_statistics_games": 3,
+  "incomplete_statistics_games": 4,
   "diagnostics": {
-    "new_verified_games": 3,
-    "missing_efficiency": 3,
-    "incomplete_statistics": 3,
-    "unrelated_or_unmatched_event": 14,
-    "already_cached": 6
+    "statistics_retried": 3,
+    "scoreboard_events": 4,
+    "new_verified_games": 1,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
   },
+  "rejected_events": [],
   "games": [
     {
       "event_id": "400278386",
@@ -90,6 +84,29 @@
       "available_boxscore_keys": {
         "6": [],
         "22": []
+      }
+    },
+    {
+      "event_id": "400278389",
+      "teams": [
+        "los_angeles_lakers",
+        "new_orleans_pelicans"
+      ],
+      "missing_fields": {
+        "los_angeles_lakers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "3": [],
+        "13": []
       }
     }
   ]

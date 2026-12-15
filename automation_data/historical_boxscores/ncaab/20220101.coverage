@@ -1,1 +1,417 @@
-{"malformed_events": 0, "expected_pairs": 46, "matched_pairs": 41, "unmatched_pairs": [["army", "loyola_md"], ["dixie_state", "abilene_christian"], ["north_arizona", "e_washington"], ["st_thomas___minn", "western_illinois"], ["tx_arlington", "troy"]]}
+{
+  "sport": "ncaab",
+  "date": "2022-01-01",
+  "expected_games": 46,
+  "matched_games": 44,
+  "unmatched_games": [
+    [
+      "dixie_state",
+      "abilene_christian",
+      50.0,
+      64.0
+    ],
+    [
+      "tx_arlington",
+      "troy",
+      62.0,
+      57.0
+    ]
+  ],
+  "cached_games": 44,
+  "complete_efficiency_games": 44,
+  "complete_statistics_games": 44,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 242,
+    "unrelated_or_unmatched_event": 32,
+    "new_verified_games": 3,
+    "skipped_events": 72,
+    "already_cached": 50
+  },
+  "rejected_events": [
+    {
+      "event_id": "401400470",
+      "teams": [
+        "Florida International Panthers",
+        "St. Thomas (FL) Bobcats"
+      ],
+      "scores": [
+        95.0,
+        72.0
+      ],
+      "search_day": "20220101"
+    },
+    {
+      "event_id": "401367433",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Troy Trojans"
+      ],
+      "scores": [
+        62.0,
+        57.0
+      ],
+      "search_day": "20220101"
+    },
+    {
+      "event_id": "401371454",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Abilene Christian Wildcats"
+      ],
+      "scores": [
+        50.0,
+        64.0
+      ],
+      "search_day": "20220101"
+    },
+    {
+      "event_id": "401367433",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Troy Trojans"
+      ],
+      "scores": [
+        62.0,
+        57.0
+      ],
+      "search_day": "20220101"
+    },
+    {
+      "event_id": "401400470",
+      "teams": [
+        "Florida International Panthers",
+        "St. Thomas (FL) Bobcats"
+      ],
+      "scores": [
+        95.0,
+        72.0
+      ],
+      "search_day": "20220101"
+    },
+    {
+      "event_id": "401367433",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Troy Trojans"
+      ],
+      "scores": [
+        62.0,
+        57.0
+      ],
+      "search_day": "20220101"
+    },
+    {
+      "event_id": "401371454",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Abilene Christian Wildcats"
+      ],
+      "scores": [
+        50.0,
+        64.0
+      ],
+      "search_day": "20220101"
+    },
+    {
+      "event_id": "401386796",
+      "teams": [
+        "Winthrop Eagles",
+        "Converse Valkyries"
+      ],
+      "scores": [
+        78.0,
+        40.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401371638",
+      "teams": [
+        "Texas A&M-Corpus Christi Islanders",
+        "Sul Ross State Lobos"
+      ],
+      "scores": [
+        101.0,
+        49.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401369230",
+      "teams": [
+        "Liberty Flames",
+        "Boyce Bulldogs"
+      ],
+      "scores": [
+        91.0,
+        60.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401369229",
+      "teams": [
+        "Central Arkansas Bears",
+        "Champion Christian Tigers"
+      ],
+      "scores": [
+        119.0,
+        47.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401371637",
+      "teams": [
+        "LSU New Orleans Privateers",
+        "Belhaven Blazers"
+      ],
+      "scores": [
+        94.0,
+        54.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401370857",
+      "teams": [
+        "Mount St. Mary's Mountaineers",
+        "Wagner Seahawks"
+      ],
+      "scores": [
+        0.0,
+        2.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401385915",
+      "teams": [
+        "Eastern Kentucky Colonels",
+        "Alice Lloyd Eagles"
+      ],
+      "scores": [
+        106.0,
+        52.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401370884",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Fairleigh Dickinson Knights"
+      ],
+      "scores": [
+        62.0,
+        70.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401370874",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Central Connecticut Blue Devils"
+      ],
+      "scores": [
+        55.0,
+        67.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401381777",
+      "teams": [
+        "Coastal Carolina Chanticleers",
+        "Emory & Henry Wasps"
+      ],
+      "scores": [
+        76.0,
+        62.0
+      ],
+      "search_day": "20220102"
+    },
+    {
+      "event_id": "401400952",
+      "teams": [
+        "Rhode Island Rams",
+        "American International Yellow Jackets"
+      ],
+      "scores": [
+        70.0,
+        55.0
+      ],
+      "search_day": "20220102"
+    },
+    {
+      "event_id": "401398950",
+      "teams": [
+        "Incarnate Word Cardinals",
+        "Dallas Christian Crusaders"
+      ],
+      "scores": [
+        90.0,
+        45.0
+      ],
+      "search_day": "20220102"
+    },
+    {
+      "event_id": "401371454",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Abilene Christian Wildcats"
+      ],
+      "scores": [
+        50.0,
+        64.0
+      ],
+      "search_day": "20220102"
+    },
+    {
+      "event_id": "401386796",
+      "teams": [
+        "Winthrop Eagles",
+        "Converse Valkyries"
+      ],
+      "scores": [
+        78.0,
+        40.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401371638",
+      "teams": [
+        "Texas A&M-Corpus Christi Islanders",
+        "Sul Ross State Lobos"
+      ],
+      "scores": [
+        101.0,
+        49.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401369230",
+      "teams": [
+        "Liberty Flames",
+        "Boyce Bulldogs"
+      ],
+      "scores": [
+        91.0,
+        60.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401369229",
+      "teams": [
+        "Central Arkansas Bears",
+        "Champion Christian Tigers"
+      ],
+      "scores": [
+        119.0,
+        47.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401371637",
+      "teams": [
+        "LSU New Orleans Privateers",
+        "Belhaven Blazers"
+      ],
+      "scores": [
+        94.0,
+        54.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401370857",
+      "teams": [
+        "Mount St. Mary's Mountaineers",
+        "Wagner Seahawks"
+      ],
+      "scores": [
+        0.0,
+        2.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401385915",
+      "teams": [
+        "Eastern Kentucky Colonels",
+        "Alice Lloyd Eagles"
+      ],
+      "scores": [
+        106.0,
+        52.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401370884",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Fairleigh Dickinson Knights"
+      ],
+      "scores": [
+        62.0,
+        70.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401370874",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Central Connecticut Blue Devils"
+      ],
+      "scores": [
+        55.0,
+        67.0
+      ],
+      "search_day": "20211231"
+    },
+    {
+      "event_id": "401381777",
+      "teams": [
+        "Coastal Carolina Chanticleers",
+        "Emory & Henry Wasps"
+      ],
+      "scores": [
+        76.0,
+        62.0
+      ],
+      "search_day": "20220102"
+    },
+    {
+      "event_id": "401400952",
+      "teams": [
+        "Rhode Island Rams",
+        "American International Yellow Jackets"
+      ],
+      "scores": [
+        70.0,
+        55.0
+      ],
+      "search_day": "20220102"
+    },
+    {
+      "event_id": "401398950",
+      "teams": [
+        "Incarnate Word Cardinals",
+        "Dallas Christian Crusaders"
+      ],
+      "scores": [
+        90.0,
+        45.0
+      ],
+      "search_day": "20220102"
+    }
+  ]
+}

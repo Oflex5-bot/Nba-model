@@ -1,1 +1,1010 @@
-{"malformed_events": 0, "expected_pairs": 49, "matched_pairs": 45, "unmatched_pairs": [["george_mason", "loyola_md"], ["gonzaga", "tx_arlington"], ["st_francis_pa", "delaware"], ["stanford", "md_e_shore"]]}
+{
+  "sport": "ncaab",
+  "date": "2019-11-19",
+  "expected_games": 49,
+  "matched_games": 46,
+  "unmatched_games": [
+    [
+      "gonzaga",
+      "tx_arlington",
+      72.0,
+      66.0
+    ],
+    [
+      "st_francis_pa",
+      "delaware",
+      64.0,
+      79.0
+    ],
+    [
+      "stanford",
+      "md_e_shore",
+      76.0,
+      55.0
+    ]
+  ],
+  "cached_games": 46,
+  "complete_efficiency_games": 46,
+  "complete_statistics_games": 46,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 297,
+    "unrelated_or_unmatched_event": 81,
+    "new_verified_games": 1,
+    "already_cached": 124
+  },
+  "rejected_events": [
+    {
+      "event_id": "401181601",
+      "teams": [
+        "Chicago State Cougars",
+        "Purdue Northwest Pride"
+      ],
+      "scores": [
+        89.0,
+        77.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401175848",
+      "teams": [
+        "Morgan State Bears",
+        "Regent Royals"
+      ],
+      "scores": [
+        88.0,
+        52.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401174065",
+      "teams": [
+        "Eastern Kentucky Colonels",
+        "Alice Lloyd Eagles"
+      ],
+      "scores": [
+        99.0,
+        63.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401172584",
+      "teams": [
+        "Western Michigan Broncos",
+        "Alma Scots"
+      ],
+      "scores": [
+        102.0,
+        56.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401172386",
+      "teams": [
+        "UNC Wilmington Seahawks",
+        "North Carolina Wesleyan Battling Bishops"
+      ],
+      "scores": [
+        113.0,
+        53.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401172314",
+      "teams": [
+        "Dartmouth Big Green",
+        "Thomas College Terriers"
+      ],
+      "scores": [
+        108.0,
+        59.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401171916",
+      "teams": [
+        "UAlbany Great Danes",
+        "SUNY Potsdam SUNY-POTSDAM"
+      ],
+      "scores": [
+        78.0,
+        52.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401171802",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Delaware Blue Hens"
+      ],
+      "scores": [
+        64.0,
+        79.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401173061",
+      "teams": [
+        "Northwestern State Demons",
+        "Louisiana Christian Wildcats"
+      ],
+      "scores": [
+        67.0,
+        60.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401174938",
+      "teams": [
+        "Oral Roberts Golden Eagles",
+        "Rogers State Hillcats"
+      ],
+      "scores": [
+        73.0,
+        60.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401174721",
+      "teams": [
+        "South Alabama Jaguars",
+        "Spring Hill Badgers"
+      ],
+      "scores": [
+        98.0,
+        72.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401174720",
+      "teams": [
+        "Gonzaga Bulldogs",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        72.0,
+        66.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401166437",
+      "teams": [
+        "Weber State Wildcats",
+        "West Coast Baptist Eagles"
+      ],
+      "scores": [
+        130.0,
+        50.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401175213",
+      "teams": [
+        "Santa Clara Broncos",
+        "Notre Dame de Namur Argonauts"
+      ],
+      "scores": [
+        101.0,
+        54.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401170585",
+      "teams": [
+        "Stanford Cardinal",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        76.0,
+        55.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401181601",
+      "teams": [
+        "Chicago State Cougars",
+        "Purdue Northwest Pride"
+      ],
+      "scores": [
+        89.0,
+        77.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401175848",
+      "teams": [
+        "Morgan State Bears",
+        "Regent Royals"
+      ],
+      "scores": [
+        88.0,
+        52.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401174065",
+      "teams": [
+        "Eastern Kentucky Colonels",
+        "Alice Lloyd Eagles"
+      ],
+      "scores": [
+        99.0,
+        63.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401172584",
+      "teams": [
+        "Western Michigan Broncos",
+        "Alma Scots"
+      ],
+      "scores": [
+        102.0,
+        56.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401172386",
+      "teams": [
+        "UNC Wilmington Seahawks",
+        "North Carolina Wesleyan Battling Bishops"
+      ],
+      "scores": [
+        113.0,
+        53.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401172314",
+      "teams": [
+        "Dartmouth Big Green",
+        "Thomas College Terriers"
+      ],
+      "scores": [
+        108.0,
+        59.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401171916",
+      "teams": [
+        "UAlbany Great Danes",
+        "SUNY Potsdam SUNY-POTSDAM"
+      ],
+      "scores": [
+        78.0,
+        52.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401171802",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Delaware Blue Hens"
+      ],
+      "scores": [
+        64.0,
+        79.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401173061",
+      "teams": [
+        "Northwestern State Demons",
+        "Louisiana Christian Wildcats"
+      ],
+      "scores": [
+        67.0,
+        60.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401174938",
+      "teams": [
+        "Oral Roberts Golden Eagles",
+        "Rogers State Hillcats"
+      ],
+      "scores": [
+        73.0,
+        60.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401174721",
+      "teams": [
+        "South Alabama Jaguars",
+        "Spring Hill Badgers"
+      ],
+      "scores": [
+        98.0,
+        72.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401174720",
+      "teams": [
+        "Gonzaga Bulldogs",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        72.0,
+        66.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401166437",
+      "teams": [
+        "Weber State Wildcats",
+        "West Coast Baptist Eagles"
+      ],
+      "scores": [
+        130.0,
+        50.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401175213",
+      "teams": [
+        "Santa Clara Broncos",
+        "Notre Dame de Namur Argonauts"
+      ],
+      "scores": [
+        101.0,
+        54.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401170585",
+      "teams": [
+        "Stanford Cardinal",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        76.0,
+        55.0
+      ],
+      "search_day": "20191119"
+    },
+    {
+      "event_id": "401175842",
+      "teams": [
+        "South Carolina State Bulldogs",
+        "Wilberforce Bulldogs"
+      ],
+      "scores": [
+        103.0,
+        79.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401174717",
+      "teams": [
+        "Troy Trojans",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        84.0,
+        57.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401172583",
+      "teams": [
+        "Central Michigan Chippewas",
+        "Siena Heights Saints"
+      ],
+      "scores": [
+        115.0,
+        58.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401170366",
+      "teams": [
+        "North Florida Ospreys",
+        "Trinity College of Jacksonville Eagles"
+      ],
+      "scores": [
+        115.0,
+        39.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401176335",
+      "teams": [
+        "Southern Jaguars",
+        "Ecclesia Royals"
+      ],
+      "scores": [
+        121.0,
+        55.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401173021",
+      "teams": [
+        "McNeese Cowboys",
+        "Arlington Baptist Patriots"
+      ],
+      "scores": [
+        103.0,
+        51.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401172821",
+      "teams": [
+        "Lehigh Mountain Hawks",
+        "Misericordia Cougars"
+      ],
+      "scores": [
+        87.0,
+        68.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401182093",
+      "teams": [
+        "Western Kentucky Hilltoppers",
+        "Campbellsville Tigers"
+      ],
+      "scores": [
+        109.0,
+        66.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401175553",
+      "teams": [
+        "Kansas City Roos",
+        "Bacone"
+      ],
+      "scores": [
+        111.0,
+        38.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401174038",
+      "teams": [
+        "Eastern Illinois Panthers",
+        "IU Northwest INDIANA-NORTHWEST"
+      ],
+      "scores": [
+        114.0,
+        61.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401175043",
+      "teams": [
+        "Tennessee State Tigers",
+        "Fisk Bulldogs"
+      ],
+      "scores": [
+        99.0,
+        65.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401166433",
+      "teams": [
+        "Montana Grizzlies",
+        "Montana Tech Orediggers"
+      ],
+      "scores": [
+        72.0,
+        74.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401170583",
+      "teams": [
+        "California Golden Bears",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        54.0,
+        50.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401172743",
+      "teams": [
+        "Miami (OH) RedHawks",
+        "Central State Marauders"
+      ],
+      "scores": [
+        80.0,
+        45.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401176081",
+      "teams": [
+        "VMI Keydets",
+        "Christendom Crusaders"
+      ],
+      "scores": [
+        96.0,
+        20.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401175125",
+      "teams": [
+        "Wright State Raiders",
+        "Urbana Blue Knights"
+      ],
+      "scores": [
+        88.0,
+        51.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401166438",
+      "teams": [
+        "Boston College Eagles",
+        "Eastern Washington Eagles"
+      ],
+      "scores": [
+        72.0,
+        68.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401166081",
+      "teams": [
+        "Rutgers Scarlet Knights",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        69.0,
+        57.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401176398",
+      "teams": [
+        "Sam Houston Bearkats",
+        "LeTourneau Yellow Jackets"
+      ],
+      "scores": [
+        88.0,
+        58.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401173621",
+      "teams": [
+        "Northern Iowa Panthers",
+        "Cornell (IA) Rams"
+      ],
+      "scores": [
+        88.0,
+        66.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401169846",
+      "teams": [
+        "Texas A&M Aggies",
+        "Troy Trojans"
+      ],
+      "scores": [
+        56.0,
+        52.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401166439",
+      "teams": [
+        "Northern Arizona Lumberjacks",
+        "Benedictine Mesa Redhawks"
+      ],
+      "scores": [
+        93.0,
+        56.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401181602",
+      "teams": [
+        "Chicago State Cougars",
+        "North Park Vikings"
+      ],
+      "scores": [
+        79.0,
+        66.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401168201",
+      "teams": [
+        "North Carolina Tar Heels",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        75.0,
+        61.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401174720",
+      "teams": [
+        "Gonzaga Bulldogs",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        72.0,
+        66.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401170585",
+      "teams": [
+        "Stanford Cardinal",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        76.0,
+        55.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401171802",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Delaware Blue Hens"
+      ],
+      "scores": [
+        64.0,
+        79.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401175842",
+      "teams": [
+        "South Carolina State Bulldogs",
+        "Wilberforce Bulldogs"
+      ],
+      "scores": [
+        103.0,
+        79.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401174717",
+      "teams": [
+        "Troy Trojans",
+        "Carver College Cougars"
+      ],
+      "scores": [
+        84.0,
+        57.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401172583",
+      "teams": [
+        "Central Michigan Chippewas",
+        "Siena Heights Saints"
+      ],
+      "scores": [
+        115.0,
+        58.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401170366",
+      "teams": [
+        "North Florida Ospreys",
+        "Trinity College of Jacksonville Eagles"
+      ],
+      "scores": [
+        115.0,
+        39.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401176335",
+      "teams": [
+        "Southern Jaguars",
+        "Ecclesia Royals"
+      ],
+      "scores": [
+        121.0,
+        55.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401173021",
+      "teams": [
+        "McNeese Cowboys",
+        "Arlington Baptist Patriots"
+      ],
+      "scores": [
+        103.0,
+        51.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401172821",
+      "teams": [
+        "Lehigh Mountain Hawks",
+        "Misericordia Cougars"
+      ],
+      "scores": [
+        87.0,
+        68.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401182093",
+      "teams": [
+        "Western Kentucky Hilltoppers",
+        "Campbellsville Tigers"
+      ],
+      "scores": [
+        109.0,
+        66.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401175553",
+      "teams": [
+        "Kansas City Roos",
+        "Bacone"
+      ],
+      "scores": [
+        111.0,
+        38.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401174038",
+      "teams": [
+        "Eastern Illinois Panthers",
+        "IU Northwest INDIANA-NORTHWEST"
+      ],
+      "scores": [
+        114.0,
+        61.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401175043",
+      "teams": [
+        "Tennessee State Tigers",
+        "Fisk Bulldogs"
+      ],
+      "scores": [
+        99.0,
+        65.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401166433",
+      "teams": [
+        "Montana Grizzlies",
+        "Montana Tech Orediggers"
+      ],
+      "scores": [
+        72.0,
+        74.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401170583",
+      "teams": [
+        "California Golden Bears",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        54.0,
+        50.0
+      ],
+      "search_day": "20191118"
+    },
+    {
+      "event_id": "401172743",
+      "teams": [
+        "Miami (OH) RedHawks",
+        "Central State Marauders"
+      ],
+      "scores": [
+        80.0,
+        45.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401176081",
+      "teams": [
+        "VMI Keydets",
+        "Christendom Crusaders"
+      ],
+      "scores": [
+        96.0,
+        20.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401175125",
+      "teams": [
+        "Wright State Raiders",
+        "Urbana Blue Knights"
+      ],
+      "scores": [
+        88.0,
+        51.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401166438",
+      "teams": [
+        "Boston College Eagles",
+        "Eastern Washington Eagles"
+      ],
+      "scores": [
+        72.0,
+        68.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401166081",
+      "teams": [
+        "Rutgers Scarlet Knights",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        69.0,
+        57.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401176398",
+      "teams": [
+        "Sam Houston Bearkats",
+        "LeTourneau Yellow Jackets"
+      ],
+      "scores": [
+        88.0,
+        58.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401173621",
+      "teams": [
+        "Northern Iowa Panthers",
+        "Cornell (IA) Rams"
+      ],
+      "scores": [
+        88.0,
+        66.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401169846",
+      "teams": [
+        "Texas A&M Aggies",
+        "Troy Trojans"
+      ],
+      "scores": [
+        56.0,
+        52.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401166439",
+      "teams": [
+        "Northern Arizona Lumberjacks",
+        "Benedictine Mesa Redhawks"
+      ],
+      "scores": [
+        93.0,
+        56.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401181602",
+      "teams": [
+        "Chicago State Cougars",
+        "North Park Vikings"
+      ],
+      "scores": [
+        79.0,
+        66.0
+      ],
+      "search_day": "20191120"
+    },
+    {
+      "event_id": "401168201",
+      "teams": [
+        "North Carolina Tar Heels",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        75.0,
+        61.0
+      ],
+      "search_day": "20191120"
+    }
+  ]
+}

@@ -1,1 +1,496 @@
-{"malformed_events": 0, "expected_pairs": 28, "matched_pairs": 11, "unmatched_pairs": [["arkansas_lr", "western_kentucky"], ["creighton", "illinois_state"], ["davidson", "elon_college"], ["denver", "south_alabama"], ["drexel", "old_dominion"], ["hawaii", "utah_state"], ["iona", "fairfield"], ["loyola_md", "siena"], ["middle_tenn_st", "arkansas_state"], ["nc_greensboro", "western_carolina"], ["oakland", "southern_utah"], ["stony_brook", "albany"], ["ul_lafayette", "north_texas"], ["va_commonwealth", "george_mason"], ["vermont", "hartford"], ["wagner", "robert_morris"], ["western_illinois", "n_dakota_state"]]}
+{
+  "sport": "ncaab",
+  "date": "2012-03-04",
+  "expected_games": 28,
+  "matched_games": 27,
+  "unmatched_games": [
+    [
+      "davidson",
+      "elon_college",
+      83.0,
+      67.0
+    ]
+  ],
+  "cached_games": 27,
+  "complete_efficiency_games": 12,
+  "complete_statistics_games": 12,
+  "incomplete_statistics_games": 15,
+  "diagnostics": {
+    "scoreboard_events": 293,
+    "new_verified_games": 16,
+    "missing_efficiency": 15,
+    "incomplete_statistics": 15,
+    "unrelated_or_unmatched_event": 39,
+    "already_cached": 199
+  },
+  "rejected_events": [
+    {
+      "event_id": "400246323",
+      "teams": [
+        "LIU Brooklyn Liu Brooklyn",
+        "Quinnipiac Bobcats"
+      ],
+      "scores": [
+        78.0,
+        75.0
+      ],
+      "search_day": "20120304"
+    },
+    {
+      "event_id": "320642166",
+      "teams": [
+        "Davidson Wildcats",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        83.0,
+        67.0
+      ],
+      "search_day": "20120304"
+    },
+    {
+      "event_id": "400246323",
+      "teams": [
+        "LIU Brooklyn Liu Brooklyn",
+        "Quinnipiac Bobcats"
+      ],
+      "scores": [
+        78.0,
+        75.0
+      ],
+      "search_day": "20120304"
+    },
+    {
+      "event_id": "320642166",
+      "teams": [
+        "Davidson Wildcats",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        83.0,
+        67.0
+      ],
+      "search_day": "20120304"
+    },
+    {
+      "event_id": "320632329",
+      "teams": [
+        "Lehigh Mountain Hawks",
+        "American University Eagles"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320630155",
+      "teams": [
+        "North Dakota Fighting Hawks",
+        "Utah Valley Wolverines"
+      ],
+      "scores": [
+        57.0,
+        56.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632885",
+      "teams": [
+        "NJIT Highlanders",
+        "Chicago State Cougars"
+      ],
+      "scores": [
+        58.0,
+        50.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320630201",
+      "teams": [
+        "Oklahoma Sooners",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        65.0,
+        62.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632447",
+      "teams": [
+        "Nicholls Colonels",
+        "SE Louisiana Lions"
+      ],
+      "scores": [
+        58.0,
+        68.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632320",
+      "teams": [
+        "Lamar Cardinals",
+        "McNeese Cowboys"
+      ],
+      "scores": [
+        78.0,
+        68.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632582",
+      "teams": [
+        "Southern Jaguars",
+        "Texas Southern Tigers"
+      ],
+      "scores": [
+        56.0,
+        54.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632016",
+      "teams": [
+        "Alcorn State Braves",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        61.0,
+        64.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320630326",
+      "teams": [
+        "Texas State Bobcats",
+        "Sam Houston Bearkats"
+      ],
+      "scores": [
+        61.0,
+        63.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632011",
+      "teams": [
+        "Alabama State Hornets",
+        "Jackson State Tigers"
+      ],
+      "scores": [
+        49.0,
+        46.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632010",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Grambling Tigers"
+      ],
+      "scores": [
+        72.0,
+        75.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632617",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Northwestern State Demons"
+      ],
+      "scores": [
+        62.0,
+        52.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632636",
+      "teams": [
+        "UTSA Roadrunners",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        97.0,
+        88.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320630357",
+      "teams": [
+        "Texas A&M-Corpus Christi Islanders",
+        "Central Arkansas Bears"
+      ],
+      "scores": [
+        67.0,
+        65.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632277",
+      "teams": [
+        "Houston Christian Huskies",
+        "UT Rio Grande Valley Vaqueros"
+      ],
+      "scores": [
+        65.0,
+        58.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632210",
+      "teams": [
+        "Elon Phoenix",
+        "Georgia Southern Eagles"
+      ],
+      "scores": [
+        65.0,
+        58.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632571",
+      "teams": [
+        "South Dakota State Jackrabbits",
+        "IU Indianapolis Jaguars"
+      ],
+      "scores": [
+        77.0,
+        56.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320642166",
+      "teams": [
+        "Davidson Wildcats",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        83.0,
+        67.0
+      ],
+      "search_day": "20120305"
+    },
+    {
+      "event_id": "320632329",
+      "teams": [
+        "Lehigh Mountain Hawks",
+        "American University Eagles"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320630155",
+      "teams": [
+        "North Dakota Fighting Hawks",
+        "Utah Valley Wolverines"
+      ],
+      "scores": [
+        57.0,
+        56.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632885",
+      "teams": [
+        "NJIT Highlanders",
+        "Chicago State Cougars"
+      ],
+      "scores": [
+        58.0,
+        50.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320630201",
+      "teams": [
+        "Oklahoma Sooners",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        65.0,
+        62.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632447",
+      "teams": [
+        "Nicholls Colonels",
+        "SE Louisiana Lions"
+      ],
+      "scores": [
+        58.0,
+        68.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632320",
+      "teams": [
+        "Lamar Cardinals",
+        "McNeese Cowboys"
+      ],
+      "scores": [
+        78.0,
+        68.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632582",
+      "teams": [
+        "Southern Jaguars",
+        "Texas Southern Tigers"
+      ],
+      "scores": [
+        56.0,
+        54.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632016",
+      "teams": [
+        "Alcorn State Braves",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        61.0,
+        64.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320630326",
+      "teams": [
+        "Texas State Bobcats",
+        "Sam Houston Bearkats"
+      ],
+      "scores": [
+        61.0,
+        63.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632011",
+      "teams": [
+        "Alabama State Hornets",
+        "Jackson State Tigers"
+      ],
+      "scores": [
+        49.0,
+        46.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632010",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Grambling Tigers"
+      ],
+      "scores": [
+        72.0,
+        75.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632617",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Northwestern State Demons"
+      ],
+      "scores": [
+        62.0,
+        52.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632636",
+      "teams": [
+        "UTSA Roadrunners",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        97.0,
+        88.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320630357",
+      "teams": [
+        "Texas A&M-Corpus Christi Islanders",
+        "Central Arkansas Bears"
+      ],
+      "scores": [
+        67.0,
+        65.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632277",
+      "teams": [
+        "Houston Christian Huskies",
+        "UT Rio Grande Valley Vaqueros"
+      ],
+      "scores": [
+        65.0,
+        58.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632210",
+      "teams": [
+        "Elon Phoenix",
+        "Georgia Southern Eagles"
+      ],
+      "scores": [
+        65.0,
+        58.0
+      ],
+      "search_day": "20120303"
+    },
+    {
+      "event_id": "320632571",
+      "teams": [
+        "South Dakota State Jackrabbits",
+        "IU Indianapolis Jaguars"
+      ],
+      "scores": [
+        77.0,
+        56.0
+      ],
+      "search_day": "20120303"
+    }
+  ]
+}

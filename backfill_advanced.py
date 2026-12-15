@@ -415,7 +415,7 @@ def match_game(
         {"utah hockey club", "utah mammoth"},
         {"atlanta thrashers", "winnipeg jets"},
     ]
-    if sport == "ncaaf":
+    if sport in ("ncaaf", "ncaab"):
         groups += [
             {"texas am", "texas a m", "texas a m aggies"},
             {"prairie view am", "prairie view a m", "prairie view a m panthers"},
@@ -425,9 +425,9 @@ def match_game(
             {"grambling", "grambling state", "grambling tigers", "grambling state tigers"},
             {"liu brooklyn", "liu", "long island university", "liu sharks"},
         ]
-    if sport == "ncaaf":
+    if sport in ("ncaaf", "ncaab"):
         groups += [['north dakota state', 'n dakota state', 'north dakota state bison'], ['bethune cookman', 'bethune cookman wildcats'], ['alabama am', 'alabama a m', 'alabama a m bulldogs'], ['florida am', 'florida a m', 'florida a m rattlers'], ['gardner webb', 'gardner webb runnin bulldogs', 'gardner webb bulldogs'], ['sacramento', 'sacramento state', 'sacramento state hornets'], ['e washington', 'eastern washington', 'eastern washington eagles'], ['n carolina a t', 'n carolina at', 'north carolina a t', 'north carolina a t aggies'], ['cal poly s l o', 'cal poly slo', 'cal poly', 'cal poly mustangs'], ['tarleton state', 'tarleton', 'tarleton texans'], ['texas a m commerce', 'texas am commerce', 'east texas a m', 'east texas a m lions', 'texas a m commerce lions'], ['st thomas minn', 'st thomas minnesota', 'st thomas minnesota tommies'], ['miss valley st', 'mississippi valley state', 'mississippi valley state delta devils'], ['s carolina st', 'south carolina state', 'south carolina state bulldogs'], ['n carolina cent', 'north carolina central', 'north carolina central eagles'], ['ark pine bluff', 'arkansas pine bluff', 'arkansas pine bluff golden lions'], ['charl southern', 'charleston southern', 'charleston southern buccaneers'], ['coast carolina', 'coastal carolina', 'coastal carolina chanticleers'], ['central florida', 'ucf', 'ucf knights'], ['prairie view am', 'prairie view a m', 'prairie view panthers'], ['appalachian st', 'appalachian state', 'app state', 'app state mountaineers'], ['cent arkansas', 'central arkansas', 'central arkansas bears'], ['mcneese state', 'mcneese', 'mcneese cowboys'], ['dixie state', 'utah tech', 'dixie state trailblazers', 'utah tech trailblazers']]
-    if sport == "ncaaf":
+    if sport in ("ncaaf", "ncaab"):
         groups += [
             {"morehouse college", "morehouse", "morehouse maroon tigers"},
             {"thomas more college", "thomas more", "thomas more saints"},
@@ -435,13 +435,35 @@ def match_game(
             {"dickinson pa", "dickinson", "dickinson red devils"},
             {"texas am", "texas a m", "texas a m aggies"},
         ]
+    if sport == "ncaab":
+        groups += [
+            {"tx arlington", "ut arlington", "ut arlington mavericks"},
+            {"sf austin", "stephen f austin", "stephen f austin lumberjacks"},
+            {"st francis pa", "saint francis pa", "saint francis red flash", "saint francis red wolves", "st francis red flash"},
+            {"st francis ny", "st francis brooklyn", "st francis brooklyn terriers"},
+            {"houston baptist", "houston christian", "houston christian huskies", "houston baptist huskies"},
+            {"md e shore", "maryland eastern shore", "maryland eastern shore hawks"},
+            {"queens nc", "queens university", "queens university royals"},
+            {"ut rio grande", "ut rio grande valley", "ut rio grande valley vaqueros"},
+            {"iu indy", "iu indianapolis", "iupui", "iu indianapolis jaguars"},
+            {"long island", "long island university", "long island university sharks", "liu brooklyn", "liu sharks"},
+            {"northwestern st", "northwestern state", "northwestern state demons"},
+            {"centenary", "centenary la", "centenary la ladies", "centenary gentlemen"},
+            {"texas a m corpus christi", "texas a m corpus christi islanders"},
+            {"fair dickinson", "fairleigh dickinson", "fairleigh dickinson knights"},
+            {"central connecticut state", "central connecticut", "central connecticut blue devils"},
+            {"nc greensboro", "unc greensboro", "unc greensboro spartans"},
+            {"nc wilmington", "unc wilmington", "unc wilmington seahawks"},
+            {"nicholls state", "nicholls", "nicholls colonels"},
+            {"new orleans", "lsu new orleans", "lsu new orleans privateers"},
+        ]
     groups = [{clean(n) for n in group} for group in groups]
     def compatible(team, target):
         if resolve_team(team, teams, ids) == target:
             return True
         name = clean(target)
         display = clean(team.get("displayName"))
-        if sport == "ncaaf":
+        if sport in ("ncaaf", "ncaab"):
             labels = {clean(team.get(k)) for k in ("displayName", "location", "shortDisplayName")}
             mascot = clean(team.get("name", ""))
             if mascot and display.endswith(" " + mascot):
@@ -1130,13 +1152,20 @@ def run(
                         "date": old["date"],
                     }
 
-                    updated = collect_game(
-                        sport,
-                        event,
-                        competitors,
-                        names,
-                        scores,
-                    )
+                    try:
+                        updated = collect_game(
+                            sport,
+                            event,
+                            competitors,
+                            names,
+                            scores,
+                        )
+                    except PermissionError:
+                        raise
+                    except (requests.RequestException, ValueError) as exc:
+                        diagnostics["summary_request_failed"] += 1
+                        print(f"{sport} event {event_id}: {exc}", flush=True)
+                        continue
 
                     games[event_id] = merge_game(
                         old,
@@ -1287,19 +1316,26 @@ def run(
                             continue
 
                     seen.add(event_id)
-                    game = collect_game(
-
-                        sport,
-
-                        event,
-
-                        competitors,
-
-                        names,
-
-                        scores,
-
-                    )
+                    try:
+                        game = collect_game(
+    
+                            sport,
+    
+                            event,
+    
+                            competitors,
+    
+                            names,
+    
+                            scores,
+    
+                        )
+                    except PermissionError:
+                        raise
+                    except (requests.RequestException, ValueError) as exc:
+                        diagnostics["summary_request_failed"] += 1
+                        print(f"{sport} event {event_id}: {exc}", flush=True)
+                        continue
 
                     game = merge_game(old, game)
 
@@ -1808,7 +1844,11 @@ if __name__ == "__main__":
 
     parser.add_argument("--start-date", type=lambda x: pd.Timestamp(x).strftime("%Y-%m-%d"))
     parser.add_argument("--comprehensive", action="store_true")
+    parser.add_argument("--targeted", action="store_true", help="Retry unresolved games and incomplete statistics for NCAAF, NCAAB and NBA")
     args = parser.parse_args()
+    if args.targeted:
+        args.sports = ["ncaaf", "ncaab", "nba"]
+        args.comprehensive = True
     if args.comprehensive:
         args.days = 100000
         args.repair_partial = args.repair_stats = True
@@ -1833,10 +1873,10 @@ if __name__ == "__main__":
                 print(f"{sport}: {exc}", flush=True)
     finally:
         if args.comprehensive:
-            target = ROOT / "phase4_comprehensive_report.zip"
+            target = ROOT / ("phase4_targeted_report.zip" if args.targeted else "phase4_comprehensive_report.zip")
             with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
                 archive.writestr("run_status.json", json.dumps({"sports": args.sports, "errors": failures}, indent=2))
-                for sport in args.sports:
+                for sport in SPORTS:
                     report = ROOT / "automation_data" / f"{sport}_historical_coverage_report.json"
                     if report.exists():
                         archive.write(report, report.relative_to(ROOT))

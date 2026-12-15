@@ -1,1 +1,2342 @@
-{"malformed_events": 0, "expected_pairs": 26, "matched_pairs": 24, "unmatched_pairs": [["hawaii", "george_washington"], ["maryland", "elon_college"]]}
+{
+  "sport": "ncaab",
+  "date": "2008-12-30",
+  "expected_games": 26,
+  "matched_games": 25,
+  "unmatched_games": [
+    [
+      "maryland",
+      "elon_college",
+      76.0,
+      50.0
+    ]
+  ],
+  "cached_games": 25,
+  "complete_efficiency_games": 25,
+  "complete_statistics_games": 25,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 351,
+    "unrelated_or_unmatched_event": 193,
+    "new_verified_games": 1,
+    "already_cached": 106
+  },
+  "rejected_events": [
+    {
+      "event_id": "283650154",
+      "teams": [
+        "Wake Forest Demon Deacons",
+        "Radford Highlanders"
+      ],
+      "scores": [
+        83.0,
+        61.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650057",
+      "teams": [
+        "Florida Gators",
+        "Stetson Hatters"
+      ],
+      "scores": [
+        78.0,
+        57.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652628",
+      "teams": [
+        "TCU Horned Frogs",
+        "Colgate Raiders"
+      ],
+      "scores": [
+        62.0,
+        37.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652097",
+      "teams": [
+        "Pennsylvania Quakers",
+        "Campbell Fighting Camels"
+      ],
+      "scores": [
+        78.0,
+        67.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652542",
+      "teams": [
+        "Savannah State Tigers",
+        "Bethune-Cookman Wildcats"
+      ],
+      "scores": [
+        29.0,
+        55.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652504",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Schreiner Mountaineers"
+      ],
+      "scores": [
+        60.0,
+        42.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652426",
+      "teams": [
+        "Navy Midshipmen",
+        "Longwood Lancers"
+      ],
+      "scores": [
+        81.0,
+        80.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652309",
+      "teams": [
+        "Kent State Golden Flashes",
+        "Shawnee State Bears"
+      ],
+      "scores": [
+        93.0,
+        42.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652261",
+      "teams": [
+        "Hampton Pirates",
+        "Yale Bulldogs"
+      ],
+      "scores": [
+        58.0,
+        56.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652193",
+      "teams": [
+        "East Tennessee State Buccaneers",
+        "Morehead State Eagles"
+      ],
+      "scores": [
+        61.0,
+        71.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652116",
+      "teams": [
+        "UCF Knights",
+        "Chicago State Cougars"
+      ],
+      "scores": [
+        89.0,
+        75.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652083",
+      "teams": [
+        "Bucknell Bison",
+        "St. Bonaventure Bonnies"
+      ],
+      "scores": [
+        82.0,
+        90.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652066",
+      "teams": [
+        "Binghamton Bearcats",
+        "Marist Red Foxes"
+      ],
+      "scores": [
+        73.0,
+        71.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652026",
+      "teams": [
+        "App State Mountaineers",
+        "Milligan Buffaloes"
+      ],
+      "scores": [
+        112.0,
+        47.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650526",
+      "teams": [
+        "Florida Gulf Coast Eagles",
+        "Army Black Knights"
+      ],
+      "scores": [
+        70.0,
+        61.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650324",
+      "teams": [
+        "Coastal Carolina Chanticleers",
+        "Emmanuel (MA) Lions"
+      ],
+      "scores": [
+        87.0,
+        55.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650322",
+      "teams": [
+        "Lafayette Leopards",
+        "Princeton Tigers"
+      ],
+      "scores": [
+        54.0,
+        53.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650311",
+      "teams": [
+        "Maine Black Bears",
+        "Canisius Golden Griffins"
+      ],
+      "scores": [
+        43.0,
+        56.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650295",
+      "teams": [
+        "Old Dominion Monarchs",
+        "Winston-Salem State Rams"
+      ],
+      "scores": [
+        80.0,
+        50.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650195",
+      "teams": [
+        "Ohio Bobcats",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        70.0,
+        53.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650161",
+      "teams": [
+        "Fairleigh Dickinson Knights",
+        "Rhode Island Rams"
+      ],
+      "scores": [
+        80.0,
+        95.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650107",
+      "teams": [
+        "Holy Cross Crusaders",
+        "Siena Saints"
+      ],
+      "scores": [
+        71.0,
+        83.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652751",
+      "teams": [
+        "Wyoming Cowboys",
+        "Howard Bison"
+      ],
+      "scores": [
+        84.0,
+        75.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652429",
+      "teams": [
+        "Charlotte 49ers",
+        "Long Island University Sharks"
+      ],
+      "scores": [
+        79.0,
+        68.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652534",
+      "teams": [
+        "Sam Houston Bearkats",
+        "Northwestern (OK) Rangers"
+      ],
+      "scores": [
+        73.0,
+        52.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652466",
+      "teams": [
+        "Northwestern State Demons",
+        "Miami (OH) RedHawks"
+      ],
+      "scores": [
+        68.0,
+        69.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652377",
+      "teams": [
+        "McNeese Cowboys",
+        "Samford Bulldogs"
+      ],
+      "scores": [
+        52.0,
+        57.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652350",
+      "teams": [
+        "Loyola Chicago Ramblers",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        88.0,
+        53.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652306",
+      "teams": [
+        "Kansas State Wildcats",
+        "Wagner Seahawks"
+      ],
+      "scores": [
+        82.0,
+        53.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650333",
+      "teams": [
+        "Alabama Crimson Tide",
+        "Quincy Hawks"
+      ],
+      "scores": [
+        86.0,
+        58.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650326",
+      "teams": [
+        "Texas State Bobcats",
+        "McMurry War Hawks"
+      ],
+      "scores": [
+        112.0,
+        70.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650158",
+      "teams": [
+        "Nebraska Cornhuskers",
+        "South Carolina State Bulldogs"
+      ],
+      "scores": [
+        77.0,
+        63.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650155",
+      "teams": [
+        "North Dakota Fighting Hawks",
+        "Crookston (MN) Golden Eagles"
+      ],
+      "scores": [
+        79.0,
+        60.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650142",
+      "teams": [
+        "Missouri Tigers",
+        "Centenary (LA) Ladies"
+      ],
+      "scores": [
+        80.0,
+        52.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650120",
+      "teams": [
+        "Maryland Terrapins",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        76.0,
+        50.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650055",
+      "teams": [
+        "Jacksonville State Gamecocks",
+        "Berry Vikings"
+      ],
+      "scores": [
+        98.0,
+        49.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652674",
+      "teams": [
+        "Valparaiso Beacons",
+        "North Park Vikings"
+      ],
+      "scores": [
+        78.0,
+        47.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652305",
+      "teams": [
+        "Kansas Jayhawks",
+        "UAlbany Great Danes"
+      ],
+      "scores": [
+        79.0,
+        43.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650233",
+      "teams": [
+        "South Dakota Coyotes",
+        "St. Olaf Oles"
+      ],
+      "scores": [
+        77.0,
+        61.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650139",
+      "teams": [
+        "Saint Louis Billikens",
+        "UMBC Retrievers"
+      ],
+      "scores": [
+        81.0,
+        60.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652934",
+      "teams": [
+        "Cal State Bakersfield Roadrunners",
+        "Portland Pilots"
+      ],
+      "scores": [
+        76.0,
+        79.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650328",
+      "teams": [
+        "Utah State Aggies",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        94.0,
+        77.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650264",
+      "teams": [
+        "Washington Huskies",
+        "Morgan State Bears"
+      ],
+      "scores": [
+        81.0,
+        67.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650024",
+      "teams": [
+        "Stanford Cardinal",
+        "Hartford Hawks"
+      ],
+      "scores": [
+        69.0,
+        55.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650036",
+      "teams": [
+        "Colorado State Rams",
+        "Buffalo Bulls"
+      ],
+      "scores": [
+        53.0,
+        67.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650154",
+      "teams": [
+        "Wake Forest Demon Deacons",
+        "Radford Highlanders"
+      ],
+      "scores": [
+        83.0,
+        61.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650057",
+      "teams": [
+        "Florida Gators",
+        "Stetson Hatters"
+      ],
+      "scores": [
+        78.0,
+        57.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652628",
+      "teams": [
+        "TCU Horned Frogs",
+        "Colgate Raiders"
+      ],
+      "scores": [
+        62.0,
+        37.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652097",
+      "teams": [
+        "Pennsylvania Quakers",
+        "Campbell Fighting Camels"
+      ],
+      "scores": [
+        78.0,
+        67.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652542",
+      "teams": [
+        "Savannah State Tigers",
+        "Bethune-Cookman Wildcats"
+      ],
+      "scores": [
+        29.0,
+        55.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652504",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Schreiner Mountaineers"
+      ],
+      "scores": [
+        60.0,
+        42.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652426",
+      "teams": [
+        "Navy Midshipmen",
+        "Longwood Lancers"
+      ],
+      "scores": [
+        81.0,
+        80.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652309",
+      "teams": [
+        "Kent State Golden Flashes",
+        "Shawnee State Bears"
+      ],
+      "scores": [
+        93.0,
+        42.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652261",
+      "teams": [
+        "Hampton Pirates",
+        "Yale Bulldogs"
+      ],
+      "scores": [
+        58.0,
+        56.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652193",
+      "teams": [
+        "East Tennessee State Buccaneers",
+        "Morehead State Eagles"
+      ],
+      "scores": [
+        61.0,
+        71.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652116",
+      "teams": [
+        "UCF Knights",
+        "Chicago State Cougars"
+      ],
+      "scores": [
+        89.0,
+        75.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652083",
+      "teams": [
+        "Bucknell Bison",
+        "St. Bonaventure Bonnies"
+      ],
+      "scores": [
+        82.0,
+        90.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652066",
+      "teams": [
+        "Binghamton Bearcats",
+        "Marist Red Foxes"
+      ],
+      "scores": [
+        73.0,
+        71.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652026",
+      "teams": [
+        "App State Mountaineers",
+        "Milligan Buffaloes"
+      ],
+      "scores": [
+        112.0,
+        47.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650526",
+      "teams": [
+        "Florida Gulf Coast Eagles",
+        "Army Black Knights"
+      ],
+      "scores": [
+        70.0,
+        61.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650324",
+      "teams": [
+        "Coastal Carolina Chanticleers",
+        "Emmanuel (MA) Lions"
+      ],
+      "scores": [
+        87.0,
+        55.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650322",
+      "teams": [
+        "Lafayette Leopards",
+        "Princeton Tigers"
+      ],
+      "scores": [
+        54.0,
+        53.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650311",
+      "teams": [
+        "Maine Black Bears",
+        "Canisius Golden Griffins"
+      ],
+      "scores": [
+        43.0,
+        56.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650295",
+      "teams": [
+        "Old Dominion Monarchs",
+        "Winston-Salem State Rams"
+      ],
+      "scores": [
+        80.0,
+        50.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650195",
+      "teams": [
+        "Ohio Bobcats",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        70.0,
+        53.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650161",
+      "teams": [
+        "Fairleigh Dickinson Knights",
+        "Rhode Island Rams"
+      ],
+      "scores": [
+        80.0,
+        95.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650107",
+      "teams": [
+        "Holy Cross Crusaders",
+        "Siena Saints"
+      ],
+      "scores": [
+        71.0,
+        83.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652751",
+      "teams": [
+        "Wyoming Cowboys",
+        "Howard Bison"
+      ],
+      "scores": [
+        84.0,
+        75.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652429",
+      "teams": [
+        "Charlotte 49ers",
+        "Long Island University Sharks"
+      ],
+      "scores": [
+        79.0,
+        68.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652534",
+      "teams": [
+        "Sam Houston Bearkats",
+        "Northwestern (OK) Rangers"
+      ],
+      "scores": [
+        73.0,
+        52.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652466",
+      "teams": [
+        "Northwestern State Demons",
+        "Miami (OH) RedHawks"
+      ],
+      "scores": [
+        68.0,
+        69.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652377",
+      "teams": [
+        "McNeese Cowboys",
+        "Samford Bulldogs"
+      ],
+      "scores": [
+        52.0,
+        57.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652350",
+      "teams": [
+        "Loyola Chicago Ramblers",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        88.0,
+        53.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652306",
+      "teams": [
+        "Kansas State Wildcats",
+        "Wagner Seahawks"
+      ],
+      "scores": [
+        82.0,
+        53.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650333",
+      "teams": [
+        "Alabama Crimson Tide",
+        "Quincy Hawks"
+      ],
+      "scores": [
+        86.0,
+        58.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650326",
+      "teams": [
+        "Texas State Bobcats",
+        "McMurry War Hawks"
+      ],
+      "scores": [
+        112.0,
+        70.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650158",
+      "teams": [
+        "Nebraska Cornhuskers",
+        "South Carolina State Bulldogs"
+      ],
+      "scores": [
+        77.0,
+        63.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650155",
+      "teams": [
+        "North Dakota Fighting Hawks",
+        "Crookston (MN) Golden Eagles"
+      ],
+      "scores": [
+        79.0,
+        60.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650142",
+      "teams": [
+        "Missouri Tigers",
+        "Centenary (LA) Ladies"
+      ],
+      "scores": [
+        80.0,
+        52.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650120",
+      "teams": [
+        "Maryland Terrapins",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        76.0,
+        50.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650055",
+      "teams": [
+        "Jacksonville State Gamecocks",
+        "Berry Vikings"
+      ],
+      "scores": [
+        98.0,
+        49.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652674",
+      "teams": [
+        "Valparaiso Beacons",
+        "North Park Vikings"
+      ],
+      "scores": [
+        78.0,
+        47.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652305",
+      "teams": [
+        "Kansas Jayhawks",
+        "UAlbany Great Danes"
+      ],
+      "scores": [
+        79.0,
+        43.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650233",
+      "teams": [
+        "South Dakota Coyotes",
+        "St. Olaf Oles"
+      ],
+      "scores": [
+        77.0,
+        61.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650139",
+      "teams": [
+        "Saint Louis Billikens",
+        "UMBC Retrievers"
+      ],
+      "scores": [
+        81.0,
+        60.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283652934",
+      "teams": [
+        "Cal State Bakersfield Roadrunners",
+        "Portland Pilots"
+      ],
+      "scores": [
+        76.0,
+        79.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650328",
+      "teams": [
+        "Utah State Aggies",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        94.0,
+        77.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650264",
+      "teams": [
+        "Washington Huskies",
+        "Morgan State Bears"
+      ],
+      "scores": [
+        81.0,
+        67.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650024",
+      "teams": [
+        "Stanford Cardinal",
+        "Hartford Hawks"
+      ],
+      "scores": [
+        69.0,
+        55.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283650036",
+      "teams": [
+        "Colorado State Rams",
+        "Buffalo Bulls"
+      ],
+      "scores": [
+        53.0,
+        67.0
+      ],
+      "search_day": "20081230"
+    },
+    {
+      "event_id": "283640009",
+      "teams": [
+        "Arizona State Sun Devils",
+        "Central Connecticut Blue Devils"
+      ],
+      "scores": [
+        84.0,
+        47.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640130",
+      "teams": [
+        "Michigan Wolverines",
+        "North Carolina Central Eagles"
+      ],
+      "scores": [
+        77.0,
+        57.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640225",
+      "teams": [
+        "Brown Bears",
+        "Quinnipiac Bobcats"
+      ],
+      "scores": [
+        89.0,
+        73.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642130",
+      "teams": [
+        "Campbell Fighting Camels",
+        "Chicago State Cougars"
+      ],
+      "scores": [
+        89.0,
+        98.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642363",
+      "teams": [
+        "Manhattan Jaspers",
+        "American University Eagles"
+      ],
+      "scores": [
+        48.0,
+        60.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642127",
+      "teams": [
+        "Charleston Southern Buccaneers",
+        "Virginia Tech Hokies"
+      ],
+      "scores": [
+        66.0,
+        75.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640294",
+      "teams": [
+        "Jacksonville Dolphins",
+        "Troy Trojans"
+      ],
+      "scores": [
+        86.0,
+        73.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640231",
+      "teams": [
+        "Furman Paladins",
+        "Berry Vikings"
+      ],
+      "scores": [
+        68.0,
+        64.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640172",
+      "teams": [
+        "Cornell Big Red",
+        "Boston University Terriers"
+      ],
+      "scores": [
+        89.0,
+        59.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640171",
+      "teams": [
+        "Columbia Lions",
+        "Sacred Heart Pioneers"
+      ],
+      "scores": [
+        79.0,
+        84.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640116",
+      "teams": [
+        "Mount St. Mary's Mountaineers",
+        "Bryant Bulldogs"
+      ],
+      "scores": [
+        68.0,
+        44.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642754",
+      "teams": [
+        "Youngstown State Penguins",
+        "Lock Haven Bald Eagles"
+      ],
+      "scores": [
+        81.0,
+        60.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642277",
+      "teams": [
+        "Houston Christian Huskies",
+        "Wyoming Cowboys"
+      ],
+      "scores": [
+        74.0,
+        84.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642655",
+      "teams": [
+        "Tulane Green Wave",
+        "Grambling Tigers"
+      ],
+      "scores": [
+        72.0,
+        37.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642567",
+      "teams": [
+        "SMU Mustangs",
+        "UTSA Roadrunners"
+      ],
+      "scores": [
+        75.0,
+        80.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642046",
+      "teams": [
+        "Austin Peay Governors",
+        "Oakland City Mighty Oaks"
+      ],
+      "scores": [
+        97.0,
+        61.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642011",
+      "teams": [
+        "Alabama State Hornets",
+        "West Alabama Tigers"
+      ],
+      "scores": [
+        74.0,
+        59.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640249",
+      "teams": [
+        "North Texas Mean Green",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        75.0,
+        80.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640236",
+      "teams": [
+        "Chattanooga Mocs",
+        "Tennessee Wesleyan Bulldogs"
+      ],
+      "scores": [
+        102.0,
+        70.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640002",
+      "teams": [
+        "Auburn Tigers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        82.0,
+        40.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642320",
+      "teams": [
+        "Lamar Cardinals",
+        "St Gregory's Cavaliers"
+      ],
+      "scores": [
+        101.0,
+        67.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640147",
+      "teams": [
+        "Montana State Bobcats",
+        "Utah Valley Wolverines"
+      ],
+      "scores": [
+        70.0,
+        67.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640204",
+      "teams": [
+        "Oregon State Beavers",
+        "Seattle U Redhawks"
+      ],
+      "scores": [
+        59.0,
+        50.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640021",
+      "teams": [
+        "San Diego State Aztecs",
+        "Arkansas-Pine Bluff Golden Lions"
+      ],
+      "scores": [
+        93.0,
+        61.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640328",
+      "teams": [
+        "Utah State Aggies",
+        "Howard Bison"
+      ],
+      "scores": [
+        85.0,
+        45.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283660150",
+      "teams": [
+        "Duke Blue Devils",
+        "Loyola Maryland Greyhounds"
+      ],
+      "scores": [
+        92.0,
+        51.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660239",
+      "teams": [
+        "Baylor Bears",
+        "Jackson State Tigers"
+      ],
+      "scores": [
+        113.0,
+        78.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662752",
+      "teams": [
+        "Xavier Musketeers",
+        "Robert Morris Colonials"
+      ],
+      "scores": [
+        78.0,
+        57.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660238",
+      "teams": [
+        "Vanderbilt Commodores",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        84.0,
+        55.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662870",
+      "teams": [
+        "Purdue Fort Wayne Mastodons",
+        "North Dakota State Bison"
+      ],
+      "scores": [
+        60.0,
+        67.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660172",
+      "teams": [
+        "Cornell Big Red",
+        "Quinnipiac Bobcats"
+      ],
+      "scores": [
+        73.0,
+        70.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660085",
+      "teams": [
+        "IU Indianapolis Jaguars",
+        "Kansas City Roos"
+      ],
+      "scores": [
+        72.0,
+        69.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662885",
+      "teams": [
+        "NJIT Highlanders",
+        "Lehigh Mountain Hawks"
+      ],
+      "scores": [
+        38.0,
+        66.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662390",
+      "teams": [
+        "Miami Hurricanes",
+        "North Florida Ospreys"
+      ],
+      "scores": [
+        94.0,
+        41.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660103",
+      "teams": [
+        "Boston College Eagles",
+        "Sacred Heart Pioneers"
+      ],
+      "scores": [
+        89.0,
+        76.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662567",
+      "teams": [
+        "SMU Mustangs",
+        "Texas A&M-Corpus Christi Islanders"
+      ],
+      "scores": [
+        92.0,
+        62.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662473",
+      "teams": [
+        "Oakland Golden Grizzlies",
+        "South Dakota State Jackrabbits"
+      ],
+      "scores": [
+        86.0,
+        81.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662427",
+      "teams": [
+        "UNC Asheville Bulldogs",
+        "Western Carolina Catamounts"
+      ],
+      "scores": [
+        81.0,
+        78.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662197",
+      "teams": [
+        "Eastern Illinois Panthers",
+        "Missouri Valley Vikings"
+      ],
+      "scores": [
+        80.0,
+        51.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660242",
+      "teams": [
+        "Rice Owls",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        60.0,
+        72.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660233",
+      "teams": [
+        "South Dakota Coyotes",
+        "Mayville State Comets"
+      ],
+      "scores": [
+        99.0,
+        63.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660061",
+      "teams": [
+        "Georgia Bulldogs",
+        "Kennesaw State Owls"
+      ],
+      "scores": [
+        72.0,
+        52.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662110",
+      "teams": [
+        "Central Arkansas Bears",
+        "UT Martin Skyhawks"
+      ],
+      "scores": [
+        65.0,
+        84.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662005",
+      "teams": [
+        "Air Force Falcons",
+        "Stony Brook Seawolves"
+      ],
+      "scores": [
+        64.0,
+        67.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660066",
+      "teams": [
+        "Iowa State Cyclones",
+        "Mercer Bears"
+      ],
+      "scores": [
+        67.0,
+        49.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660002",
+      "teams": [
+        "Auburn Tigers",
+        "SE Louisiana Lions"
+      ],
+      "scores": [
+        77.0,
+        65.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662546",
+      "teams": [
+        "Southeast Missouri State Redhawks",
+        "SIU Edwardsville Cougars"
+      ],
+      "scores": [
+        69.0,
+        70.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662678",
+      "teams": [
+        "VMI Keydets",
+        "Richmond Spiders"
+      ],
+      "scores": [
+        73.0,
+        70.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662241",
+      "teams": [
+        "Gardner-Webb Runnin' Bulldogs",
+        "Anderson (SC) Trojans"
+      ],
+      "scores": [
+        86.0,
+        83.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660047",
+      "teams": [
+        "Howard Bison",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        59.0,
+        69.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662710",
+      "teams": [
+        "Western Illinois Leathernecks",
+        "Southern Utah Thunderbirds"
+      ],
+      "scores": [
+        61.0,
+        53.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283650120",
+      "teams": [
+        "Maryland Terrapins",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        76.0,
+        50.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283640009",
+      "teams": [
+        "Arizona State Sun Devils",
+        "Central Connecticut Blue Devils"
+      ],
+      "scores": [
+        84.0,
+        47.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640130",
+      "teams": [
+        "Michigan Wolverines",
+        "North Carolina Central Eagles"
+      ],
+      "scores": [
+        77.0,
+        57.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640225",
+      "teams": [
+        "Brown Bears",
+        "Quinnipiac Bobcats"
+      ],
+      "scores": [
+        89.0,
+        73.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642130",
+      "teams": [
+        "Campbell Fighting Camels",
+        "Chicago State Cougars"
+      ],
+      "scores": [
+        89.0,
+        98.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642363",
+      "teams": [
+        "Manhattan Jaspers",
+        "American University Eagles"
+      ],
+      "scores": [
+        48.0,
+        60.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642127",
+      "teams": [
+        "Charleston Southern Buccaneers",
+        "Virginia Tech Hokies"
+      ],
+      "scores": [
+        66.0,
+        75.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640294",
+      "teams": [
+        "Jacksonville Dolphins",
+        "Troy Trojans"
+      ],
+      "scores": [
+        86.0,
+        73.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640231",
+      "teams": [
+        "Furman Paladins",
+        "Berry Vikings"
+      ],
+      "scores": [
+        68.0,
+        64.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640172",
+      "teams": [
+        "Cornell Big Red",
+        "Boston University Terriers"
+      ],
+      "scores": [
+        89.0,
+        59.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640171",
+      "teams": [
+        "Columbia Lions",
+        "Sacred Heart Pioneers"
+      ],
+      "scores": [
+        79.0,
+        84.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640116",
+      "teams": [
+        "Mount St. Mary's Mountaineers",
+        "Bryant Bulldogs"
+      ],
+      "scores": [
+        68.0,
+        44.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642754",
+      "teams": [
+        "Youngstown State Penguins",
+        "Lock Haven Bald Eagles"
+      ],
+      "scores": [
+        81.0,
+        60.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642277",
+      "teams": [
+        "Houston Christian Huskies",
+        "Wyoming Cowboys"
+      ],
+      "scores": [
+        74.0,
+        84.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642655",
+      "teams": [
+        "Tulane Green Wave",
+        "Grambling Tigers"
+      ],
+      "scores": [
+        72.0,
+        37.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642567",
+      "teams": [
+        "SMU Mustangs",
+        "UTSA Roadrunners"
+      ],
+      "scores": [
+        75.0,
+        80.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642046",
+      "teams": [
+        "Austin Peay Governors",
+        "Oakland City Mighty Oaks"
+      ],
+      "scores": [
+        97.0,
+        61.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642011",
+      "teams": [
+        "Alabama State Hornets",
+        "West Alabama Tigers"
+      ],
+      "scores": [
+        74.0,
+        59.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640249",
+      "teams": [
+        "North Texas Mean Green",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        75.0,
+        80.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640236",
+      "teams": [
+        "Chattanooga Mocs",
+        "Tennessee Wesleyan Bulldogs"
+      ],
+      "scores": [
+        102.0,
+        70.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640002",
+      "teams": [
+        "Auburn Tigers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        82.0,
+        40.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283642320",
+      "teams": [
+        "Lamar Cardinals",
+        "St Gregory's Cavaliers"
+      ],
+      "scores": [
+        101.0,
+        67.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640147",
+      "teams": [
+        "Montana State Bobcats",
+        "Utah Valley Wolverines"
+      ],
+      "scores": [
+        70.0,
+        67.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640204",
+      "teams": [
+        "Oregon State Beavers",
+        "Seattle U Redhawks"
+      ],
+      "scores": [
+        59.0,
+        50.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640021",
+      "teams": [
+        "San Diego State Aztecs",
+        "Arkansas-Pine Bluff Golden Lions"
+      ],
+      "scores": [
+        93.0,
+        61.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283640328",
+      "teams": [
+        "Utah State Aggies",
+        "Howard Bison"
+      ],
+      "scores": [
+        85.0,
+        45.0
+      ],
+      "search_day": "20081229"
+    },
+    {
+      "event_id": "283660150",
+      "teams": [
+        "Duke Blue Devils",
+        "Loyola Maryland Greyhounds"
+      ],
+      "scores": [
+        92.0,
+        51.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660239",
+      "teams": [
+        "Baylor Bears",
+        "Jackson State Tigers"
+      ],
+      "scores": [
+        113.0,
+        78.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662752",
+      "teams": [
+        "Xavier Musketeers",
+        "Robert Morris Colonials"
+      ],
+      "scores": [
+        78.0,
+        57.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660238",
+      "teams": [
+        "Vanderbilt Commodores",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        84.0,
+        55.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662870",
+      "teams": [
+        "Purdue Fort Wayne Mastodons",
+        "North Dakota State Bison"
+      ],
+      "scores": [
+        60.0,
+        67.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660172",
+      "teams": [
+        "Cornell Big Red",
+        "Quinnipiac Bobcats"
+      ],
+      "scores": [
+        73.0,
+        70.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660085",
+      "teams": [
+        "IU Indianapolis Jaguars",
+        "Kansas City Roos"
+      ],
+      "scores": [
+        72.0,
+        69.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662885",
+      "teams": [
+        "NJIT Highlanders",
+        "Lehigh Mountain Hawks"
+      ],
+      "scores": [
+        38.0,
+        66.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662390",
+      "teams": [
+        "Miami Hurricanes",
+        "North Florida Ospreys"
+      ],
+      "scores": [
+        94.0,
+        41.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660103",
+      "teams": [
+        "Boston College Eagles",
+        "Sacred Heart Pioneers"
+      ],
+      "scores": [
+        89.0,
+        76.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662567",
+      "teams": [
+        "SMU Mustangs",
+        "Texas A&M-Corpus Christi Islanders"
+      ],
+      "scores": [
+        92.0,
+        62.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662473",
+      "teams": [
+        "Oakland Golden Grizzlies",
+        "South Dakota State Jackrabbits"
+      ],
+      "scores": [
+        86.0,
+        81.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662427",
+      "teams": [
+        "UNC Asheville Bulldogs",
+        "Western Carolina Catamounts"
+      ],
+      "scores": [
+        81.0,
+        78.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662197",
+      "teams": [
+        "Eastern Illinois Panthers",
+        "Missouri Valley Vikings"
+      ],
+      "scores": [
+        80.0,
+        51.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660242",
+      "teams": [
+        "Rice Owls",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        60.0,
+        72.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660233",
+      "teams": [
+        "South Dakota Coyotes",
+        "Mayville State Comets"
+      ],
+      "scores": [
+        99.0,
+        63.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660061",
+      "teams": [
+        "Georgia Bulldogs",
+        "Kennesaw State Owls"
+      ],
+      "scores": [
+        72.0,
+        52.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662110",
+      "teams": [
+        "Central Arkansas Bears",
+        "UT Martin Skyhawks"
+      ],
+      "scores": [
+        65.0,
+        84.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662005",
+      "teams": [
+        "Air Force Falcons",
+        "Stony Brook Seawolves"
+      ],
+      "scores": [
+        64.0,
+        67.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660066",
+      "teams": [
+        "Iowa State Cyclones",
+        "Mercer Bears"
+      ],
+      "scores": [
+        67.0,
+        49.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660002",
+      "teams": [
+        "Auburn Tigers",
+        "SE Louisiana Lions"
+      ],
+      "scores": [
+        77.0,
+        65.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662546",
+      "teams": [
+        "Southeast Missouri State Redhawks",
+        "SIU Edwardsville Cougars"
+      ],
+      "scores": [
+        69.0,
+        70.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662678",
+      "teams": [
+        "VMI Keydets",
+        "Richmond Spiders"
+      ],
+      "scores": [
+        73.0,
+        70.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662241",
+      "teams": [
+        "Gardner-Webb Runnin' Bulldogs",
+        "Anderson (SC) Trojans"
+      ],
+      "scores": [
+        86.0,
+        83.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283660047",
+      "teams": [
+        "Howard Bison",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        59.0,
+        69.0
+      ],
+      "search_day": "20081231"
+    },
+    {
+      "event_id": "283662710",
+      "teams": [
+        "Western Illinois Leathernecks",
+        "Southern Utah Thunderbirds"
+      ],
+      "scores": [
+        61.0,
+        53.0
+      ],
+      "search_day": "20081231"
+    }
+  ]
+}

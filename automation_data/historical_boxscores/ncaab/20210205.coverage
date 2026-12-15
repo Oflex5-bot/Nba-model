@@ -1,1 +1,560 @@
-{"malformed_events": 0, "expected_pairs": 37, "matched_pairs": 33, "unmatched_pairs": [["dixie_state", "seattle"], ["merrimack", "st_francis_pa"], ["st_francis_ny", "wagner"], ["tx_arlington", "ul_monroe"]]}
+{
+  "sport": "ncaab",
+  "date": "2021-02-05",
+  "expected_games": 37,
+  "matched_games": 33,
+  "unmatched_games": [
+    [
+      "dixie_state",
+      "seattle",
+      77.0,
+      76.0
+    ],
+    [
+      "merrimack",
+      "st_francis_pa",
+      59.0,
+      54.0
+    ],
+    [
+      "st_francis_ny",
+      "wagner",
+      81.0,
+      84.0
+    ],
+    [
+      "tx_arlington",
+      "ul_monroe",
+      63.0,
+      56.0
+    ]
+  ],
+  "cached_games": 33,
+  "complete_efficiency_games": 33,
+  "complete_statistics_games": 33,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 387,
+    "unrelated_or_unmatched_event": 43,
+    "skipped_events": 48,
+    "already_cached": 230
+  },
+  "rejected_events": [
+    {
+      "event_id": "401262228",
+      "teams": [
+        "Merrimack Warriors",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        59.0,
+        54.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401262227",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Wagner Seahawks"
+      ],
+      "scores": [
+        81.0,
+        84.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401262229",
+      "teams": [
+        "Long Island University Sharks",
+        "Fairleigh Dickinson Knights"
+      ],
+      "scores": [
+        62.0,
+        77.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401285942",
+      "teams": [
+        "Liberty Flames",
+        "Lancaster Bible Chargers"
+      ],
+      "scores": [
+        90.0,
+        49.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401257504",
+      "teams": [
+        "Bellarmine Knights",
+        "Jacksonville Dolphins"
+      ],
+      "scores": [
+        71.0,
+        56.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401257308",
+      "teams": [
+        "UT Arlington Mavericks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        63.0,
+        56.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401284204",
+      "teams": [
+        "Stetson Hatters",
+        "Lipscomb Bisons"
+      ],
+      "scores": [
+        73.0,
+        68.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401253957",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Seattle U Redhawks"
+      ],
+      "scores": [
+        77.0,
+        76.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401262227",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Wagner Seahawks"
+      ],
+      "scores": [
+        81.0,
+        84.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401262228",
+      "teams": [
+        "Merrimack Warriors",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        59.0,
+        54.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401262228",
+      "teams": [
+        "Merrimack Warriors",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        59.0,
+        54.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401262227",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Wagner Seahawks"
+      ],
+      "scores": [
+        81.0,
+        84.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401262229",
+      "teams": [
+        "Long Island University Sharks",
+        "Fairleigh Dickinson Knights"
+      ],
+      "scores": [
+        62.0,
+        77.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401285942",
+      "teams": [
+        "Liberty Flames",
+        "Lancaster Bible Chargers"
+      ],
+      "scores": [
+        90.0,
+        49.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401257504",
+      "teams": [
+        "Bellarmine Knights",
+        "Jacksonville Dolphins"
+      ],
+      "scores": [
+        71.0,
+        56.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401257308",
+      "teams": [
+        "UT Arlington Mavericks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        63.0,
+        56.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401284204",
+      "teams": [
+        "Stetson Hatters",
+        "Lipscomb Bisons"
+      ],
+      "scores": [
+        73.0,
+        68.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401253957",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Seattle U Redhawks"
+      ],
+      "scores": [
+        77.0,
+        76.0
+      ],
+      "search_day": "20210205"
+    },
+    {
+      "event_id": "401262224",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Wagner Seahawks"
+      ],
+      "scores": [
+        67.0,
+        74.0
+      ],
+      "search_day": "20210204"
+    },
+    {
+      "event_id": "401262222",
+      "teams": [
+        "Merrimack Warriors",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        68.0,
+        62.0
+      ],
+      "search_day": "20210204"
+    },
+    {
+      "event_id": "401285301",
+      "teams": [
+        "Houston Cougars",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        112.0,
+        46.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401286316",
+      "teams": [
+        "Morgan State Bears",
+        "Delaware State Hornets"
+      ],
+      "scores": [
+        74.0,
+        69.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401286240",
+      "teams": [
+        "Southern Utah Thunderbirds",
+        "Benedictine Mesa Redhawks"
+      ],
+      "scores": [
+        110.0,
+        58.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401252640",
+      "teams": [
+        "Eastern Washington Eagles",
+        "Idaho Vandals"
+      ],
+      "scores": [
+        90.0,
+        64.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401257309",
+      "teams": [
+        "UT Arlington Mavericks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        58.0,
+        52.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401253661",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Mississippi Valley State Delta Devils"
+      ],
+      "scores": [
+        93.0,
+        58.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401286314",
+      "teams": [
+        "Tarleton State Texans",
+        "Southwestern Adventist Knights"
+      ],
+      "scores": [
+        97.0,
+        26.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401253961",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Seattle U Redhawks"
+      ],
+      "scores": [
+        56.0,
+        77.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401262224",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Wagner Seahawks"
+      ],
+      "scores": [
+        67.0,
+        74.0
+      ],
+      "search_day": "20210204"
+    },
+    {
+      "event_id": "401262222",
+      "teams": [
+        "Merrimack Warriors",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        68.0,
+        62.0
+      ],
+      "search_day": "20210204"
+    },
+    {
+      "event_id": "401257308",
+      "teams": [
+        "UT Arlington Mavericks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        63.0,
+        56.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401257309",
+      "teams": [
+        "UT Arlington Mavericks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        58.0,
+        52.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401253957",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Seattle U Redhawks"
+      ],
+      "scores": [
+        77.0,
+        76.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401262224",
+      "teams": [
+        "St. Francis Brooklyn Terriers",
+        "Wagner Seahawks"
+      ],
+      "scores": [
+        67.0,
+        74.0
+      ],
+      "search_day": "20210204"
+    },
+    {
+      "event_id": "401262222",
+      "teams": [
+        "Merrimack Warriors",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        68.0,
+        62.0
+      ],
+      "search_day": "20210204"
+    },
+    {
+      "event_id": "401285301",
+      "teams": [
+        "Houston Cougars",
+        "Our Lady of the Lake Saints"
+      ],
+      "scores": [
+        112.0,
+        46.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401286316",
+      "teams": [
+        "Morgan State Bears",
+        "Delaware State Hornets"
+      ],
+      "scores": [
+        74.0,
+        69.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401286240",
+      "teams": [
+        "Southern Utah Thunderbirds",
+        "Benedictine Mesa Redhawks"
+      ],
+      "scores": [
+        110.0,
+        58.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401252640",
+      "teams": [
+        "Eastern Washington Eagles",
+        "Idaho Vandals"
+      ],
+      "scores": [
+        90.0,
+        64.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401257309",
+      "teams": [
+        "UT Arlington Mavericks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        58.0,
+        52.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401253661",
+      "teams": [
+        "Alabama A&M Bulldogs",
+        "Mississippi Valley State Delta Devils"
+      ],
+      "scores": [
+        93.0,
+        58.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401286314",
+      "teams": [
+        "Tarleton State Texans",
+        "Southwestern Adventist Knights"
+      ],
+      "scores": [
+        97.0,
+        26.0
+      ],
+      "search_day": "20210206"
+    },
+    {
+      "event_id": "401253961",
+      "teams": [
+        "Utah Tech Trailblazers",
+        "Seattle U Redhawks"
+      ],
+      "scores": [
+        56.0,
+        77.0
+      ],
+      "search_day": "20210206"
+    }
+  ]
+}

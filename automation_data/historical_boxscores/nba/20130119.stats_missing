@@ -2,32 +2,20 @@
   "sport": "nba",
   "date": "2013-01-19",
   "expected_games": 8,
-  "matched_games": 6,
-  "unmatched_games": [
-    [
-      "charlotte_hornets",
-      "sacramento_kings",
-      93.0,
-      97.0
-    ],
-    [
-      "new_orleans_pelicans",
-      "golden_state_warriors",
-      112.0,
-      116.0
-    ]
-  ],
-  "cached_games": 6,
-  "complete_efficiency_games": 5,
-  "complete_statistics_games": 5,
-  "incomplete_statistics_games": 1,
+  "matched_games": 8,
+  "unmatched_games": [],
+  "cached_games": 8,
+  "complete_efficiency_games": 6,
+  "complete_statistics_games": 6,
+  "incomplete_statistics_games": 2,
   "diagnostics": {
-    "unrelated_or_unmatched_event": 7,
-    "new_verified_games": 6,
+    "statistics_retried": 1,
+    "scoreboard_events": 8,
+    "new_verified_games": 2,
     "missing_efficiency": 1,
-    "incomplete_statistics": 1,
-    "already_cached": 8
+    "incomplete_statistics": 1
   },
+  "rejected_events": [],
   "games": [
     {
       "event_id": "400278315",
@@ -50,6 +38,29 @@
       "available_boxscore_keys": {
         "29": [],
         "4": []
+      }
+    },
+    {
+      "event_id": "400278316",
+      "teams": [
+        "new_orleans_pelicans",
+        "golden_state_warriors"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "golden_state_warriors": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "9": [],
+        "3": []
       }
     }
   ]

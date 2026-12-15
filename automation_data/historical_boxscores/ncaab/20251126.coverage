@@ -1,1 +1,932 @@
-{"malformed_events": 0, "expected_pairs": 63, "matched_pairs": 51, "unmatched_pairs": [["belmont", "toledo"], ["buffalo", "bucknell"], ["idaho", "cs_northridge"], ["jacksonville_state", "n._dakota_state"], ["northern_iowa", "tulsa"], ["saint_marys_ca", "wichita_state"], ["south_florida", "va_commonwealth"], ["st._john's", "auburn"], ["st_francis_(pa)", "troy"], ["utah", "mississippi"], ["vanderbilt", "western_kentucky"], ["virginia_tech", "colorado_state"]]}
+{
+  "sport": "ncaab",
+  "date": "2025-11-26",
+  "expected_games": 63,
+  "matched_games": 59,
+  "unmatched_games": [
+    [
+      "auburn",
+      "st._john's",
+      85.0,
+      74.0
+    ],
+    [
+      "jacksonville_state",
+      "n._dakota_state",
+      43.0,
+      56.0
+    ],
+    [
+      "st._john's",
+      "auburn",
+      74.0,
+      85.0
+    ],
+    [
+      "st_francis_(pa)",
+      "troy",
+      64.0,
+      74.0
+    ]
+  ],
+  "cached_games": 60,
+  "complete_efficiency_games": 60,
+  "complete_statistics_games": 60,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 347,
+    "new_verified_games": 9,
+    "unrelated_or_unmatched_event": 74,
+    "already_cached": 152
+  },
+  "rejected_events": [
+    {
+      "event_id": "401830883",
+      "teams": [
+        "Troy Trojans",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        74.0,
+        64.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401820617",
+      "teams": [
+        "Bryant Bulldogs",
+        "Mercy Mavericks"
+      ],
+      "scores": [
+        87.0,
+        61.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401830009",
+      "teams": [
+        "Cornell Big Red",
+        "Misericordia Cougars"
+      ],
+      "scores": [
+        114.0,
+        70.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401826941",
+      "teams": [
+        "Presbyterian Blue Hose",
+        "Columbia International Rams"
+      ],
+      "scores": [
+        93.0,
+        50.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401830237",
+      "teams": [
+        "Howard Bison",
+        "St. Mary's (MD) Seahawks"
+      ],
+      "scores": [
+        115.0,
+        61.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401812666",
+      "teams": [
+        "Holy Cross Crusaders",
+        "Worcester State Lancers"
+      ],
+      "scores": [
+        77.0,
+        53.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401831378",
+      "teams": [
+        "Delaware State Hornets",
+        "Virginia State Trojans"
+      ],
+      "scores": [
+        58.0,
+        62.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401828497",
+      "teams": [
+        "Incarnate Word Cardinals",
+        "Texas Lutheran Bulldogs"
+      ],
+      "scores": [
+        117.0,
+        55.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401828311",
+      "teams": [
+        "Jacksonville State Gamecocks",
+        "North Dakota State Bison"
+      ],
+      "scores": [
+        43.0,
+        56.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401813450",
+      "teams": [
+        "Duquesne Dukes",
+        "Central State Marauders"
+      ],
+      "scores": [
+        101.0,
+        80.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401827007",
+      "teams": [
+        "Texas Southern Tigers",
+        "College of Biblical Studies Ambassadors"
+      ],
+      "scores": [
+        102.0,
+        44.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401831203",
+      "teams": [
+        "Chaminade Silverswords",
+        "Boise State Broncos"
+      ],
+      "scores": [
+        76.0,
+        102.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401830883",
+      "teams": [
+        "Troy Trojans",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        74.0,
+        64.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401828311",
+      "teams": [
+        "Jacksonville State Gamecocks",
+        "North Dakota State Bison"
+      ],
+      "scores": [
+        43.0,
+        56.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401830883",
+      "teams": [
+        "Troy Trojans",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        74.0,
+        64.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401820617",
+      "teams": [
+        "Bryant Bulldogs",
+        "Mercy Mavericks"
+      ],
+      "scores": [
+        87.0,
+        61.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401830009",
+      "teams": [
+        "Cornell Big Red",
+        "Misericordia Cougars"
+      ],
+      "scores": [
+        114.0,
+        70.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401826941",
+      "teams": [
+        "Presbyterian Blue Hose",
+        "Columbia International Rams"
+      ],
+      "scores": [
+        93.0,
+        50.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401830237",
+      "teams": [
+        "Howard Bison",
+        "St. Mary's (MD) Seahawks"
+      ],
+      "scores": [
+        115.0,
+        61.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401812666",
+      "teams": [
+        "Holy Cross Crusaders",
+        "Worcester State Lancers"
+      ],
+      "scores": [
+        77.0,
+        53.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401831378",
+      "teams": [
+        "Delaware State Hornets",
+        "Virginia State Trojans"
+      ],
+      "scores": [
+        58.0,
+        62.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401828497",
+      "teams": [
+        "Incarnate Word Cardinals",
+        "Texas Lutheran Bulldogs"
+      ],
+      "scores": [
+        117.0,
+        55.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401828311",
+      "teams": [
+        "Jacksonville State Gamecocks",
+        "North Dakota State Bison"
+      ],
+      "scores": [
+        43.0,
+        56.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401813450",
+      "teams": [
+        "Duquesne Dukes",
+        "Central State Marauders"
+      ],
+      "scores": [
+        101.0,
+        80.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401827007",
+      "teams": [
+        "Texas Southern Tigers",
+        "College of Biblical Studies Ambassadors"
+      ],
+      "scores": [
+        102.0,
+        44.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401831203",
+      "teams": [
+        "Chaminade Silverswords",
+        "Boise State Broncos"
+      ],
+      "scores": [
+        76.0,
+        102.0
+      ],
+      "search_day": "20251126"
+    },
+    {
+      "event_id": "401823436",
+      "teams": [
+        "North Alabama Lions",
+        "UT Southern Firehawks"
+      ],
+      "scores": [
+        92.0,
+        60.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401820188",
+      "teams": [
+        "Loyola Maryland Greyhounds",
+        "Washington Maryland Shoremen"
+      ],
+      "scores": [
+        101.0,
+        51.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401829392",
+      "teams": [
+        "UT Martin Skyhawks",
+        "Brescia Bearcats"
+      ],
+      "scores": [
+        75.0,
+        50.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401828721",
+      "teams": [
+        "Norfolk State Spartans",
+        "Virginia Lynchburg Dragons"
+      ],
+      "scores": [
+        136.0,
+        79.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401828683",
+      "teams": [
+        "New Haven Chargers",
+        "Salve Regina Seahawks"
+      ],
+      "scores": [
+        78.0,
+        47.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401827485",
+      "teams": [
+        "Cleveland State Vikings",
+        "Waynesburg Yellow Jackets"
+      ],
+      "scores": [
+        109.0,
+        56.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401823456",
+      "teams": [
+        "Central Michigan Chippewas",
+        "Adrian Bulldogs"
+      ],
+      "scores": [
+        112.0,
+        67.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401822668",
+      "teams": [
+        "Saint Joseph's Hawks",
+        "Rutgers-Camden RUTGERS-CAMDEN"
+      ],
+      "scores": [
+        100.0,
+        61.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401822313",
+      "teams": [
+        "Milwaukee Panthers",
+        "Dominican (IL) Dominican"
+      ],
+      "scores": [
+        125.0,
+        70.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401820842",
+      "teams": [
+        "Charleston Southern Buccaneers",
+        "Piedmont Lions"
+      ],
+      "scores": [
+        93.0,
+        81.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401829348",
+      "teams": [
+        "Cal Poly Mustangs",
+        "Southeast Missouri State Redhawks"
+      ],
+      "scores": [
+        68.0,
+        84.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401826929",
+      "teams": [
+        "Sacramento State Hornets",
+        "San Francisco State Gators"
+      ],
+      "scores": [
+        94.0,
+        46.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401831199",
+      "teams": [
+        "Chaminade Silverswords",
+        "Texas Longhorns"
+      ],
+      "scores": [
+        78.0,
+        119.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401817234",
+      "teams": [
+        "Arkansas Razorbacks",
+        "Duke Blue Devils"
+      ],
+      "scores": [
+        71.0,
+        80.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401817267",
+      "teams": [
+        "North Carolina Tar Heels",
+        "Michigan State Spartans"
+      ],
+      "scores": [
+        58.0,
+        74.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401830752",
+      "teams": [
+        "Vanderbilt Commodores",
+        "VCU Rams"
+      ],
+      "scores": [
+        89.0,
+        74.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401817199",
+      "teams": [
+        "East Carolina Pirates",
+        "St. Bonaventure Bonnies"
+      ],
+      "scores": [
+        58.0,
+        67.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401819865",
+      "teams": [
+        "Colorado Buffaloes",
+        "San Francisco Dons"
+      ],
+      "scores": [
+        79.0,
+        69.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401830753",
+      "teams": [
+        "Virginia Tech Hokies",
+        "Saint Mary's Gaels"
+      ],
+      "scores": [
+        66.0,
+        77.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401827268",
+      "teams": [
+        "Washington Huskies",
+        "Nevada Wolf Pack"
+      ],
+      "scores": [
+        83.0,
+        66.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401830875",
+      "teams": [
+        "Western Kentucky Hilltoppers",
+        "South Florida Bulls"
+      ],
+      "scores": [
+        91.0,
+        97.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401817187",
+      "teams": [
+        "Saint Louis Billikens",
+        "Santa Clara Broncos"
+      ],
+      "scores": [
+        71.0,
+        70.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401830754",
+      "teams": [
+        "Colorado State Rams",
+        "Wichita State Shockers"
+      ],
+      "scores": [
+        76.0,
+        70.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401817469",
+      "teams": [
+        "Minnesota Golden Gophers",
+        "Stanford Cardinal"
+      ],
+      "scores": [
+        68.0,
+        72.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401823436",
+      "teams": [
+        "North Alabama Lions",
+        "UT Southern Firehawks"
+      ],
+      "scores": [
+        92.0,
+        60.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401820188",
+      "teams": [
+        "Loyola Maryland Greyhounds",
+        "Washington Maryland Shoremen"
+      ],
+      "scores": [
+        101.0,
+        51.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401829392",
+      "teams": [
+        "UT Martin Skyhawks",
+        "Brescia Bearcats"
+      ],
+      "scores": [
+        75.0,
+        50.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401828721",
+      "teams": [
+        "Norfolk State Spartans",
+        "Virginia Lynchburg Dragons"
+      ],
+      "scores": [
+        136.0,
+        79.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401828683",
+      "teams": [
+        "New Haven Chargers",
+        "Salve Regina Seahawks"
+      ],
+      "scores": [
+        78.0,
+        47.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401827485",
+      "teams": [
+        "Cleveland State Vikings",
+        "Waynesburg Yellow Jackets"
+      ],
+      "scores": [
+        109.0,
+        56.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401823456",
+      "teams": [
+        "Central Michigan Chippewas",
+        "Adrian Bulldogs"
+      ],
+      "scores": [
+        112.0,
+        67.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401822668",
+      "teams": [
+        "Saint Joseph's Hawks",
+        "Rutgers-Camden RUTGERS-CAMDEN"
+      ],
+      "scores": [
+        100.0,
+        61.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401822313",
+      "teams": [
+        "Milwaukee Panthers",
+        "Dominican (IL) Dominican"
+      ],
+      "scores": [
+        125.0,
+        70.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401820842",
+      "teams": [
+        "Charleston Southern Buccaneers",
+        "Piedmont Lions"
+      ],
+      "scores": [
+        93.0,
+        81.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401829348",
+      "teams": [
+        "Cal Poly Mustangs",
+        "Southeast Missouri State Redhawks"
+      ],
+      "scores": [
+        68.0,
+        84.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401826929",
+      "teams": [
+        "Sacramento State Hornets",
+        "San Francisco State Gators"
+      ],
+      "scores": [
+        94.0,
+        46.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401831199",
+      "teams": [
+        "Chaminade Silverswords",
+        "Texas Longhorns"
+      ],
+      "scores": [
+        78.0,
+        119.0
+      ],
+      "search_day": "20251125"
+    },
+    {
+      "event_id": "401817234",
+      "teams": [
+        "Arkansas Razorbacks",
+        "Duke Blue Devils"
+      ],
+      "scores": [
+        71.0,
+        80.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401817267",
+      "teams": [
+        "North Carolina Tar Heels",
+        "Michigan State Spartans"
+      ],
+      "scores": [
+        58.0,
+        74.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401830752",
+      "teams": [
+        "Vanderbilt Commodores",
+        "VCU Rams"
+      ],
+      "scores": [
+        89.0,
+        74.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401817199",
+      "teams": [
+        "East Carolina Pirates",
+        "St. Bonaventure Bonnies"
+      ],
+      "scores": [
+        58.0,
+        67.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401819865",
+      "teams": [
+        "Colorado Buffaloes",
+        "San Francisco Dons"
+      ],
+      "scores": [
+        79.0,
+        69.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401830753",
+      "teams": [
+        "Virginia Tech Hokies",
+        "Saint Mary's Gaels"
+      ],
+      "scores": [
+        66.0,
+        77.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401827268",
+      "teams": [
+        "Washington Huskies",
+        "Nevada Wolf Pack"
+      ],
+      "scores": [
+        83.0,
+        66.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401830875",
+      "teams": [
+        "Western Kentucky Hilltoppers",
+        "South Florida Bulls"
+      ],
+      "scores": [
+        91.0,
+        97.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401817187",
+      "teams": [
+        "Saint Louis Billikens",
+        "Santa Clara Broncos"
+      ],
+      "scores": [
+        71.0,
+        70.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401830754",
+      "teams": [
+        "Colorado State Rams",
+        "Wichita State Shockers"
+      ],
+      "scores": [
+        76.0,
+        70.0
+      ],
+      "search_day": "20251127"
+    },
+    {
+      "event_id": "401817469",
+      "teams": [
+        "Minnesota Golden Gophers",
+        "Stanford Cardinal"
+      ],
+      "scores": [
+        68.0,
+        72.0
+      ],
+      "search_day": "20251127"
+    }
+  ]
+}

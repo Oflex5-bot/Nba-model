@@ -1,1 +1,49 @@
-{"malformed_events": 0, "expected_pairs": 4, "matched_pairs": 3, "unmatched_pairs": [["texas_am", "wake_forest"]]}
+{
+  "sport": "ncaab",
+  "date": "2022-03-23",
+  "expected_games": 4,
+  "matched_games": 3,
+  "unmatched_games": [
+    [
+      "texas_am",
+      "wake_forest",
+      67.0,
+      52.0
+    ]
+  ],
+  "cached_games": 3,
+  "complete_efficiency_games": 3,
+  "complete_statistics_games": 3,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 26,
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 18
+  },
+  "rejected_events": [
+    {
+      "event_id": "401411715",
+      "teams": [
+        "Texas A&M Aggies",
+        "Wake Forest Demon Deacons"
+      ],
+      "scores": [
+        67.0,
+        52.0
+      ],
+      "search_day": "20220323"
+    },
+    {
+      "event_id": "401411715",
+      "teams": [
+        "Texas A&M Aggies",
+        "Wake Forest Demon Deacons"
+      ],
+      "scores": [
+        67.0,
+        52.0
+      ],
+      "search_day": "20220323"
+    }
+  ]
+}

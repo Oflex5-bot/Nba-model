@@ -1,1 +1,530 @@
-{"malformed_events": 0, "expected_pairs": 32, "matched_pairs": 28, "unmatched_pairs": [["campbell", "elon_college"], ["e_washington", "nebraska_omaha"], ["east_carolina", "md_e_shore"], ["south_alabama", "alabama_am"]]}
+{
+  "sport": "ncaab",
+  "date": "2019-12-17",
+  "expected_games": 32,
+  "matched_games": 29,
+  "unmatched_games": [
+    [
+      "campbell",
+      "elon_college",
+      60.0,
+      46.0
+    ],
+    [
+      "east_carolina",
+      "md_e_shore",
+      71.0,
+      57.0
+    ],
+    [
+      "south_alabama",
+      "alabama_am",
+      89.0,
+      79.0
+    ]
+  ],
+  "cached_games": 29,
+  "complete_efficiency_games": 29,
+  "complete_statistics_games": 29,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 239,
+    "unrelated_or_unmatched_event": 41,
+    "new_verified_games": 1,
+    "already_cached": 140
+  },
+  "rejected_events": [
+    {
+      "event_id": "401176435",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Franciscan Barons"
+      ],
+      "scores": [
+        115.0,
+        66.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401171017",
+      "teams": [
+        "Campbell Fighting Camels",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        60.0,
+        46.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401169993",
+      "teams": [
+        "East Carolina Pirates",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        71.0,
+        57.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401176814",
+      "teams": [
+        "North Dakota Fighting Hawks",
+        "Northland Lumberjacks"
+      ],
+      "scores": [
+        109.0,
+        50.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401173881",
+      "teams": [
+        "Austin Peay Governors",
+        "McKendree Bearcats"
+      ],
+      "scores": [
+        80.0,
+        61.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401173517",
+      "teams": [
+        "Drake Bulldogs",
+        "Mount Marty Lancers"
+      ],
+      "scores": [
+        92.0,
+        74.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401170182",
+      "teams": [
+        "Saint Louis Billikens",
+        "Maryville (MO) Saints"
+      ],
+      "scores": [
+        82.0,
+        69.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401174751",
+      "teams": [
+        "South Alabama Jaguars",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        89.0,
+        79.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401173698",
+      "teams": [
+        "Air Force Falcons",
+        "Johnson & Wales (CO) Wildcats"
+      ],
+      "scores": [
+        99.0,
+        42.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401166493",
+      "teams": [
+        "Weber State Wildcats",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        109.0,
+        62.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401176435",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Franciscan Barons"
+      ],
+      "scores": [
+        115.0,
+        66.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401171017",
+      "teams": [
+        "Campbell Fighting Camels",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        60.0,
+        46.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401169993",
+      "teams": [
+        "East Carolina Pirates",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        71.0,
+        57.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401176814",
+      "teams": [
+        "North Dakota Fighting Hawks",
+        "Northland Lumberjacks"
+      ],
+      "scores": [
+        109.0,
+        50.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401173881",
+      "teams": [
+        "Austin Peay Governors",
+        "McKendree Bearcats"
+      ],
+      "scores": [
+        80.0,
+        61.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401173517",
+      "teams": [
+        "Drake Bulldogs",
+        "Mount Marty Lancers"
+      ],
+      "scores": [
+        92.0,
+        74.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401170182",
+      "teams": [
+        "Saint Louis Billikens",
+        "Maryville (MO) Saints"
+      ],
+      "scores": [
+        82.0,
+        69.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401174751",
+      "teams": [
+        "South Alabama Jaguars",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        89.0,
+        79.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401173698",
+      "teams": [
+        "Air Force Falcons",
+        "Johnson & Wales (CO) Wildcats"
+      ],
+      "scores": [
+        99.0,
+        42.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401166493",
+      "teams": [
+        "Weber State Wildcats",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        109.0,
+        62.0
+      ],
+      "search_day": "20191217"
+    },
+    {
+      "event_id": "401175849",
+      "teams": [
+        "Morgan State Bears",
+        "Chestnut Hill Griffins"
+      ],
+      "scores": [
+        96.0,
+        72.0
+      ],
+      "search_day": "20191216"
+    },
+    {
+      "event_id": "401176240",
+      "teams": [
+        "Jackson State Tigers",
+        "Southeastern Baptist Chargers"
+      ],
+      "scores": [
+        113.0,
+        67.0
+      ],
+      "search_day": "20191216"
+    },
+    {
+      "event_id": "401175225",
+      "teams": [
+        "Portland Pilots",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        66.0,
+        60.0
+      ],
+      "search_day": "20191216"
+    },
+    {
+      "event_id": "401182455",
+      "teams": [
+        "San Diego State Aztecs",
+        "San Diego Christian Hawks"
+      ],
+      "scores": [
+        92.0,
+        48.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401175756",
+      "teams": [
+        "Howard Bison",
+        "Regent Royals"
+      ],
+      "scores": [
+        105.0,
+        47.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401172621",
+      "teams": [
+        "Western Michigan Broncos",
+        "Aquinas Saints"
+      ],
+      "scores": [
+        84.0,
+        61.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401173002",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        96.0,
+        68.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401172515",
+      "teams": [
+        "Green Bay Phoenix",
+        "Concordia Chicago Cougars"
+      ],
+      "scores": [
+        126.0,
+        64.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401173024",
+      "teams": [
+        "McNeese Cowboys",
+        "Paul Quinn Tigers"
+      ],
+      "scores": [
+        109.0,
+        67.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401169993",
+      "teams": [
+        "East Carolina Pirates",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        71.0,
+        57.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401171017",
+      "teams": [
+        "Campbell Fighting Camels",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        60.0,
+        46.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401174751",
+      "teams": [
+        "South Alabama Jaguars",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        89.0,
+        79.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401175849",
+      "teams": [
+        "Morgan State Bears",
+        "Chestnut Hill Griffins"
+      ],
+      "scores": [
+        96.0,
+        72.0
+      ],
+      "search_day": "20191216"
+    },
+    {
+      "event_id": "401176240",
+      "teams": [
+        "Jackson State Tigers",
+        "Southeastern Baptist Chargers"
+      ],
+      "scores": [
+        113.0,
+        67.0
+      ],
+      "search_day": "20191216"
+    },
+    {
+      "event_id": "401175225",
+      "teams": [
+        "Portland Pilots",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        66.0,
+        60.0
+      ],
+      "search_day": "20191216"
+    },
+    {
+      "event_id": "401182455",
+      "teams": [
+        "San Diego State Aztecs",
+        "San Diego Christian Hawks"
+      ],
+      "scores": [
+        92.0,
+        48.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401175756",
+      "teams": [
+        "Howard Bison",
+        "Regent Royals"
+      ],
+      "scores": [
+        105.0,
+        47.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401172621",
+      "teams": [
+        "Western Michigan Broncos",
+        "Aquinas Saints"
+      ],
+      "scores": [
+        84.0,
+        61.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401173002",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        96.0,
+        68.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401172515",
+      "teams": [
+        "Green Bay Phoenix",
+        "Concordia Chicago Cougars"
+      ],
+      "scores": [
+        126.0,
+        64.0
+      ],
+      "search_day": "20191218"
+    },
+    {
+      "event_id": "401173024",
+      "teams": [
+        "McNeese Cowboys",
+        "Paul Quinn Tigers"
+      ],
+      "scores": [
+        109.0,
+        67.0
+      ],
+      "search_day": "20191218"
+    }
+  ]
+}

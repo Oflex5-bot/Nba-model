@@ -1,1 +1,73 @@
-{"malformed_events": 0, "expected_pairs": 9, "matched_pairs": 8, "unmatched_pairs": [["ucla", "texas_am"]]}
+{
+  "sport": "ncaab",
+  "date": "2008-03-22",
+  "expected_games": 9,
+  "matched_games": 8,
+  "unmatched_games": [
+    [
+      "ucla",
+      "texas_am",
+      51.0,
+      49.0
+    ]
+  ],
+  "cached_games": 8,
+  "complete_efficiency_games": 8,
+  "complete_statistics_games": 8,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 68,
+    "unrelated_or_unmatched_event": 4,
+    "already_cached": 48
+  },
+  "rejected_events": [
+    {
+      "event_id": "284000034",
+      "teams": [
+        "UCLA Bruins",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        51.0,
+        49.0
+      ],
+      "search_day": "20080322"
+    },
+    {
+      "event_id": "284000034",
+      "teams": [
+        "UCLA Bruins",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        51.0,
+        49.0
+      ],
+      "search_day": "20080322"
+    },
+    {
+      "event_id": "284000016",
+      "teams": [
+        "Memphis Tigers",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        87.0,
+        63.0
+      ],
+      "search_day": "20080321"
+    },
+    {
+      "event_id": "284000016",
+      "teams": [
+        "Memphis Tigers",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        87.0,
+        63.0
+      ],
+      "search_day": "20080321"
+    }
+  ]
+}

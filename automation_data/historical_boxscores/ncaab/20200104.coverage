@@ -1,1 +1,638 @@
-{"malformed_events": 0, "expected_pairs": 123, "matched_pairs": 113, "unmatched_pairs": [["arkansas", "texas_am"], ["arkansas_lr", "tx_arlington"], ["central_connecticut_state", "st_francis_pa"], ["e_washington", "portland_state"], ["grambling", "alabama_am"], ["hofstra", "elon_college"], ["md_e_shore", "howard"], ["n_carolina_cent", "florida_am"], ["new_orleans", "sf_austin"], ["prairie_view_am", "alcorn_state"]]}
+{
+  "sport": "ncaab",
+  "date": "2020-01-04",
+  "expected_games": 123,
+  "matched_games": 114,
+  "unmatched_games": [
+    [
+      "arkansas",
+      "texas_am",
+      69.0,
+      59.0
+    ],
+    [
+      "arkansas_lr",
+      "tx_arlington",
+      92.0,
+      89.0
+    ],
+    [
+      "central_connecticut_state",
+      "st_francis_pa",
+      69.0,
+      93.0
+    ],
+    [
+      "grambling",
+      "alabama_am",
+      70.0,
+      60.0
+    ],
+    [
+      "hofstra",
+      "elon_college",
+      102.0,
+      75.0
+    ],
+    [
+      "md_e_shore",
+      "howard",
+      78.0,
+      66.0
+    ],
+    [
+      "n_carolina_cent",
+      "florida_am",
+      61.0,
+      45.0
+    ],
+    [
+      "new_orleans",
+      "sf_austin",
+      68.0,
+      87.0
+    ],
+    [
+      "prairie_view_am",
+      "alcorn_state",
+      84.0,
+      70.0
+    ]
+  ],
+  "cached_games": 114,
+  "complete_efficiency_games": 114,
+  "complete_statistics_games": 114,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 369,
+    "unrelated_or_unmatched_event": 47,
+    "new_verified_games": 1,
+    "already_cached": 94
+  },
+  "rejected_events": [
+    {
+      "event_id": "401174776",
+      "teams": [
+        "Little Rock Trojans",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        92.0,
+        89.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401176442",
+      "teams": [
+        "Central Connecticut Blue Devils",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        69.0,
+        93.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401175757",
+      "teams": [
+        "Maryland Eastern Shore Hawks",
+        "Howard Bison"
+      ],
+      "scores": [
+        78.0,
+        66.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401175727",
+      "teams": [
+        "North Carolina Central Eagles",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        61.0,
+        45.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401171855",
+      "teams": [
+        "Hofstra Pride",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        102.0,
+        75.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401174419",
+      "teams": [
+        "Cal State Northridge Matadors",
+        "Saint Katherine SAINT KATHERINE"
+      ],
+      "scores": [
+        109.0,
+        75.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401176184",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        84.0,
+        70.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401176142",
+      "teams": [
+        "Grambling Tigers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        70.0,
+        60.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401173235",
+      "teams": [
+        "LSU New Orleans Privateers",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        68.0,
+        87.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401166275",
+      "teams": [
+        "Arkansas Razorbacks",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        69.0,
+        59.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401171615",
+      "teams": [
+        "Long Beach State Beach",
+        "Cal State Los Angeles Golden Eagles"
+      ],
+      "scores": [
+        76.0,
+        60.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401174441",
+      "teams": [
+        "UC Riverside Highlanders",
+        "San Diego Christian Hawks"
+      ],
+      "scores": [
+        89.0,
+        51.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401176184",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        84.0,
+        70.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401174776",
+      "teams": [
+        "Little Rock Trojans",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        92.0,
+        89.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401176442",
+      "teams": [
+        "Central Connecticut Blue Devils",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        69.0,
+        93.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401171855",
+      "teams": [
+        "Hofstra Pride",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        102.0,
+        75.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401175727",
+      "teams": [
+        "North Carolina Central Eagles",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        61.0,
+        45.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401176142",
+      "teams": [
+        "Grambling Tigers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        70.0,
+        60.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401175757",
+      "teams": [
+        "Maryland Eastern Shore Hawks",
+        "Howard Bison"
+      ],
+      "scores": [
+        78.0,
+        66.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401174776",
+      "teams": [
+        "Little Rock Trojans",
+        "UT Arlington Mavericks"
+      ],
+      "scores": [
+        92.0,
+        89.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401176442",
+      "teams": [
+        "Central Connecticut Blue Devils",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        69.0,
+        93.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401175757",
+      "teams": [
+        "Maryland Eastern Shore Hawks",
+        "Howard Bison"
+      ],
+      "scores": [
+        78.0,
+        66.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401175727",
+      "teams": [
+        "North Carolina Central Eagles",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        61.0,
+        45.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401171855",
+      "teams": [
+        "Hofstra Pride",
+        "Elon Phoenix"
+      ],
+      "scores": [
+        102.0,
+        75.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401174419",
+      "teams": [
+        "Cal State Northridge Matadors",
+        "Saint Katherine SAINT KATHERINE"
+      ],
+      "scores": [
+        109.0,
+        75.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401176184",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        84.0,
+        70.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401176142",
+      "teams": [
+        "Grambling Tigers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        70.0,
+        60.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401173235",
+      "teams": [
+        "LSU New Orleans Privateers",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        68.0,
+        87.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401166275",
+      "teams": [
+        "Arkansas Razorbacks",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        69.0,
+        59.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401171615",
+      "teams": [
+        "Long Beach State Beach",
+        "Cal State Los Angeles Golden Eagles"
+      ],
+      "scores": [
+        76.0,
+        60.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401174441",
+      "teams": [
+        "UC Riverside Highlanders",
+        "San Diego Christian Hawks"
+      ],
+      "scores": [
+        89.0,
+        51.0
+      ],
+      "search_day": "20200104"
+    },
+    {
+      "event_id": "401175807",
+      "teams": [
+        "North Carolina A&T Aggies",
+        "Mid Atlantic Christian Mustangs"
+      ],
+      "scores": [
+        123.0,
+        61.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401171639",
+      "teams": [
+        "UC Davis Aggies",
+        "Holy Names University Hawks"
+      ],
+      "scores": [
+        101.0,
+        41.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401171594",
+      "teams": [
+        "Cal State Fullerton Titans",
+        "Saint Katherine SAINT KATHERINE"
+      ],
+      "scores": [
+        103.0,
+        52.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401171567",
+      "teams": [
+        "Cal Poly Mustangs",
+        "Vanguard Lions"
+      ],
+      "scores": [
+        85.0,
+        82.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401172848",
+      "teams": [
+        "Lehigh Mountain Hawks",
+        "Loyola Maryland Greyhounds"
+      ],
+      "scores": [
+        78.0,
+        71.0
+      ],
+      "search_day": "20200105"
+    },
+    {
+      "event_id": "401177443",
+      "teams": [
+        "North Dakota State Bison",
+        "Northland Lumberjacks"
+      ],
+      "scores": [
+        97.0,
+        43.0
+      ],
+      "search_day": "20200105"
+    },
+    {
+      "event_id": "401173005",
+      "teams": [
+        "Northwestern State Demons",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        106.0,
+        79.0
+      ],
+      "search_day": "20200105"
+    },
+    {
+      "event_id": "401173235",
+      "teams": [
+        "LSU New Orleans Privateers",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        68.0,
+        87.0
+      ],
+      "search_day": "20200105"
+    },
+    {
+      "event_id": "401166275",
+      "teams": [
+        "Arkansas Razorbacks",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        69.0,
+        59.0
+      ],
+      "search_day": "20200105"
+    },
+    {
+      "event_id": "401175807",
+      "teams": [
+        "North Carolina A&T Aggies",
+        "Mid Atlantic Christian Mustangs"
+      ],
+      "scores": [
+        123.0,
+        61.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401171639",
+      "teams": [
+        "UC Davis Aggies",
+        "Holy Names University Hawks"
+      ],
+      "scores": [
+        101.0,
+        41.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401171594",
+      "teams": [
+        "Cal State Fullerton Titans",
+        "Saint Katherine SAINT KATHERINE"
+      ],
+      "scores": [
+        103.0,
+        52.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401171567",
+      "teams": [
+        "Cal Poly Mustangs",
+        "Vanguard Lions"
+      ],
+      "scores": [
+        85.0,
+        82.0
+      ],
+      "search_day": "20200103"
+    },
+    {
+      "event_id": "401172848",
+      "teams": [
+        "Lehigh Mountain Hawks",
+        "Loyola Maryland Greyhounds"
+      ],
+      "scores": [
+        78.0,
+        71.0
+      ],
+      "search_day": "20200105"
+    },
+    {
+      "event_id": "401177443",
+      "teams": [
+        "North Dakota State Bison",
+        "Northland Lumberjacks"
+      ],
+      "scores": [
+        97.0,
+        43.0
+      ],
+      "search_day": "20200105"
+    },
+    {
+      "event_id": "401173005",
+      "teams": [
+        "Northwestern State Demons",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        106.0,
+        79.0
+      ],
+      "search_day": "20200105"
+    }
+  ]
+}

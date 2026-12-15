@@ -1,1 +1,482 @@
-{"malformed_events": 0, "expected_pairs": 143, "matched_pairs": 130, "unmatched_pairs": [["arkansas", "texas_am"], ["boston", "loyola_md"], ["delaware_state", "md_e_shore"], ["elon_college", "charleston"], ["florida_am", "bethune-cookman"], ["north_arizona", "e_washington"], ["prairie_view_am", "miss_valley_st"], ["robert_morris", "st_francis_ny"], ["sam_houston", "houston_baptist"], ["sf_austin", "incarnate_word"], ["southern", "alabama_am"], ["st_francis_pa", "long_island"], ["tx_arlington", "ul_monroe"]]}
+{
+  "sport": "ncaab",
+  "date": "2019-02-23",
+  "expected_games": 143,
+  "matched_games": 132,
+  "unmatched_games": [
+    [
+      "arkansas",
+      "texas_am",
+      80.0,
+      87.0
+    ],
+    [
+      "delaware_state",
+      "md_e_shore",
+      56.0,
+      62.0
+    ],
+    [
+      "elon_college",
+      "charleston",
+      74.0,
+      84.0
+    ],
+    [
+      "florida_am",
+      "bethune-cookman",
+      54.0,
+      67.0
+    ],
+    [
+      "prairie_view_am",
+      "miss_valley_st",
+      69.0,
+      63.0
+    ],
+    [
+      "robert_morris",
+      "st_francis_ny",
+      67.0,
+      62.0
+    ],
+    [
+      "sam_houston",
+      "houston_baptist",
+      119.0,
+      113.0
+    ],
+    [
+      "sf_austin",
+      "incarnate_word",
+      81.0,
+      54.0
+    ],
+    [
+      "southern",
+      "alabama_am",
+      59.0,
+      49.0
+    ],
+    [
+      "st_francis_pa",
+      "long_island",
+      66.0,
+      69.0
+    ],
+    [
+      "tx_arlington",
+      "ul_monroe",
+      91.0,
+      86.0
+    ]
+  ],
+  "cached_games": 132,
+  "complete_efficiency_games": 132,
+  "complete_statistics_games": 132,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 370,
+    "unrelated_or_unmatched_event": 33,
+    "new_verified_games": 2,
+    "already_cached": 73
+  },
+  "rejected_events": [
+    {
+      "event_id": "401088464",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Long Island University Sharks"
+      ],
+      "scores": [
+        66.0,
+        69.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401087953",
+      "teams": [
+        "UT Arlington Mavericks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        91.0,
+        86.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401090267",
+      "teams": [
+        "Delaware State Hornets",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        56.0,
+        62.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401087513",
+      "teams": [
+        "Robert Morris Colonials",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        67.0,
+        62.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401089152",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Incarnate Word Cardinals"
+      ],
+      "scores": [
+        81.0,
+        54.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401088600",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Mississippi Valley State Delta Devils"
+      ],
+      "scores": [
+        69.0,
+        63.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401083906",
+      "teams": [
+        "Elon Phoenix",
+        "Charleston Cougars"
+      ],
+      "scores": [
+        74.0,
+        84.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401089381",
+      "teams": [
+        "Sam Houston Bearkats",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        119.0,
+        113.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401088583",
+      "teams": [
+        "Southern Jaguars",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        59.0,
+        49.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401083018",
+      "teams": [
+        "Arkansas Razorbacks",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        80.0,
+        87.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401089973",
+      "teams": [
+        "Florida A&M Rattlers",
+        "Bethune-Cookman Wildcats"
+      ],
+      "scores": [
+        54.0,
+        67.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401088464",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Long Island University Sharks"
+      ],
+      "scores": [
+        66.0,
+        69.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401089973",
+      "teams": [
+        "Florida A&M Rattlers",
+        "Bethune-Cookman Wildcats"
+      ],
+      "scores": [
+        54.0,
+        67.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401090267",
+      "teams": [
+        "Delaware State Hornets",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        56.0,
+        62.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401088600",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Mississippi Valley State Delta Devils"
+      ],
+      "scores": [
+        69.0,
+        63.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401087953",
+      "teams": [
+        "UT Arlington Mavericks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        91.0,
+        86.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401087513",
+      "teams": [
+        "Robert Morris Colonials",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        67.0,
+        62.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401089152",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Incarnate Word Cardinals"
+      ],
+      "scores": [
+        81.0,
+        54.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401088464",
+      "teams": [
+        "Saint Francis Red Wolves",
+        "Long Island University Sharks"
+      ],
+      "scores": [
+        66.0,
+        69.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401087953",
+      "teams": [
+        "UT Arlington Mavericks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        91.0,
+        86.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401090267",
+      "teams": [
+        "Delaware State Hornets",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        56.0,
+        62.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401087513",
+      "teams": [
+        "Robert Morris Colonials",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        67.0,
+        62.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401089152",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Incarnate Word Cardinals"
+      ],
+      "scores": [
+        81.0,
+        54.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401088600",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Mississippi Valley State Delta Devils"
+      ],
+      "scores": [
+        69.0,
+        63.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401083906",
+      "teams": [
+        "Elon Phoenix",
+        "Charleston Cougars"
+      ],
+      "scores": [
+        74.0,
+        84.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401089381",
+      "teams": [
+        "Sam Houston Bearkats",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        119.0,
+        113.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401088583",
+      "teams": [
+        "Southern Jaguars",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        59.0,
+        49.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401083018",
+      "teams": [
+        "Arkansas Razorbacks",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        80.0,
+        87.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401089973",
+      "teams": [
+        "Florida A&M Rattlers",
+        "Bethune-Cookman Wildcats"
+      ],
+      "scores": [
+        54.0,
+        67.0
+      ],
+      "search_day": "20190223"
+    },
+    {
+      "event_id": "401083906",
+      "teams": [
+        "Elon Phoenix",
+        "Charleston Cougars"
+      ],
+      "scores": [
+        74.0,
+        84.0
+      ],
+      "search_day": "20190224"
+    },
+    {
+      "event_id": "401089381",
+      "teams": [
+        "Sam Houston Bearkats",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        119.0,
+        113.0
+      ],
+      "search_day": "20190224"
+    },
+    {
+      "event_id": "401088583",
+      "teams": [
+        "Southern Jaguars",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        59.0,
+        49.0
+      ],
+      "search_day": "20190224"
+    },
+    {
+      "event_id": "401083018",
+      "teams": [
+        "Arkansas Razorbacks",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        80.0,
+        87.0
+      ],
+      "search_day": "20190224"
+    }
+  ]
+}

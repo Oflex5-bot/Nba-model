@@ -2,26 +2,20 @@
   "sport": "nba",
   "date": "2014-01-11",
   "expected_games": 9,
-  "matched_games": 8,
-  "unmatched_games": [
-    [
-      "chicago_bulls",
-      "charlotte_hornets",
-      103.0,
-      97.0
-    ]
-  ],
-  "cached_games": 8,
+  "matched_games": 9,
+  "unmatched_games": [],
+  "cached_games": 9,
   "complete_efficiency_games": 7,
   "complete_statistics_games": 7,
-  "incomplete_statistics_games": 1,
+  "incomplete_statistics_games": 2,
   "diagnostics": {
-    "new_verified_games": 8,
-    "unrelated_or_unmatched_event": 5,
+    "statistics_retried": 1,
+    "scoreboard_events": 9,
+    "new_verified_games": 1,
     "missing_efficiency": 1,
-    "incomplete_statistics": 1,
-    "already_cached": 11
+    "incomplete_statistics": 1
   },
+  "rejected_events": [],
   "games": [
     {
       "event_id": "400489422",
@@ -44,6 +38,29 @@
       "available_boxscore_keys": {
         "3": [],
         "6": []
+      }
+    },
+    {
+      "event_id": "400489420",
+      "teams": [
+        "chicago_bulls",
+        "charlotte_hornets"
+      ],
+      "missing_fields": {
+        "chicago_bulls": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "charlotte_hornets": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "30": [],
+        "4": []
       }
     }
   ]

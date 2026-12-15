@@ -1,0 +1,66 @@
+{
+  "sport": "ncaab",
+  "date": "2012-03-28",
+  "expected_games": 2,
+  "matched_games": 2,
+  "unmatched_games": [],
+  "cached_games": 2,
+  "complete_efficiency_games": 0,
+  "complete_statistics_games": 0,
+  "incomplete_statistics_games": 2,
+  "diagnostics": {
+    "scoreboard_events": 3,
+    "new_verified_games": 2,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2
+  },
+  "rejected_events": [],
+  "games": [
+    {
+      "event_id": "320880221",
+      "teams": [
+        "pittsburgh",
+        "washington_state"
+      ],
+      "missing_fields": {
+        "pittsburgh": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "washington_state": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "265": [],
+        "221": []
+      }
+    },
+    {
+      "event_id": "320880328",
+      "teams": [
+        "utah_state",
+        "mercer"
+      ],
+      "missing_fields": {
+        "utah_state": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "mercer": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2382": [],
+        "328": []
+      }
+    }
+  ]
+}

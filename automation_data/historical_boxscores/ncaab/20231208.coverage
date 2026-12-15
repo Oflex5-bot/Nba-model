@@ -1,1 +1,781 @@
-{"malformed_events": 0, "expected_pairs": 9, "matched_pairs": 8, "unmatched_pairs": [["high_point", "n_carolina_a&t"]]}
+{
+  "sport": "ncaab",
+  "date": "2023-12-08",
+  "expected_games": 9,
+  "matched_games": 8,
+  "unmatched_games": [
+    [
+      "high_point",
+      "n_carolina_a&t",
+      75.0,
+      62.0
+    ]
+  ],
+  "cached_games": 8,
+  "complete_efficiency_games": 8,
+  "complete_statistics_games": 8,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 277,
+    "unrelated_or_unmatched_event": 63,
+    "already_cached": 198
+  },
+  "rejected_events": [
+    {
+      "event_id": "401587189",
+      "teams": [
+        "Yale Bulldogs",
+        "Colby Sawyer Chargers"
+      ],
+      "scores": [
+        95.0,
+        36.0
+      ],
+      "search_day": "20231208"
+    },
+    {
+      "event_id": "401581730",
+      "teams": [
+        "High Point Panthers",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        75.0,
+        62.0
+      ],
+      "search_day": "20231208"
+    },
+    {
+      "event_id": "401587189",
+      "teams": [
+        "Yale Bulldogs",
+        "Colby Sawyer Chargers"
+      ],
+      "scores": [
+        95.0,
+        36.0
+      ],
+      "search_day": "20231208"
+    },
+    {
+      "event_id": "401581730",
+      "teams": [
+        "High Point Panthers",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        75.0,
+        62.0
+      ],
+      "search_day": "20231208"
+    },
+    {
+      "event_id": "401598962",
+      "teams": [
+        "Bellarmine Knights",
+        "Berea Mountaineers"
+      ],
+      "scores": [
+        98.0,
+        59.0
+      ],
+      "search_day": "20231207"
+    },
+    {
+      "event_id": "401617203",
+      "teams": [
+        "North Alabama Lions",
+        "Rust Bearcats"
+      ],
+      "scores": [
+        109.0,
+        65.0
+      ],
+      "search_day": "20231207"
+    },
+    {
+      "event_id": "401604424",
+      "teams": [
+        "Delaware State Hornets",
+        "Virginia Lynchburg Dragons"
+      ],
+      "scores": [
+        106.0,
+        73.0
+      ],
+      "search_day": "20231207"
+    },
+    {
+      "event_id": "401589374",
+      "teams": [
+        "Wright State Raiders",
+        "Bethel (IN) Pilots"
+      ],
+      "scores": [
+        81.0,
+        62.0
+      ],
+      "search_day": "20231207"
+    },
+    {
+      "event_id": "401583844",
+      "teams": [
+        "North Dakota State Bison",
+        "Portland Pilots"
+      ],
+      "scores": [
+        78.0,
+        67.0
+      ],
+      "search_day": "20231207"
+    },
+    {
+      "event_id": "401594094",
+      "teams": [
+        "Cal State Northridge Matadors",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        92.0,
+        54.0
+      ],
+      "search_day": "20231207"
+    },
+    {
+      "event_id": "401577643",
+      "teams": [
+        "Purdue Boilermakers",
+        "Alabama Crimson Tide"
+      ],
+      "scores": [
+        92.0,
+        86.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401588946",
+      "teams": [
+        "Kentucky Wildcats",
+        "Pennsylvania Quakers"
+      ],
+      "scores": [
+        81.0,
+        66.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401606718",
+      "teams": [
+        "Morgan State Bears",
+        "Virginia Lynchburg Dragons"
+      ],
+      "scores": [
+        120.0,
+        50.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401583721",
+      "teams": [
+        "Queens University Royals",
+        "Carolina University Bruins"
+      ],
+      "scores": [
+        112.0,
+        64.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401577577",
+      "teams": [
+        "Florida State Seminoles",
+        "South Florida Bulls"
+      ],
+      "scores": [
+        72.0,
+        88.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401600818",
+      "teams": [
+        "Lehigh Mountain Hawks",
+        "Cairn University Highlanders"
+      ],
+      "scores": [
+        88.0,
+        33.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401599588",
+      "teams": [
+        "Furman Paladins",
+        "Bob Jones Bruins"
+      ],
+      "scores": [
+        100.0,
+        58.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401598900",
+      "teams": [
+        "Florida A&M Rattlers",
+        "LeMoyne-Owen Magicians"
+      ],
+      "scores": [
+        108.0,
+        78.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401577616",
+      "teams": [
+        "Indiana Hoosiers",
+        "Auburn Tigers"
+      ],
+      "scores": [
+        76.0,
+        104.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401574599",
+      "teams": [
+        "Binghamton Bearcats",
+        "Le Moyne Dolphins"
+      ],
+      "scores": [
+        91.0,
+        79.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401617382",
+      "teams": [
+        "Montana Grizzlies",
+        "Montana Tech Orediggers"
+      ],
+      "scores": [
+        88.0,
+        67.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401606136",
+      "teams": [
+        "South Alabama Jaguars",
+        "Spring Hill Badgers"
+      ],
+      "scores": [
+        91.0,
+        74.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401602690",
+      "teams": [
+        "Boise State Broncos",
+        "Western Oregon Wolves"
+      ],
+      "scores": [
+        109.0,
+        70.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401601140",
+      "teams": [
+        "UC Santa Barbara Gauchos",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        126.0,
+        76.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401601132",
+      "teams": [
+        "Wyoming Cowboys",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        78.0,
+        70.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401584440",
+      "teams": [
+        "Nicholls Colonels",
+        "Elizabeth City State Vikings"
+      ],
+      "scores": [
+        84.0,
+        70.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401594036",
+      "teams": [
+        "Portland State Vikings",
+        "George Fox Bruins"
+      ],
+      "scores": [
+        83.0,
+        77.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401597843",
+      "teams": [
+        "Loyola Chicago Ramblers",
+        "Goshen Maple Leafs"
+      ],
+      "scores": [
+        115.0,
+        64.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401583786",
+      "teams": [
+        "Merrimack Warriors",
+        "Felician Golden Falcons"
+      ],
+      "scores": [
+        89.0,
+        85.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401598978",
+      "teams": [
+        "Seattle U Redhawks",
+        "Northwest University Eagles"
+      ],
+      "scores": [
+        101.0,
+        46.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401594605",
+      "teams": [
+        "Oral Roberts Golden Eagles",
+        "Ozark Christian Ambassadors"
+      ],
+      "scores": [
+        110.0,
+        51.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401611808",
+      "teams": [
+        "Utah State Aggies",
+        "Northwest Nazarene NW NAZARENE"
+      ],
+      "scores": [
+        84.0,
+        53.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401602635",
+      "teams": [
+        "Weber State Wildcats",
+        "Cal Poly Mustangs"
+      ],
+      "scores": [
+        78.0,
+        50.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401581730",
+      "teams": [
+        "High Point Panthers",
+        "North Carolina A&T Aggies"
+      ],
+      "scores": [
+        75.0,
+        62.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401598962",
+      "teams": [
+        "Bellarmine Knights",
+        "Berea Mountaineers"
+      ],
+      "scores": [
+        98.0,
+        59.0
+      ],
+      "search_day": "20231207"
+    },
+    {
+      "event_id": "401617203",
+      "teams": [
+        "North Alabama Lions",
+        "Rust Bearcats"
+      ],
+      "scores": [
+        109.0,
+        65.0
+      ],
+      "search_day": "20231207"
+    },
+    {
+      "event_id": "401604424",
+      "teams": [
+        "Delaware State Hornets",
+        "Virginia Lynchburg Dragons"
+      ],
+      "scores": [
+        106.0,
+        73.0
+      ],
+      "search_day": "20231207"
+    },
+    {
+      "event_id": "401589374",
+      "teams": [
+        "Wright State Raiders",
+        "Bethel (IN) Pilots"
+      ],
+      "scores": [
+        81.0,
+        62.0
+      ],
+      "search_day": "20231207"
+    },
+    {
+      "event_id": "401583844",
+      "teams": [
+        "North Dakota State Bison",
+        "Portland Pilots"
+      ],
+      "scores": [
+        78.0,
+        67.0
+      ],
+      "search_day": "20231207"
+    },
+    {
+      "event_id": "401594094",
+      "teams": [
+        "Cal State Northridge Matadors",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        92.0,
+        54.0
+      ],
+      "search_day": "20231207"
+    },
+    {
+      "event_id": "401577643",
+      "teams": [
+        "Purdue Boilermakers",
+        "Alabama Crimson Tide"
+      ],
+      "scores": [
+        92.0,
+        86.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401588946",
+      "teams": [
+        "Kentucky Wildcats",
+        "Pennsylvania Quakers"
+      ],
+      "scores": [
+        81.0,
+        66.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401606718",
+      "teams": [
+        "Morgan State Bears",
+        "Virginia Lynchburg Dragons"
+      ],
+      "scores": [
+        120.0,
+        50.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401583721",
+      "teams": [
+        "Queens University Royals",
+        "Carolina University Bruins"
+      ],
+      "scores": [
+        112.0,
+        64.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401577577",
+      "teams": [
+        "Florida State Seminoles",
+        "South Florida Bulls"
+      ],
+      "scores": [
+        72.0,
+        88.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401600818",
+      "teams": [
+        "Lehigh Mountain Hawks",
+        "Cairn University Highlanders"
+      ],
+      "scores": [
+        88.0,
+        33.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401599588",
+      "teams": [
+        "Furman Paladins",
+        "Bob Jones Bruins"
+      ],
+      "scores": [
+        100.0,
+        58.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401598900",
+      "teams": [
+        "Florida A&M Rattlers",
+        "LeMoyne-Owen Magicians"
+      ],
+      "scores": [
+        108.0,
+        78.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401577616",
+      "teams": [
+        "Indiana Hoosiers",
+        "Auburn Tigers"
+      ],
+      "scores": [
+        76.0,
+        104.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401574599",
+      "teams": [
+        "Binghamton Bearcats",
+        "Le Moyne Dolphins"
+      ],
+      "scores": [
+        91.0,
+        79.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401617382",
+      "teams": [
+        "Montana Grizzlies",
+        "Montana Tech Orediggers"
+      ],
+      "scores": [
+        88.0,
+        67.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401606136",
+      "teams": [
+        "South Alabama Jaguars",
+        "Spring Hill Badgers"
+      ],
+      "scores": [
+        91.0,
+        74.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401602690",
+      "teams": [
+        "Boise State Broncos",
+        "Western Oregon Wolves"
+      ],
+      "scores": [
+        109.0,
+        70.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401601140",
+      "teams": [
+        "UC Santa Barbara Gauchos",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        126.0,
+        76.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401601132",
+      "teams": [
+        "Wyoming Cowboys",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        78.0,
+        70.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401584440",
+      "teams": [
+        "Nicholls Colonels",
+        "Elizabeth City State Vikings"
+      ],
+      "scores": [
+        84.0,
+        70.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401594036",
+      "teams": [
+        "Portland State Vikings",
+        "George Fox Bruins"
+      ],
+      "scores": [
+        83.0,
+        77.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401597843",
+      "teams": [
+        "Loyola Chicago Ramblers",
+        "Goshen Maple Leafs"
+      ],
+      "scores": [
+        115.0,
+        64.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401583786",
+      "teams": [
+        "Merrimack Warriors",
+        "Felician Golden Falcons"
+      ],
+      "scores": [
+        89.0,
+        85.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401598978",
+      "teams": [
+        "Seattle U Redhawks",
+        "Northwest University Eagles"
+      ],
+      "scores": [
+        101.0,
+        46.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401594605",
+      "teams": [
+        "Oral Roberts Golden Eagles",
+        "Ozark Christian Ambassadors"
+      ],
+      "scores": [
+        110.0,
+        51.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401611808",
+      "teams": [
+        "Utah State Aggies",
+        "Northwest Nazarene NW NAZARENE"
+      ],
+      "scores": [
+        84.0,
+        53.0
+      ],
+      "search_day": "20231209"
+    },
+    {
+      "event_id": "401602635",
+      "teams": [
+        "Weber State Wildcats",
+        "Cal Poly Mustangs"
+      ],
+      "scores": [
+        78.0,
+        50.0
+      ],
+      "search_day": "20231209"
+    }
+  ]
+}

@@ -1,1 +1,64 @@
-{"malformed_events": 0, "expected_pairs": 7, "matched_pairs": 3, "unmatched_pairs": [["oregon_state", "tcu"], ["pennsylvania", "butler"], ["pittsburgh", "princeton"], ["washington_state", "wyoming"]]}
+{
+  "sport": "ncaab",
+  "date": "2012-03-19",
+  "expected_games": 7,
+  "matched_games": 6,
+  "unmatched_games": [
+    [
+      "oregon_state",
+      "tcu",
+      101.0,
+      81.0
+    ]
+  ],
+  "cached_games": 6,
+  "complete_efficiency_games": 3,
+  "complete_statistics_games": 3,
+  "incomplete_statistics_games": 3,
+  "diagnostics": {
+    "scoreboard_events": 42,
+    "new_verified_games": 3,
+    "missing_efficiency": 3,
+    "incomplete_statistics": 3,
+    "unrelated_or_unmatched_event": 3,
+    "already_cached": 29
+  },
+  "rejected_events": [
+    {
+      "event_id": "320790204",
+      "teams": [
+        "Oregon State Beavers",
+        "TCU Horned Frogs"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20120319"
+    },
+    {
+      "event_id": "320790204",
+      "teams": [
+        "Oregon State Beavers",
+        "TCU Horned Frogs"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20120320"
+    },
+    {
+      "event_id": "320802473",
+      "teams": [
+        "Oakland Golden Grizzlies",
+        "Rice Owls"
+      ],
+      "scores": [
+        77.0,
+        70.0
+      ],
+      "search_day": "20120320"
+    }
+  ]
+}

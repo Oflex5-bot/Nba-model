@@ -1,1 +1,413 @@
-[{"id": "300372561", "date": "2010-02-06T00:00Z", "rows": [{"Team": "siena", "offensive_efficiency": 126.80115273775215, "defensive_efficiency": 97.42120343839542, "pace": 69.4, "team_rating": 20.0}, {"Team": "iona", "offensive_efficiency": 97.42120343839542, "defensive_efficiency": 126.80115273775215, "pace": 69.8, "team_rating": -20.0}]}, {"id": "300370315", "date": "2010-02-06T00:00Z", "rows": [{"Team": "niagara", "offensive_efficiency": 105.02864417568428, "defensive_efficiency": 83.53960396039604, "pace": 62.84, "team_rating": 12.0}, {"Team": "canisius", "offensive_efficiency": 83.53960396039604, "defensive_efficiency": 105.02864417568428, "pace": 64.64, "team_rating": -12.0}]}, {"id": "300362154", "date": "2010-02-06T00:00Z", "rows": [{"Team": "coppin_state", "offensive_efficiency": 86.98260347930413, "defensive_efficiency": 97.5390156062425, "pace": 66.68, "team_rating": -7.0}, {"Team": "bethune-cookman", "offensive_efficiency": 97.5390156062425, "defensive_efficiency": 86.98260347930413, "pace": 66.64, "team_rating": 7.0}]}, {"id": "300360172", "date": "2010-02-06T00:00Z", "rows": [{"Team": "cornell", "offensive_efficiency": 135.623869801085, "defensive_efficiency": 110.79900124843945, "pace": 66.36, "team_rating": 19.0}, {"Team": "yale", "offensive_efficiency": 110.79900124843945, "defensive_efficiency": 135.623869801085, "pace": 64.08, "team_rating": -19.0}]}, {"id": "300360171", "date": "2010-02-06T00:00Z", "rows": [{"Team": "columbia", "offensive_efficiency": 106.69730794484569, "defensive_efficiency": 89.82035928143713, "pace": 60.92, "team_rating": 11.0}, {"Team": "brown", "offensive_efficiency": 89.82035928143713, "defensive_efficiency": 106.69730794484569, "pace": 60.12, "team_rating": -11.0}]}, {"id": "300360159", "date": "2010-02-06T00:00Z", "rows": [{"Team": "dartmouth", "offensive_efficiency": 93.8880706921944, "defensive_efficiency": 98.65971705137751, "pace": 54.32, "team_rating": -2.0}, {"Team": "pennsylvania", "offensive_efficiency": 98.65971705137751, "defensive_efficiency": 93.8880706921944, "pace": 53.72, "team_rating": 2.0}]}, {"id": "300360108", "date": "2010-02-06T00:00Z", "rows": [{"Team": "harvard", "offensive_efficiency": 93.44146685472496, "defensive_efficiency": 100.14306151645206, "pace": 56.72, "team_rating": -3.0}, {"Team": "princeton", "offensive_efficiency": 100.14306151645206, "defensive_efficiency": 93.44146685472496, "pace": 55.92, "team_rating": 3.0}]}, {"id": "300372217", "date": "2010-02-06T00:30Z", "rows": [{"Team": "fairfield", "offensive_efficiency": 91.84308841843087, "defensive_efficiency": 72.46376811594203, "pace": 64.24000000000001, "team_rating": 13.0}, {"Team": "st._peter's", "offensive_efficiency": 72.46376811594203, "defensive_efficiency": 91.84308841843087, "pace": 63.480000000000004, "team_rating": -13.0}]}, {"id": "300372363", "date": "2010-02-06T02:00Z", "rows": [{"Team": "manhattan", "offensive_efficiency": 116.42949547218628, "defensive_efficiency": 76.59713168187744, "pace": 61.84, "team_rating": 25.0}, {"Team": "marist", "offensive_efficiency": 76.59713168187744, "defensive_efficiency": 116.42949547218628, "pace": 61.36, "team_rating": -25.0}]}, {"id": "300360149", "date": "2010-02-06T02:05Z", "rows": [{"Team": "montana", "offensive_efficiency": 120.34659820282414, "defensive_efficiency": 96.21451104100946, "pace": 62.32, "team_rating": 14.0}, {"Team": "weber_state", "offensive_efficiency": 96.21451104100946, "defensive_efficiency": 120.34659820282414, "pace": 63.400000000000006, "team_rating": -14.0}]}, {"id": "300360147", "date": "2010-02-06T02:05Z", "rows": [{"Team": "montana_state", "offensive_efficiency": 101.74418604651163, "defensive_efficiency": 100.26737967914438, "pace": 61.92, "team_rating": 3.0}, {"Team": "idaho_state", "offensive_efficiency": 100.26737967914438, "defensive_efficiency": 101.74418604651163, "pace": 59.84, "team_rating": -3.0}]}, {"id": "300370016", "date": "2010-02-06T03:05Z", "rows": [{"Team": "sacramento_state", "offensive_efficiency": 100.12919896640827, "defensive_efficiency": 124.59016393442623, "pace": 61.92, "team_rating": -14.0}, {"Team": "portland_state", "offensive_efficiency": 124.59016393442623, "defensive_efficiency": 100.12919896640827, "pace": 61.0, "team_rating": 14.0}]}]
+[
+  {
+    "id": "300372561",
+    "date": "2010-02-06T00:00Z",
+    "rows": [
+      {
+        "Team": "siena",
+        "offensive_efficiency": 126.80115273775215,
+        "defensive_efficiency": 97.42120343839542,
+        "pace": 69.4,
+        "team_rating": 20.0
+      },
+      {
+        "Team": "iona",
+        "offensive_efficiency": 97.42120343839542,
+        "defensive_efficiency": 126.80115273775215,
+        "pace": 69.8,
+        "team_rating": -20.0
+      }
+    ]
+  },
+  {
+    "id": "300370315",
+    "date": "2010-02-06T00:00Z",
+    "rows": [
+      {
+        "Team": "niagara",
+        "offensive_efficiency": 105.02864417568428,
+        "defensive_efficiency": 83.53960396039604,
+        "pace": 62.84,
+        "team_rating": 12.0
+      },
+      {
+        "Team": "canisius",
+        "offensive_efficiency": 83.53960396039604,
+        "defensive_efficiency": 105.02864417568428,
+        "pace": 64.64,
+        "team_rating": -12.0
+      }
+    ]
+  },
+  {
+    "id": "300362154",
+    "date": "2010-02-06T00:00Z",
+    "rows": [
+      {
+        "Team": "coppin_state",
+        "offensive_efficiency": 86.98260347930413,
+        "defensive_efficiency": 97.5390156062425,
+        "pace": 66.68,
+        "team_rating": -7.0
+      },
+      {
+        "Team": "bethune-cookman",
+        "offensive_efficiency": 97.5390156062425,
+        "defensive_efficiency": 86.98260347930413,
+        "pace": 66.64,
+        "team_rating": 7.0
+      }
+    ]
+  },
+  {
+    "id": "300360172",
+    "date": "2010-02-06T00:00Z",
+    "rows": [
+      {
+        "Team": "cornell",
+        "offensive_efficiency": 135.623869801085,
+        "defensive_efficiency": 110.79900124843945,
+        "pace": 66.36,
+        "team_rating": 19.0
+      },
+      {
+        "Team": "yale",
+        "offensive_efficiency": 110.79900124843945,
+        "defensive_efficiency": 135.623869801085,
+        "pace": 64.08,
+        "team_rating": -19.0
+      }
+    ]
+  },
+  {
+    "id": "300360171",
+    "date": "2010-02-06T00:00Z",
+    "rows": [
+      {
+        "Team": "columbia",
+        "offensive_efficiency": 106.69730794484569,
+        "defensive_efficiency": 89.82035928143713,
+        "pace": 60.92,
+        "team_rating": 11.0
+      },
+      {
+        "Team": "brown",
+        "offensive_efficiency": 89.82035928143713,
+        "defensive_efficiency": 106.69730794484569,
+        "pace": 60.12,
+        "team_rating": -11.0
+      }
+    ]
+  },
+  {
+    "id": "300360159",
+    "date": "2010-02-06T00:00Z",
+    "rows": [
+      {
+        "Team": "dartmouth",
+        "offensive_efficiency": 93.8880706921944,
+        "defensive_efficiency": 98.65971705137751,
+        "pace": 54.32,
+        "team_rating": -2.0
+      },
+      {
+        "Team": "pennsylvania",
+        "offensive_efficiency": 98.65971705137751,
+        "defensive_efficiency": 93.8880706921944,
+        "pace": 53.72,
+        "team_rating": 2.0
+      }
+    ]
+  },
+  {
+    "id": "300360108",
+    "date": "2010-02-06T00:00Z",
+    "rows": [
+      {
+        "Team": "harvard",
+        "offensive_efficiency": 93.44146685472496,
+        "defensive_efficiency": 100.14306151645206,
+        "pace": 56.72,
+        "team_rating": -3.0
+      },
+      {
+        "Team": "princeton",
+        "offensive_efficiency": 100.14306151645206,
+        "defensive_efficiency": 93.44146685472496,
+        "pace": 55.92,
+        "team_rating": 3.0
+      }
+    ]
+  },
+  {
+    "id": "300372217",
+    "date": "2010-02-06T00:30Z",
+    "rows": [
+      {
+        "Team": "fairfield",
+        "offensive_efficiency": 91.84308841843087,
+        "defensive_efficiency": 72.46376811594203,
+        "pace": 64.24000000000001,
+        "team_rating": 13.0
+      },
+      {
+        "Team": "st._peter's",
+        "offensive_efficiency": 72.46376811594203,
+        "defensive_efficiency": 91.84308841843087,
+        "pace": 63.480000000000004,
+        "team_rating": -13.0
+      }
+    ]
+  },
+  {
+    "id": "300372363",
+    "date": "2010-02-06T02:00Z",
+    "rows": [
+      {
+        "Team": "manhattan",
+        "offensive_efficiency": 116.42949547218628,
+        "defensive_efficiency": 76.59713168187744,
+        "pace": 61.84,
+        "team_rating": 25.0
+      },
+      {
+        "Team": "marist",
+        "offensive_efficiency": 76.59713168187744,
+        "defensive_efficiency": 116.42949547218628,
+        "pace": 61.36,
+        "team_rating": -25.0
+      }
+    ]
+  },
+  {
+    "id": "300360149",
+    "date": "2010-02-06T02:05Z",
+    "rows": [
+      {
+        "Team": "montana",
+        "offensive_efficiency": 120.34659820282414,
+        "defensive_efficiency": 96.21451104100946,
+        "pace": 62.32,
+        "team_rating": 14.0
+      },
+      {
+        "Team": "weber_state",
+        "offensive_efficiency": 96.21451104100946,
+        "defensive_efficiency": 120.34659820282414,
+        "pace": 63.400000000000006,
+        "team_rating": -14.0
+      }
+    ]
+  },
+  {
+    "id": "300360147",
+    "date": "2010-02-06T02:05Z",
+    "rows": [
+      {
+        "Team": "montana_state",
+        "offensive_efficiency": 101.74418604651163,
+        "defensive_efficiency": 100.26737967914438,
+        "pace": 61.92,
+        "team_rating": 3.0
+      },
+      {
+        "Team": "idaho_state",
+        "offensive_efficiency": 100.26737967914438,
+        "defensive_efficiency": 101.74418604651163,
+        "pace": 59.84,
+        "team_rating": -3.0
+      }
+    ]
+  },
+  {
+    "id": "300370016",
+    "date": "2010-02-06T03:05Z",
+    "rows": [
+      {
+        "Team": "sacramento_state",
+        "offensive_efficiency": 100.12919896640827,
+        "defensive_efficiency": 124.59016393442623,
+        "pace": 61.92,
+        "team_rating": -14.0
+      },
+      {
+        "Team": "portland_state",
+        "offensive_efficiency": 124.59016393442623,
+        "defensive_efficiency": 100.12919896640827,
+        "pace": 61.0,
+        "team_rating": 14.0
+      }
+    ]
+  },
+  {
+    "id": "300372520",
+    "date": "2010-02-06T00:00Z",
+    "scores": [
+      73.0,
+      80.0
+    ],
+    "team_ids": [
+      "2520",
+      "2352"
+    ],
+    "rows": [
+      {
+        "Team": "rider",
+        "offensive_efficiency": 99.400871459695,
+        "defensive_efficiency": 111.42061281337048,
+        "pace": 73.44,
+        "team_rating": -7.0
+      },
+      {
+        "Team": "loyola_md",
+        "offensive_efficiency": 111.42061281337048,
+        "defensive_efficiency": 99.400871459695,
+        "pace": 71.8,
+        "team_rating": 7.0
+      }
+    ],
+    "verified_match": true,
+    "efficiency_complete": true,
+    "statistics_complete": true,
+    "missing_fields": {
+      "rider": [],
+      "loyola_md": []
+    },
+    "available_boxscore_keys": {
+      "2352": [
+        "3P%",
+        "3PT",
+        "AST",
+        "Assists",
+        "BLK",
+        "Blocks",
+        "DR",
+        "Defensive Rebounds",
+        "FBPs",
+        "FG",
+        "FG%",
+        "FLAG",
+        "FT",
+        "FT%",
+        "Fast Break Points",
+        "Field Goal %",
+        "Flagrant Fouls",
+        "Fouls",
+        "Free Throw %",
+        "LL",
+        "Largest Lead",
+        "OR",
+        "Offensive Rebounds",
+        "PF",
+        "PIP",
+        "PTS OFF TO",
+        "Points Off Turnovers",
+        "Points in Paint",
+        "REB",
+        "Rebounds",
+        "STL",
+        "Steals",
+        "TECH",
+        "TO",
+        "TTO",
+        "Team Turnovers",
+        "Technical Fouls",
+        "Three Point %",
+        "ToTO",
+        "Total Technical Fouls",
+        "Total Turnovers",
+        "Turnovers",
+        "assists",
+        "blocks",
+        "defensiveRebounds",
+        "fastBreakPoints",
+        "fieldGoalPct",
+        "fieldGoalsMade-fieldGoalsAttempted",
+        "flagrantFouls",
+        "fouls",
+        "freeThrowPct",
+        "freeThrowsMade-freeThrowsAttempted",
+        "largestLead",
+        "offensiveRebounds",
+        "pointsInPaint",
+        "steals",
+        "teamTurnovers",
+        "technicalFouls",
+        "threePointFieldGoalPct",
+        "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+        "totalRebounds",
+        "totalTechnicalFouls",
+        "totalTurnovers",
+        "turnoverPoints",
+        "turnovers"
+      ],
+      "2520": [
+        "3P%",
+        "3PT",
+        "AST",
+        "Assists",
+        "BLK",
+        "Blocks",
+        "DR",
+        "Defensive Rebounds",
+        "FBPs",
+        "FG",
+        "FG%",
+        "FLAG",
+        "FT",
+        "FT%",
+        "Fast Break Points",
+        "Field Goal %",
+        "Flagrant Fouls",
+        "Fouls",
+        "Free Throw %",
+        "LL",
+        "Largest Lead",
+        "OR",
+        "Offensive Rebounds",
+        "PF",
+        "PIP",
+        "PTS OFF TO",
+        "Points Off Turnovers",
+        "Points in Paint",
+        "REB",
+        "Rebounds",
+        "STL",
+        "Steals",
+        "TECH",
+        "TO",
+        "TTO",
+        "Team Turnovers",
+        "Technical Fouls",
+        "Three Point %",
+        "ToTO",
+        "Total Technical Fouls",
+        "Total Turnovers",
+        "Turnovers",
+        "assists",
+        "blocks",
+        "defensiveRebounds",
+        "fastBreakPoints",
+        "fieldGoalPct",
+        "fieldGoalsMade-fieldGoalsAttempted",
+        "flagrantFouls",
+        "fouls",
+        "freeThrowPct",
+        "freeThrowsMade-freeThrowsAttempted",
+        "largestLead",
+        "offensiveRebounds",
+        "pointsInPaint",
+        "steals",
+        "teamTurnovers",
+        "technicalFouls",
+        "threePointFieldGoalPct",
+        "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+        "totalRebounds",
+        "totalTechnicalFouls",
+        "totalTurnovers",
+        "turnoverPoints",
+        "turnovers"
+      ]
+    }
+  }
+]

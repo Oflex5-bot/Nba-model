@@ -1,1 +1,506 @@
-{"malformed_events": 0, "expected_pairs": 129, "matched_pairs": 118, "unmatched_pairs": [["alabama_state", "alabama_am"], ["ark_pine_bluff", "florida_am"], ["elon_college", "towson"], ["jackson_state", "prairie_view_am"], ["mcneese_state", "houston_baptist"], ["merrimack", "st_francis_pa"], ["missouri", "texas_am"], ["sam_houston", "sf_austin"], ["seattle", "dixie_state"], ["tx_arlington", "ul_monroe"], ["wagner", "st_francis_ny"]]}
+{
+  "sport": "ncaab",
+  "date": "2022-01-15",
+  "expected_games": 129,
+  "matched_games": 118,
+  "unmatched_games": [
+    [
+      "alabama_state",
+      "alabama_am",
+      59.0,
+      55.0
+    ],
+    [
+      "ark_pine_bluff",
+      "florida_am",
+      66.0,
+      71.0
+    ],
+    [
+      "elon_college",
+      "towson",
+      54.0,
+      59.0
+    ],
+    [
+      "jackson_state",
+      "prairie_view_am",
+      73.0,
+      63.0
+    ],
+    [
+      "mcneese_state",
+      "houston_baptist",
+      78.0,
+      75.0
+    ],
+    [
+      "merrimack",
+      "st_francis_pa",
+      46.0,
+      62.0
+    ],
+    [
+      "missouri",
+      "texas_am",
+      64.0,
+      67.0
+    ],
+    [
+      "sam_houston",
+      "sf_austin",
+      49.0,
+      41.0
+    ],
+    [
+      "seattle",
+      "dixie_state",
+      79.0,
+      68.0
+    ],
+    [
+      "tx_arlington",
+      "ul_monroe",
+      55.0,
+      62.0
+    ],
+    [
+      "wagner",
+      "st_francis_ny",
+      81.0,
+      76.0
+    ]
+  ],
+  "cached_games": 118,
+  "complete_efficiency_games": 118,
+  "complete_statistics_games": 118,
+  "incomplete_statistics_games": 0,
+  "diagnostics": {
+    "scoreboard_events": 344,
+    "unrelated_or_unmatched_event": 35,
+    "skipped_events": 17,
+    "already_cached": 56
+  },
+  "rejected_events": [
+    {
+      "event_id": "401370894",
+      "teams": [
+        "Wagner Seahawks",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        81.0,
+        76.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401371474",
+      "teams": [
+        "Sam Houston Bearkats",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        49.0,
+        41.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401370849",
+      "teams": [
+        "Merrimack Warriors",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        46.0,
+        62.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401367456",
+      "teams": [
+        "UT Arlington Mavericks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        55.0,
+        62.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401364866",
+      "teams": [
+        "Missouri Tigers",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        64.0,
+        67.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401371476",
+      "teams": [
+        "Seattle U Redhawks",
+        "Utah Tech Trailblazers"
+      ],
+      "scores": [
+        79.0,
+        68.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401365434",
+      "teams": [
+        "Elon Phoenix",
+        "Towson Tigers"
+      ],
+      "scores": [
+        54.0,
+        59.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401371640",
+      "teams": [
+        "McNeese Cowboys",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        78.0,
+        75.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401381758",
+      "teams": [
+        "Alabama State Hornets",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        59.0,
+        55.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401373178",
+      "teams": [
+        "Jackson State Tigers",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        73.0,
+        63.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401373141",
+      "teams": [
+        "Arkansas-Pine Bluff Golden Lions",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        66.0,
+        71.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401365434",
+      "teams": [
+        "Elon Phoenix",
+        "Towson Tigers"
+      ],
+      "scores": [
+        54.0,
+        59.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401364866",
+      "teams": [
+        "Missouri Tigers",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        64.0,
+        67.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401381758",
+      "teams": [
+        "Alabama State Hornets",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        59.0,
+        55.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401373141",
+      "teams": [
+        "Arkansas-Pine Bluff Golden Lions",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        66.0,
+        71.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401373178",
+      "teams": [
+        "Jackson State Tigers",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        73.0,
+        63.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401371640",
+      "teams": [
+        "McNeese Cowboys",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        78.0,
+        75.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401367456",
+      "teams": [
+        "UT Arlington Mavericks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        55.0,
+        62.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401371474",
+      "teams": [
+        "Sam Houston Bearkats",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        49.0,
+        41.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401371476",
+      "teams": [
+        "Seattle U Redhawks",
+        "Utah Tech Trailblazers"
+      ],
+      "scores": [
+        79.0,
+        68.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401370894",
+      "teams": [
+        "Wagner Seahawks",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        81.0,
+        76.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401370849",
+      "teams": [
+        "Merrimack Warriors",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        46.0,
+        62.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401370894",
+      "teams": [
+        "Wagner Seahawks",
+        "St. Francis Brooklyn Terriers"
+      ],
+      "scores": [
+        81.0,
+        76.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401371474",
+      "teams": [
+        "Sam Houston Bearkats",
+        "Stephen F. Austin Lumberjacks"
+      ],
+      "scores": [
+        49.0,
+        41.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401370849",
+      "teams": [
+        "Merrimack Warriors",
+        "Saint Francis Red Wolves"
+      ],
+      "scores": [
+        46.0,
+        62.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401367456",
+      "teams": [
+        "UT Arlington Mavericks",
+        "UL Monroe Warhawks"
+      ],
+      "scores": [
+        55.0,
+        62.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401364866",
+      "teams": [
+        "Missouri Tigers",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        64.0,
+        67.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401371476",
+      "teams": [
+        "Seattle U Redhawks",
+        "Utah Tech Trailblazers"
+      ],
+      "scores": [
+        79.0,
+        68.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401365434",
+      "teams": [
+        "Elon Phoenix",
+        "Towson Tigers"
+      ],
+      "scores": [
+        54.0,
+        59.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401371640",
+      "teams": [
+        "McNeese Cowboys",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        78.0,
+        75.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401381758",
+      "teams": [
+        "Alabama State Hornets",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        59.0,
+        55.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401373178",
+      "teams": [
+        "Jackson State Tigers",
+        "Prairie View A&M Panthers"
+      ],
+      "scores": [
+        73.0,
+        63.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401373141",
+      "teams": [
+        "Arkansas-Pine Bluff Golden Lions",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        66.0,
+        71.0
+      ],
+      "search_day": "20220115"
+    },
+    {
+      "event_id": "401376562",
+      "teams": [
+        "Lehigh Mountain Hawks",
+        "Loyola Maryland Greyhounds"
+      ],
+      "scores": [
+        57.0,
+        69.0
+      ],
+      "search_day": "20220116"
+    },
+    {
+      "event_id": "401376562",
+      "teams": [
+        "Lehigh Mountain Hawks",
+        "Loyola Maryland Greyhounds"
+      ],
+      "scores": [
+        57.0,
+        69.0
+      ],
+      "search_day": "20220116"
+    }
+  ]
+}

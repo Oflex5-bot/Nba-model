@@ -1,1 +1,406 @@
-{"malformed_events": 0, "expected_pairs": 27, "matched_pairs": 1, "unmatched_pairs": [["bucknell", "lehigh"], ["colorado", "utah"], ["georgetown", "pittsburgh"], ["lamar", "northwestern_st"], ["louisville", "seton_hall"], ["marshall", "smu"], ["mcneese_state", "tex_san_antonio"], ["miss_valley_st", "jackson_state"], ["montana", "weber_state"], ["norfolk_state", "howard"], ["oklahoma", "texas_am"], ["oklahoma_state", "texas_tech"], ["rice", "east_carolina"], ["savannah_state", "hampton"], ["sf_austin", "sam_houston"], ["south_florida", "villanova"], ["stanford", "arizona_state"], ["texas_southern", "alabama_am"], ["toledo", "central_michigan"], ["tx_arlington", "nicholls_state"], ["uab", "tulane"], ["ucla", "usc"], ["utep", "houston"], ["washington_state", "oregon_state"], ["west_virginia", "connecticut"], ["western_michigan", "northern_illinois"]]}
+{
+  "sport": "ncaab",
+  "date": "2012-03-07",
+  "expected_games": 27,
+  "matched_games": 23,
+  "unmatched_games": [
+    [
+      "oklahoma",
+      "texas_am",
+      53.0,
+      62.0
+    ],
+    [
+      "sf_austin",
+      "sam_houston",
+      68.0,
+      46.0
+    ],
+    [
+      "texas_southern",
+      "alabama_am",
+      75.0,
+      62.0
+    ],
+    [
+      "tx_arlington",
+      "nicholls_state",
+      96.0,
+      48.0
+    ]
+  ],
+  "cached_games": 23,
+  "complete_efficiency_games": 1,
+  "complete_statistics_games": 1,
+  "incomplete_statistics_games": 22,
+  "diagnostics": {
+    "scoreboard_events": 196,
+    "new_verified_games": 22,
+    "missing_efficiency": 22,
+    "incomplete_statistics": 22,
+    "unrelated_or_unmatched_event": 30,
+    "already_cached": 120
+  },
+  "rejected_events": [
+    {
+      "event_id": "320672617",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Sam Houston Bearkats"
+      ],
+      "scores": [
+        68.0,
+        46.0
+      ],
+      "search_day": "20120307"
+    },
+    {
+      "event_id": "320672640",
+      "teams": [
+        "Texas Southern Tigers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        75.0,
+        62.0
+      ],
+      "search_day": "20120307"
+    },
+    {
+      "event_id": "400246922",
+      "teams": [
+        "LIU Brooklyn Liu Brooklyn",
+        "Robert Morris Colonials"
+      ],
+      "scores": [
+        90.0,
+        73.0
+      ],
+      "search_day": "20120307"
+    },
+    {
+      "event_id": "320670250",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Nicholls Colonels"
+      ],
+      "scores": [
+        96.0,
+        48.0
+      ],
+      "search_day": "20120307"
+    },
+    {
+      "event_id": "320670201",
+      "teams": [
+        "Oklahoma Sooners",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        53.0,
+        62.0
+      ],
+      "search_day": "20120307"
+    },
+    {
+      "event_id": "320672617",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Sam Houston Bearkats"
+      ],
+      "scores": [
+        68.0,
+        46.0
+      ],
+      "search_day": "20120307"
+    },
+    {
+      "event_id": "320672640",
+      "teams": [
+        "Texas Southern Tigers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        75.0,
+        62.0
+      ],
+      "search_day": "20120307"
+    },
+    {
+      "event_id": "320672617",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Sam Houston Bearkats"
+      ],
+      "scores": [
+        68.0,
+        46.0
+      ],
+      "search_day": "20120307"
+    },
+    {
+      "event_id": "320672640",
+      "teams": [
+        "Texas Southern Tigers",
+        "Alabama A&M Bulldogs"
+      ],
+      "scores": [
+        75.0,
+        62.0
+      ],
+      "search_day": "20120307"
+    },
+    {
+      "event_id": "400246922",
+      "teams": [
+        "LIU Brooklyn Liu Brooklyn",
+        "Robert Morris Colonials"
+      ],
+      "scores": [
+        90.0,
+        73.0
+      ],
+      "search_day": "20120307"
+    },
+    {
+      "event_id": "320670250",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Nicholls Colonels"
+      ],
+      "scores": [
+        96.0,
+        48.0
+      ],
+      "search_day": "20120307"
+    },
+    {
+      "event_id": "320670201",
+      "teams": [
+        "Oklahoma Sooners",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        53.0,
+        62.0
+      ],
+      "search_day": "20120307"
+    },
+    {
+      "event_id": "320662428",
+      "teams": [
+        "North Carolina Central Eagles",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        60.0,
+        43.0
+      ],
+      "search_day": "20120306"
+    },
+    {
+      "event_id": "320662154",
+      "teams": [
+        "Coppin State Eagles",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        72.0,
+        74.0
+      ],
+      "search_day": "20120306"
+    },
+    {
+      "event_id": "320682504",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        79.0,
+        103.0
+      ],
+      "search_day": "20120308"
+    },
+    {
+      "event_id": "320682305",
+      "teams": [
+        "Kansas Jayhawks",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        83.0,
+        66.0
+      ],
+      "search_day": "20120308"
+    },
+    {
+      "event_id": "320682885",
+      "teams": [
+        "NJIT Highlanders",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20120308"
+    },
+    {
+      "event_id": "320682169",
+      "teams": [
+        "Delaware State Hornets",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        55.0,
+        65.0
+      ],
+      "search_day": "20120308"
+    },
+    {
+      "event_id": "320682617",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Lamar Cardinals"
+      ],
+      "scores": [
+        44.0,
+        55.0
+      ],
+      "search_day": "20120308"
+    },
+    {
+      "event_id": "320680250",
+      "teams": [
+        "UT Arlington Mavericks",
+        "McNeese Cowboys"
+      ],
+      "scores": [
+        72.0,
+        92.0
+      ],
+      "search_day": "20120308"
+    },
+    {
+      "event_id": "320670201",
+      "teams": [
+        "Oklahoma Sooners",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        53.0,
+        62.0
+      ],
+      "search_day": "20120308"
+    },
+    {
+      "event_id": "320670250",
+      "teams": [
+        "UT Arlington Mavericks",
+        "Nicholls Colonels"
+      ],
+      "scores": [
+        96.0,
+        48.0
+      ],
+      "search_day": "20120308"
+    },
+    {
+      "event_id": "320662428",
+      "teams": [
+        "North Carolina Central Eagles",
+        "Maryland Eastern Shore Hawks"
+      ],
+      "scores": [
+        60.0,
+        43.0
+      ],
+      "search_day": "20120306"
+    },
+    {
+      "event_id": "320662154",
+      "teams": [
+        "Coppin State Eagles",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        72.0,
+        74.0
+      ],
+      "search_day": "20120306"
+    },
+    {
+      "event_id": "320682504",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Alcorn State Braves"
+      ],
+      "scores": [
+        79.0,
+        103.0
+      ],
+      "search_day": "20120308"
+    },
+    {
+      "event_id": "320682305",
+      "teams": [
+        "Kansas Jayhawks",
+        "Texas A&M Aggies"
+      ],
+      "scores": [
+        83.0,
+        66.0
+      ],
+      "search_day": "20120308"
+    },
+    {
+      "event_id": "320682885",
+      "teams": [
+        "NJIT Highlanders",
+        "Houston Christian Huskies"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20120308"
+    },
+    {
+      "event_id": "320682169",
+      "teams": [
+        "Delaware State Hornets",
+        "Florida A&M Rattlers"
+      ],
+      "scores": [
+        55.0,
+        65.0
+      ],
+      "search_day": "20120308"
+    },
+    {
+      "event_id": "320682617",
+      "teams": [
+        "Stephen F. Austin Lumberjacks",
+        "Lamar Cardinals"
+      ],
+      "scores": [
+        44.0,
+        55.0
+      ],
+      "search_day": "20120308"
+    },
+    {
+      "event_id": "320680250",
+      "teams": [
+        "UT Arlington Mavericks",
+        "McNeese Cowboys"
+      ],
+      "scores": [
+        72.0,
+        92.0
+      ],
+      "search_day": "20120308"
+    }
+  ]
+}

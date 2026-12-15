@@ -1,0 +1,77 @@
+{
+  "sport": "ncaab",
+  "date": "2013-03-30",
+  "expected_games": 4,
+  "matched_games": 3,
+  "unmatched_games": [
+    [
+      "northern_iowa",
+      "weber_state",
+      56.0,
+      59.0
+    ]
+  ],
+  "cached_games": 3,
+  "complete_efficiency_games": 2,
+  "complete_statistics_games": 2,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "scoreboard_events": 20,
+    "new_verified_games": 1,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "unrelated_or_unmatched_event": 2,
+    "already_cached": 12
+  },
+  "rejected_events": [
+    {
+      "event_id": "330892460",
+      "teams": [
+        "Northern Iowa Panthers",
+        "Weber State Wildcats"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20130330"
+    },
+    {
+      "event_id": "330892460",
+      "teams": [
+        "Northern Iowa Panthers",
+        "Weber State Wildcats"
+      ],
+      "scores": [
+        0.0,
+        0.0
+      ],
+      "search_day": "20130331"
+    }
+  ],
+  "games": [
+    {
+      "event_id": "330890151",
+      "teams": [
+        "east_carolina",
+        "evansville"
+      ],
+      "missing_fields": {
+        "east_carolina": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "evansville": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "339": [],
+        "151": []
+      }
+    }
+  ]
+}

@@ -2,26 +2,20 @@
   "sport": "nba",
   "date": "2013-03-10",
   "expected_games": 9,
-  "matched_games": 8,
-  "unmatched_games": [
-    [
-      "new_orleans_pelicans",
-      "portland_trail_blazers",
-      98.0,
-      96.0
-    ]
-  ],
-  "cached_games": 8,
+  "matched_games": 9,
+  "unmatched_games": [],
+  "cached_games": 9,
   "complete_efficiency_games": 7,
   "complete_statistics_games": 7,
-  "incomplete_statistics_games": 1,
+  "incomplete_statistics_games": 2,
   "diagnostics": {
-    "new_verified_games": 8,
+    "statistics_retried": 1,
+    "scoreboard_events": 9,
+    "new_verified_games": 1,
     "missing_efficiency": 1,
-    "incomplete_statistics": 1,
-    "unrelated_or_unmatched_event": 8,
-    "already_cached": 5
+    "incomplete_statistics": 1
   },
+  "rejected_events": [],
   "games": [
     {
       "event_id": "400278655",
@@ -44,6 +38,29 @@
       "available_boxscore_keys": {
         "4": [],
         "13": []
+      }
+    },
+    {
+      "event_id": "400278659",
+      "teams": [
+        "new_orleans_pelicans",
+        "portland_trail_blazers"
+      ],
+      "missing_fields": {
+        "new_orleans_pelicans": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "portland_trail_blazers": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "22": [],
+        "3": []
       }
     }
   ]
