@@ -760,6 +760,17 @@ def train(path, sport=None, snapshot_date=None):
     coverage['score_derived_features_note']='Prior-game scores and opponent margin proxies only; not historical provider statistics.'
     coverage['provider_fit_nonmissing_fraction']=float(np.isfinite(provider_fit).mean())
     coverage['provider_fit_games_with_data']=int(np.isfinite(provider_fit).any(axis=1).sum())
+    # PHASE7_APPLICABLE_COVERAGE
+    fields=coverage['provider_fields']
+    applicable=[f for f in fields if not ((f.startswith('epa_') and sport not in ('nfl','ncaaf')) or (f.startswith('expected_goals_') and sport!='nhl'))]
+    positions=[i for i,f in enumerate(fields+fields) if f in applicable]
+    if provider_fit.shape[1]!=2*len(fields):
+        raise ValueError('Unexpected provider feature layout')
+    coverage['applicable_provider_fields']=applicable
+    coverage['provider_fit_applicable_nonmissing_fraction']=float(np.isfinite(provider_fit[:,positions]).mean())
+    coverage['provider_fit_field_coverage']={f:float(np.isfinite(provider_fit[:,[i,i+len(fields)]]).mean()) for i,f in enumerate(fields) if f in applicable}
+    coverage['provider_fit_unavailable_applicable_fields']=[f for f,v in coverage['provider_fit_field_coverage'].items() if v==0]
+
     coverage['provider_active_score_features']={name:[int(np.asarray(m.feature_mask)[provider_cols].sum()) for m in engines[name][0]] for name in ('Independent','Hybrid') if name in engines}
     if 'Independent' not in engines: raise ValueError('Insufficient chronological training data')
     models,residual,calibrators=engines['Independent']; metrics=report['Independent']
