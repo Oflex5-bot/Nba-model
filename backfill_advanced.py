@@ -571,7 +571,7 @@ def nba_season_rows(season):
     return frames
 
 
-def nba_official_values(event, competitors, scores):
+def nba_official_values(event, competitors, scores, names=None):
     day = pd.Timestamp(event["date"]).normalize().tz_localize(None)
     year = day.year if day.month >= 7 else day.year - 1
     season = f"{year}-{(year+1)%100:02d}"
@@ -589,7 +589,7 @@ def nba_official_values(event, competitors, scores):
         if len(group)!=2: continue
         pair=list(group.values())
         for ordered in (pair,pair[::-1]):
-            if all(same(r["TEAM_NAME"], c["team"].get("displayName")) and number(r["PTS"])==score for r,c,score in zip(ordered,competitors,scores)):
+            if all(same(r["TEAM_NAME"], c["team"].get("displayName") or name) and number(r["PTS"])==score for r,c,score,name in zip(ordered,competitors,scores,names or ["", ""])):
                 candidates.append((gid,ordered))
     if len(candidates)!=1: return None
     gid, pair=candidates[0]
@@ -603,6 +603,109 @@ def nba_official_values(event, competitors, scores):
     return gid,values
 
 
+# Alternative college providers. Cache successful season downloads only.
+@lru_cache(maxsize=4)
+def college_rows(sport, year):
+    import os
+    path = ROOT / 'automation_data' / 'college_provider_recovery' / f'{sport}_{year}.json'
+    if path.exists():
+        return read_json(path, [])
+    try:
+        if sport == 'ncaab':
+            from sportsdataverse.mbb import load_mbb_team_boxscore
+            frame = load_mbb_team_boxscore(seasons=[year])
+            if hasattr(frame, 'to_pandas'):
+                frame = frame.to_pandas()
+            rows = json.loads(frame.to_json(orient='records', date_format='iso'))
+        else:
+            key = os.getenv('CFBD_API_KEY') or os.getenv('COLLEGE_FOOTBALL_DATA_API_KEY')
+            if not key:
+                raise ValueError('CFBD_API_KEY is not set in this terminal')
+            headers = {'Authorization': 'Bearer ' + key}
+            rows = []
+            for season_type in ('regular', 'postseason'):
+                response = requests.get('https://api.collegefootballdata.com/games/teams', params={'year': year, 'seasonType': season_type}, headers=headers, timeout=60)
+                response.raise_for_status()
+                rows.extend(response.json())
+        if rows:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            write_json(path, rows)
+        return rows
+    except Exception as exc:
+        print(f'{sport} alternative season {year}: {exc}', flush=True)
+        return []
+
+@lru_cache(maxsize=4)
+def college_index(sport, year):
+    grouped = defaultdict(list)
+    for row in college_rows(sport, year):
+        if sport == 'ncaab':
+            gid = row.get('game_id')
+            if gid is not None:
+                grouped[str(gid)].append(row)
+        else:
+            gid = row.get('id')
+            if gid is not None:
+                grouped[str(gid)].extend(row.get('teams') or [])
+    return grouped
+
+@lru_cache(maxsize=4)
+def college_dates(year):
+    import os
+    key = os.getenv('CFBD_API_KEY') or os.getenv('COLLEGE_FOOTBALL_DATA_API_KEY')
+    if not key: return {}
+    path = ROOT / 'automation_data' / 'college_provider_recovery' / f'cfbd_dates_{year}.json'
+    if path.exists(): return read_json(path, {})
+    result = {}
+    try:
+        for kind in ('regular', 'postseason'):
+            r = requests.get('https://api.collegefootballdata.com/games', params={'year':year,'seasonType':kind}, headers={'Authorization':'Bearer '+key}, timeout=60)
+            r.raise_for_status()
+            for game in r.json():
+                if game.get('completed'):
+                    result[str(game['id'])] = game.get('startDate') or game.get('start_date')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write_json(path, result)
+    except Exception as exc:
+        print(f'CFBD dates {year}: {exc}', flush=True)
+    return result
+
+@lru_cache(maxsize=4)
+def college_events_by_date(sport, year):
+    out = defaultdict(list)
+    dates = college_dates(year) if sport == 'ncaaf' else {}
+    for gid, pair in college_index(sport, year).items():
+        if len(pair) != 2: continue
+        competitors = []
+        for row in pair:
+            if sport == 'ncaab':
+                name = row.get('team_display_name') or row.get('team_name') or row.get('team_location')
+                location = row.get('team_location') or name
+                score = row.get('team_score', row.get('points'))
+                tid = row.get('team_id')
+                stats = dict(row)
+                for target, keys in {'FGA':('field_goals_attempted',), 'FTA':('free_throws_attempted',), 'OREB':('offensive_rebounds',), 'TOV':('turnovers','total_turnovers'), 'fieldGoals':('field_goals_made_field_goals_attempted',), 'freeThrows':('free_throws_made_free_throws_attempted',)}.items():
+                    for k in keys:
+                        if row.get(k) is not None: stats[target] = row[k]; break
+                stamp = row.get('game_date') or row.get('game_date_time')
+                home = row.get('team_home_away')
+            else:
+                name = location = row.get('school')
+                score = row.get('points')
+                tid = row.get('teamId', row.get('team_id')) or name
+                stats = {s.get('category'):s.get('stat') for s in row.get('stats', [])}
+                stamp = dates.get(gid)
+                home = row.get('homeAway', row.get('home_away'))
+            if not name or tid is None or number(score) is None: break
+            competitors.append({'team':{'id':str(tid),'displayName':name,'location':location},'score':score,'homeAway':home,'recovery_stats':stats})
+        if len(competitors)!=2: continue
+        date = pd.to_datetime(stamp, utc=True, errors='coerce')
+        if pd.isna(date): continue
+        eid = gid if sport == 'ncaab' else 'cfbd:'+gid
+        out[date.strftime('%Y%m%d')].append({'id':eid,'date':date.isoformat(),'competitions':[{'status':{'type':{'completed':True}},'competitors':competitors}], 'recovery_provider': 'sportsdataverse' if sport=='ncaab' else 'cfbd'})
+    return out
+
+
 def collect_game(
     sport,
     event,
@@ -611,13 +714,11 @@ def collect_game(
     scores,
 ):
 
-    summary = get(
-        LEAGUES[sport],
-        "summary",
-        event=event["id"],
-    )
-
-    boxes = extract_boxes(summary)
+    if event.get("recovery_provider"):
+        boxes = {str(c["team"]["id"]): c["recovery_stats"] for c in competitors}
+    else:
+        summary = get(LEAGUES[sport], "summary", event=event["id"])
+        boxes = extract_boxes(summary)
     backup = ROOT / "automation_data" / "verified_boxscore_backups" / sport / (str(event["id"]) + ".json")
     if backup.exists():
         extra = read_json(backup, {})
@@ -644,7 +745,7 @@ def collect_game(
     official_id = None
     if sport == "nba" and any(None in pair for pair in values):
         try:
-            recovered = nba_official_values(event, competitors, scores)
+            recovered = nba_official_values(event, competitors, scores, names)
             if recovered:
                 official_id, fallback = recovered
                 values = [tuple(a if a is not None else b for a,b in zip(old,new)) for old,new in zip(values,fallback)]
@@ -696,6 +797,8 @@ def collect_game(
 
     }
 
+    if event.get("recovery_provider"):
+        game["recovery_provider"] = event["recovery_provider"]
     if official_id is not None:
         game["nba_official_game_id"] = official_id
 
@@ -1258,6 +1361,31 @@ def run(
                         datafile,
                         list(games.values()),
                     )
+
+            # Recover exact-date college matches before repeating ESPN searches.
+            if sport in ("ncaaf", "ncaab") and (expected - matched or any(not statistics_complete(g) for g in games.values())):
+                year = day.year + int(day.month >= 8) if sport == "ncaab" else day.year - int(day.month <= 2)
+                for event in college_events_by_date(sport, year).get(stem, []):
+                    parsed = parse_event(event)
+                    if not parsed: continue
+                    result = match_game(*parsed, expected, teams, ids, sport=sport)
+                    if not result: continue
+                    cs, names, scores, signature = result
+                    existing = [k for k,g in games.items() if existing_signature(g, expected) == signature]
+                    if len(existing)>1: continue
+                    eid = existing[0] if existing else str(event["id"])
+                    old = games.get(eid)
+                    if old and statistics_complete(old): continue
+                    if event_owners.get(eid) not in (None, stem): continue
+                    game = collect_game(sport, event, cs, names, scores)
+                    if old:
+                        game["id"] = old["id"]
+                        game["team_ids"] = old.get("team_ids", game["team_ids"])
+                    games[eid] = merge_game(old, game)
+                    event_owners[eid] = stem
+                    matched.add(signature)
+                    diagnostics["college_alternative_matches"] += 1
+                    write_json(datafile, list(games.values()))
 
             # Search the original date and adjacent dates.
 
@@ -1923,12 +2051,18 @@ if __name__ == "__main__":
     parser.add_argument("--start-date", type=lambda x: pd.Timestamp(x).strftime("%Y-%m-%d"))
     parser.add_argument("--comprehensive", action="store_true")
     parser.add_argument("--targeted", action="store_true", help="Retry unresolved games and incomplete statistics for NCAAF, NCAAB and NBA")
+    parser.add_argument("--probe", action="store_true", help="Limit targeted recovery to two pending dates per sport")
     args = parser.parse_args()
     if args.targeted:
         args.sports = ["ncaaf", "ncaab", "nba"]
         args.comprehensive = True
     if args.comprehensive:
-        args.days = 100000
+        if not args.targeted or args.days == 10:
+            args.days = 100000
+        args.repair_partial = args.repair_stats = True
+
+    if args.probe:
+        args.days = 2
         args.repair_partial = args.repair_stats = True
 
     if args.days < 1:
@@ -1945,13 +2079,13 @@ if __name__ == "__main__":
                               repair_stats=args.repair_stats, start_date=args.start_date)
                 if blocked:
                     failures[sport] = "Provider access stopped; resume later"
-                    break
+                    continue
             except Exception as exc:
                 failures[sport] = repr(exc)
                 print(f"{sport}: {exc}", flush=True)
     finally:
         if args.comprehensive:
-            target = ROOT / ("phase4_remaining_report.zip" if args.targeted else "phase4_comprehensive_report.zip")
+            target = ROOT / ("phase4_probe_report.zip" if args.probe else "phase4_remaining_report.zip" if args.targeted else "phase4_comprehensive_report.zip")
             with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
                 archive.writestr("run_status.json", json.dumps({"sports": args.sports, "errors": failures}, indent=2))
                 for sport in SPORTS:
@@ -1965,3 +2099,4 @@ if __name__ == "__main__":
             print(f"Report: {target}", flush=True)
     if failures:
         raise SystemExit(1)
+
