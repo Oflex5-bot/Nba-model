@@ -7,7 +7,8 @@ import pandas as pd
 import backfill_advanced as b
 
 ROOT = Path(__file__).resolve().parent
-WORK = ROOT / 'automation_data' / 'individual_recovery'
+WORK = ROOT / 'automation_data' / 'individual_recovery_v2'
+HISTORY_DATES = {}
 
 def signature(row, expected):
     names = (row['team_1'], row['team_2'])
@@ -27,33 +28,76 @@ def recover(row, expected, teams, ids, games, owners):
     old = [g for g in games if b.existing_signature(g, expected)==sig]
     if len(old)>1: return 'duplicate_cache_review', None
     if old and b.statistics_complete(old[0]): return 'already_complete', None
-    # Exact date only; discrepancies require independently verified corrections.
+    # Use the known event ID first; then check provider schedules on adjacent dates.
     year = day.year + int(sport=='ncaab' and day.month>=7) - int(sport=='ncaaf' and day.month<=2)
-    events = b.college_events_by_date(sport, year).get(stem, [])
-    candidates = []
-    for event in events:
-        parsed = b.parse_event(event)
-        if not parsed: continue
-        match = b.match_game(*parsed, {sig}, teams, {} if sport=='ncaaf' else ids, sport=sport)
-        if match and pd.Timestamp(event['date']).strftime('%Y%m%d')==stem:
-            candidates.append((event, match))
-    if len(candidates)!=1: return f'provider_matches_{len(candidates)}', None
-    event, (cs,names,scores,_) = candidates[0]
-    eid = str(event['id'])
-    if eid in owners and (owners[eid]!=stem or not old or str(old[0]['id'])!=eid):
-        return 'event_id_conflict', None
-    new = b.collect_game(sport,event,cs,names,scores)
-    if old:
-        # Preserve original event identity and metadata, fill missing values only.
-        original = old[0]
-        new = b.merge_game(original,new)
-        new = {**original, **new, 'id':original['id'], 'date':original['date'], 'team_ids':original.get('team_ids',new['team_ids']), 'recovery_source_event':eid}
-    if not b.statistics_complete(new): return 'provider_statistics_missing', None
-    return 'recovered', new
+    events = []
+    errors = []
+    eid = row.get('event_id','').strip()
+    if eid.isdigit():
+        try:
+            summary = b.get(b.LEAGUES[sport], 'summary', event=eid)
+            header = summary.get('header', {})
+            if str(header.get('id')) == eid and header.get('competitions'):
+                event = dict(header)
+                event['date'] = header['competitions'][0].get('date') or header.get('date')
+                events.append(event)
+        except Exception as exc:
+            errors.append(str(exc))
+    def candidates(events):
+        found = {}
+        for event in events:
+            parsed = b.parse_event(event)
+            if not parsed: continue
+            stamp = pd.to_datetime(event.get('date'), utc=True, errors='coerce')
+            if pd.isna(stamp) or abs((stamp.normalize()-day).days)>1: continue
+            match = b.match_game(*parsed, {sig}, teams, {} if event.get('recovery_provider')=='cfbd' else ids, sport=sport)
+            if not match: continue
+            # Do not move a game that also belongs to an adjacent historical date.
+            if stamp.normalize()!=day:
+                adjacent = HISTORY_DATES.get(stamp.normalize(),set())
+                if sig in adjacent or (sig[1],sig[0],sig[3],sig[2]) in adjacent: continue
+            found[str(event['id'])]=(event,match)
+        return list(found.values())
+    def attempt(found):
+        if len(found)!=1: return None
+        event,(cs,names,scores,_) = found[0]
+        event_id=str(event['id'])
+        if event_id in owners and (owners[event_id]!=stem or not old or str(old[0]['id'])!=event_id): return None
+        new=b.collect_game(sport,event,cs,names,scores)
+        if old:
+            original=old[0]
+            new=b.merge_game(original,new)
+            new={**original,**new,'id':original['id'],'date':original['date'],'team_ids':original.get('team_ids',new['team_ids']),'recovery_source_event':event_id}
+        if b.statistics_complete(new): return new
+        return None
+    direct=candidates(events)
+    try:
+        new=attempt(direct)
+        if new is not None: return 'recovered',new
+    except Exception as exc: errors.append(str(exc))
+    alternative=[]
+    for season in sorted({year, day.year}):
+        try:
+            index=b.college_events_by_date(sport,season)
+            for delta in (0,-1,1):
+                alternative.extend(index.get((day+pd.Timedelta(days=delta)).strftime('%Y%m%d'),[]))
+        except Exception as exc: errors.append(str(exc))
+    found=candidates(alternative)
+    exact=[x for x in found if pd.Timestamp(x[0]['date']).tz_convert('UTC').normalize()==day]
+    if exact: found=exact
+    try:
+        new=attempt(found)
+        if new is not None: return 'recovered',new
+    except Exception as exc: errors.append(str(exc))
+    if errors: return 'provider_error: '+ '; '.join(errors)[:500],None
+    if len(found)>1: return 'ambiguous_provider_review',None
+    return ('provider_statistics_missing' if direct or found else 'provider_matches_0'),None
 
 def main():
     p=argparse.ArgumentParser(); p.add_argument('--retry-unresolved',action='store_true'); p.add_argument('--limit',type=int,default=250); a=p.parse_args()
     if a.limit<1: p.error('limit must be positive')
+    global HISTORY_DATES
+    b.REFRESH_INCOMPLETE = True
     WORK.mkdir(parents=True,exist_ok=True)
     source=ROOT/'individual_unresolved_games.csv'
     with source.open(newline='',encoding='utf-8-sig') as f: rows=list(csv.DictReader(f))
@@ -68,6 +112,7 @@ def main():
             for k in ('home_score','away_score'): history[k]=pd.to_numeric(history[k],errors='coerce')
             history=history.dropna().drop_duplicates(); teams,ids=b.load_team_mapping(sport,history)
             expected={d:set(zip(g.home_team,g.away_team,g.home_score,g.away_score)) for d,g in history.groupby('date')}
+            HISTORY_DATES=expected
             folder=ROOT/'automation_data'/'historical_boxscores'/sport; folder.mkdir(parents=True,exist_ok=True)
             owners={str(g['id']):p.stem for p in folder.glob('*.json') for g in b.read_json(p,[])}
             for i,row in enumerate(rows):
@@ -93,3 +138,4 @@ def main():
         print('Report: individual_recovery_report.zip',flush=True)
 
 if __name__=='__main__': main()
+
