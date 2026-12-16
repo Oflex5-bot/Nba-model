@@ -457,6 +457,15 @@ def match_game(
             {"nicholls state", "nicholls", "nicholls colonels"},
             {"new orleans", "lsu new orleans", "lsu new orleans privateers"},
         ]
+    if sport == "ncaab":
+        groups += [
+            {"tx pan american", "texas pan american", "ut pan american", "utpa", "ut rio grande valley", "ut rio grande", "utrgv"},
+            {"southern ind", "southern indiana", "southern indiana screaming eagles"},
+            {"st thomas minn", "st thomas minnesota", "saint thomas minnesota", "st thomas tommies", "st thomas minn tommies"},
+            {"n dakota state", "north dakota state", "north dakota state bison"},
+            {"winston salem rams", "winston salem state", "winston salem state rams"},
+            {"cal irvine", "uc irvine", "uc irvine anteaters"},
+        ]
     groups = [{clean(n) for n in group} for group in groups]
     def compatible(team, target):
         if resolve_team(team, teams, ids) == target:
@@ -538,6 +547,62 @@ def statistics_complete(game):
 # COLLECT VERIFIED GAMES
 # ============================================================
 
+
+@lru_cache(maxsize=2)
+def nba_season_rows(season):
+    # Independent NBA official team box scores; persist successful downloads.
+    path = ROOT / "automation_data" / "nba_official_recovery" / (season + ".json")
+    if path.exists():
+        return read_json(path, [])
+    from nba_api.stats.endpoints import leaguegamefinder
+    frames = []
+    for kind in ("Regular Season", "Playoffs", "Pre Season", "PlayIn"):
+        try:
+            frame = leaguegamefinder.LeagueGameFinder(league_id_nullable="00", season_nullable=season, season_type_nullable=kind, timeout=45).get_data_frames()[0]
+            frames.extend(json.loads(frame.to_json(orient="records")))
+            time.sleep(1)
+        except Exception as exc:
+            print(f"NBA official {season} {kind}: {exc}", flush=True)
+            # Do not persist partial seasons as complete.
+            return frames
+    if frames:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write_json(path, frames)
+    return frames
+
+
+def nba_official_values(event, competitors, scores):
+    day = pd.Timestamp(event["date"]).normalize().tz_localize(None)
+    year = day.year if day.month >= 7 else day.year - 1
+    season = f"{year}-{(year+1)%100:02d}"
+    rows = nba_season_rows(season)
+    groups = defaultdict(dict)
+    for row in rows:
+        if abs((pd.Timestamp(row["GAME_DATE"]) - day).days) <= 1:
+            groups[str(row["GAME_ID"])][str(row["TEAM_ID"])] = row
+    aliases = [{"new jersey nets", "brooklyn nets"}, {"seattle supersonics", "oklahoma city thunder"}, {"new orleans hornets", "new orleans pelicans", "new orleans oklahoma city hornets"}, {"charlotte bobcats", "charlotte hornets"}, {"la clippers", "los angeles clippers"}]
+    def same(a,b):
+        a,b=clean(a),clean(b)
+        return a==b or any(a in g and b in g for g in aliases)
+    candidates=[]
+    for gid, group in groups.items():
+        if len(group)!=2: continue
+        pair=list(group.values())
+        for ordered in (pair,pair[::-1]):
+            if all(same(r["TEAM_NAME"], c["team"].get("displayName")) and number(r["PTS"])==score for r,c,score in zip(ordered,competitors,scores)):
+                candidates.append((gid,ordered))
+    if len(candidates)!=1: return None
+    gid, pair=candidates[0]
+    values=[]
+    for row, score in zip(pair,scores):
+        fga,fta,orb,tov=[number(row.get(k)) for k in ("FGA","FTA","OREB","TOV")]
+        if None in (fga,fta,orb,tov) or min(fga,fta,orb,tov)<0: return None
+        pace=fga+.44*fta-orb+tov
+        if pace<=0: return None
+        values.append((100*score/pace,pace))
+    return gid,values
+
+
 def collect_game(
     sport,
     event,
@@ -575,6 +640,16 @@ def collect_game(
             scores,
         )
     ]
+
+    official_id = None
+    if sport == "nba" and any(None in pair for pair in values):
+        try:
+            recovered = nba_official_values(event, competitors, scores)
+            if recovered:
+                official_id, fallback = recovered
+                values = [tuple(a if a is not None else b for a,b in zip(old,new)) for old,new in zip(values,fallback)]
+        except Exception as exc:
+            print(f"NBA alternative unavailable for {event['id']}: {exc}", flush=True)
 
     # IMPORTANT FIX:
     # Missing efficiency no longer discards
@@ -620,6 +695,9 @@ def collect_game(
         "verified_match": True,
 
     }
+
+    if official_id is not None:
+        game["nba_official_game_id"] = official_id
 
     game["efficiency_complete"] = (
         efficiency_complete(game)
@@ -1873,7 +1951,7 @@ if __name__ == "__main__":
                 print(f"{sport}: {exc}", flush=True)
     finally:
         if args.comprehensive:
-            target = ROOT / ("phase4_targeted_report.zip" if args.targeted else "phase4_comprehensive_report.zip")
+            target = ROOT / ("phase4_remaining_report.zip" if args.targeted else "phase4_comprehensive_report.zip")
             with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
                 archive.writestr("run_status.json", json.dumps({"sports": args.sports, "errors": failures}, indent=2))
                 for sport in SPORTS:

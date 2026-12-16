@@ -2,14 +2,8 @@
   "sport": "ncaab",
   "date": "2013-03-20",
   "expected_games": 23,
-  "matched_games": 19,
+  "matched_games": 21,
   "unmatched_games": [
-    [
-      "canisius",
-      "elon_college",
-      69.0,
-      53.0
-    ],
     [
       "illinois_chicago",
       "chicago_state",
@@ -21,25 +15,20 @@
       "north_dakota",
       77.0,
       66.0
-    ],
-    [
-      "tx_arlington",
-      "oral_roberts",
-      76.0,
-      84.0
     ]
   ],
-  "cached_games": 19,
+  "cached_games": 21,
   "complete_efficiency_games": 14,
   "complete_statistics_games": 14,
-  "incomplete_statistics_games": 5,
+  "incomplete_statistics_games": 7,
   "diagnostics": {
-    "scoreboard_events": 111,
-    "unrelated_or_unmatched_event": 13,
-    "new_verified_games": 5,
-    "missing_efficiency": 5,
-    "incomplete_statistics": 5,
-    "already_cached": 64
+    "statistics_retried": 5,
+    "scoreboard_events": 109,
+    "unrelated_or_unmatched_event": 7,
+    "new_verified_games": 2,
+    "missing_efficiency": 2,
+    "incomplete_statistics": 2,
+    "already_cached": 66
   },
   "rejected_events": [
     {
@@ -55,18 +44,6 @@
       "search_day": "20130320"
     },
     {
-      "event_id": "330792099",
-      "teams": [
-        "Canisius Golden Griffins",
-        "Elon Phoenix"
-      ],
-      "scores": [
-        69.0,
-        53.0
-      ],
-      "search_day": "20130320"
-    },
-    {
       "event_id": "330790062",
       "teams": [
         "Hawai'i Rainbow Warriors",
@@ -79,30 +56,6 @@
       "search_day": "20130320"
     },
     {
-      "event_id": "330792099",
-      "teams": [
-        "Canisius Golden Griffins",
-        "Elon Phoenix"
-      ],
-      "scores": [
-        69.0,
-        53.0
-      ],
-      "search_day": "20130320"
-    },
-    {
-      "event_id": "330790250",
-      "teams": [
-        "UT Arlington Mavericks",
-        "Oral Roberts Golden Eagles"
-      ],
-      "scores": [
-        76.0,
-        84.0
-      ],
-      "search_day": "20130320"
-    },
-    {
       "event_id": "330792460",
       "teams": [
         "Northern Iowa Panthers",
@@ -127,18 +80,6 @@
       "search_day": "20130320"
     },
     {
-      "event_id": "330780024",
-      "teams": [
-        "Stanford Cardinal",
-        "Stephen F. Austin Lumberjacks"
-      ],
-      "scores": [
-        58.0,
-        57.0
-      ],
-      "search_day": "20130319"
-    },
-    {
       "event_id": "330792460",
       "teams": [
         "Northern Iowa Panthers",
@@ -147,18 +88,6 @@
       "scores": [
         0.0,
         0.0
-      ],
-      "search_day": "20130321"
-    },
-    {
-      "event_id": "330790250",
-      "teams": [
-        "UT Arlington Mavericks",
-        "Oral Roberts Golden Eagles"
-      ],
-      "scores": [
-        76.0,
-        84.0
       ],
       "search_day": "20130321"
     },
@@ -173,18 +102,6 @@
         0.0
       ],
       "search_day": "20130321"
-    },
-    {
-      "event_id": "330780024",
-      "teams": [
-        "Stanford Cardinal",
-        "Stephen F. Austin Lumberjacks"
-      ],
-      "scores": [
-        58.0,
-        57.0
-      ],
-      "search_day": "20130319"
     },
     {
       "event_id": "330780339",
@@ -313,6 +230,52 @@
       "available_boxscore_keys": {
         "6": [],
         "2655": []
+      }
+    },
+    {
+      "event_id": "330792099",
+      "teams": [
+        "canisius",
+        "elon_college"
+      ],
+      "missing_fields": {
+        "canisius": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "elon_college": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2210": [],
+        "2099": []
+      }
+    },
+    {
+      "event_id": "330790250",
+      "teams": [
+        "tx_arlington",
+        "oral_roberts"
+      ],
+      "missing_fields": {
+        "tx_arlington": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "oral_roberts": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "198": [],
+        "250": []
       }
     }
   ]

@@ -1,0 +1,132 @@
+{
+  "sport": "ncaab",
+  "date": "2017-03-01",
+  "expected_games": 35,
+  "matched_games": 35,
+  "unmatched_games": [],
+  "cached_games": 35,
+  "complete_efficiency_games": 34,
+  "complete_statistics_games": 34,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "scoreboard_events": 37,
+    "new_verified_games": 2,
+    "unrelated_or_unmatched_event": 2,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "400922082",
+      "teams": [
+        "Houston Christian Huskies",
+        "Texas A&M-Corpus Christi Islanders"
+      ],
+      "scores": [
+        94.0,
+        80.0
+      ],
+      "search_day": "20170301"
+    },
+    {
+      "event_id": "400922025",
+      "teams": [
+        "Abilene Christian Wildcats",
+        "Incarnate Word Cardinals"
+      ],
+      "scores": [
+        75.0,
+        89.0
+      ],
+      "search_day": "20170301"
+    }
+  ],
+  "games": [
+    {
+      "event_id": "400944407",
+      "teams": [
+        "long_island",
+        "robert_morris"
+      ],
+      "missing_fields": {
+        "long_island": [
+          "offensive_efficiency",
+          "pace"
+        ],
+        "robert_morris": [
+          "defensive_efficiency"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2523": [
+          "3P%",
+          "3PT",
+          "AST",
+          "Assists",
+          "BLK",
+          "Blocks",
+          "DR",
+          "Defensive Rebounds",
+          "FBPs",
+          "FG",
+          "FG%",
+          "FLAG",
+          "FT",
+          "FT%",
+          "Fast Break Points",
+          "Field Goal %",
+          "Flagrant Fouls",
+          "Fouls",
+          "Free Throw %",
+          "LL",
+          "Largest Lead",
+          "OR",
+          "Offensive Rebounds",
+          "PF",
+          "PIP",
+          "PTS OFF TO",
+          "Points Off Turnovers",
+          "Points in Paint",
+          "REB",
+          "Rebounds",
+          "STL",
+          "Steals",
+          "TECH",
+          "TO",
+          "TTO",
+          "Team Turnovers",
+          "Technical Fouls",
+          "Three Point %",
+          "ToTO",
+          "Total Technical Fouls",
+          "Total Turnovers",
+          "Turnovers",
+          "assists",
+          "blocks",
+          "defensiveRebounds",
+          "fastBreakPoints",
+          "fieldGoalPct",
+          "fieldGoalsMade-fieldGoalsAttempted",
+          "flagrantFouls",
+          "fouls",
+          "freeThrowPct",
+          "freeThrowsMade-freeThrowsAttempted",
+          "largestLead",
+          "offensiveRebounds",
+          "pointsInPaint",
+          "steals",
+          "teamTurnovers",
+          "technicalFouls",
+          "threePointFieldGoalPct",
+          "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+          "totalRebounds",
+          "totalTechnicalFouls",
+          "totalTurnovers",
+          "turnoverPoints",
+          "turnovers"
+        ],
+        "6446": []
+      }
+    }
+  ]
+}

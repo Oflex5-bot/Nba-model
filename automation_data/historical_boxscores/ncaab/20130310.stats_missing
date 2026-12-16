@@ -2,32 +2,27 @@
   "sport": "ncaab",
   "date": "2013-03-10",
   "expected_games": 21,
-  "matched_games": 19,
+  "matched_games": 20,
   "unmatched_games": [
     [
       "albany",
       "stony_brook",
       61.0,
       59.0
-    ],
-    [
-      "elon_college",
-      "charleston",
-      60.0,
-      68.0
     ]
   ],
-  "cached_games": 19,
+  "cached_games": 20,
   "complete_efficiency_games": 7,
   "complete_statistics_games": 7,
-  "incomplete_statistics_games": 12,
+  "incomplete_statistics_games": 13,
   "diagnostics": {
-    "scoreboard_events": 294,
-    "new_verified_games": 12,
-    "missing_efficiency": 12,
-    "incomplete_statistics": 12,
-    "unrelated_or_unmatched_event": 32,
-    "already_cached": 224
+    "statistics_retried": 12,
+    "scoreboard_events": 291,
+    "unrelated_or_unmatched_event": 21,
+    "new_verified_games": 1,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "already_cached": 230
   },
   "rejected_events": [
     {
@@ -43,18 +38,6 @@
       "search_day": "20130310"
     },
     {
-      "event_id": "330692210",
-      "teams": [
-        "Elon Phoenix",
-        "Charleston Cougars"
-      ],
-      "scores": [
-        60.0,
-        68.0
-      ],
-      "search_day": "20130310"
-    },
-    {
       "event_id": "330692619",
       "teams": [
         "Stony Brook Seawolves",
@@ -77,30 +60,6 @@
         0.0
       ],
       "search_day": "20130310"
-    },
-    {
-      "event_id": "330692210",
-      "teams": [
-        "Elon Phoenix",
-        "Charleston Cougars"
-      ],
-      "scores": [
-        60.0,
-        68.0
-      ],
-      "search_day": "20130310"
-    },
-    {
-      "event_id": "330680008",
-      "teams": [
-        "Arkansas Razorbacks",
-        "Texas A&M Aggies"
-      ],
-      "scores": [
-        73.0,
-        62.0
-      ],
-      "search_day": "20130309"
     },
     {
       "event_id": "330682466",
@@ -151,30 +110,6 @@
       "search_day": "20130309"
     },
     {
-      "event_id": "330682210",
-      "teams": [
-        "Elon Phoenix",
-        "UNC Greensboro Spartans"
-      ],
-      "scores": [
-        68.0,
-        61.0
-      ],
-      "search_day": "20130309"
-    },
-    {
-      "event_id": "330682571",
-      "teams": [
-        "South Dakota State Jackrabbits",
-        "IU Indianapolis Jaguars"
-      ],
-      "scores": [
-        66.0,
-        49.0
-      ],
-      "search_day": "20130309"
-    },
-    {
       "event_id": "330682617",
       "teams": [
         "Stephen F. Austin Lumberjacks",
@@ -207,18 +142,6 @@
       "scores": [
         58.0,
         71.0
-      ],
-      "search_day": "20130309"
-    },
-    {
-      "event_id": "330680166",
-      "teams": [
-        "New Mexico State Aggies",
-        "UT Arlington Mavericks"
-      ],
-      "scores": [
-        69.0,
-        66.0
       ],
       "search_day": "20130309"
     },
@@ -247,30 +170,6 @@
       "search_day": "20130311"
     },
     {
-      "event_id": "330692210",
-      "teams": [
-        "Elon Phoenix",
-        "Charleston Cougars"
-      ],
-      "scores": [
-        60.0,
-        68.0
-      ],
-      "search_day": "20130311"
-    },
-    {
-      "event_id": "330680008",
-      "teams": [
-        "Arkansas Razorbacks",
-        "Texas A&M Aggies"
-      ],
-      "scores": [
-        73.0,
-        62.0
-      ],
-      "search_day": "20130309"
-    },
-    {
       "event_id": "330682466",
       "teams": [
         "Northwestern State Demons",
@@ -319,30 +218,6 @@
       "search_day": "20130309"
     },
     {
-      "event_id": "330682210",
-      "teams": [
-        "Elon Phoenix",
-        "UNC Greensboro Spartans"
-      ],
-      "scores": [
-        68.0,
-        61.0
-      ],
-      "search_day": "20130309"
-    },
-    {
-      "event_id": "330682571",
-      "teams": [
-        "South Dakota State Jackrabbits",
-        "IU Indianapolis Jaguars"
-      ],
-      "scores": [
-        66.0,
-        49.0
-      ],
-      "search_day": "20130309"
-    },
-    {
       "event_id": "330682617",
       "teams": [
         "Stephen F. Austin Lumberjacks",
@@ -375,18 +250,6 @@
       "scores": [
         58.0,
         71.0
-      ],
-      "search_day": "20130309"
-    },
-    {
-      "event_id": "330680166",
-      "teams": [
-        "New Mexico State Aggies",
-        "UT Arlington Mavericks"
-      ],
-      "scores": [
-        69.0,
-        66.0
       ],
       "search_day": "20130309"
     },
@@ -690,6 +553,29 @@
       "available_boxscore_keys": {
         "98": [],
         "2032": []
+      }
+    },
+    {
+      "event_id": "330692210",
+      "teams": [
+        "elon_college",
+        "charleston"
+      ],
+      "missing_fields": {
+        "elon_college": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "charleston": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "232": [],
+        "2210": []
       }
     }
   ]

@@ -1,0 +1,165 @@
+{
+  "sport": "ncaab",
+  "date": "2018-11-18",
+  "expected_games": 50,
+  "matched_games": 50,
+  "unmatched_games": [],
+  "cached_games": 50,
+  "complete_efficiency_games": 49,
+  "complete_statistics_games": 49,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "scoreboard_events": 55,
+    "new_verified_games": 5,
+    "unrelated_or_unmatched_event": 5,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
+  },
+  "rejected_events": [
+    {
+      "event_id": "401090382",
+      "teams": [
+        "North Carolina Central Eagles",
+        "Warren Wilson Owls"
+      ],
+      "scores": [
+        123.0,
+        57.0
+      ],
+      "search_day": "20181118"
+    },
+    {
+      "event_id": "401084024",
+      "teams": [
+        "UNC Wilmington Seahawks",
+        "Allen Yellow Jackets"
+      ],
+      "scores": [
+        113.0,
+        74.0
+      ],
+      "search_day": "20181118"
+    },
+    {
+      "event_id": "401083911",
+      "teams": [
+        "Delaware Blue Hens",
+        "Wilmington (DE) Wildcats"
+      ],
+      "scores": [
+        70.0,
+        40.0
+      ],
+      "search_day": "20181118"
+    },
+    {
+      "event_id": "401090244",
+      "teams": [
+        "UAB Blazers",
+        "West Alabama Tigers"
+      ],
+      "scores": [
+        77.0,
+        47.0
+      ],
+      "search_day": "20181118"
+    },
+    {
+      "event_id": "401086826",
+      "teams": [
+        "Idaho Vandals",
+        "Bethesda Flames"
+      ],
+      "scores": [
+        87.0,
+        59.0
+      ],
+      "search_day": "20181118"
+    }
+  ],
+  "games": [
+    {
+      "event_id": "401083749",
+      "teams": [
+        "san_francisco",
+        "long_island"
+      ],
+      "missing_fields": {
+        "san_francisco": [
+          "defensive_efficiency"
+        ],
+        "long_island": [
+          "offensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "6446": [],
+        "2539": [
+          "3P%",
+          "3PT",
+          "AST",
+          "Assists",
+          "BLK",
+          "Blocks",
+          "DR",
+          "Defensive Rebounds",
+          "FBPs",
+          "FG",
+          "FG%",
+          "FLAG",
+          "FT",
+          "FT%",
+          "Fast Break Points",
+          "Field Goal %",
+          "Flagrant Fouls",
+          "Fouls",
+          "Free Throw %",
+          "OR",
+          "Offensive Rebounds",
+          "PF",
+          "PIP",
+          "PTS OFF TO",
+          "Points Off Turnovers",
+          "Points in Paint",
+          "REB",
+          "Rebounds",
+          "STL",
+          "Steals",
+          "TECH",
+          "TO",
+          "TTO",
+          "Team Turnovers",
+          "Technical Fouls",
+          "Three Point %",
+          "ToTO",
+          "Total Technical Fouls",
+          "Total Turnovers",
+          "Turnovers",
+          "assists",
+          "blocks",
+          "defensiveRebounds",
+          "fastBreakPoints",
+          "fieldGoalPct",
+          "fieldGoalsMade-fieldGoalsAttempted",
+          "flagrantFouls",
+          "fouls",
+          "freeThrowPct",
+          "freeThrowsMade-freeThrowsAttempted",
+          "offensiveRebounds",
+          "pointsInPaint",
+          "steals",
+          "teamTurnovers",
+          "technicalFouls",
+          "threePointFieldGoalPct",
+          "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+          "totalRebounds",
+          "totalTechnicalFouls",
+          "totalTurnovers",
+          "turnoverPoints",
+          "turnovers"
+        ]
+      }
+    }
+  ]
+}

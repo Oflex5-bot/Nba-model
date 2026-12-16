@@ -2,62 +2,20 @@
   "sport": "ncaab",
   "date": "2011-11-09",
   "expected_games": 4,
-  "matched_games": 3,
-  "unmatched_games": [
-    [
-      "texas_am",
-      "liberty",
-      81.0,
-      59.0
-    ]
-  ],
-  "cached_games": 3,
+  "matched_games": 4,
+  "unmatched_games": [],
+  "cached_games": 4,
   "complete_efficiency_games": 0,
   "complete_statistics_games": 0,
-  "incomplete_statistics_games": 3,
+  "incomplete_statistics_games": 4,
   "diagnostics": {
     "statistics_retried": 3,
-    "scoreboard_events": 9,
-    "unrelated_or_unmatched_event": 3
+    "scoreboard_events": 4,
+    "new_verified_games": 1,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1
   },
-  "rejected_events": [
-    {
-      "event_id": "313130245",
-      "teams": [
-        "Texas A&M Aggies",
-        "Liberty Flames"
-      ],
-      "scores": [
-        81.0,
-        59.0
-      ],
-      "search_day": "20111109"
-    },
-    {
-      "event_id": "313130245",
-      "teams": [
-        "Texas A&M Aggies",
-        "Liberty Flames"
-      ],
-      "scores": [
-        81.0,
-        59.0
-      ],
-      "search_day": "20111109"
-    },
-    {
-      "event_id": "313130245",
-      "teams": [
-        "Texas A&M Aggies",
-        "Liberty Flames"
-      ],
-      "scores": [
-        81.0,
-        59.0
-      ],
-      "search_day": "20111110"
-    }
-  ],
+  "rejected_events": [],
   "games": [
     {
       "event_id": "313132599",
@@ -126,6 +84,29 @@
       "available_boxscore_keys": {
         "2184": [],
         "12": []
+      }
+    },
+    {
+      "event_id": "313130245",
+      "teams": [
+        "texas_am",
+        "liberty"
+      ],
+      "missing_fields": {
+        "texas_am": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ],
+        "liberty": [
+          "offensive_efficiency",
+          "defensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "2335": [],
+        "245": []
       }
     }
   ]

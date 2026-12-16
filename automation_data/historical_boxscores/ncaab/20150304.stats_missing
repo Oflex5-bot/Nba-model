@@ -1,0 +1,129 @@
+{
+  "sport": "ncaab",
+  "date": "2015-03-04",
+  "expected_games": 40,
+  "matched_games": 40,
+  "unmatched_games": [],
+  "cached_games": 40,
+  "complete_efficiency_games": 39,
+  "complete_statistics_games": 39,
+  "incomplete_statistics_games": 1,
+  "diagnostics": {
+    "scoreboard_events": 42,
+    "new_verified_games": 2,
+    "missing_efficiency": 1,
+    "incomplete_statistics": 1,
+    "unrelated_or_unmatched_event": 2
+  },
+  "rejected_events": [
+    {
+      "event_id": "400765214",
+      "teams": [
+        "UT Rio Grande Valley Vaqueros",
+        "New Mexico State Aggies"
+      ],
+      "scores": [
+        48.0,
+        69.0
+      ],
+      "search_day": "20150304"
+    },
+    {
+      "event_id": "400598685",
+      "teams": [
+        "NJIT Highlanders",
+        "Howard Bison"
+      ],
+      "scores": [
+        71.0,
+        62.0
+      ],
+      "search_day": "20150304"
+    }
+  ],
+  "games": [
+    {
+      "event_id": "400765262",
+      "teams": [
+        "st_francis_ny",
+        "long_island"
+      ],
+      "missing_fields": {
+        "st_francis_ny": [
+          "defensive_efficiency"
+        ],
+        "long_island": [
+          "offensive_efficiency",
+          "pace"
+        ]
+      },
+      "available_boxscore_keys": {
+        "6446": [],
+        "2597": [
+          "3P%",
+          "3PT",
+          "AST",
+          "Assists",
+          "BLK",
+          "Blocks",
+          "DR",
+          "Defensive Rebounds",
+          "FBPs",
+          "FG",
+          "FG%",
+          "FLAG",
+          "FT",
+          "FT%",
+          "Fast Break Points",
+          "Field Goal %",
+          "Flagrant Fouls",
+          "Fouls",
+          "Free Throw %",
+          "OR",
+          "Offensive Rebounds",
+          "PF",
+          "PIP",
+          "PTS OFF TO",
+          "Points Off Turnovers",
+          "Points in Paint",
+          "REB",
+          "Rebounds",
+          "STL",
+          "Steals",
+          "TECH",
+          "TO",
+          "TTO",
+          "Team Turnovers",
+          "Technical Fouls",
+          "Three Point %",
+          "ToTO",
+          "Total Technical Fouls",
+          "Total Turnovers",
+          "Turnovers",
+          "assists",
+          "blocks",
+          "defensiveRebounds",
+          "fastBreakPoints",
+          "fieldGoalPct",
+          "fieldGoalsMade-fieldGoalsAttempted",
+          "flagrantFouls",
+          "fouls",
+          "freeThrowPct",
+          "freeThrowsMade-freeThrowsAttempted",
+          "offensiveRebounds",
+          "pointsInPaint",
+          "steals",
+          "teamTurnovers",
+          "technicalFouls",
+          "threePointFieldGoalPct",
+          "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+          "totalRebounds",
+          "totalTechnicalFouls",
+          "totalTurnovers",
+          "turnoverPoints",
+          "turnovers"
+        ]
+      }
+    }
+  ]
+}
