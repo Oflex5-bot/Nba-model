@@ -466,6 +466,15 @@ def match_game(
             {"winston salem rams", "winston salem state", "winston salem state rams"},
             {"cal irvine", "uc irvine", "uc irvine anteaters"},
         ]
+    if sport == "ncaab":
+        groups += [
+            {"uah", "alabama huntsville", "alabama huntsville chargers"},
+            {"rochester mi", "rochester christian", "rochester christian warriors"},
+            {"dominicancal", "dominican ca", "dominican ca penguins"},
+            {"ark monticello", "arkansas monticello", "arkansas monticello boll weevils"},
+            {"u of sciences", "university of the sciences", "university of the sciences devils"},
+            {"n j i t", "njit", "njit highlanders"},
+        ]
     groups = [{clean(n) for n in group} for group in groups]
     def compatible(team, target):
         if resolve_team(team, teams, ids) == target:
@@ -1411,12 +1420,21 @@ def run(
                 provider_events = college_events_by_date(sport, year)
                 print(f"{sport} alternative {stem}: {len(provider_events.get(stem, []))} exact-date events", flush=True)
                 diagnostics["college_alternative_events"] += len(provider_events.get(stem, []))
-                for event in provider_events.get(stem, []):
+                candidates = [(day, event) for event in provider_events.get(stem, [])]
+                for offset in (-1, 1):
+                    other = day + pd.Timedelta(days=offset)
+                    candidates.extend((other, event) for event in provider_events.get(other.strftime('%Y%m%d'), []))
+                for provider_day, event in candidates:
                     parsed = parse_event(event)
                     if not parsed: continue
                     result = match_game(*parsed, expected, teams, ids, sport=sport)
                     if not result: continue
                     cs, names, scores, signature = result
+                    if provider_day != day and signature in expected_by_day.get(provider_day, set()):
+                        diagnostics["ambiguous_adjacent_provider_date"] += 1
+                        continue
+                    if event_owners.get(str(event["id"])) not in (None, stem):
+                        continue
                     existing = [k for k,g in games.items() if existing_signature(g, expected) == signature]
                     if len(existing)>1: continue
                     eid = existing[0] if existing else str(event["id"])
@@ -1437,7 +1455,12 @@ def run(
                         game["date"] = old["date"]
                         game["scores"] = old.get("scores", game["scores"])
                         game["team_ids"] = old.get("team_ids", game["team_ids"])
-                    games[eid] = merge_game(old, game)
+                    merged = merge_game(old, game)
+                    if old and all(merged["rows"][i].get(k) == old["rows"][i].get(k) for i in range(2) for k in METRIC_FIELDS):
+                        diagnostics["college_no_statistical_gain"] += 1
+                        continue
+                    games[eid] = merged
+                    event_owners[str(event["id"])] = stem
                     event_owners[eid] = stem
                     matched.add(signature)
                     diagnostics["college_alternative_matches"] += 1
@@ -2109,13 +2132,14 @@ if __name__ == "__main__":
     parser.add_argument("--start-date", type=lambda x: pd.Timestamp(x).strftime("%Y-%m-%d"))
     parser.add_argument("--comprehensive", action="store_true")
     parser.add_argument("--targeted", action="store_true", help="Retry unresolved games and incomplete statistics for NCAAF, NCAAB and NBA")
+    parser.add_argument("--remaining-college", action="store_true", help="Repair only NCAAF and NCAAB")
     parser.add_argument("--probe", action="store_true", help="Limit targeted recovery to two pending dates per sport")
     args = parser.parse_args()
-    if args.targeted:
+    if args.targeted or args.remaining_college:
         import os
         if not (os.getenv("CFBD_API_KEY") or os.getenv("COLLEGE_FOOTBALL_DATA_API_KEY")):
             print("WARNING: CFBD key missing locally; college football fallback will be unavailable.", flush=True)
-        args.sports = ["ncaaf", "ncaab", "nba"]
+        args.sports = ["ncaaf", "ncaab"] if args.remaining_college else ["ncaaf", "ncaab", "nba"]
         args.comprehensive = True
     if args.comprehensive:
         if not args.targeted or args.days == 10:
@@ -2146,7 +2170,7 @@ if __name__ == "__main__":
                 print(f"{sport}: {exc}", flush=True)
     finally:
         if args.comprehensive:
-            target = ROOT / ("phase4_probe_report.zip" if args.probe else "phase4_remaining_report.zip" if args.targeted else "phase4_comprehensive_report.zip")
+            target = ROOT / ("phase4_probe_report.zip" if args.probe else "phase4_remaining_report.zip" if (args.targeted or args.remaining_college) else "phase4_comprehensive_report.zip")
             with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
                 archive.writestr("run_status.json", json.dumps({"sports": args.sports, "errors": failures}, indent=2))
                 for sport in SPORTS:
