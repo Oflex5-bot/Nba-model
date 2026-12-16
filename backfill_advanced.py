@@ -751,6 +751,41 @@ def college_events_by_date(sport, year):
     return out
 
 
+def verified_basketball_totals(summary, competitors, scores):
+    """Recover explicitly published team totals in player boxscore groups."""
+    import re
+    result = {}
+    expected = {str(c['team']['id']): score for c, score in zip(competitors, scores)}
+    for team in summary.get('boxscore', {}).get('players', []):
+        tid = str(team.get('team', {}).get('id'))
+        if tid not in expected:
+            continue
+        candidates = []
+        for group in team.get('statistics', []):
+            labels = group.get('labels') or group.get('names') or []
+            totals = group.get('totals') or []
+            if len(labels) != len(totals) or len(set(labels)) != len(labels):
+                continue
+            d = dict(zip(labels, totals))
+            if number(d.get('PTS')) != expected[tid]:
+                continue
+            def pair(key):
+                m = re.fullmatch(r'(\d+)\s*[-/]\s*(\d+)', str(d.get(key, '')))
+                return tuple(map(int, m.groups())) if m else None
+            fg, ft, three = pair('FG'), pair('FT'), pair('3PT')
+            if not all((fg, ft, three)) or any(a>b for a,b in (fg,ft,three)):
+                continue
+            if three[0] > fg[0] or three[1] > fg[1] or 2*fg[0]+three[0]+ft[0] != expected[tid]:
+                continue
+            orb, tov = number(d.get('OREB')), number(d.get('TO'))
+            if orb is None or tov is None or min(orb,tov)<0 or fg[1]<=0:
+                continue
+            candidates.append({'FGA':fg[1], 'FTA':ft[1], 'OREB':orb, 'TO':tov})
+        if candidates and all(c == candidates[0] for c in candidates):
+            result[tid] = candidates[0]
+    return result
+
+
 def collect_game(
     sport,
     event,
@@ -764,15 +799,22 @@ def collect_game(
         for row in cfbd_box(event['id'].split(':',1)[1]):
             tid = str(row.get('teamId', row.get('team_id')))
             for c, score in zip(competitors, scores):
-                if tid == str(c['team']['id']) and number(row.get('points')) == score:
+                if (tid == str(c['team']['id']) or (tid == 'None' and clean(row.get('school')) == clean(c['team'].get('location')))) and number(row.get('points')) == score:
+                    tid = str(c['team']['id'])
                     boxes[tid] = {v['category']:v.get('stat') for v in row.get('stats',[]) if v.get('category')}
                     b = boxes[tid]
                     if b.get("rushingAttempts") is None and b.get("rushingAtt") is not None: b["rushingAttempts"] = b["rushingAtt"]
+                    if b.get("completionAttempts") is None and b.get("passingAttempts") is not None and b.get("passingCompletions") is not None:
+                        b["completionAttempts"] = str(b["passingCompletions"]) + "-" + str(b["passingAttempts"])
     elif event.get("recovery_provider"):
         boxes = {str(c["team"]["id"]): c["recovery_stats"] for c in competitors}
     else:
         summary = {} if str(event["id"]).startswith("cfbd:") else get(LEAGUES[sport], "summary", event=event["id"])
         boxes = extract_boxes(summary)
+        if sport == 'ncaab' and str(summary.get('header', {}).get('id')) == str(event['id']):
+            for tid, totals in verified_basketball_totals(summary, competitors, scores).items():
+                if None in metrics(sport, boxes.get(tid, {}), scores[[str(c['team']['id']) for c in competitors].index(tid)]):
+                    boxes[tid] = {**totals, **{k:v for k,v in boxes.get(tid, {}).items() if v is not None}}
     backup = ROOT / "automation_data" / "verified_boxscore_backups" / sport / (str(event["id"]) + ".json")
     if backup.exists():
         extra = read_json(backup, {})
@@ -922,6 +964,8 @@ def merge_game(old, new):
 
                 row[key] = previous[key]
 
+    if all(row.get(k) == old_rows.get(row["Team"], {}).get(k) for row in new.get("rows", []) for k in METRIC_FIELDS):
+        return old
     new["efficiency_complete"] = (
         efficiency_complete(new)
     )
@@ -1442,6 +1486,12 @@ def run(
                     other_year = other.year + int(other.month >= 8) if sport == "ncaab" else other.year - int(other.month <= 2)
                     other_events = college_events_by_date(sport, other_year)
                     candidates.extend((other, event) for event in other_events.get(other.strftime('%Y%m%d'), []))
+                exact_signatures = set()
+                for candidate_day, candidate_event in candidates:
+                    if candidate_day != day: continue
+                    parsed_candidate = parse_event(candidate_event)
+                    candidate_match = match_game(*parsed_candidate, expected, teams, ids, sport=sport) if parsed_candidate else None
+                    if candidate_match: exact_signatures.add(candidate_match[3])
                 for provider_day, event in candidates:
                     parsed = parse_event(event)
                     if not parsed: continue
@@ -1450,7 +1500,7 @@ def run(
                     cs, names, scores, signature = result
                     if signature in matched and any(existing_signature(g, expected) == signature and statistics_complete(g) for g in games.values()):
                         continue
-                    if provider_day != day and signature in expected_by_day.get(provider_day, set()):
+                    if provider_day != day and (signature in exact_signatures or signature in expected_by_day.get(provider_day, set())):
                         diagnostics["ambiguous_adjacent_provider_date"] += 1
                         continue
                     if event_owners.get(str(event["id"])) not in (None, stem):
