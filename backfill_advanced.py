@@ -474,6 +474,10 @@ def match_game(
             {"ark monticello", "arkansas monticello", "arkansas monticello boll weevils"},
             {"u of sciences", "university of the sciences", "university of the sciences devils"},
             {"n j i t", "njit", "njit highlanders"},
+            {"north carolina state", "nc state", "nc state wolfpack"},
+            {"va commonwealth", "vcu", "vcu rams"},
+            {"wisc green bay", "green bay", "green bay phoenix"},
+            {"detroit", "detroit mercy", "detroit mercy titans"},
         ]
     groups = [{clean(n) for n in group} for group in groups]
     def compatible(team, target):
@@ -721,6 +725,11 @@ def college_events_by_date(sport, year):
                 for target, keys in {'FGA':('field_goals_attempted',), 'FTA':('free_throws_attempted',), 'OREB':('offensive_rebounds',), 'TOV':('total_turnovers','turnovers'), 'fieldGoals':('field_goals_made_field_goals_attempted',), 'freeThrows':('free_throws_made_free_throws_attempted',)}.items():
                     for k in keys:
                         if row.get(k) is not None: stats[target] = row[k]; break
+                for canonical, direct, pair in (("fieldGoalsMade-fieldGoalsAttempted", "FGA", "fieldGoals"), ("freeThrowsMade-freeThrowsAttempted", "FTA", "freeThrows")):
+                    if stats.get(pair) is not None: stats[canonical] = stats[pair]
+                    elif number(stats.get(direct)) is not None: stats[canonical] = "0-" + str(stats[direct])
+                if stats.get("OREB") is not None: stats["offensiveRebounds"] = stats["OREB"]
+                if stats.get("TOV") is not None: stats["totalTurnovers"] = stats["TOV"]
                 stamp = row.get('game_date') or row.get('game_date_time')
                 home = row.get('team_home_away')
             else:
@@ -757,6 +766,8 @@ def collect_game(
             for c, score in zip(competitors, scores):
                 if tid == str(c['team']['id']) and number(row.get('points')) == score:
                     boxes[tid] = {v['category']:v.get('stat') for v in row.get('stats',[]) if v.get('category')}
+                    b = boxes[tid]
+                    if b.get("rushingAttempts") is None and b.get("rushingAtt") is not None: b["rushingAttempts"] = b["rushingAtt"]
     elif event.get("recovery_provider"):
         boxes = {str(c["team"]["id"]): c["recovery_stats"] for c in competitors}
     else:
@@ -1327,6 +1338,8 @@ def run(
             if signature is not None:
                 matched.add(signature)
 
+        initial_matched = set(matched)
+        initial_complete = {existing_signature(g, expected) for g in games.values() if statistics_complete(g)}
         diagnostics = Counter()
 
         rejected = []
@@ -1378,6 +1391,9 @@ def run(
                         for row in old["rows"]
                     ]
 
+                    if event_id.startswith("cfbd:"):
+                        continue  # recover through verified CFBD schedule, not ESPN
+
                     event = {
                         "id": event_id,
                         "date": old["date"],
@@ -1423,21 +1439,25 @@ def run(
                 candidates = [(day, event) for event in provider_events.get(stem, [])]
                 for offset in (-1, 1):
                     other = day + pd.Timedelta(days=offset)
-                    candidates.extend((other, event) for event in provider_events.get(other.strftime('%Y%m%d'), []))
+                    other_year = other.year + int(other.month >= 8) if sport == "ncaab" else other.year - int(other.month <= 2)
+                    other_events = college_events_by_date(sport, other_year)
+                    candidates.extend((other, event) for event in other_events.get(other.strftime('%Y%m%d'), []))
                 for provider_day, event in candidates:
                     parsed = parse_event(event)
                     if not parsed: continue
                     result = match_game(*parsed, expected, teams, ids, sport=sport)
                     if not result: continue
                     cs, names, scores, signature = result
+                    if signature in matched and any(existing_signature(g, expected) == signature and statistics_complete(g) for g in games.values()):
+                        continue
                     if provider_day != day and signature in expected_by_day.get(provider_day, set()):
                         diagnostics["ambiguous_adjacent_provider_date"] += 1
                         continue
                     if event_owners.get(str(event["id"])) not in (None, stem):
                         continue
-                    existing = [k for k,g in games.items() if existing_signature(g, expected) == signature]
-                    if len(existing)>1: continue
-                    eid = existing[0] if existing else str(event["id"])
+                    existing_keys = [k for k,g in games.items() if existing_signature(g, expected) == signature]
+                    if len(existing_keys)>1: continue
+                    eid = existing_keys[0] if existing_keys else str(event["id"])
                     old = games.get(eid)
                     if old and statistics_complete(old): continue
                     if event_owners.get(eid) not in (None, stem): continue
@@ -1802,7 +1822,8 @@ def run(
                     len(incomplete_games),
 
                 "new games:",
-                    len(games) - len(existing),
+                    len(matched - initial_matched),
+                "newly complete:", len({existing_signature(g, expected) for g in games.values() if statistics_complete(g)} - initial_complete - {None}),
 
                 flush=True,
 
@@ -2184,5 +2205,4 @@ if __name__ == "__main__":
             print(f"Report: {target}", flush=True)
     if failures:
         raise SystemExit(1)
-
 
