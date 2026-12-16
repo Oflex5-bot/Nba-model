@@ -721,7 +721,7 @@ def engine_predictions(bundle,engines,h,a,date,sport,quote):
     return out
 
 def train(path, sport=None, snapshot_date=None):
-    tables=(mp_load(Path(path).parent),read_dated_advanced(sport,Path(path).parent))
+    tables=(mp_load(ROOT),read_dated_advanced(sport,ROOT))
     cutoff=pd.to_datetime(snapshot_date,utc=True).tz_convert(None).normalize() if snapshot_date else None
     d=pd.read_csv(path,usecols=COLS);
     canonical={}
@@ -860,7 +860,7 @@ def load_model(path,mtime,sport,snapshot_date,advanced_mtimes,artifact_mtime=0):
         saved=joblib.load(artifact)
         if saved['code']==hashlib.sha256(Path(__file__).read_bytes()).hexdigest() and saved['snapshot']==snapshot_date:
             bundle, engines, report = saved['result']
-            tables = (mp_load(Path(path).parent),read_dated_advanced(sport,Path(path).parent))
+            tables = (mp_load(ROOT),read_dated_advanced(sport,ROOT))
             return (*bundle[:5], tables), engines, report
     if os.getenv('REQUIRE_PRETRAINED','0')=='1':
         raise ValueError('Scheduled model missing or incompatible; run weekly training workflow.')

@@ -2,8 +2,10 @@ import importlib, json, os, hashlib, sys
 from pathlib import Path
 import joblib
 ROOT=Path(__file__).resolve().parent
+from phase4_integrity_fix import repair
+repair(ROOT, ROOT/'phase4_clean_history')
 for sport in sys.argv[1:] or ['nfl','nhl','ncaaf','ncaab','nba']:
-    m=importlib.import_module('pages.'+sport); path=ROOT/f'{sport}_betting_data.csv'
+    m=importlib.import_module('pages.'+sport); path=ROOT/'phase4_clean_history'/f'{sport}_betting_data.csv'
     snapshot=os.getenv(sport.upper()+'_ADVANCED_AS_OF','').strip() or None
     result=m.train(path,sport,snapshot)
     out=ROOT/'trained_models'/f'{sport}.joblib';out.parent.mkdir(exist_ok=True)
