@@ -1008,11 +1008,13 @@ def render(sport):
 
 def _render_body(sport):
     st.title(sport.upper()+' Predictions')
-    path=ROOT/f'{sport}_betting_data.csv'
-    if not path.exists():st.error('No CSV data found.');return
+    path=ROOT/'phase4_clean_history'/f'{sport}_betting_data.csv'
+    if not path.exists():st.error('Audited history missing. Run phase4_integrity_fix.py before training.');return
     snapshot=os.getenv(sport.upper()+'_ADVANCED_AS_OF','').strip() or None
     try:
         mtimes=tuple((str(p),p.stat().st_mtime) for p in sorted(list((ROOT/'nhl_data').glob('*.csv'))+list(ROOT.glob('nhl*_history.csv'))))
+        reconstructed=ROOT/f'{sport}_provider_stats_reconstructed.csv'
+        mtimes=mtimes+((reconstructed.name,reconstructed.stat().st_mtime_ns if reconstructed.exists() else 0),)
         bundle,engines,report=load_model(str(path),path.stat().st_mtime,sport,snapshot,mtimes,(ROOT/'trained_models'/f'{sport}.joblib').stat().st_mtime if (ROOT/'trained_models'/f'{sport}.joblib').exists() else 0)
         provider_audit=report.get('advanced_data_coverage',{})
         if not any(any(v) for v in provider_audit.get('provider_active_score_features',{}).values()):

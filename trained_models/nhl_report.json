@@ -3,8 +3,8 @@
     "training": 9436,
     "calibration": 2387,
     "test": 2509,
-    "margin MAE": 2.1551223660226153,
-    "total MAE": 1.8590326034278093,
+    "margin MAE": 2.151806837006124,
+    "total MAE": 1.856354952794496,
     "line calibration policy": "Monotone calibration; flat forecasts are permitted when validation finds no signal",
     "probability calibration": {
       "h2h": "raw",
@@ -13,7 +13,7 @@
     },
     "direct probability weights": {
       "h2h": 0.5,
-      "spreads": 0.5,
+      "spreads": 0.25,
       "totals": 0.5
     },
     "decision model weights": {
@@ -26,82 +26,82 @@
     "ungated forecast EV audit (experimental only)": {
       "h2h": {
         "1": {
-          "bets": 1844,
-          "mean projected EV %": 12.196442772271245,
-          "ROI %": -5.900423488521018
+          "bets": 1831,
+          "mean projected EV %": 12.172464585996645,
+          "ROI %": -5.5077875645034
         },
         "3": {
-          "bets": 1584,
-          "mean projected EV %": 13.876489363175137,
-          "ROI %": -6.1009394300721
+          "bets": 1573,
+          "mean projected EV %": 13.841688000341662,
+          "ROI %": -5.455500460034257
         },
         "5": {
-          "bets": 1356,
-          "mean projected EV %": 15.547489025733332,
-          "ROI %": -7.732565225541083
+          "bets": 1316,
+          "mean projected EV %": 15.767167479578076,
+          "ROI %": -5.906688784879503
         },
         "10": {
-          "bets": 884,
-          "mean projected EV %": 19.89723206684284,
-          "ROI %": -9.083183572237779
+          "bets": 838,
+          "mean projected EV %": 20.520991963946155,
+          "ROI %": -7.193428552142459
         }
       },
       "spreads": {
         "1": {
-          "bets": 1893,
-          "mean projected EV %": 11.22334847997257,
-          "ROI %": -7.454478966699268
+          "bets": 1780,
+          "mean projected EV %": 10.5681082884786,
+          "ROI %": -7.378592941374524
         },
         "3": {
-          "bets": 1661,
-          "mean projected EV %": 12.52084562132775,
-          "ROI %": -6.819106780741363
+          "bets": 1540,
+          "mean projected EV %": 11.913254404683359,
+          "ROI %": -7.512508416745075
         },
         "5": {
-          "bets": 1421,
-          "mean projected EV %": 13.969100353083816,
-          "ROI %": -7.70917086399915
+          "bets": 1283,
+          "mean projected EV %": 13.505756003788125,
+          "ROI %": -6.843573662116349
         },
         "10": {
-          "bets": 929,
-          "mean projected EV %": 17.47174547600411,
-          "ROI %": -6.77697551132851
+          "bets": 812,
+          "mean projected EV %": 17.049748236334842,
+          "ROI %": -9.012966350400522
         }
       },
       "totals": {
         "1": {
-          "bets": 822,
-          "mean projected EV %": 3.81680809703687,
-          "ROI %": -8.728653318814136
+          "bets": 856,
+          "mean projected EV %": 4.002326066598974,
+          "ROI %": -9.878652584279617
         },
         "3": {
-          "bets": 401,
-          "mean projected EV %": 5.79759097479374,
-          "ROI %": -10.66938265988662
+          "bets": 434,
+          "mean projected EV %": 5.955549232618936,
+          "ROI %": -8.680205937563821
         },
         "5": {
-          "bets": 180,
-          "mean projected EV %": 8.19668714699053,
-          "ROI %": -12.111056105610556
+          "bets": 201,
+          "mean projected EV %": 8.33184531802492,
+          "ROI %": -3.8144914830125902
         },
         "10": {
-          "bets": 42,
-          "mean projected EV %": 12.911655795013754,
-          "ROI %": -1.4285714285714255
+          "bets": 52,
+          "mean projected EV %": 12.885075334263977,
+          "ROI %": 3.6923076923076947
         }
       }
     },
     "calibration probability range": {
       "h2h": 0.98,
-      "spreads": 0.9259450602108353,
-      "totals": 0.48891440329129043
+      "spreads": 0.9294959730305961,
+      "totals": 0.5806586765573698
     },
     "evaluation batch size": 250,
     "evaluation batches": 11,
     "h2h": {
-      "Brier (no push)": 0.24383524052707592,
-      "log loss (no push)": 0.6805397421694043,
-      "accuracy (no push)": 0.5623754483858111,
+      "Brier (no push)": 0.24351969712911403,
+      "log loss (no push)": 0.6798902485694853,
+      "accuracy (no push)": 0.5552012754085293,
       "experimental bets": 0,
       "experimental ROI %": null,
       "decision policy evidence": {
@@ -125,16 +125,16 @@
         "holdout evidence passed": false,
         "live profitability established": false
       },
-      "raw Brier": 0.243906194485272,
+      "raw Brier": 0.2434858923676808,
       "test decisions": 2509,
-      "ECE": 0.013256788827990897,
+      "ECE": 0.021533237935022806,
       "baseline Brier": 0.25,
       "Brier baseline basis": "constant 50% forecast",
       "matched market Brier": 0.2382631007386561,
-      "matched model Brier": 0.24390162230478712,
-      "matched ECE": 0.013496467915001418,
+      "matched model Brier": 0.24358956648133925,
+      "matched ECE": 0.021391663434086664,
       "matched market accuracy": 0.5812051077414206,
-      "matched model accuracy": 0.5618515562649641,
+      "matched model accuracy": 0.5550678371907423,
       "probability validation passed": false,
       "fixed threshold sensitivity (not tuned on test)": {
         "1": {
@@ -160,9 +160,9 @@
       }
     },
     "spreads": {
-      "Brier (no push)": 0.2306094128478658,
-      "log loss (no push)": 0.6538511632382685,
-      "accuracy (no push)": 0.6396648044692738,
+      "Brier (no push)": 0.2303688148773586,
+      "log loss (no push)": 0.6533482036133432,
+      "accuracy (no push)": 0.641660015961692,
       "experimental bets": 0,
       "experimental ROI %": null,
       "decision policy evidence": {
@@ -186,16 +186,16 @@
         "holdout evidence passed": false,
         "live profitability established": false
       },
-      "raw Brier": 0.22982909923505032,
+      "raw Brier": 0.22998727248441714,
       "test decisions": 2506,
-      "ECE": 0.03549347726537167,
+      "ECE": 0.03561387576076064,
       "baseline Brier": 0.25,
       "Brier baseline basis": "constant 50% forecast",
       "matched market Brier": 0.22689337610904523,
-      "matched model Brier": 0.2306094128478658,
-      "matched ECE": 0.03549347726537167,
+      "matched model Brier": 0.2303688148773586,
+      "matched ECE": 0.03561387576076064,
       "matched market accuracy": 0.6414604948124502,
-      "matched model accuracy": 0.6396648044692738,
+      "matched model accuracy": 0.641660015961692,
       "probability validation passed": false,
       "fixed threshold sensitivity (not tuned on test)": {
         "1": {
@@ -221,9 +221,9 @@
       }
     },
     "totals": {
-      "Brier (no push)": 0.25014776218703894,
-      "log loss (no push)": 0.6934426795362206,
-      "accuracy (no push)": 0.49643007139857204,
+      "Brier (no push)": 0.25015279411554275,
+      "log loss (no push)": 0.6934529236130962,
+      "accuracy (no push)": 0.498530029399412,
       "experimental bets": 0,
       "experimental ROI %": null,
       "decision policy evidence": {
@@ -247,16 +247,16 @@
         "holdout evidence passed": false,
         "live profitability established": false
       },
-      "raw Brier": 0.2566971312694428,
+      "raw Brier": 0.25551231663279406,
       "test decisions": 2381,
-      "ECE": 0.016016381182891365,
+      "ECE": 0.015649219999851926,
       "baseline Brier": 0.25,
       "Brier baseline basis": "constant 50% forecast",
       "matched market Brier": 0.2484136540324646,
-      "matched model Brier": 0.25014776218703894,
-      "matched ECE": 0.016016381182891365,
+      "matched model Brier": 0.25015279411554275,
+      "matched ECE": 0.015649219999851926,
       "matched market accuracy": 0.5428391432171357,
-      "matched model accuracy": 0.49643007139857204,
+      "matched model accuracy": 0.498530029399412,
       "probability validation passed": false,
       "fixed threshold sensitivity (not tuned on test)": {
         "1": {
@@ -603,8 +603,8 @@
     "training": 9431,
     "calibration": 2353,
     "test": 2505,
-    "margin MAE": 2.1186250402663114,
-    "total MAE": 1.8514588580074613,
+    "margin MAE": 2.1261163443746,
+    "total MAE": 1.8462811109974657,
     "line calibration policy": "Monotone calibration; flat forecasts are permitted when validation finds no signal",
     "probability calibration": {
       "h2h": "raw",
@@ -613,6 +613,7 @@
     },
     "direct probability weights": {
       "h2h": 0.5,
+      "spreads": 0.25,
       "totals": 0.25
     },
     "decision model weights": {
@@ -697,7 +698,7 @@
     "calibration probability range": {
       "h2h": 0.98,
       "spreads": 0.98,
-      "totals": 0.535440906289068
+      "totals": 0.5255803552572009
     },
     "evaluation batch size": 250,
     "evaluation batches": 11,
@@ -728,7 +729,7 @@
         "holdout evidence passed": false,
         "live profitability established": false
       },
-      "raw Brier": 0.2401688938268598,
+      "raw Brier": 0.24101682054925522,
       "test decisions": 2505,
       "ECE": 0.023892737948885422,
       "baseline Brier": 0.25,
@@ -789,7 +790,7 @@
         "holdout evidence passed": false,
         "live profitability established": false
       },
-      "raw Brier": 0.2274766122517654,
+      "raw Brier": 0.22855146999697887,
       "test decisions": 2505,
       "ECE": 0.01811677861921869,
       "baseline Brier": 0.25,
@@ -850,7 +851,7 @@
         "holdout evidence passed": false,
         "live profitability established": false
       },
-      "raw Brier": 0.2546692565679816,
+      "raw Brier": 0.2532506034771607,
       "test decisions": 2381,
       "ECE": 0.0236755598426998,
       "baseline Brier": 0.25,
@@ -886,22 +887,22 @@
     },
     "margin ensemble": [
       [
-        "XGBRegressor",
-        0.5
+        "Pipeline",
+        0.25
       ],
       [
         "Pipeline",
-        0.5
+        0.75
       ]
     ],
     "total ensemble": [
       [
-        "LGBMRegressor",
-        0.5
+        "HistGradientBoostingRegressor",
+        0.25
       ],
       [
         "CatBoostRegressor",
-        0.5
+        0.75
       ]
     ]
   },
@@ -924,19 +925,19 @@
       "lineup_impact",
       "roster_change"
     ],
-    "provider_nonmissing_fraction": 0.0,
+    "provider_nonmissing_fraction": 0.29881545593862346,
     "score_derived_features_added": 22,
     "score_derived_features_note": "Prior-game scores and opponent margin proxies only; not historical provider statistics.",
-    "provider_fit_nonmissing_fraction": 0.0,
-    "provider_fit_games_with_data": 0,
+    "provider_fit_nonmissing_fraction": 0.2990021847588613,
+    "provider_fit_games_with_data": 9190,
     "provider_active_score_features": {
       "Independent": [
-        0,
-        0
+        8,
+        8
       ],
       "Hybrid": [
-        0,
-        0
+        8,
+        8
       ]
     }
   }
