@@ -35,6 +35,8 @@ from update_data import atomic
 
 
 ROOT = Path(__file__).resolve().parent
+FOCUSED_REPAIR = False
+REFRESH_INCOMPLETE = False
 
 SPORTS = [
     "nfl",
@@ -621,7 +623,7 @@ def nba_official_values(event, competitors, scores, names=None):
 def college_rows(sport, year):
     import os
     path = ROOT / 'automation_data' / 'college_provider_recovery' / f'{sport}_{year}.json'
-    if path.exists():
+    if path.exists() and not (REFRESH_INCOMPLETE and sport == "ncaab"):
         return read_json(path, [])
     try:
         if sport == 'ncaab':
@@ -685,7 +687,7 @@ def cfbd_schedule(year):
 @lru_cache(maxsize=256)
 def cfbd_box(gid):
     path = ROOT / 'automation_data' / 'college_provider_recovery' / 'cfbd_boxes_v2' / (str(int(gid))+'.json')
-    if path.exists(): return read_json(path, [])
+    if path.exists() and not REFRESH_INCOMPLETE: return read_json(path, [])
     rows = cfbd_request('games/teams', {'id':int(gid)})
     teams = [t for g in rows if str(g.get('id')) == str(gid) for t in g.get('teams', [])]
     if len(teams)==2 and all(t.get('stats') for t in teams):
@@ -815,6 +817,28 @@ def collect_game(
             for tid, totals in verified_basketball_totals(summary, competitors, scores).items():
                 if None in metrics(sport, boxes.get(tid, {}), scores[[str(c['team']['id']) for c in competitors].index(tid)]):
                     boxes[tid] = {**totals, **{k:v for k,v in boxes.get(tid, {}).items() if v is not None}}
+    # CFBD can expose a box score for an ESPN game ID even when the
+    # season schedule omits the game. Verify both school names and scores.
+    if sport == "ncaaf" and not event.get("recovery_provider") and str(event["id"]).isdigit() and any(None in metrics(sport, boxes.get(str(c["team"]["id"]), {}), score) for c, score in zip(competitors, scores)):
+        try:
+            candidates = cfbd_box(event["id"])
+            aligned = []
+            for name, score in zip(names, scores):
+                matches = [r for r in candidates if clean(r.get("school")) == clean(name) and number(r.get("points")) == score]
+                if len(matches) != 1: break
+                aligned.append(matches[0])
+            if len(aligned) == 2 and aligned[0] is not aligned[1]:
+                for c, score, row in zip(competitors, scores, aligned):
+                    tid = str(c["team"]["id"])
+                    raw = {v["category"]:v.get("stat") for v in row.get("stats", []) if v.get("category")}
+                    if raw.get("rushingAtt") is not None: raw.setdefault("rushingAttempts", raw["rushingAtt"])
+                    if raw.get("passingAttempts") is not None and raw.get("passingCompletions") is not None:
+                        raw.setdefault("completionAttempts", str(raw["passingCompletions"])+"-"+str(raw["passingAttempts"]))
+                    if None not in metrics(sport, raw, score):
+                        boxes[tid] = raw
+        except (requests.RequestException, ValueError) as exc:
+            print(f"CFBD direct box {event['id']}: {exc}", flush=True)
+
     backup = ROOT / "automation_data" / "verified_boxscore_backups" / sport / (str(event["id"]) + ".json")
     if backup.exists():
         extra = read_json(backup, {})
@@ -1490,12 +1514,12 @@ def run(
                 for candidate_day, candidate_event in candidates:
                     if candidate_day != day: continue
                     parsed_candidate = parse_event(candidate_event)
-                    candidate_match = match_game(*parsed_candidate, expected, teams, ids, sport=sport) if parsed_candidate else None
+                    candidate_match = match_game(*parsed_candidate, expected, teams, {} if candidate_event.get("recovery_provider") == "cfbd" else ids, sport=sport) if parsed_candidate else None
                     if candidate_match: exact_signatures.add(candidate_match[3])
                 for provider_day, event in candidates:
                     parsed = parse_event(event)
                     if not parsed: continue
-                    result = match_game(*parsed, expected, teams, ids, sport=sport)
+                    result = match_game(*parsed, expected, teams, {} if event.get("recovery_provider") == "cfbd" else ids, sport=sport)
                     if not result: continue
                     cs, names, scores, signature = result
                     if signature in matched and any(existing_signature(g, expected) == signature and statistics_complete(g) for g in games.values()):
@@ -1544,6 +1568,10 @@ def run(
             if sport in SPORTS:
                 searches = [(0, False), (0, "schedule"), (0, True), (-1, False), (1, False), (-1, "schedule"), (1, "schedule"), (-1, True), (1, True)]
             for offset, expanded in searches:
+
+                if FOCUSED_REPAIR and expanded is True:
+                    diagnostics["broad_search_skipped"] += 1
+                    continue
 
                 if expanded is True and sport not in ("ncaaf", "ncaab"):
                     continue
@@ -2205,7 +2233,11 @@ if __name__ == "__main__":
     parser.add_argument("--targeted", action="store_true", help="Retry unresolved games and incomplete statistics for NCAAF, NCAAB and NBA")
     parser.add_argument("--remaining-college", action="store_true", help="Repair only NCAAF and NCAAB")
     parser.add_argument("--probe", action="store_true", help="Limit targeted recovery to two pending dates per sport")
+    parser.add_argument("--focused-repair", action="store_true", help="Skip repeated broad conference searches")
+    parser.add_argument("--refresh-incomplete", action="store_true", help="Refresh alternative box-score caches")
     args = parser.parse_args()
+    FOCUSED_REPAIR = args.focused_repair
+    REFRESH_INCOMPLETE = args.refresh_incomplete
     if args.targeted or args.remaining_college:
         import os
         if not (os.getenv("CFBD_API_KEY") or os.getenv("COLLEGE_FOOTBALL_DATA_API_KEY")):
@@ -2228,6 +2260,7 @@ if __name__ == "__main__":
         )
 
     failures = {}
+    completed_sports = []
     try:
         for sport in args.sports:
             try:
@@ -2236,14 +2269,17 @@ if __name__ == "__main__":
                 if blocked:
                     failures[sport] = "Provider access stopped; resume later"
                     continue
+                completed_sports.append(sport)
             except Exception as exc:
                 failures[sport] = repr(exc)
                 print(f"{sport}: {exc}", flush=True)
+    except KeyboardInterrupt:
+        failures["interrupted"] = "Run interrupted; reports for unfinished sports may be stale"
     finally:
         if args.comprehensive:
             target = ROOT / ("phase4_probe_report.zip" if args.probe else "phase4_remaining_report.zip" if (args.targeted or args.remaining_college) else "phase4_comprehensive_report.zip")
             with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
-                archive.writestr("run_status.json", json.dumps({"sports": args.sports, "errors": failures}, indent=2))
+                archive.writestr("run_status.json", json.dumps({"sports": args.sports, "completed_sports": completed_sports, "generated_utc": pd.Timestamp.now(tz="UTC").isoformat(), "errors": failures}, indent=2))
                 for sport in SPORTS:
                     report = ROOT / "automation_data" / f"{sport}_historical_coverage_report.json"
                     if report.exists():
