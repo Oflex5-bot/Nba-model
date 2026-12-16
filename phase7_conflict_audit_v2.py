@@ -13,7 +13,7 @@ def audit(root,sport):
     if not frames: raise FileNotFoundError(str(paths))
     d=pd.concat(frames,ignore_index=True).dropna(subset=['Team'])
     d['_team']=d.Team.astype(str).str.replace('*','',regex=False).str.replace(r'\s+NCAA\s*$','',regex=True,flags=re.I).str.lower().str.replace(r'[^a-z0-9]+',' ',regex=True).str.strip()
-    d['_date']=pd.to_datetime(d.available_at,utc=True,errors='raise'); d=d[d._team!='']
+    d['_date']=pd.to_datetime(d.available_at,format='mixed',utc=True,errors='raise'); d=d[d._team!='']
     keys=['_team','_date']; cols=[c for c in d if c not in ['Team','available_at','_source',*keys]]
     repeated=d.loc[d.duplicated(keys,keep=False)].copy()
     repeated[cols]=repeated[cols].apply(pd.to_numeric,errors='coerce').replace([np.inf,-np.inf],np.nan)
