@@ -8,7 +8,7 @@ import pandas as pd
 import backfill_advanced as b
 
 ROOT = Path(__file__).resolve().parent
-WORK = ROOT / 'automation_data' / 'individual_recovery_v4'
+WORK = ROOT / 'automation_data' / 'individual_recovery_v5'
 HISTORY_DATES = {}
 
 def signature(row, expected):
@@ -31,6 +31,7 @@ def recover(row, expected, teams, ids, games, owners):
     if old and b.statistics_complete(old[0]): return 'already_complete', None
     # Use the known event ID first; then check provider schedules on adjacent dates.
     year = day.year + int(sport=='ncaab' and day.month>=7) - int(sport=='ncaaf' and day.month<=2)
+    ambiguous_groups = []
     events = []
     errors = []
     eid = row.get('event_id','').strip()
@@ -60,6 +61,8 @@ def recover(row, expected, teams, ids, games, owners):
             found[(event.get('recovery_provider','espn'),str(event['id']))]=(event,match)
         return list(found.values())
     def attempt(found):
+        if len(found)>1:
+            ambiguous_groups.append([(e.get("recovery_provider","espn"),str(e["id"])) for e,_ in found])
         if len(found)!=1: return None
         event,(cs,names,scores,_) = found[0]
         event_id=str(event['id'])
@@ -72,7 +75,7 @@ def recover(row, expected, teams, ids, games, owners):
             if set(by_team)!=set(r['Team'] for r in original['rows']): return None
             new['rows']=[by_team[r['Team']] for r in original['rows']]
             new=b.merge_game(original,new)
-            new={**original,**new,'id':original['id'],'date':original['date'],'team_ids':original.get('team_ids',new['team_ids']),'recovery_source_event':event_id}
+            new={**original,**new,'id':original['id'],'date':original['date'],'scores':original.get('scores', [scores[names.index(r['Team'])] for r in original['rows']]),'team_ids':original.get('team_ids',[new['team_ids'][names.index(r['Team'])] for r in original['rows']]),'recovery_source_event':event_id}
         if b.statistics_complete(new): return new
         return None
     # A previously verified cache supplies the exact team IDs and scores.
@@ -122,14 +125,15 @@ def recover(row, expected, teams, ids, games, owners):
             if new is not None: return 'recovered',new
         except Exception as exc: errors.append(str(exc))
     if errors: return 'provider_error: '+ '; '.join(errors)[:500],None
-    if len(found)>1: return 'ambiguous_provider_review',None
+    if ambiguous_groups: return 'ambiguous_provider_review',None
     return ('provider_statistics_missing' if direct or found else 'provider_matches_0'),None
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--retry-unresolved',action='store_true'); p.add_argument('--limit',type=int,default=250); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('--retry-unresolved',action='store_true'); p.add_argument('--limit',type=int,default=250); p.add_argument('--audit-only',action='store_true'); a=p.parse_args()
     if a.limit<1: p.error('limit must be positive')
-    global HISTORY_DATES
-    b.REFRESH_INCOMPLETE = True
+    global HISTORY_DATES, WORK
+    b.REFRESH_INCOMPLETE = False
+    if a.audit_only: WORK = ROOT / 'automation_data' / 'individual_audit_v5'
     WORK.mkdir(parents=True,exist_ok=True)
     source=ROOT/'individual_unresolved_games.csv'
     with source.open(newline='',encoding='utf-8-sig') as f: rows=list(csv.DictReader(f))
@@ -137,7 +141,7 @@ def main():
     digest=hashlib.sha256(source.read_bytes()).hexdigest()
     if state.get('input_sha256')!=digest: state={'input_sha256':digest,'results':{}}
     results=state['results']; attempted=0
-    previous=b.read_json(ROOT/'automation_data'/'individual_recovery_v3'/'checkpoint.json',{})
+    previous=b.read_json(ROOT/'automation_data'/'individual_recovery_v4'/'checkpoint.json',{})
     if previous.get('input_sha256')==digest:
         for key,value in previous.get('results',{}).items():
             if value.get('status') in ('recovered','already_complete'): results.setdefault(key,value)
@@ -157,6 +161,13 @@ def main():
                 if prior and (not a.retry_unresolved or prior['status'] in ('recovered','already_complete')): continue
                 attempted+=1; day=pd.Timestamp(row['date'],tz='UTC'); path=folder/f'{day:%Y%m%d}.json'
                 games=b.read_json(path,[]); exp=expected.get(day,set())
+                if a.audit_only:
+                    sig=signature(row,exp)
+                    matched=[g for g in games if sig is not None and b.existing_signature(g,exp)==sig]
+                    status=('ambiguous_history' if sig is None else 'duplicate_cache_review' if len(matched)>1 else 'already_complete' if matched and b.statistics_complete(matched[0]) else 'matched_missing_statistics' if matched else 'unmatched_history')
+                    results[key]={**row,'status':status}; b.write_json(statefile,state)
+                    print(f'{i+1}/{len(rows)} {sport} {row["date"]}: {status}',flush=True)
+                    continue
                 try:
                     for retry in range(3):
                         status,new=recover(row,exp,teams,ids,games,owners)
@@ -171,10 +182,11 @@ def main():
                 results[key]={**row,'status':status}; b.write_json(statefile,state)
                 print(f"{i+1}/{len(rows)} {sport} {row['date']} {row['team_1']} vs {row['team_2']}: {status}",flush=True)
     finally:
-        with zipfile.ZipFile(ROOT/'individual_recovery_report.zip','w',zipfile.ZIP_DEFLATED) as z:
+        with zipfile.ZipFile(ROOT/('individual_audit_report.zip' if a.audit_only else 'individual_recovery_report.zip'),'w',zipfile.ZIP_DEFLATED) as z:
             z.writestr('results.json',json.dumps({'total_targets':len(rows),'attempted_this_run':attempted,'results':results},indent=2))
             z.write(source,source.name)
         print('Report: individual_recovery_report.zip',flush=True)
 
 if __name__=='__main__': main()
+
 
