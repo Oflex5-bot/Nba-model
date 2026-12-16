@@ -618,15 +618,8 @@ def college_rows(sport, year):
                 frame = frame.to_pandas()
             rows = json.loads(frame.to_json(orient='records', date_format='iso'))
         else:
-            key = os.getenv('CFBD_API_KEY') or os.getenv('COLLEGE_FOOTBALL_DATA_API_KEY')
-            if not key:
-                raise ValueError('CFBD_API_KEY is not set in this terminal')
-            headers = {'Authorization': 'Bearer ' + key}
-            rows = []
-            for season_type in ('regular', 'postseason'):
-                response = requests.get('https://api.collegefootballdata.com/games/teams', params={'year': year, 'seasonType': season_type}, headers=headers, timeout=60)
-                response.raise_for_status()
-                rows.extend(response.json())
+            # Schedule only; box scores are fetched by ID after exact matching.
+            rows = cfbd_schedule(year)
         if rows:
             path.parent.mkdir(parents=True, exist_ok=True)
             write_json(path, rows)
@@ -649,33 +642,63 @@ def college_index(sport, year):
                 grouped[str(gid)].extend(row.get('teams') or [])
     return grouped
 
-@lru_cache(maxsize=4)
-def college_dates(year):
+def cfbd_request(endpoint, params):
     import os
     key = os.getenv('CFBD_API_KEY') or os.getenv('COLLEGE_FOOTBALL_DATA_API_KEY')
     if not key:
-        print("CFBD unavailable: local CFBD_API_KEY missing", flush=True)
-        return {}
-    path = ROOT / 'automation_data' / 'college_provider_recovery' / f'cfbd_dates_{year}.json'
-    if path.exists(): return read_json(path, {})
-    result = {}
-    try:
-        for kind in ('regular', 'postseason'):
-            r = requests.get('https://api.collegefootballdata.com/games', params={'year':year,'seasonType':kind}, headers={'Authorization':'Bearer '+key}, timeout=60)
-            r.raise_for_status()
-            for game in r.json():
-                if game.get('completed'):
-                    result[str(game['id'])] = game.get('startDate') or game.get('start_date')
-        path.parent.mkdir(parents=True, exist_ok=True)
-        write_json(path, result)
-    except Exception as exc:
-        print(f'CFBD dates {year}: {exc}', flush=True)
+        raise ValueError('CFBD_API_KEY is not set in this terminal')
+    r = requests.get('https://api.collegefootballdata.com/' + endpoint,
+                     params=params, headers={'Authorization':'Bearer '+key}, timeout=60)
+    r.raise_for_status()
+    rows = r.json()
+    if not isinstance(rows, list):
+        raise ValueError('Unexpected CFBD response format')
+    return rows
+
+@lru_cache(maxsize=4)
+def cfbd_schedule(year):
+    path = ROOT / 'automation_data' / 'college_provider_recovery' / f'cfbd_schedule_v2_{year}.json'
+    if path.exists(): return read_json(path, [])
+    rows = {}
+    for kind in ('regular', 'postseason'):
+        for game in cfbd_request('games', {'year':year, 'seasonType':kind}):
+            if game.get('completed') and game.get('id') is not None:
+                rows[str(game['id'])] = game
+    result = list(rows.values())
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if result: write_json(path, result)
     return result
+
+@lru_cache(maxsize=256)
+def cfbd_box(gid):
+    path = ROOT / 'automation_data' / 'college_provider_recovery' / 'cfbd_boxes_v2' / (str(int(gid))+'.json')
+    if path.exists(): return read_json(path, [])
+    rows = cfbd_request('games/teams', {'id':int(gid)})
+    teams = [t for g in rows if str(g.get('id')) == str(gid) for t in g.get('teams', [])]
+    if len(teams)==2 and all(t.get('stats') for t in teams):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write_json(path, teams)
+    return teams
 
 @lru_cache(maxsize=4)
 def college_events_by_date(sport, year):
     out = defaultdict(list)
-    dates = college_dates(year) if sport == 'ncaaf' else {}
+    if sport == 'ncaaf':
+        try:
+            for g in cfbd_schedule(year):
+                stamp = pd.to_datetime(g.get('startDate'), utc=True, errors='coerce')
+                if pd.isna(stamp): continue
+                cs = []
+                for side in ('home','away'):
+                    name, tid, score = (g.get(side+k) for k in ('Team','Id','Points'))
+                    if not name or tid is None or number(score) is None: break
+                    cs.append({'team':{'id':str(tid),'displayName':name,'location':name},'score':score,'homeAway':side,'recovery_stats':{}})
+                if len(cs)==2:
+                    out[stamp.strftime('%Y%m%d')].append({'id':'cfbd:'+str(g['id']), 'date':stamp.isoformat(), 'competitions':[{'status':{'type':{'completed':True}},'competitors':cs}], 'recovery_provider':'cfbd'})
+        except Exception as exc:
+            print(f'CFBD schedule {year}: {exc}', flush=True)
+        return out
+    dates = {}
     for gid, pair in college_index(sport, year).items():
         if len(pair) != 2: continue
         competitors = []
@@ -718,10 +741,17 @@ def collect_game(
     scores,
 ):
 
-    if event.get("recovery_provider"):
+    if event.get("recovery_provider") == "cfbd":
+        boxes = {}
+        for row in cfbd_box(event['id'].split(':',1)[1]):
+            tid = str(row.get('teamId', row.get('team_id')))
+            for c, score in zip(competitors, scores):
+                if tid == str(c['team']['id']) and number(row.get('points')) == score:
+                    boxes[tid] = {v['category']:v.get('stat') for v in row.get('stats',[]) if v.get('category')}
+    elif event.get("recovery_provider"):
         boxes = {str(c["team"]["id"]): c["recovery_stats"] for c in competitors}
     else:
-        summary = get(LEAGUES[sport], "summary", event=event["id"])
+        summary = {} if str(event["id"]).startswith("cfbd:") else get(LEAGUES[sport], "summary", event=event["id"])
         boxes = extract_boxes(summary)
     backup = ROOT / "automation_data" / "verified_boxscore_backups" / sport / (str(event["id"]) + ".json")
     if backup.exists():
@@ -1393,7 +1423,12 @@ def run(
                     old = games.get(eid)
                     if old and statistics_complete(old): continue
                     if event_owners.get(eid) not in (None, stem): continue
-                    game = collect_game(sport, event, cs, names, scores)
+                    try:
+                        game = collect_game(sport, event, cs, names, scores)
+                    except (requests.RequestException, ValueError) as exc:
+                        diagnostics['college_alternative_request_failed'] += 1
+                        print(f"{sport} alternative {event['id']}: {exc}", flush=True)
+                        continue
                     if old:
                         # Preserve original identity and order; align recovered rows by team.
                         by_name = {r["Team"]: r for r in game["rows"]}
