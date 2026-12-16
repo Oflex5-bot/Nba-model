@@ -19,6 +19,7 @@ from functools import lru_cache
 import pandas as pd
 import requests
 
+from phase7_permanent_fix import game_rows
 from update_advanced import (
     LEAGUES,
     FIELDS,
@@ -1105,7 +1106,7 @@ def snapshots(games, dates, sport):
         if pd.isna(date):
             continue
 
-        for row in game.get("rows", []):
+        for row in game_rows(sport, game.get("rows", [])):
 
             if row.get("Team"):
 

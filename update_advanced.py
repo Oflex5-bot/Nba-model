@@ -20,6 +20,7 @@ import pandas as pd
 import requests
 
 from update_data import atomic, norm
+from phase7_permanent_fix import canonical, game_rows, safe_history
 
 
 ROOT = Path(__file__).resolve().parent
@@ -499,6 +500,7 @@ def load_teams(sport, root):
 
     )
 
+    valid = {canonical(sport, t) for t in valid}
     grouped = defaultdict(set)
 
     for team in valid:
@@ -1018,11 +1020,11 @@ def collect_espn(sport, root=ROOT, now=None):
 
     ids = {
 
-        str(key): value
+        str(key): canonical(sport, value)
 
         for key, value in ids.items()
 
-        if value in valid
+        if canonical(sport, value) in valid
 
     }
 
@@ -1351,7 +1353,7 @@ def collect_espn(sport, root=ROOT, now=None):
 
                 r
 
-                for r in game.get("rows", [])
+                for r in game_rows(sport, game.get("rows", []))
 
                 if r.get("Team") in valid
 
@@ -1456,13 +1458,7 @@ def collect_espn(sport, root=ROOT, now=None):
 
         )
 
-    new = new.drop_duplicates(
-
-        ["Team", "available_at"],
-
-        keep="last",
-
-    )
+    new = safe_history(sport, new, path)
 
     atomic(
 
@@ -1690,17 +1686,7 @@ def backup(sport, root, now):
 
         path,
 
-        data[
-
-            ["Team", "available_at"] + FIELDS
-
-        ].drop_duplicates(
-
-            ["Team", "available_at"],
-
-            keep="last",
-
-        ).to_csv(index=False).encode(),
+        safe_history(sport, data[["Team", "available_at"] + FIELDS], path).to_csv(index=False).encode(),
 
     )
 
